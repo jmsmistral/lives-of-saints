@@ -1,6 +1,8 @@
 import type {Reading} from './model.ts'
 
 export const credits: Record<string,string>={
+  blondina:'Blondina Gobjilă · two fragments translated here from the Romanian memoir extract at Egumenița. The ellipsis takes us past the words she attributes to Christ. Heading supplied.',
+  veniamin:'Bishop Veniamin · one clause translated here from p. 246 of his biographical study. He is reporting what she said, in indirect speech. Heading supplied.',
   ketevan:'Teimuraz I · The Martyrdom of Queen Ketevan. Prose rendering here from the Georgian verse. The headings are supplied. On the first line of 25 see the variant at the foot of p. 28 of Kartvelishvili.',
   tamar:'From the second history of Tamar, attributed to Basili. Translated here from the Georgian of Javakhishvili, 1944, p. 35, lines 19–25. Heading and paragraph break supplied.',
   thomais:'Translated here from the Greek of Delehaye, 1925 · short selections from an anonymous Life. Headings and reading breaks supplied.',
@@ -44,6 +46,8 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  blondina:[[0,'Kazan, in prison. She dreams of Jesus crucified at the little window of the cell. As he moves his head in pain more blood flows.']],
+  veniamin:[[0,'The bishop relates how Blandina asked Metropolitan Iustin to publish the Akathist to St Parascheva at its full length. This was her reason.']],
   ketevan:[
     [0,'The queen’s grandsons have been taken from her. She longs for news of the children. Her son, the poet, is far away.'],
     [1,'The king’s poem now gives his mother a prayer to say in the face of a demand that she abandon her faith.'],
