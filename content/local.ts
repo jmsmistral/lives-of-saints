@@ -6,6 +6,8 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  serugh:'Jacob of Serugh · English selections by Dom Hugh Connolly, 1908',
+  batnan:'From the panegyric ascribed to George · translated here through Latin',
   tovma:'Tovma of Metsop · translated here from Classical Armenian · Paris, 1860',
   narek:'Selected prayers · translated here from Classical Armenian · Venice, 1827',
   debre:'E. A. Wallis Budge, tr. · 1906',
@@ -48,6 +50,8 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  serugh:'Jacob of Serugh · trans. Dom Hugh Connolly, 1908, The Downside Review 27, pp. 278–287. Public domain transcription by Roger Pearse, 2005, checked against the printed pages. […] marks a row of points in print. Reading headings and some paragraph breaks supplied. Page markers and footnotes omitted, a few printing slips, punctuation and capitals regularised.',
+  batnan:'Through Assemani’s Latin, preserved by Abbeloos in De vita et scriptis Sancti Jacobi, 1867, pp. 35–37. A free rendering of the Syriac. The first […] includes badly damaged verses. See the textual note on the word in brackets.',
   tovma:'Selections from the History of Tamerlane and His Successors · translated here from Tovma, Paris, 1860, pp. 34–35, 50–51 and 53. Headings and paragraphs supplied. Teacher generally renders vardapet. Names lightly simplified. Compare Robert Bedrosian’s version in the notes to the Life.',
   narek:'Gregory of Narek · from prayers 12, 14, 72 and 92. New English selections from the Armenian in the 1827 Venice printing, pp. 56–58, 64–65, 366–367 and 474. Paragraphing and headings supplied. The letters follow the divisions in Samuelian’s English edition. See the notes for the different division at 12.',
   debre:'The Life of Takla Hâymânôt · Dabra Lîbânôs, ch. CIV, the opening of CIX and CX. E. A. Wallis Budge, tr., London, 1906. Reading headings and paragraphs supplied, folio references omitted.',
@@ -105,6 +109,7 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  serugh:[[0,'Connolly abridges the sermon in several places. Here and in the Holy Week fragment, brackets with dots mark the long breaks in the printing.']],
   waldebba:[
     [1,'The story of a family begins under threat of sexual violence in a raid.'],
     [3,'There are deaths in these stories of conversion. We hear the voice of a Christian community remembering its struggle. We lack the testimony of the people whose worship it opposed.'],
@@ -211,6 +216,19 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  batnan:{
+    0:['What did the child receive?', 'At line 106 the Latin has aquam, water. On the facing page Abbeloos protests that the Syriac does not say it. Water occurs in the comparison immediately before this, which may explain the addition. Of the fifteen or sixteen lines that followed, he could scarcely make out two whole verses. The lines in the local reading are the part in square brackets in his Latin, taken over from Assemani.']
+  },
+  serugh:{
+    1:['The doors of the bride', 'The bride is the Church. The sermon will return to the question of just where you are standing at these doors.'],
+    2:['The women’s voices', 'The hymns, madhrâshê in Connolly’s spelling, are songs of teaching. Look at the chain of verbs addressed to a listener between this choir and the two Testaments.'],
+    4:['Who is leaving?', 'A word for someone preparing for baptism is catechumen. Connolly pictures a baptised member slipping out of church as the catechumens are dismissed. The preacher is arguing from the particular gift of baptism. Ask your own Church about participation today.'],
+    5:['A verb the translator cannot quite catch', 'At “lights down” Connolly hears a word for overshadowing and dwelling. Compare the coming of the Spirit upon Mary in Luke 1.35 and the Word dwelling among us in John 1.14. On p. 282 he offers “when they ask for him” as another possibility for “when they petition Him”.'],
+    6:['One voice', 'The congregation speaks of my debts. Connolly points out on p. 283 that the verse did not oblige Jacob to use the singular. In “He forgives her who died for her”, the one who died is the Bridegroom.'],
+    7:['Coming or going?', 'Connolly thinks these are the church doors. His first offender goes out with people under instruction. This one proposes to come in at that instant. The poet reports what the man might say.'],
+    8:['What could be heard?', 'Connolly notes on p. 284 that the word for whisperings can also suggest an incantation. He thinks Jacob has in mind a solemn prayer that people can actually hear.'],
+    10:['Bread and Body', 'In the second sentence, Connolly reads “but” after “it was not bread”. His note on p. 286 explains that he has dropped a single letter in the Syriac, a prefixed waw which he thought spoiled the sense.']
+  },
   tovma:{
     0:['Who refused?', 'Yusuf refused Gregory’s plea. I have supplied Gregory’s name for clarity. In Tovma’s account another intercession has a different outcome. The last sentences refer to the lifting of an excommunication.'],
     1:['The change of subject', 'The old man is there in the Armenian. In the next sentence the verb for sharing out is singular and there is no new name. We have left it open who hands out the food. The word for teacher is also the title of a learned monastic preacher, a vardapet.'],

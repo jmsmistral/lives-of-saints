@@ -11,17 +11,17 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 68 | 60 |
 | Extended studies | 108 | 36 |
 | Less familiar extended studies | 61 | 18 |
-| Distinct substantial works | 323 | 60 |
+| Distinct substantial works | 330 | 60 |
 | Whole-work guides | 47 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
-Additional Oriental Orthodox lives · 6
+Additional Oriental Orthodox lives · 7
 
-Source records · 1128
-Credited works of art · 157
-Section notes · 421
+Source records · 1146
+Credited works of art · 158
+Section notes · 426
 Terms and practices · 0
 Complete-book sittings · 632
 
