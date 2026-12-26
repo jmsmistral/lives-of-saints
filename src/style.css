@@ -92,9 +92,11 @@ h3{font-size:1.7rem}
 .reading-ticket{border-top:1px solid var(--line);padding-top:1.38rem}
 .rubric{display:flex;align-items:baseline;gap:.6em;font-size:calc(1.29rem * var(--factor));font-weight:500;line-height:1.27;letter-spacing:-.012em}
 .rubric .icon{align-self:flex-start;color:var(--gold);stroke-width:1.4}
-.locator{white-space:normal}
-.duration{display:flex;gap:.5em;align-items:baseline;flex-wrap:wrap;font-size:.96rem;margin-top:.38rem}
-.duration>*+*:before{content:"·";display:inline-block;color:var(--gold);margin-right:.5em}
+.locator{font:560 .98rem/1.4 var(--sans);color:var(--soft);margin-top:.45em}
+.duration{display:flex;gap:.3em 1.1em;align-items:baseline;flex-wrap:wrap;font-size:.96rem;margin-top:.38rem}
+.duration span+span:before{content:"·";display:inline-block;color:var(--gold);margin:0 .45em}
+.rubric,.reader .band>div:first-child,.scene p,.question,.prose p,.opening .kicker span{text-wrap:pretty}
+.band .locator+.duration{margin-top:.1em}
 .duration .under{font-size:inherit}
 .reading-ticket .duration{margin-left:calc(2.3rem * var(--factor))}
 .actions,.closing,.below-actions,.filter-row{flex-wrap:wrap;gap:.8rem 1.65rem;margin-top:1.5rem}
@@ -361,8 +363,7 @@ dialog .kicker{margin-top:1.6rem}
   .reading-ticket .actions{gap:.4em 1.25em;margin-top:1.16rem}
   .reading-ticket .button{font-size:1rem;gap:.6em}
   .reading-ticket .tool{gap:.3em}
-  .duration{font-size:.925rem;gap:.34rem}
-  .duration>*+*:before{margin-right:.34rem}
+  .duration{font-size:.925rem;gap:.23rem .85rem}
   .plate{max-width:395px;margin:2.2em auto 1em}
   .below-actions{justify-content:center;text-align:center;gap:0 1.3em;line-height:2}
   .divider{margin-block:2rem;gap:1rem}

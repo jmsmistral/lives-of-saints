@@ -6,7 +6,7 @@ import {reader} from './store.ts'
 
 function firstLine(p:Person) {
   const n=evenings.indexOf(p.id)
-  if(n<0)return `<div class="kicker">${link('lives','Lives')} <i></i> ${esc(p.place)} · ${p.dates}</div>`
+  if(n<0)return `<div class="kicker">${link('lives','Lives')} <i></i><span>${esc(p.place)}&nbsp;· ${esc(p.dates)}</span></div>`
   return `<div class="kicker">${link('paths/first-evenings','The first evenings')} <i></i> ${roman(n+1)} of ${roman(evenings.length)}</div>`
 }
 export function nextEvening(id:string){
@@ -28,7 +28,7 @@ export function front(p:Person) {
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
       <div class="reading-ticket">
-        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite> <span class="locator">· ${esc(r.span)}</span></span></div>
+        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite>&nbsp;· ${esc(r.span)}</span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
         <div class="actions">
           ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
@@ -142,7 +142,8 @@ export function passage(id:string){
     ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${esc(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
-      <div class="duration"><span>${esc(r.span)}</span>${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
+      <div class="locator">${esc(r.span)}</div>
+      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
       <p>${esc(r.cue)}</p>
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
