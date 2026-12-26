@@ -1,0 +1,72 @@
+import {s,oca,webText,type Batch} from './batch.ts'
+const name='Paisios the Athonite'
+const bio='Saint Paisios the Athonite'
+const sisters='Sisterhood of St John the Theologian, Souroti'
+const main='souroti-life'
+const second='Saint Paisios of Mount Athos'
+const isaac='Hieromonk Isaac and his community at Kapsala'
+const vol='Spiritual Counsels III · Spiritual Struggle'
+const greek=webText('Βεδουΐνους')
+const thought=webText('Acquiescence to thoughts')
+const sinai=webText('He was beloved by the Bedouins')
+export default {
+  sources:{
+    paiO:s('Venerable Paisios of the Holy Mountain',oca,'Life and commemoration on 12 July. The final paragraph records the synodal decision of 13 January 2015. See note 1 on the compulsory movement of populations.','https://www.oca.org/saints/lives/2026/07/12/100401-venerable-paisios-of-the-holy-mountain'),
+    paiSisters:s('Σύντομος Βίος · Short Life of St Paisios',sisters,'Greek extract on the monastery website. For Sinai, find the paragraph about the Bedouin just before his return to Athos in 1964.','https://agiospaisios.gr/vios','Free','Greek'),
+    paiPref:s('Ο Άγιος Παΐσιος ο Αγιορείτης · Preface',sisters,'Abbess Philothei on notes, letters, interviews and the work of selection. The monastery describes a Greek volume of 600 pages.','https://agiospaisios.gr/books/o-agios-paisios-o-agioreitis','Free','Greek'),
+    paiBook:s(bio,sisters,'Holy Hesychasterion of the Evangelist John the Theologian. English paperback, 576 pp. Mount Athos Center listing with opening paragraphs in English.','https://eshop.agioritikiestia.gr/%CE%B5%CE%BA%CE%B4%CF%8C%CF%83%CE%B5%CE%B9%CF%82-%CE%B9%CE%B5%CF%81%CF%8E%CE%BD-%CE%BC%CE%BF%CE%BD%CF%8E%CE%BD/1005049-saint-paisios-the-athonite.html','Purchase'),
+    paiIsaac:s(second,isaac,'Holy Monastery of St Arsenios the Cappadocian. Second English edition, 720 pp. ISBN 9789608976450. Mount Athos Center entry quoting the abbot’s preface.','https://eshop.agioritikiestia.gr/%CE%B5%CE%BA%CE%B4%CF%8C%CF%83%CE%B5%CE%B9%CF%82-%CE%B9%CE%B5%CF%81%CF%8E%CE%BD-%CE%BC%CE%BF%CE%BD%CF%8E%CE%BD/1165000-saint-paisios-of-mount-athos.html','Purchase'),
+    paiStruggle:s(vol,name,'Holy Hesychasterion of the Evangelist John the Theologian. English paperback, 348 pp. Mount Athos Center contents through both indices.','https://eshop.agioritikiestia.gr/%CE%B5%CE%BA%CE%B4%CF%8C%CF%83%CE%B5%CE%B9%CF%82-%CE%B9%CE%B5%CF%81%CF%8E%CE%BD-%CE%BC%CE%BF%CE%BD%CF%8E%CE%BD/11350325-spiritual-struggle.html','Purchase'),
+    paiGre:s('Λόγοι Γʹ · Πνευματικός αγώνας',sisters,'Preface, 11 February 2001. Describes the arrangement in five parts and the original questioners.','https://agiospaisios.gr/books/logoi-c','Free','Greek'),
+    paiPlane:s('Discussion with thoughts','Counsel attributed to Paisios','Pemptousia, July 2020. English dialogue, with a note on a Greek play on words. Credits agiazoni.gr. No translator or page in the printed collection is identified.','https://pemptousia.com/2020/07/discussion-with-thoughts/'),
+    paiLetter:s('Επιστολές · Epistles',sisters,'Publication note on letters from Paisios to the community. Dormition of the Mother of God, 1994. Lists 238 pp. for the Greek volume.','https://agiospaisios.gr/books/epistoles','Free','Greek'),
+    paiFour:s('Epistles · in Saint Paisios Written Titles',name,'Pantanassa Monastery, Australia. Four English titles offered as a set. These include the letters and his Life of Arsenios.','https://pantanassa.org.au/product/saint-paisios-written-titles-4-volume-set-english/','Purchase')
+  },
+  art:{
+    paiimg:{file:'paiimg.jpg',size:[1100,696],title:'The grave of Paisios at Souroti',maker:'Geofarmakis',date:'9 December 2021',collection:'Wikimedia Commons',licence:'CC BY-SA 4.0',licenceUrl:'https://creativecommons.org/licenses/by-sa/4.0/',url:'https://commons.wikimedia.org/wiki/File:%CE%A4%CE%AC%CF%86%CE%BF%CF%82_%CE%91%CE%B3%CE%AF%CE%BF%CF%85_%CE%A0%CE%B1%CF%8A%CF%83%CE%AF%CE%BF%CF%85.jpg',checked:'2026-12-26',alt:'A small wooden cross, flowers and a red cushion beside a narrow grave edged in terracotta.'},
+    paiMon:{file:'paiMon.jpg',size:[1600,960],title:'The church of St Arsenios at Souroti',maker:'Spartacos31',date:'26 July 2018',collection:'Wikimedia Commons',licence:'CC BY 4.0 · resized',licenceUrl:'https://creativecommons.org/licenses/by/4.0/',url:'https://commons.wikimedia.org/wiki/File:%CE%99.%CE%9C._%CE%91%CE%B3._%CE%99%CF%89%CE%AC%CE%BD%CE%BD%CE%B7_%CE%98%CE%B5%CE%BF%CE%BB%CF%8C%CE%B3%CE%BF%CF%85.-%CE%A3%CE%9F%CE%A5%CE%A1%CE%A9%CE%A4%CE%97.jpg',checked:'2026-12-26',alt:'The east end of a dark brick church. Narrow arched windows rise beneath its tiled dome.'}
+  },
+  books:{
+    [main]:{title:bio,by:sisters,genre:'Life',scope:'As seen by the women he guided for twenty-eight years',art:'paiimg',
+      note:'My first choice. Look at the sisters’ account of the papers on their table. They had the letters, their own notes from meetings, testimony collected afterwards and their memories of many private conversations. The author of a counsel survives in their recollection of the problem that prompted it.',
+      editions:[['paiBook','For the whole book in English. The seller’s free extract from the prologue ends with private conversations.'],['paiPref','Read the longer account of the sources in Greek.'],['paiSisters','For a shorter Greek Life on the monastery’s site, including the whole dilemma at Sinai.'],['paiO','For the English Life and a different story about the work at Sinai.',sinai]]},
+    'paisios-isaac':{title:second,by:isaac,genre:'Life',scope:'From his Athonite circle · 720 pages',
+      note:'Easy to confuse with the sisters’ Life. Here the abbot’s preface explicitly credits the community of Elder Isaac at the Hermitage of the Resurrection. Start there to locate the people behind the book. Look for how they came to know a man so determined to be obscure.',
+      editions:[['paiIsaac','The book is catalogued under Isaac. Use the ISBN to distinguish it from the collective work of the sisters.']]},
+    'paisios-counsels':{title:vol,by:name,genre:'Own words',scope:'Questions from nuns and the answers they preserved',art:'paiMon',
+      note:'Read part I on thoughts alongside part V on the need for guidance. The sisters explain how short answers to particular questions became a book. On the web the exchange about an aeroplane is especially helpful. I have not identified its page in this translation.',
+      editions:[['paiPlane','Start at Acquiescence to thoughts and finish with the translator’s wordplay note.',thought],['paiStruggle','For a longer encounter, the contents place part I at p. 19, its fourth chapter at 62 and part V at 271.'],['paiGre','The Greek editorial preface. Notice the reasons for beginning with thoughts and ending with confession.']]},
+    'paisios-letters':{title:'Epistles',by:name,genre:'Own words',scope:'Written to the abbess and the sisters at Souroti',
+      note:'An alternative to the remembered exchanges. The little publication note explains what Paisios requested shortly before he died and why his testament appears with the letters.',
+      editions:[['paiLetter','The short note, in Greek, rather than the letters themselves.'],['paiFour','An English edition in a set of four books by Paisios. The six volumes of the Spiritual Counsels form a separate series.']]}
+  },
+  extras:{
+    'paisios-planes':{person:'paisios',title:'Do the planes ask permission?',note:'An enquirer fears she has got worse since coming to the monastery. Before considering remedies, listen for what the elder tells her she is responsible for. Is she to blame for what flies over the roof?',
+      reading:{source:'paiPlane',span:'Acquiescence to thoughts',minutes:3,anchor:thought,cue:'From the question about life in the monastery through the image of fruit trees. Include the note about the Greek word for a helicopter.'}},
+    'paisios-matches':{person:'paisios',title:'Looking for matches',note:'The light in his cell is remarkably useful. It shows him just where to find what he needs. He mistrusts it anyway. What has been established by the end of the story about the origin of that light?',
+      reading:{source:'paiO',span:'The move to Sinai · one paragraph',minutes:1,anchor:webText('In 1962, when the work of restoration'),cue:'Start at 1962. Read to the end of the paragraph, before the account of his Bedouin neighbours.'}},
+    'paisios-two':{person:'paisios',title:'The question in the other Life',note:'“Did I come here to help the Bedouin or to pray for the whole world?” In this telling he cuts back his work and a visitor gives him money for the children. The question is translated here from the sisters’ Greek text.',
+      reading:{source:'paiSisters',span:'The second paragraph about Sinai',minutes:2,anchor:greek,cue:'In Greek. Find Βεδουΐνους and read the paragraph up to the change of altitude and the trouble with his breathing. There is an English rendering of his question below.',second:{source:'paiO',span:'A different decision at Sinai',anchor:sinai,cue:'In English, read only the paragraph on the work he sold and the children.'}}},
+    'paisios-radio':{person:'paisios',title:'Keeping a channel open',note:'He remembers the unease that came with longer intervals between contacts. What can the experience of a radio operator under fire tell us about the fear of being left alone? Where does the comparison with prayer break down?',
+      reading:{source:'paiO',span:'The army · occupation and civil war',minutes:2,anchor:webText('Times of turmoil and upheaval'),cue:'From the account of married soldiers to the end of the paragraph about radio contact. Pause before he sets out for monastic life.'}}
+  },
+  people:[
+    {id:'paisios',name,aliases:['Païsios','Paisios of Mount Athos','Arsenios Eznepidis','Arsenios Enzepide','Elder Paisios','Παΐσιος ο Αγιορείτης'],dates:'1924–1994',place:'Pharasa, Konitsa, Sinai, Athos and Souroti',region:'Greece',century:20,setting:'Eastern Orthodox',states:['Monk','Hermit','Spiritual elder','Carpenter','Soldier','Refugee'],themes:['Prayer','Rule of prayer','Work','Manual labour','Displacement','Thoughts','Watchfulness','Discernment','Intercession','Visions','Illness','Almsgiving','Children','Grace'],art:'paiimg',extended:true,
+      recognition:[['Eastern Orthodox','paiO','Ecumenical Patriarchate, 13 January 2015 · Orthodox Church in America, 12 July']],
+      title:'The price of biscuits',
+      scene:'The Bedouin children came to visit. Paisios, living near the monastery of St Catherine on Sinai, wanted something to give them. He took his carving down to the monastery and asked for biscuits. He was told that for biscuits he would have to bring more work.',
+      question:'What does the last sentence of the paragraph claim he was able to tell?',
+      reading:{source:'paiO',span:'Sinai · one paragraph on the Bedouin',minutes:1,anchor:sinai,cue:'Begin where he sells his wooden crosses to pilgrims. Read through the decision about the time he spends in prayer. Stop before his return to Mount Athos in 1964.'},
+      sections:[
+        ['A trade kept in reserve','He learnt carpentry in Greece. His family had been forced out of Cappadocia in the population exchange when he was a baby, newly baptised by Arsenios, the village priest whose Life he would write. In the army he learnt a second trade. Years later he could explain the need for frequent prayer by the loneliness of a radio operator out of touch with his unit.',
+          'He became a monk on Athos. In 1958 he went back to the district where he had grown up, to restore a monastery at Stomio. Four years later he got to Sinai. The English Life introduces the story of the children immediately after he has at last found the solitude he wanted.'],
+        ['A second reckoning','In the account you have read he shortens his rule of prayer to make more crosses. He believes he has received more grace. The sisters at Souroti tell of little wooden icons and a different decision. He cuts back the carving to leave time to pray for the world. That very day someone brings money for the children. He receives it as an answer from God.',
+          'These could be different occasions. Neither narrator gives us the dates or the children’s view of the exchange. The harder question concerns intercession. If prayer for the world actually brings help to people whose faces he will never see, it too is a work of mercy with a claim on his time. Yet in one telling it is precisely in relinquishing some of that time that he knows God to be near. What would enable him to recognise which act love required today?'],
+        ['The women who kept the answers','Back in Greece he needed lung surgery. Among the blood donors were young women hoping to become nuns. He helped them establish a convent at Souroti. The community he guided would be among his biographers. The abbess describes how they sifted thousands of pages, including their notes of conversations with him.',
+          'Visitors to his cell on Athos multiplied. Even the directions to it became a matter of consideration for other monks. In his last illness he hoped to go back to the mountain. He died instead at Souroti. In a dialogue preserved under his name, a woman asks about her unwanted thoughts. Do the planes, he asks, seek her permission before flying over the convent?']
+      ],
+      response:'Recall the last time you had to choose between two real goods. What did the person who stood to lose most have to say?',
+      evidence:[['paiO','The trade, military service, Stomio, Sinai, the operation in 1966, Panagouda and the wish to return in 1994.'],['paiSisters','The passage with the icons and the gift of money. His question in English is available in the additional reading.',greek],['paiPref','Sources and the necessity of selection in the first two paragraphs.'],['paiBook','The account of the twenty-eight years, also available here in English.'],['paiGre','The sisters on the circumstances of his answers.'],['paiPlane','The exchange with a woman about the planes.',thought]],
+      books:[main,'paisios-isaac','paisios-counsels','paisios-letters','hadjiephentis'],deeper:[main,'Read the question in the sisters’ account of Sinai. What becomes of the first explanation when he makes the opposite decision?','paisios-two'],next:['camillus','In Milan, Camillus can get hold of a scraper for the floor. To move a ward he needs the help of someone else. When must a petition be put to another human being?']}
+  ]
+} satisfies Batch
