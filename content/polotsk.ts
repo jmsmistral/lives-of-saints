@@ -8,8 +8,8 @@ const d='Mikhail Dubrovsky', y='Uladzimir Arlou', v='Еўфрасіння Пол
 const ser='K. S. Serbinovich', study='Исторические сведения о жизни преподобной Евфросинии, княжны Полоцкой'
 const nab='New American Bible, Revised Edition · USCCB', byz='polotskHodegetria', tab='The Orthodox Faith · Icons'
 const page=(n:number)=>'page='+n, sap=(p:number)=>page(p+(p<=6?8:p<=8?10:14))
-const ask=webText('He instructed them to take nothing for the journey')
-const throne=webText('Yet the Most High does not dwell in houses made by human hands')
+const ask='49006007'+webText('He summoned the Twelve')
+const throne='52007044'+webText('Our ancestors had the tent of testimony')
 const make=(a:number,b:number,minutes:number,p:number,span:string,cue:string):Reading=>({source:ed,local:['polotsk',a,b],minutes,anchor:sap(p),span,cue})
 const sit=(movement:string,title:string,reading:Reading,pause:string):GuidePart=>({movement,title,reading,pause})
 const house='Leave the house', birth='An abbess in Polotsk', end='This Jerusalem and the next'
@@ -125,7 +125,7 @@ export default {
     response:'Think of something you can still give someone who cannot go where they hoped to go. Ask what, if anything, they would like brought back. There are times when the right gift might be the story of what you saw.',
     evidence:[
       [ed,'pp. 1–2 and 5–6. The invitation, the milk, the father’s lament and the copying of books.',sap(1)],
-      ['polotskWisdom','Wisdom 5.15–16, the first food at the feast.',webText('But the righteous live forever')],
+      ['polotskWisdom','Wisdom 5.15–16, the first food at the feast.','27005015'+webText('But the righteous live forever')],
       [short,'Zhurina on date and transmission, p. 132, including the note of 1608. On pp. 133–34 the short Life itself.',page(2)],
       [over,'On the long Life and its later style, first paragraph under Житие. For her family, see Биография.',webText('Согласно Житию')],
       ['polotskProverbs','Proverbs 10.3 and the reader who need never go hungry again.'],
@@ -142,7 +142,7 @@ export default {
       [ed,'pp. 11–13. The two wonders and the dedication prayer.',sap(11)],
       [over,'On the architect and the survival of the stone church. The name is given as Ioann.',webText('Под рук. зодчего Иоанна')],
       ['polotskActs','Acts 7.47–50. The prayer names Solomon. Compare Stephen’s speech about him.',throne],
-      ['polotskJohn','John 10.1–16. Read the gate, the gatekeeper and the shepherd separately.',webText('The gatekeeper opens it for him')],
+      ['polotskJohn','John 10.1–16. Read the gate, the gatekeeper and the shepherd separately.','51010003'+webText('The gatekeeper opens it for him')],
       [ed,'pp. 17–22. The visits, illness, Jordan, Peter and death. The day on p. 21 differs from the heading on p. 1.',sap(17)],
       [over,'The narrative gives no year of death. For the arguments for 1173 and 1167 see the paragraph beginning Год кончины.',webText('Год кончины Е. в Житии не указан')],
       [ch,'The two calendar dates given for the feast in the monastery directory.']

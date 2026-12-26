@@ -79,7 +79,7 @@ export default {
     'tekle-afraid':{person:id,title:'One more fear',note:'With all that we have been told about the old man’s mastery of fear, there is something extraordinary in the word he can say to Christ at the end.',reading:dying},
     'tekle-water':{person:id,title:'A cup of cold water',note:'In their account of a pilgrimage the teachers of the Ethiopian Church ask us to read three verses. The word they use for the promise made to the saint is covenant.',
       reading:{source:feast,span:'The feast · last three paragraphs',minutes:3,anchor:atFeast,cue:'Begin with the covenant at the end of the account, just before the prayer for unity. The calendar of feasts is in the preceding paragraph.',
-        second:{source:'towns',span:'Matthew 10:40–42',anchor:at('Whoever receives you receives me'),cue:'Read to the end of the chapter. Try naming all those who receive something in these verses.'}}}
+        second:{source:'towns',span:'Matthew 10:40–42',anchor:'48010040'+at('Whoever receives you receives me'),cue:'Read to the end of the chapter. Try naming all those who receive something in these verses.'}}}
   },
 
   people:[{
@@ -148,7 +148,7 @@ export default {
       [first,'pp. 380–382. The window, those who will be given water and the second conversation with Christ.',file(380)],
       [book,'CV, especially p. 223 on the years after the loss of the leg and the parallels with prophets, apostles and martyrs.',page(727)],
       [feast,'Monthly and annual feasts, pilgrimage, the covenant and a prayer for unity.',atFeast],
-      ['towns','Matthew 10:40–42. Read the verses invoked in the account of his feast.',at('Whoever receives you receives me')],
+      ['towns','Matthew 10:40–42. Read the verses invoked in the account of his feast.','48010040'+at('Whoever receives you receives me')],
       [book,'CIX, p. 231, the nun’s two requests. For the picture and the rather different report after the burial see plate CVII and CX, p. 234.',page(749)]
     ]
   }]

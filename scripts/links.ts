@@ -58,7 +58,8 @@ async function inspect(dest:Destination){
     r.status=res.status
     r.final=res.url
     r.mime=res.headers.get('content-type')?.split(';')[0]
-    if(!res.ok)r.review='HTTP '+res.status
+    if(!res.ok||res.status===202)r.review='HTTP '+res.status
+    if(!r.review&&res.url.startsWith('http:'))r.review='Redirected to HTTP'
     if(!res.body||!r.mime?.includes('html')){
       await res.body?.cancel()
       return r
@@ -83,7 +84,7 @@ async function inspect(dest:Destination){
 }
 
 // One request at a time per origin, with a pause. Leave throttled servers alone.
-let count=0,issues=0,moved=0
+let count=0,issues=0
 const queues=[...hosts.values()].sort((a,b)=>b.length-a.length)
 async function worker(){
   for(let queue=queues.shift();queue;queue=queues.shift()){
@@ -93,12 +94,19 @@ async function worker(){
       const r:Result=limited?{...queue[i],at:new Date().toISOString(),review:'Skipped after 429'}:await inspect(queue[i])
       if(r.status===429)limited=true
       if(r.review)issues++
-      if(r.final&&r.final!==r.url)moved++
+      done.set(r.url,r)
       appendFileSync(target,JSON.stringify(r)+'\n')
       if(++count%100===0)console.log(count,'checked or deferred,',issues,'for review')
     }
   }
 }
 await Promise.all(Array.from({length:6},worker))
-console.log(count,'new results,',moved,'redirects,',issues,'for review. See',target)
-if(issues)process.exitCode=1
+// Include earlier attempts when resuming, excluding URLs retired since the first pass.
+const results=work.map(d=>done.get(d.url)!)
+const moved=results.filter(r=>r.final&&r.final!==r.url)
+const review=results.filter(r=>r.review)
+console.log(count,'new results,',work.length,'destinations,',moved.length,'redirects,',review.length,'for review. See',target)
+for(const reason of new Set(review.map(r=>r.review))){
+  console.log(reason,review.filter(r=>r.review===reason).map(r=>r.keys[0]).join(', '))
+}
+if(review.length)process.exitCode=1

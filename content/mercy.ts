@@ -41,7 +41,7 @@ export const mercy: Record<string,Term>={
       'There is a more elusive grace. Can I go to somebody else’s table and let myself be fed?'
     ],
     readings:['abraam-table','poemen-table','francis-table'],
-    sources:[['rbD','Chapter 53. Read past the washing of feet to the arrangements for the cooks and the beds.','chapter-53'],['prHospitality','p. 6, on receiving hospitality.','page=6'],['abraamLetter','2 Corinthians 8:8–15. Compare the direction in which the gift might travel.',webText('For you know the gracious act')]],
+    sources:[['rbD','Chapter 53. Read past the washing of feet to the arrangements for the cooks and the beds.','chapter-53'],['prHospitality','p. 6, on receiving hospitality.','page=6'],['abraamLetter','2 Corinthians 8:8–15. Compare the direction in which the gift might travel.','55008008'+webText('I say this not by way of command')]],
     related:['fasting','labour','mercy'],themes:['Hospitality']
   },
   labour:{

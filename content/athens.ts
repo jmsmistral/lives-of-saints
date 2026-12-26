@@ -1,4 +1,4 @@
-import {s,oca,sequence,type Batch} from './batch.ts'
+import {s,oca,webText,sequence,type Batch} from './batch.ts'
 const name='Philothei of Athens'
 const by='Youli Evangelou'
 const title='Saint Philothei · An Athenian Noblewoman – a Bold Nun'
@@ -53,7 +53,7 @@ export default {
       reading:{source:text,span:'§2 · pp. 8–9',anchor:'page=10',minutes:3,cue:'Begin with the certificate of 25 May 1583 issued by Paulus de Grasso. Finish at the payment to the monk in Constantinople just before §3.'}},
     'athens-lending':{person:'philothei',title:'What the petitioners can offer',note:'An English handrail for the Greek. Hear Psalm 37 in reverse order. First, the just will inherit the land (29). Then the just are merciful and lend all day (26). Listen also for Christ’s blessings on the meek and on those who show mercy. On the next page come St Andrew’s intercession and the sisters’ promise of remembrance. The people who give money will be like new founders. Who is in a position to give something away by the end?',
       reading:{source:'philG',span:'Document 1 · foot of 124 and head of 125',anchor:'page=3',minutes:5,cue:'Greek. Start in the last lines of p. 124, with the appeal to the Psalms. Continue to the signature of the nun and the sisters, above no. 2. The English account on pp. 6–7 summarises the earlier part of this same letter.',
-        second:{source:'philPsalm',span:'Psalm 37 · vv. 25–29',cue:'Read these five verses in English. In Greek numbering the psalm is 36.'}}}
+        second:{source:'philPsalm',anchor:'23037025'+webText('Neither in my youth, nor now in old age'),span:'Psalm 37 · vv. 25–29',cue:'Read these five verses in English. In Greek numbering the psalm is 36.'}}}
   },
   people:[
     {id:'philothei',name,aliases:['Philothea','Revoula Benizelou','Regoula','Rusula','Φιλοθέη'],dates:'16th century · died 1589',century:16,place:'Athens and Patissia, Ottoman Empire',region:'Greece',setting:'Eastern Orthodox',states:['Widow','Founder','Nun','Martyr'],themes:['Hospitality','Slavery','Freedom','Debt','Money','Prayer','Intercession','Persecution'],art:'philAghia',extended:true,

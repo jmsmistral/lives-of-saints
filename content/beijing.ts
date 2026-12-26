@@ -92,10 +92,10 @@ export default {
 
   extras:{
     'beijing-singers':{person:k,title:'Knowing how to read aloud',note:'A reader can say the words on the page and be unable to tell another person what they mean. When Paul asks who will be able to say Amen, whose responsibility is it to make that possible?',reading:{source:n,span:'p. 10 · the last two sentences of the first paragraph',minutes:3,anchor:page(10),local:['peking',1,1],cue:'Take the last observation on the schools to Paul’s question about what a visitor hears.',
-      second:{source:cor,span:'14:15–19',anchor:at('So what is to be done'),cue:'From the two ways of singing to Paul’s preference for five words that can teach somebody.'}}},
+      second:{source:cor,span:'14:15–19',anchor:'54014015'+at('So what is to be done'),cue:'From the two ways of singing to Paul’s preference for five words that can teach somebody.'}}},
     'beijing-judgement':{person:k,title:'A mistake in the appointment',note:'Which of these witnesses is in a position to judge how well he could lead the congregation in worship? What would you still want to know?',reading:{source:u,span:'pp. 65–67 · opening of chapter 2',minutes:6,anchor:page(65),cue:'Begin at the quotation from 1881. On p. 66 read particularly the note beneath the judgement made in 1896. Stop on p. 67 before the discussion of Sergii Chang.'}},
     'beijing-tea':{person:j,title:'The next house',note:'The writer can name the people who were there. Whose reasons for being afraid do we actually get to hear?',reading:{source:d,minutes:4,span:'III · Marina Xu to the end of Anna Rui',anchor:at(teacher),cue:'Read the two entries at the end of III. The translation slips once from Marina to Maria. The Russian text here has Marina. Anna’s death is described violently.',
-      second:{source:matt,span:'10:16–23',anchor:at('I am sending you like sheep in the midst of wolves'),cue:'Start with the sheep among wolves. Read the instruction in verse 23 without leaving out the call to endurance just before it.'}}},
+      second:{source:matt,span:'10:16–23',anchor:'48010016'+at('I am sending you like sheep in the midst of wolves'),cue:'Start with the sheep among wolves. Read the instruction in verse 23 without leaving out the call to endurance just before it.'}}},
     'beijing-memory':{person:j,title:'Who would wear white?',note:'Think of the gap between the number of names on a list and the number of people left to mourn. When no relation survives, whose business is the funeral?',reading:{source:u,span:'pp. 157–158 · Mina Liang',anchor:page(157),minutes:3,cue:'Read from the account of the mission caretaker’s funeral on p. 157 over the page to the discussion of white mourning clothes. Treat this as an account of remembrance in the community. It describes a different funeral.'}}
   },
   people:[
@@ -126,7 +126,7 @@ export default {
         [n,'The 1884 perspective. On p. 9 look for 1882, then the two schools on p. 10. The method of translation is on pp. 12–13 and the conclusion dated on p. 20.',page(9)],
         [r,'I, pp. 8–10. The objections to ordination, his illness, the pension and the visits to the church. The text uses a period expression for mental disturbance.',page(8)],
         [a,'Localisation of the Translations, especially notes 34–35. Akulich gives 1856, the mission account gives the twelfth month of 1855. I leave the year approximate.',tr],
-        [cor,'14:13–19. Paul is discussing a gift of the Spirit and the need for interpretation. The application to a translation team is ours.',at('one who speaks in a tongue should pray')],
+        [cor,'14:13–19. Paul is discussing a gift of the Spirit and the need for interpretation. The application to a translation team is ours.','54014013'+at('one who speaks in a tongue should pray')],
         [u,'Chapter 2, pp. 65–67, especially notes 219–228. The 1881 and 1896 assessments, ethnic identification left open, and another account of the discovery of his body.',page(65)],
         [d,'I, through the prayer. On the differing age given for John compare no. 43 in the list.',at(pa)],
         [l,'p. 5, nos. 40–43. The age column for John gives eleven. The narrative has seven.',page(5)],
@@ -167,7 +167,7 @@ export default {
         [d,'III, first paragraph for Ia and the paragraph headed Marina for Xu. In the opening of I note the mother’s name.',at('Kui Ling, 36 years')],
         [h,'The list before the section on hymnography includes Marina Xu among the dead of Beijing.',at('Марина Сюй')],
         [a,'On imperial expansion, the anti-foreign rising and the missionaries’ account of the invitation to safety. See especially nn. 47–49.',after],
-        [matt,'10:16–23, particularly the transition from verse 22 to verse 23.',at('I am sending you like sheep in the midst of wolves')],
+        [matt,'10:16–23, particularly the transition from verse 22 to verse 23.','48010016'+at('I am sending you like sheep in the midst of wolves')],
         [l,'p. 11, nos. 206–207. In the date column a brace spans both rows. In the place column the reference to Vit Hai’s house is level with Marina’s name.',page(11)],
         ['beijingTranslation','In this rendering the final column is blank at 206. The house of Vitt Hai appears at 207.',at('Marina Xu')],
         [f,'The church-wide decision concerned the priest and his companions. The encyclopaedia identifies the members of the group.'],

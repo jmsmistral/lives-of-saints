@@ -73,8 +73,8 @@ export default {
       second:{source:contrast,span:'Chapter III · pp. 80–81',anchor:'page=95',cue:'From Ayyankali’s first step through the school at Vengannoor on the next page. Who has decided that children will go to school?'}}},
     'parumala-priest':{person:id,title:'A visitor arrives at the wrong time',note:'A priest looks back on a priest. Cherian values a discipline that can also put a man out of reach. The neglect of illness he goes on to describe is dangerous.',reading:{source:english,span:'pp. 39–40 · from the visit to Paliyekkara',anchor:'page=39',minutes:4,cue:'Read through to midnight prayer, before the paragraph on the cloth band. Set the visits he misses beside the work of making copies. Who can use the time he spends alone?'}},
     'parumala-mother':{person:id,title:'A boy’s visits to Parumala',note:'The first voice in this biography is that of a child grown up. Cherian is reporting a story that circulated, not an observation he made.',reading:{source:english,span:'p. 5 · the first account of the fire',anchor:'page=5',minutes:2,cue:'Read the opening of the preface through the visits with his mother. Stop before the second story. How far can you follow the report back?'}},
-    'parumala-assembly':{person:id,title:'Where shall I sit?',note:'Hear two invitations. In the Gospel a Samaritan woman draws Jesus into a discussion about the right place for worship. James looks inside the gathering.',reading:{source:'parumalaJohn',span:'John 4.20–26',anchor:webText('Our ancestors worshiped on this mountain'),minutes:3,cue:'Begin with the claim of her ancestors. Continue until Jesus tells her who is speaking to her.',
-      second:{source:'neoJames',span:'James 2.1–9',anchor:webText('show no partiality as you adhere'),cue:'Read as far as the judgement on partiality. Who in this room has the power to tell another person where to sit?'}}}
+    'parumala-assembly':{person:id,title:'Where shall I sit?',note:'Hear two invitations. In the Gospel a Samaritan woman draws Jesus into a discussion about the right place for worship. James looks inside the gathering.',reading:{source:'parumalaJohn',span:'John 4.20–26',anchor:'51004020'+webText('Our ancestors worshiped on this mountain'),minutes:3,cue:'Begin with the claim of her ancestors. Continue until Jesus tells her who is speaking to her.',
+      second:{source:'neoJames',span:'James 2.1–9',anchor:'67002001'+webText('show no partiality as you adhere'),cue:'Read as far as the judgement on partiality. Who in this room has the power to tell another person where to sit?'}}}
   },
   people:[{
     id,name,dates:'1848–1902',century:20,setting:'Oriental Orthodox',community:church,region:'South Asia',place:'Vettickal and Parumala · Kerala, India',
@@ -122,12 +122,12 @@ export default {
       [bishop,'Onattu, pp. 15–16, especially the two columns on p. 16. On fasting, his is a retrospective judgement.','page=16'],
       [english,'The summons to teach and the hours at Vettickal, pp. 39–40.','page=39'],
       [j,'How he describes the Passion and its effect on him. Read from the last large paragraph of p. 55.','page=28'],
-      ['parumalaJohn','The Samaritan woman, John 4.19–26.',webText('Sir, I can see that you are a prophet')],
+      ['parumalaJohn','The Samaritan woman, John 4.19–26.','51004019'+webText('Sir, I can see that you are a prophet')],
       [letter,'The Malayalam text. Compare the sums on p. 89 and read the first paragraph of p. 90.','page=89'],
       [speech,'English version of the address, immediately after the invitation to travel. It retains the five thousand rupees and omits the fifty thousand. The Malayalam names fellow creatures where this version speaks of people of high caste.',road],
       ['parumalaMalayalam','The passage in the second of the four images, from Chacko’s account.'],
       [contrast,'Chapter III, pp. 79–82, especially 80–81 and nn. 58–63. The chronology here follows Joseph.','page=94'],
-      ['neoJames','James 2.1–9. The letter’s own example concerns inequalities of wealth.',webText('show no partiality as you adhere')],
+      ['neoJames','James 2.1–9. The letter’s own example concerns inequalities of wealth.','67002001'+webText('show no partiality as you adhere')],
       [poem,'Early life and date of ordination, pp. 1–2. The manuscript and the translation made for the centenary, pp. 2–3.','page=1'],
       [sm,'The lament in Malayalam, pp. 399–405.','page=398'],
       [f,'The return to Vettickal after his consecration and the founding of the seminary at Parumala.'],

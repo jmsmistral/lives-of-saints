@@ -4,8 +4,8 @@ const k='neophytos', name='Neophytos the Recluse', b='enclosure', book='The Maki
 const t='neoTranslation', gr='enclosureOriginal', f='frankika', d='neoDepartment', life='neoMonastery', cy='neoCyprus'
 const tr='Catia Galatariotou', monastery='Monastery of St Neophytos, Paphos', nab='New American Bible, Revised Edition · USCCB'
 const page=(p:number)=>'page='+(p+52)
-const at=webText('If a brother or sister has nothing to wear')
-const hear=webText('when the dead will hear the voice of the Son of God')
+const at='67002014'+webText('What good is it, my brothers')
+const hear='51005025'+webText('when the dead will hear the voice of the Son of God')
 
 export default {
   sources:{
