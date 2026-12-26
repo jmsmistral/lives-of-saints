@@ -11,19 +11,19 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 68 | 60 |
 | Extended studies | 110 | 36 |
 | Less familiar extended studies | 63 | 18 |
-| Distinct substantial works | 343 | 60 |
-| Whole-work guides | 52 | 8 |
+| Distinct substantial works | 344 | 60 |
+| Whole-work guides | 53 | 8 |
 | Opening readings | 14 | 14 |
-| Thematic paths | 6 | 10 |
+| Thematic paths | 7 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1233
+Source records · 1243
 Credited works of art · 162
-Section notes · 451
+Section notes · 452
 Terms and practices · 0
-Complete-book sittings · 734
+Complete-book sittings · 760
 
 ## Reading guides
 
@@ -79,6 +79,7 @@ Complete-book sittings · 734
 - The Life and Regimen of the Blessed and Holy Syncletica · 24 sittings
 - Story of a Soul · 43 sittings
 - Life of Dositheos · 8 sittings
+- The four women · Dicta quatuor ancillarum · 26 sittings
 
 ## Extended studies
 

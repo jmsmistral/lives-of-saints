@@ -101,6 +101,26 @@ const paths: Record<string,Path> = {
     difficulty:['A word for foul weather','Every kind of weather has a place in the song. Can I thank God for rain on the day it ruins my neighbour’s garden? The singer includes those who endure distress. He offers no explanation of how it came to them. It is quite possible to be ready to praise God for a world of water and sunlight and unwilling to put a hand to the stones. What kind of praise would that be?'],
     returnTo:['neo-river','Look again at what Neophytos puts under God’s providence. Does he mean the flood? Which would be the greater disaster, another flood or a decision to take the garden away? At a meal today you might wonder whose labour has brought water to your table and kept it out of your house.'],
     longer:['enclosure','Read the Rule of Neophytos, beginning with his account of how he came to be looking for a cave. Lay chapter 18 about the garden beside the eighteenth canon in chapter 23. Who has a right to the food? Who might go away hungry?']
+  },
+  neighbour:{
+    title:'The neighbour I would avoid',
+    question:'What if the person I helped yesterday is at the door again?',
+    art:'mariaPhoto',
+    intro:'Go first to a small room off a kitchen in Paris. A woman who has given much of her life to keeping the door open has come to the end of her strength. We will leave her there for a little while. When we come back, try to decide what to say to her.',
+    steps:[
+      ['maria-paris','From the number of dinners served at the house to the number of people who have spoken to Maria. Which figure would a visitor be more likely to know?'],
+      ['martin','Go back to the gate at Amiens. The soldier has a decision to make that will be over in a moment. Why might he still be thinking of it the next morning?'],
+      ['king','Hear the claim in the dream again, this time in a story about the last judgement. The king has a list. Ask which of the needs on it can be dealt with once and for all.'],
+      ['elizabeth','At her own table Elizabeth of Hungary has been told off for serving very poor people. In the words her confessor remembers, who received what?'],
+      ['elizabeth-linen','Now hear two women who worked with her. Stay for the night. What could it mean to put the Lord to bed for the person carrying that little boy back to bed the sixth time?'],
+      ['camillus','There is more linen to be found in Milan. Let the man who scrapes the floor show you when a complaint might be the most useful thing a person could offer. To whom has Camillus become the unwelcome caller?'],
+      ['camillus-music','Catch up with him in Rome. Listen to the sounds he misses while he is at church. What might it cost an exhausted person starting a night’s work to be told that these calls should sound like music?'],
+      ['vannini','Nearly three centuries later, in a community that wears the cross of Camillus, a letter arrives from a superior who has been made to rest. Give the two sentences of Josephine’s reply as much time as you gave the complaints about the broth.'],
+      ['two-loves','Let Maria speak for herself. Read on to the extraordinary claim she makes for ordinary human speech. If the Word of God took flesh, can I despise the voice I am about to hear and expect to recognise his?']
+    ],
+    difficulty:['When everybody is tired','A patient needs to have her feet warmed. A woman at the end of a shift needs to get home. To praise the first woman as an image of God and to treat the second as a piece of hospital equipment would be a very strange reading of the Gospel. Yet both women can be cold while I am getting my thoughts right about this. What change would let somebody go home on time and leave the ward in good hands? Who could press for it?'],
+    returnTo:['maria-paris','Begin at the market this time. If you are the visitor and she tells you she can take no more in, what might be the first thing to take off her hands? Would you ask her before doing it?'],
+    longer:['open-door','Read Jim Forest’s whole account. In the seventh sitting listen to Evdokia, who has come to join the community. Whose prayers and whose idea of a religious life might have to give way to keep the door open?']
   }
 }
 export default paths
