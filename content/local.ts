@@ -6,6 +6,8 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  kyamtha:'From the Sunday prayer book · translated here from Malayalam, 1902',
+  vattasseril:'Geevarghese of Vattasseril · translated here from the Malayalam of 1908',
   parumala:'Mar Gregorios · translated here from the Malayalam of his 1895 journey',
   nisibis:'From the Greek Life and Martyrdom · translated here from the Venice printing of 1744',
   serugh:'Jacob of Serugh · English selections by Dom Hugh Connolly, 1908',
@@ -46,12 +48,15 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  kyamtha:{2:'twoNames'},
   tovma:{2:'tatevTwo'},
   narek:{0:'gregoryCross',2:'gregoryChrist',7:'gregoryDesk'},
   debre:{0:'tekleField',3:'tekleBirds'}
 }
 
 export const credits: Record<string,string>={
+  kyamtha:'Kyamtha Prarthanakramam with the order of Qurbana, Kottayam, 1902. Selections newly translated from the Malayalam. From the beginning of the notice by Vattasseril Geevarghese Kathanar and Konattu Mathan Kathanar, pp. i–ii, and eight petitions from the service, pp. 29–30. Paragraphs and subheadings added. The prayer belongs to the liturgy. Neither priest claims to be its author.',
+  vattasseril:'Geevarghese of Vattasseril, Mathopadesa Sarangal, third edition, Kottayam, 1908. Three passages newly translated from Malayalam, main text only. Chapter XIV after the opening definition through point 2, p. 24. Chapter XIX on what the saints know, p. 31, and two sentences on the mediation of Christ near the end, p. 32. Subheadings and paragraph breaks supplied. See the book for two English editions with Scripture references.',
   parumala:'Mar Gregorios Geevarghese, Oorslem Yathra Vivaranam (1895). Selections translated from the Malayalam text, pp. 41, 52 and 55–56 as reprinted by Sophia Books, Kottayam, web edition, 2005. The last three sections form one continuous passage. Divisions and headings added. The bishop sometimes speaks of himself in the plural.',
   nisibis:'Greek Life and Martyrdom of Febronia, under the name of Thomais. New English selections from Acta Sanctorum Junii V, Venice, 1744, §§4, 6–8, 20, 34, 38, 43. The section numbers are those printed beside the text. Headings and paragraph breaks supplied. For the omission in §34 see the note there.',
   serugh:'Jacob of Serugh · trans. Dom Hugh Connolly, 1908, The Downside Review 27, pp. 278–287. Public domain transcription by Roger Pearse, 2005, checked against the printed pages. […] marks a row of points in print. Reading headings and some paragraph breaks supplied. Page markers and footnotes omitted, a few printing slips, punctuation and capitals regularised.',
@@ -224,6 +229,15 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  kyamtha:{
+    0:['Sunday', 'The compilers speak of each Sunday as a feast of the Resurrection. The book includes the order for the Eucharist, or Qurbana.'],
+    2:['At the foot of the leaf', 'Suthara is the last office in the evening group. The notice goes on to say where to find the concluding prayers and which parts to leave out when lay people are praying without a priest. In the last two lines on the page the same word follows each name. Kathanar means priest.'],
+    3:['Two worlds', 'This world and the next appear together again and again in the book. The company in which the prayer is said may be larger than it seems. Notice whom the last petition introduces.']
+  },
+  vattasseril:{
+    1:['A distinction', 'The writer distinguishes a gift from a property of God. Between this sentence and the next selection he argues from the powers of Satan after the fall and insists that the prayers of the departed and the living are possible only through Christ.'],
+    2:['One word twice', 'The Malayalam uses the same word for the mediation of Christ and the intercession of the saints. The question is whether one action must detract from the other.']
+  },
   parumala:{
     0:['Reading the letters','“English letters” here means the Latin alphabet. The bishop tells us what he made out in 1895. The notes to the Malayalam edition place this on the Mount of Olives.'],
     4:['The hand he cannot see','Earlier in the book there are other hands he can see. Read the last paragraph on p. 52, where the pilgrims have to board a ship in rough water.']
