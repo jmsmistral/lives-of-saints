@@ -44,6 +44,7 @@ for(const p of people){
   for(const [,k] of p.recognition)source(k,id)
   for(const [k] of p.evidence)source(k,id)
   expect(p.books.length&&p.books.includes(p.deeper[0]),id+' missing deeper recommendation')
+  if(p.deeper[2])expect(extras[p.deeper[2]]?.person===id,id+' points to the wrong additional reading')
   for(const k of p.books)refBook(k,id)
   if(p.art)pictures.add(p.art)
   expect(lives[p.next[0]]&&p.next[0]!==id&&p.next[1],id+' missing contrasting life')

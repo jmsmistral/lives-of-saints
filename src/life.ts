@@ -51,6 +51,19 @@ function related(id:string) {
     <article>${person.art?picture(person.art,true):''}<div><div class="kicker">${person.discovery?'A life to discover':'Another life'}</div>
       <h2>${personLink(other)}</h2><p>${esc(reason)}</p></div></article></div>`
 }
+function furtherPassages(p:Person){
+  const focus=p.deeper[2]
+  const refs=Object.entries(extras).filter(([key,r])=>r.person===p.id&&key!=='return')
+  refs.sort(([a],[b])=>Number(b===focus)-Number(a===focus))
+  if(!refs.length)return ''
+  return `<nav class="more-passages" aria-label="More passages for ${esc(p.name)}">
+    <div class="kicker">Read a little further</div>
+    ${refs.map(([id,r])=>`<div>
+      ${link('read/'+id,esc(r.title)+' '+icon('arrow'))}
+      <div class="duration">${readingMeta(r.reading)}</div>
+    </div>`).join('')}
+  </nav>`
+}
 export function home(){
   const last=reader.last
   const p=personFor(last.split('/')[1])||lives.antony
@@ -75,6 +88,7 @@ export function life(p:Person){
         <div class="kicker">After reading · Editor’s reflection</div>
         ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${i===0?act('evidence','1','ref',p.id,'aria-label="Sources for this study"'):''}</h2>${paras(pp)}</section>`).join('')}
         <div class="suggestion"><span class="kicker">For this evening · A suggestion</span><p>${esc(p.response)}</p></div>
+        ${furtherPassages(p)}
         ${p.discovery?`<details><summary>Why this life?</summary><p>${esc(p.discovery)}</p></details>`:''}
         <details id="evidence"><summary>Sources and further reading</summary>${evidence(p)}</details>
         ${tools(r,true)}
@@ -138,7 +152,7 @@ export function passage(id:string){
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span><p>${esc(extras[id].note)}</p></div>`:''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div><p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`:''}
-    <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,'The whole work '+icon('arrow'),'under'):''}</div>
+    <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(guides[book]?'The whole work':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`

@@ -38,6 +38,7 @@ a:hover,button:hover,summary:hover{color:var(--wine)}
 .icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.19em;flex-shrink:0}
 .i-external{width:.85em;height:.85em;vertical-align:-.08em}
 .text-link .i-arrow{font-size:.8em;color:var(--wine);vertical-align:-.06em;margin-left:.1em}
+.text-link:has(>.i-arrow){text-wrap:balance}
 .under,.meta,.label,small,.count,.tool,.outline,.button,summary,.caption span,.entry-meta,.filter-row,.search-field,.duration,.below-actions,.page-turn,footer{
   font:450 1rem/1.4 var(--sans);letter-spacing:.005em
 }
@@ -156,6 +157,10 @@ figcaption{max-width:365px;text-align:center;margin:.95rem auto 0;text-wrap:bala
 .ref{display:inline-grid;place-items:center;vertical-align:super;font:500 .96rem var(--sans);width:1.5rem;height:1.5rem;color:var(--wine);text-decoration:underline}
 .suggestion,.prompt{border-left:2px solid var(--gold);padding:.5em 0 .5em 1.2em;margin-block:1.8em;font-size:var(--body);line-height:var(--leading)}
 .suggestion p{margin:.6em 0 0}
+.more-passages{margin:1.5em 0}
+.more-passages>div+div{display:flex;flex-wrap:wrap;gap:0 1.5em;justify-content:space-between;align-items:baseline;margin-top:.6em}
+.more-passages .text-link{font-style:italic;color:var(--wine);display:inline-block}
+.more-passages .duration{margin:0}
 details{border-top:1px solid var(--line);padding:.95rem 0}
 summary{color:var(--red);cursor:pointer;font-weight:550;font-size:1.12rem}
 details[open] summary{margin-bottom:1em}
@@ -371,6 +376,11 @@ dialog .kicker{margin-top:1.6rem}
   .essay{display:flex;flex-direction:column;gap:1.5rem}
   .essay .prose{order:-1}
   .essay aside{width:100%}
+  .essay .prose>.actions{gap:.4rem .6rem}
+  .essay .prose>.actions .outline{padding-inline:.85rem}
+  .essay .prose>.actions .tool{gap:.28rem}
+  .essay .prose>.actions .icon-button{min-width:36px}
+  .more-passages>div+div{display:block}
   .right-margin{display:none}
   .index-row h2{margin-bottom:0}
   .index-row p{margin:.6em 0!important}
@@ -390,6 +400,8 @@ dialog .kicker{margin-top:1.6rem}
   footer>span{width:100%}
 }
 @media(max-width:390px){
+  .essay .prose>.actions{justify-content:space-evenly}
+  .essay .prose>.actions .outline{flex-basis:100%}
   .actions,.reading-ticket .actions{column-gap:.9em}
   .reading-ticket .button{padding:.65em .82em}
   .mast nav{font-size:.94rem}

@@ -80,5 +80,6 @@ export function pairLink(id:string){
   return pair ? link('together/'+pair.id,icon('book')+' Read together','outline'):''
 }
 export function readingMeta(r:Reading) {
-  return `<span>${r.minutes} min</span><span>${sources[r.source].access}${r.local?' in this edition':''}</span>`
+  const s=sources[r.source]
+  return `<span>${r.minutes} min</span><span>${s.access}${r.local?' in this edition':''}</span>${s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}`
 }

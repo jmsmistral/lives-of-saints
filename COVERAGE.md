@@ -4,25 +4,25 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 | Measure | Actual | Aim |
 | --- | ---: | ---: |
-| Individual lives in the core | 46 | 120 |
+| Individual lives in the core | 51 | 120 |
 | Early settings | 30 | 30 |
 | Catholic settings | 12 | 45 |
-| Eastern Orthodox settings | 4 | 45 |
-| Less familiar lives | 22 | 60 |
-| Extended studies | 34 | 36 |
-| Less familiar extended studies | 15 | 18 |
-| Distinct substantial works | 81 | 60 |
-| Whole-work guides | 14 | 8 |
+| Eastern Orthodox settings | 9 | 45 |
+| Less familiar lives | 27 | 60 |
+| Extended studies | 39 | 36 |
+| Less familiar extended studies | 20 | 18 |
+| Distinct substantial works | 90 | 60 |
+| Whole-work guides | 15 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 0
 
-Source records · 257
-Credited works of art · 46
+Source records · 283
+Credited works of art · 51
 Terms and practices · 0
-Complete-book sittings · 195
+Complete-book sittings · 208
 
 ## Reading guides
 
@@ -40,7 +40,8 @@ Complete-book sittings · 195
 - St. Francis of Assisi · 19 sittings
 - Life of St. Zita of Lucca · 11 sittings
 - The Life of San Isidro of Madrid · 10 sittings
+- Mother Maria Skobtsova: Saint of the Open Door · 13 sittings
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine
