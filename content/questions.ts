@@ -245,6 +245,36 @@ const paths: Record<string,Path> = {
     difficulty:['When the listener has power','The brothers can walk away from Antony. A woman who fears that a mistake might cost her eternal life is much more dependent on the person she consults. The tests of peace and distress in an ancient Life are no warrant for declaring a frightened person deceived. Nor can someone’s certainty that God has spoken give them authority over another person’s safety, body or conscience. It can be right to seek independent help, including medical care, while a judgement is still open. In [the Roman documents](#/read/gemma-decree) the refusal to settle one question about Gemma survives a decisive judgement on another.'],
     returnTo:['io-half','Read only the words of the voice this time. The listener is to serve his neighbours. When it comes to the work of listening to them, does the writer of the Life leave us free to wonder how well he did?'],
     longer:['holy-mountains','Meet the boy who tried to walk into a church on the common which vanished when he touched the lock. Follow him to two calls to the dying. In the second he has to listen to a young mother explain why she is standing in front of a mirror.']
+  },
+  communion:{
+    title:'Dying, grieving and communion',
+    question:'If I shall see her again, why is it unbearable to see her face for the last time?',
+    art:'benDeath',
+    intro:'Gregory of Nyssa goes to see his sister because their brother has died. She is dying too. Follow the bed she lies on all the way into the church. The second reading concerns a death after childbirth. You can [begin with the lamp](#/paths/communion/macrina).',
+    steps:[
+      ['teacher','Begin with the book in which Gregory can ask his sister questions. Let him take his time describing what happens to the senses at death. Listen to the question Macrina thinks she hears.'],
+      ['io-mirror','An extraordinarily short account of a death, told by the priest who arrived in time to bring communion. How late in the story does he allow the woman any authority about what is happening to her own body?'],
+      ['macrina','Now open Gregory’s Life of his sister. When she can no longer speak, how does he know what to do for her? Stay until you can hear the other women.'],
+      ['vestiana','A brother would like to make one more gift. Two women have to help him decide whether he may. Look for the head covering and the shoes, then for something the deaconess has put by.'],
+      ['life-of-macrina-9','Carry the bed out of the house. Follow it into the church. Who is the first person to say aloud what it will mean to close the grave? Read on until two bishops have put a daughter back beside her mother.'],
+      ['ilya','At a cemetery many centuries later a friend notices the widower trying to smile. What has made it so easy for other people to tell Ilya their troubles? Does it work both ways?'],
+      ['monica','Set that smile beside the dry eyes of Augustine at his mother’s funeral. Hear her wish about the place of burial and his delight at her change of mind. What has become of the wish to lie together by the time he comes to write the last paragraph?'],
+      ['cabasilas','Imagine responding to Monica’s request. This fourteenth-century account of preparing the bread for the Byzantine Eucharist comes from another shore and time. What can the people who pray for their dead give thanks for already?'],
+      ['mac-face','The woman who cried out at the burial wanted to be able to see a face. In his other book Gregory asks a very awkward question about recognition. Would a whole crowd have to rise for each of us?'],
+      ['mac-seed','Macrina the Teacher is reading a letter of Paul. A seed has been put in the ground. Trace the course of this particular grain all the way up the stalk. What does the comparison let her say about the work of God?']
+    ],
+    together:{
+      theme:'Getting dressed',
+      passages:[
+        ['io-mirror','A young mother adjusts her scarf at a looking glass. The priest who has come to her house thinks her perfectly well. She tells him how she would like to look when she receives Christ.'],
+        ['vestiana','Gregory proposes fine linen. Vestiana wants to know what Macrina would have wanted. The last thing to cover the body is a dark robe which had belonged to her mother.']
+      ],
+      question:'How do you recognise the care a person is taking over her meeting with God?',
+      bridge:'One woman can still say what she wants. In the other room a brother needs help even to frame the question. What might each man have done had he been left to judge by appearances?'
+    },
+    difficulty:['A stranger with the right name','It is possible to believe that God will make a world full of happy people and still fear that the person one loved has gone for ever. The woman in the church would be very poorly answered by the arrival of someone else, however radiant. Yet to be exactly as we were on the day we died could itself be a terrible prospect. Gregory’s comparison with the seed keeps hold of both ends of that difficulty. It cannot show us how to recognise one another. For now someone needs to recognise a man in the street. Read [what Ilya told Teffi](#/read/ilya-crossing), if you can follow the French. Since his wife’s death people have been crossing to the other side.'],
+    returnTo:['teacher','Go back to the beginning, as far as Gregory’s journey. When Basil dies, whom does Gregory choose, out of all the people who miss him, to go and see? How much of who we are to one another would have to survive death for the three of them to be together again?'],
+    longer:['life-of-macrina','Long before Gregory goes to see his dying sister, news has to be broken to their mother about another of her sons. Read from the beginning for the change in the work of the household and the complicated history of who is allowed to weep.']
   }
 }
 export default paths
