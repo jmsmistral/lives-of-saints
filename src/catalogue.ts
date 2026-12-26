@@ -127,7 +127,7 @@ function readingOrder(id:string,last:string) {
   if(!parts)return ''
   const groups=parts.flatMap(({movement},i)=>movement!==parts[i-1]?.movement?[{movement,i}]:[])
   return `<section class="contents" id="contents" tabindex="-1">
-    <h2>Reading order</h2>
+    <div class="order-heading"><h2>Reading order</h2>${act('print',icon('print')+' Print order','under')}</div>
     ${groups.length>1?`<details class="movements"><summary>Find a section</summary>${groups.map(({movement,i})=>
         act('jump',esc(movement),'under','sitting-'+(i+1))).join('')}</details>`:''}
     ${parts.map((part,i)=>{

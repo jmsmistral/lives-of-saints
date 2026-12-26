@@ -151,7 +151,7 @@ export const months:Month[]=[
     question:'Who can speak about another person’s pain?',
     main:'chacko',
     opening:'In a Syro-Malabar convent in Kerala a woman prepares water for a bath. By the time Sister Alphonsa gets there somebody else has used it. Alphonsa asks the woman preparing the water to say nothing. How different might the virtue of patience look to the two of them?',
-    edition:'K. C. Chacko, 4th edition · St Joseph’s Press, Trivandrum, 1956 · 25 MB PDF at Kerala Digital Archive · add 34 to the printed page of the Life',
+    edition:'4th edition · St Joseph’s Press, Trivandrum, 1956 · 25 MB PDF at Kerala Digital Archive · add 34 to the printed page of the Life',
     plan:[
       [1,5,'Several people tell us what to think before we have met the girl. Remember their different voices. In II the author admires an act of self-harm under pressure to marry. Leave room for a judgement of your own.','Preface to III · file p. 11 through printed p. 25'],
       [6,10,'She fears keeping other people from their work. Ask what their presence might mean to her and what evidence they can give about her illness.','IV–VIII · pp. 26–53'],

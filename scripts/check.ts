@@ -1,5 +1,6 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
+import {imprints} from '../content/imprints.ts'
 import {margins} from '../content/margins.ts'
 import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
@@ -203,6 +204,7 @@ for(const [id,a] of Object.entries(art)){
 for(const [id,s] of Object.entries(sources)){
   expect(/^https?:\/\//.test(s.url)&&s.title&&s.by&&s.edition&&s.language&&/^\d{4}-\d{2}-\d{2}$/.test(s.checked),id+' incomplete citation')
 }
+for(const [key,text] of Object.entries(imprints))expect(sources[key]&&text,'Bad paper imprint '+key)
 const unused=Object.keys(sources).filter(k=>!used.has(k))
 const orphaned=Object.keys(books).filter(k=>!referenced.has(k))
 if(unused.length)errors.push('Unused sources '+unused.join(', '))

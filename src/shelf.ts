@@ -19,7 +19,7 @@ export function shelf(){
     return `<article class="shelf-row"><div class="private reorder">${i>0?smallAction('up','Move up · '+name,'up',key):''}${i>=0&&i<keys.length-1?smallAction('down','Move down · '+name,'down',key):''}</div>
       <div><div class="kicker">${({read:'Passage',books:'Book',together:'Pair',lives:'Life',paths:'Path',practices:'Practice'} as Record<string,string>)[type]}${it.read?' · Read':''}</div>
       <h2>${name?link(key,arrowTitle(name)):esc(key)}</h2>
-      ${s?`<div class="meta">${esc(s.by)} · ${esc(s.title)} · ${esc(r?.span||book?.scope)} · ${s.access}</div><div class="print-only">${esc(s.edition)} · ${esc(s.url)}</div>`:''}
+      ${s?`<div class="meta">${esc(s.by)} · ${esc(s.title)}${r?' · '+esc(r.span):''} · ${s.access}</div>`:''}
       ${it.marker?`<p class="private">Bookmark · ${esc(it.marker)}</p>`:''}
       ${it.note?`<p class="personal private">${esc(it.note)}</p>`:''}
       <div class="private actions">${note(key)}${book?act('marker','Paper bookmark','tool',key):''}${name?save(key):''}</div></div></article>`

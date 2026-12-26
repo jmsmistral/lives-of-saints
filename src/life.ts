@@ -4,6 +4,7 @@ import type {Person, Reading} from '../content/model.ts'
 import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
+import {printEdition} from './print.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
 import {reader} from './store.ts'
 
@@ -31,7 +32,7 @@ export function front(p:Person) {
       <p class="subtitle">${esc(p.title)}</p>
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
-      <div class="reading-ticket">
+      <div class="reading-ticket">${printEdition(r)}
         <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
         <div class="actions">
@@ -116,7 +117,7 @@ export function together(id:string) {
       return `<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
       <p class="prose">${esc(moment)}</p>
       <div class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${locator(r.span)}</div>
-      <div class="actions">${link((path?key+'/':'read/')+read,'Reopen passage','under')}${act('reading-source','Source','under',read)}${note('read/'+read)}</div>
+      ${printEdition(r)}<div class="actions">${link((path?key+'/':'read/')+read,'Reopen passage','under')}${act('reading-source','Source','under',read)}${note('read/'+read)}</div>
       </article>`
     }).join('')}</div>
     ${divider}
@@ -132,7 +133,7 @@ export function firstEvenings(){
       <p>${esc(pair.question)}</p>
       ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3><p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+locator(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min</span></div>`}).join('')}
       ${pairLink(pair.people[0])}</section>`).join('')}
-    ${tools("paths/first-evenings")}
+    <div class="closing">${tools('paths/first-evenings')}${act('print',icon('print')+' Print order','under')}</div>
     ${extras.return?`<div class="closing">${link('read/return','One last visit to Antony '+icon('arrow'),'button')}</div>`:''}
     </div>`
 }
@@ -164,10 +165,11 @@ export function passage(id:string,visit?:Visit){
       ${skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
+    ${printEdition(r)}
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
     ${local&&skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p>Opening the text…</p></article>`:''}
-    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${goSource(r.second,'Open second text')}</div>`:''}
+    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}

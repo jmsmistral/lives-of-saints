@@ -137,7 +137,7 @@ export function pathPage(id:string){
         ${readingRow(route,route.steps.at(-1)!)}
       </section>
       <div>${longerBook(id)}
-      <div class="path-tools">${tools(key)}</div></div>
+      <div class="path-tools">${tools(key)}${act('print','Print this path','under')}</div></div>
     </div>
     <div class="closing">${link('paths',icon('back')+' Other paths','under')}</div>
   </div>`

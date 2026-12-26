@@ -5,6 +5,8 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '@fontsource-variable/source-sans-3'
 import './style.css'
 import './journeys.css'
+import './print.css'
+import {printOrder} from './print.ts'
 import {margins} from '../content/margins.ts'
 import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms, visitFor} from '../content/library.ts'
 import {act, artCredit, esc, evidence, link, paras, readLine, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
@@ -21,6 +23,12 @@ const modal=document.querySelector('dialog')!
 const header=document.querySelector('#header')!
 const notice=document.querySelector<HTMLElement>('#notice')!
 const footer=document.querySelector('footer')!
+const paper=document.querySelector('#paper')!
+window.addEventListener('beforeprint',()=>{
+  const path=location.hash.replace(/^#\/?/,'')
+  paper.innerHTML=printOrder(path,path==='shelf'?reader.order:[])
+})
+window.addEventListener('afterprint',()=>paper.replaceChildren())
 const brand='In the Company of Saints'
 let current='', rendering=false, ticket=0, timer=0, alertTimer=0
 const routes:Record<string,string>={'':'Read',paths:'Paths',lives:'Lives',books:'Books',shelf:'My shelf'}
