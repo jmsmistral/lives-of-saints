@@ -24,7 +24,7 @@ export const margins:Record<string,number[][]>={
   poemen:[[1,4],[2,3,1],[5,4],[5]],
   pachomius:[[1,2],[3,4],[1]],
   dorotheos:[[2,3,4],[1]],
-  dositheos:[[1,2],[1,3]],
+  dositheos:[[1,2,4,5],[5,6],[7,5],[6,7,1,3]],
   'mary-of-egypt':[[2,5],[3],[4],[1,4]],
   theodora:[[1,2],[3,4,5,6]],
   benedict:[[1,6,7],[2,1],[3,5,4]],

@@ -49,6 +49,23 @@ const paths: Record<string,Path> = {
     difficulty:['What Marie might have said','Louis counts on Marie to be an example. Juliana’s husband counts on her to stay. They have good reasons. If we praise the devotion of wife or daughter, whose account are we accepting of what that devotion cost? A person can freely offer a great deal. It is a serious matter to spend that offering in advance. Even to call work prayer can be a way of leaving someone without a moment in which to pray.'],
     returnTo:['louis','Read the last line as a prayer. His wife can no longer assemble a piece of lace or take a child off Marie’s hands. What does Louis still believe he can ask of her? What could he be asking of himself?'],
     longer:['juliana-of-lazarevo','Follow a household into a famine. Make a little room for the woman who carries the gifts and the servants who leave. Your first encounter in this Russian account will be with two married women in Egypt.']
+  },
+  desire:{
+    title:'What is a human being?',
+    question:'Can a person be changed at the level of desire?',
+    art:'augustine',
+    intro:'A man lies in bed wanting to get up and wanting to go on lying there. It will not do to call one of these the real man and be done with the other. Augustine knows what it is like to have made the very chains he wants broken.',
+    steps:[
+      ['augustine','Begin in the middle of a conversation with God. In §11 Augustine gets as far as wondering whether the person who wants the old pleasures is really himself. What does he have to admit in the very next sentence?'],
+      ['dos-again','Watch a carer get up off the floor. Notice that God’s help is spoken of in the future. How much of that future does the story of the next outburst allow us to see?'],
+      ['garden','Return to Augustine, this time under the fig tree at the end of Book VIII. Look at the word Augustine finds for what comes into his heart when he stops reading. What can he tell Monica now?'],
+      ['mary-of-egypt','Mary has already crossed the Jordan. At the old monk’s insistence she goes back in memory to what came with her. What does it cost to remember a song? The account includes severe bodily penance.'],
+      ['sales','Put the several years of Mary’s struggle beside the seconds it takes a person to become angry about having been angry. Francis de Sales writes out two ways of addressing oneself after a fall. Try hearing them as a child would.'],
+      ['anger','Turn back a chapter. Read to the end for the people who have the best chance of knowing whether all this kindness to oneself has made any difference.']
+    ],
+    difficulty:['The patient’s afternoon','If Christ himself has been hurt by a word spoken in anger, why is the story so much more interested in the man on the floor than in the one in the bed? Even a true story about grace can leave someone out. To be forgiven might let the carer go back into the room. The sick man may have good reason to hope that someone else will come in his place.'],
+    returnTo:['dos-again','This time follow the other attendants. They go in after him. They go for the elder. Between them they make it possible for him to come back. Where might the grace for which Augustine asks at the end of his chapter be at work in this room?'],
+    longer:['mary-of-egypt','Begin with a monk who has done just about everything a monk could do. Follow the changes in what he wants from the stranger he sees in the distance. Who is still to be converted at the end?']
   }
 }
 export default paths

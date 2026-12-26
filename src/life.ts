@@ -146,9 +146,9 @@ export function passage(id:string,visit?:Visit){
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
-    ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</p>
+    ${local?`<div class="local-head"><p>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
-      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)} · <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite></div>
+      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite></div>
       <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
       <p>${esc(r.cue)}</p>

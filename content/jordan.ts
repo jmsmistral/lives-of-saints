@@ -9,7 +9,7 @@ const boundaries:[number,number,number,string,string,string][]=[
   [14,78,6,'The meeting','Each asks the other','Notice the order in which priesthood, the affairs of the world and prayer come into the conversation. Even a marvel leaves room for suspicion.'],
   [17,80,6,'The woman’s account','Passage to Jerusalem','This part includes explicit sexual material. Keep hold of the difference between what she expects Zosimas to think of her and what the framing story has already let us see.'],
   [22,82,8,'The woman’s account','Where the crowd can go','What changes between successive efforts to enter? Follow her promise from the image of the Mother of God all the way to the far side of the river.'],
-  [27,85,5,'The woman’s account','Time inside a decision','Mark the two different spans of time she gives Zosimas. How can the memory of an image contend with the memory of a song?'],
+  [27,85,6,'The woman’s account','Time inside a decision','Mark the two different spans of time she gives Zosimas. How can the memory of an image contend with the memory of a song?'],
   [30,86,6,'The woman’s account','A reader without a book','What astonishes Zosimas about her use of Scripture? Look for the exchange of authority as she begins to give instructions.'],
   [33,88,6,'The Jordan','No boat in sight','Follow the monk’s anxiety through the waiting. To what is the woman directing his reverence even as he watches her walk on water?'],
   [36,90,6,'The Jordan','A small return gift','Follow the basket, the few lentils, the next journey and the writing beside her head. What, after all this intimacy, has he still had to learn?'],
@@ -18,7 +18,7 @@ const boundaries:[number,number,number,string,string,string][]=[
 const maryGuide:GuidePart[]=boundaries.map(([start,page,minutes,movement,title,pause],i)=>{
   const end=(boundaries[i+1]?.[0]??42)-1
   return {movement,title,pause,reading:{source:'kouli',minutes,span:'§§'+start+'–'+end+' · from p. '+page,anchor:'page='+(page+28),
-    cue:'Kouli translation in Holy Women of Byzantium. Find printed p. '+page+' (PDF '+(page+28)+'). Start at '+start+'. '+(end===41?'Read to the final Amen on p. 93.':'Stop just before §'+(end+1)+'.')}}
+    cue:'Kouli translation in Holy Women of Byzantium. Find printed p. '+page+' (PDF '+(page+28)+'). Start at '+start+'. '+(end===41?'Read to the final Amen on p. 93.':'Stop just before §'+(end+1)+'.')+(start===17?' Explicit sexual content. Continue with the crowd outside the church in the next sitting if you prefer.':start===27?' A frank description of sexual desire and extreme bodily penance. Leave the bodily practices in the story.':'')}}
 })
 
 export default {
@@ -56,7 +56,7 @@ export default {
       recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 1 April. Its approximate date of 530 is traditional.'],['Eastern Orthodox','maryO','OCA · 1 April']],
       title:'When a song came back',scene:'In a dry riverbed a monk asks an old woman how she managed to eat in the wilderness. He has another question. What was it like to have changed her life so completely? This one she is afraid to answer.',
       question:'Could a decision made in an instant be quite real and still take seventeen years to reach the imagination?',
-      reading:{source:'kouli',span:'§§27–29 · pp. 85–86',anchor:'page=113',minutes:6,cue:'Open PDF page 113 and find 27, the question about years. Read through the account of the light and the help she received. Stop before the next question at 30. The account includes sexual desire and severe bodily penance.'},
+      reading:{source:'kouli',span:'§§27–29 · pp. 85–86',anchor:'page=113',minutes:6,cue:'Open PDF page 113 and find 27, the question about years. Read through the account of the light and the help she received. Stop before the next question at 30. The account includes sexual desire and severe bodily penance. Attend to whom she remembers. Leave her bodily practices in the story.'},
       sections:[
         ['Before the river','In the Life, Mary leaves home at twelve, goes to Alexandria and later finds passage with pilgrims to Jerusalem. She describes her appetite for sex with an openness that she thinks will make her listener turn away. The title in this edition can make it sound as though we know her trade. In §18 she goes out of her way to say how often she refused payment. She names begging and spinning coarse flax as ways of staying alive.',
         'At the feast of the Cross, other people pass freely through a doorway which repeatedly defeats her. Her understanding of the obstruction changes. Seeing an image of the Mother of God she asks to be allowed in, and makes a promise. She enters, venerates the Cross and sets out for the Jordan. She will carry the memory of that image much further than she can carry bread.'],

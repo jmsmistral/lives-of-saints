@@ -6,6 +6,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  infirmary:'Anonymous Life · translated here through the Latin of Balthasar Corderius',
   fleur:'Translated here from the edited French text of 1912',
   kyamtha:'From the Sunday prayer book · translated here from Malayalam, 1902',
   vattasseril:'Geevarghese of Vattasseril · translated here from the Malayalam of 1908',
@@ -61,6 +62,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  infirmary:'Vita S. Dosithei, §§1–19. New English translation of the complete narrative through the Latin of Balthasar Corderius in Acta Sanctorum, February III, 23 February, pp. 387–390, Victor Palmé, 1865. Villanova copy at Internet Archive. Public domain. Titles, paragraphing and names in Greek forms are editorial. The preliminary discussion, marginal summaries and editors’ notes are outside the translation.',
   fleur:'Thérèse of Lisieux, Histoire d’une âme écrite par elle-même, Cent vingt-cinquième mille, 1912. New translations of selections from V, IX, X and XI, made from the French printing. Facsimiles of the BnF pages at Wikisource. Paragraphs and headings here are editorial. For an English translation based on the separate manuscripts see John Clarke.',
   kyamtha:'Kyamtha Prarthanakramam with the order of Qurbana, Kottayam, 1902. Selections newly translated from the Malayalam. From the beginning of the notice by Vattasseril Geevarghese Kathanar and Konattu Mathan Kathanar, pp. i–ii, and eight petitions from the service, pp. 29–30. Paragraphs and subheadings added. The prayer belongs to the liturgy. Neither priest claims to be its author.',
   vattasseril:'Geevarghese of Vattasseril, Mathopadesa Sarangal, third edition, Kottayam, 1908. Three passages newly translated from Malayalam, main text only. Chapter XIV after the opening definition through point 2, p. 24. Chapter XIX on what the saints know, p. 31, and two sentences on the mediation of Christ near the end, p. 32. Subheadings and paragraph breaks supplied. See the book for two English editions with Scripture references.',
@@ -130,6 +132,17 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  infirmary:[
+    [0,'Abba, father, is a form of address used for a monk. Two brothers here are related by birth. The others are brothers by their common life.'],
+    [3,'A frightened boy is given a rule of fasting. This belongs to his story. It offers no guidance for the diet of a young person.'],
+    [6,'This page describes extreme restriction of food in old units of weight. It is no pattern to follow. You can leave it unread and continue with the story of the beds.'],
+    [7,'The young Dositheos works under Dorotheos in an infirmary near Gaza. His teacher’s rebukes can be painful to read.'],
+    [10,'The teacher has first claim even on what the young man sews for himself. A story of monastic renunciation gives no one the right to control another person’s belongings.'],
+    [12,'The belief about food belongs to the story of a man’s last illness. Tell those who care for you what you need. Notice the pains the teacher takes to find something else for him.'],
+    [13,'Listen for the change in what Dorotheos asks of the sick man. The great elder is Barsanuphius. His blessing is part of a farewell.'],
+    [15,'What follows includes severe fasting, loss of sleep and a joke made at the expense of a people. The stereotype of the Goths belongs to the story.'],
+    [17,'Dorotheos arranges for the young man to be struck. This is abuse of authority. The narrator admires the boy’s obedience. There is no duty to submit to violence or keep it secret. You can pass straight to the last page.']
+  ],
   fleur:[
     [0,'Thérèse was thirteen. Looking back, she tells of a change she calls conversion. Listen for the difference between being made to grow up and finding herself able to do so.'],
     [1,'The queen is Thérèse, so called by her father Louis. At fourteen she needs permission to try to enter the Carmelite convent.'],
@@ -305,6 +318,18 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  infirmary:{
+    0:['Who is the great elder?','The narrative begins with Dorotheos, still a pupil. Correspondence with Barsanuphius and John about caring for the sick also survives. The history of hospitals by Sung Hyun Nam puts the two kinds of evidence side by side.',[['dos388','Continue the Latin at the top of p. 388'],['doroJ','Read the discussion and notes, pp. 8–10','page=8']]],
+    2:['Who brought him up?','The Latin calls him the officer’s favourite. Note d on the last page suggests a son and compares another rendering. The Orthodox Church in America calls the officer his grandfather. The boy’s account of himself is exceptionally short.',[['dos390','See note d on p. 390'],['doroO','Read the first paragraph of the calendar Life']]],
+    3:['The woman has no name here','The Latin leaves her description at a woman in purple. The identification with the Mother of God comes explicitly in the calendar account.',[['doroO','Compare the account of Gethsemane']]],
+    7:['A pledge at the turn of the page','The Latin gives two verbs in the plural. Let us begin. Let us take care. Then comes the word arrha, a pledge or first instalment. What might be the rest of the gift? Read the first few lines on the next page of the Latin.',[['dos389','The continuation on p. 389']]],
+    8:['Who begins again?','Here the teacher speaks to one person. The second command to begin is singular. We have heard him include himself the first time. These differences belong to the telling of the story. We have no way of hearing the original conversations.'],
+    11:['An excellent knife','I take the difficult sentence about beauty to mean that fitness for purpose set the limit on the elegance of the equipment. Note i on the last page compares two ways of describing the job the knife does.',[['dos390','Last note on p. 390']]],
+    13:['One prayer or two?','The Latin has two appeals in succession. At first Dorotheos calls the whole practice prayer. When Dositheos is too ill for it, his teacher can still distinguish the words he had been saying from the remembrance of God.'],
+    15:['Late at the vigil','Two offices renders duas sequentias, two successive parts of the worship of the night. Notice who is waking whom. Someone has decided to let him sleep.'],
+    16:['The sense of a joke','The story counts on its hearers sharing a caricature of the Goths. It also depends on the fact that the person addressed cannot tell that he is being mocked. The incident begins at the foot of one page and runs on to the next.',[['dos390','Continue on p. 390']]],
+    18:['Where was the visitor?','The Latin reports a sight granted in answer to prayer. The short calendar account calls it a dream. In both, another man’s recognition of the young monk helps answer the brothers’ objection.',[['doroO','Compare the ending of the short Life']]]
+  },
   fleur:{
     0:['A shorter remark','In the notebook the father is tired after midnight Mass and expresses relief that it is the last year. The judgement about what is childish is part of the printed version. The last paragraph looks back to Luke 5.5. Who casts the net in the Gospel?', [['lisChristmas','A · 45r, the shoes']]],
     1:['Where did she put it?','On the handwritten page she cannot recall his words. She knows exactly what he did. She tells of putting the flower in her copy of the Imitation at a chapter on loving Jesus above everything. Here the flower is fixed to a picture. The Carmel shows the picture in question, with a dark stem across the figure. The two accounts could both be true. Neither supplies a sequence.', [['lisFlower','A · 50v, the book'],['lisPicture','The picture'],['lisPictures','The archive’s caption',':~:text=Th%C3%A9r%C3%A8se%20a%20coll%C3%A9%20cette%20fleur']]],
