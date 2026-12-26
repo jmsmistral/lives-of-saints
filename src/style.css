@@ -182,6 +182,9 @@ details .kicker{margin:2em 0 1em}
 .reader{max-width:674px}
 .reader .page-title h1{font-size:clamp(2.6rem,4.6vw,3.7rem)}
 .reader .page-title{margin-bottom:2.1rem}
+.reader .kicker a{text-wrap:balance}
+.sitting{display:flex;flex-basis:100%;align-items:center;justify-content:center;gap:.8rem;font-variant-numeric:lining-nums}
+.sitting::before,.sitting::after{content:"";width:1.6rem;height:1px;background:var(--gold);opacity:.65}
 .band{margin:1.6em auto;border-block:1px solid var(--line);padding:1.3em 0;font-size:var(--small)}
 .band p{font-size:var(--small);color:var(--soft);margin:.65em 0}
 .band .actions{margin-top:.3em}

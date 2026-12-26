@@ -135,7 +135,8 @@ export function passage(id:string){
   const r=reading(id), p=personFor(id), rec=stops[id], s=sources[r.source], key='read/'+id
   const title=rec?.part.title??extras[id]?.title??p?.title
   const book=rec?.book??workFor(r.source)
-  const parent=rec?link('books/'+rec.book,esc(books[rec.book].title))+' · '+(rec.index+1)+' of '+guides[rec.book].length:p?link('lives/'+p.id,esc(p.name)):''
+  const parent=rec?link('books/'+rec.book,esc(books[rec.book].title).replaceAll(' ·','&nbsp;·'))+
+    '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
   const local=r.local, firstNote=reader.items['read/antony']?.note
   return `<div class="narrow reader">
     ${titlePage(parent,esc(title))}
