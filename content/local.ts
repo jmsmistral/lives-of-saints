@@ -6,6 +6,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  tovma:'Tovma of Metsop · translated here from Classical Armenian · Paris, 1860',
   narek:'Selected prayers · translated here from Classical Armenian · Venice, 1827',
   debre:'E. A. Wallis Budge, tr. · 1906',
   waldebba:'E. A. Wallis Budge, tr. · 1906',
@@ -41,11 +42,13 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  tovma:{2:'tatevTwo'},
   narek:{0:'gregoryCross',2:'gregoryChrist',7:'gregoryDesk'},
   debre:{0:'tekleField',3:'tekleBirds'}
 }
 
 export const credits: Record<string,string>={
+  tovma:'Selections from the History of Tamerlane and His Successors · translated here from Tovma, Paris, 1860, pp. 34–35, 50–51 and 53. Headings and paragraphs supplied. Teacher generally renders vardapet. Names lightly simplified. Compare Robert Bedrosian’s version in the notes to the Life.',
   narek:'Gregory of Narek · from prayers 12, 14, 72 and 92. New English selections from the Armenian in the 1827 Venice printing, pp. 56–58, 64–65, 366–367 and 474. Paragraphing and headings supplied. The letters follow the divisions in Samuelian’s English edition. See the notes for the different division at 12.',
   debre:'The Life of Takla Hâymânôt · Dabra Lîbânôs, ch. CIV, the opening of CIX and CX. E. A. Wallis Budge, tr., London, 1906. Reading headings and paragraphs supplied, folio references omitted.',
   waldebba:'The Life of Takla Hâymânôt · Waldebbâ version, pp. 354–388. English by E. A. Wallis Budge, 1906. Reading divisions and headings supplied. Capitals, punctuation and paragraphing lightly regularised, references to pages of the Geʿez omitted. For the spellings of names check the scan, especially where the accents are faint.',
@@ -208,6 +211,12 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  tovma:{
+    0:['Who refused?', 'Yusuf refused Gregory’s plea. I have supplied Gregory’s name for clarity. In Tovma’s account another intercession has a different outcome. The last sentences refer to the lifting of an excommunication.'],
+    1:['The change of subject', 'The old man is there in the Armenian. In the next sentence the verb for sharing out is singular and there is no new name. We have left it open who hands out the food. The word for teacher is also the title of a learned monastic preacher, a vardapet.'],
+    3:['How many names?', 'The tally is Tovma’s. So is the second Karapet. This is a second telling, further into the History. Between the two extracts there is a longer list of Gregory’s earlier students, and a description of what he taught.'],
+    4:['Two losses', 'The passage ends here with the prayer for mercy. The man named in the next sentence, who died the same day, is Yovhannes of Metsop. The words that follow about burial and mourning are easily assigned to the wrong teacher.']
+  },
   narek:{
     0:['Which name was it?', 'Gregory is playing on the Greek sense of his own name. The two words for it here are Armenian. The first, Արթուն, means awake. The second, Հսկող, means someone who keeps watch. See also note 11 to the English prayer in Samuelian.'],
     1:['Why the jump?', 'These are selections. Between them the poet heaps up words for the shame of a public judgement. He asks that the words which he has written against himself may spare him from having to hear them from the mouth of God. There is one more petition between this and the close.'],
