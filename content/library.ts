@@ -1,3 +1,4 @@
+import reeds from './reeds.ts'
 import loom from './loom.ts'
 import spindle from './spindle.ts'
 import vattasseril from './vattasseril.ts'
@@ -94,7 +95,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,]
+const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){
@@ -137,6 +138,16 @@ export function sourceHref(id:string,anchor?:string) {
 export function personFor(id:string): Person | undefined {
   if(Object.hasOwn(lives,id))return lives[id]
   if(Object.hasOwn(extras,id))return lives[extras[id].person]
+}
+// A book can have a continuous guide and shorter passages. Only pair a passage
+// with a book that the same portrait recommends and cites in this edition.
+export const selections:Record<string,Record<string,string[]>>={}
+for(const p of people){
+  const candidates=[p.id,...Object.keys(extras).filter(k=>extras[k].person===p.id)]
+  for(const id of p.books){
+    const ids=candidates.filter(k=>books[id]?.editions.some(([src])=>reading(k).source===src))
+    if(ids.length)(selections[id]??={})[p.id]=ids
+  }
 }
 export function workFor(source:string) {
   return Object.keys(books).find(k=>books[k].editions.some(([ref])=>ref===source))

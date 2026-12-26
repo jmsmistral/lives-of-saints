@@ -63,6 +63,17 @@ function edit(key:string,isMarker=false){
     <div class="meta" role="status" id="autosave">Changes save as you write.</div>
     <p class="meta">${privacy}</p><div class="actions">${act('close','Done','button')}${act('erase','Clear '+kind,'under')}</div>`,'private')
 }
+// Reopen only the public disclosures that were expanded in this history entry.
+// A paragraph below an edition note should stay in the same place on Back.
+main.addEventListener('toggle',e=>{
+  if(rendering||!(e.target instanceof HTMLDetailsElement)||!main.contains(e.target))return
+  const open=[...main.querySelectorAll('details')].flatMap((el,i)=>el.open?[i]:[])
+  history.replaceState({...history.state,open},'')
+},true)
+function reopen(){
+  if(!Array.isArray(history.state?.open))return
+  main.querySelectorAll('details').forEach((el,i)=>{el.open=history.state.open.includes(i)})
+}
 function remember(){
   if(rendering||!current||!nameFor(current)) return
   const sections=Array.from(main.querySelectorAll('section[id],article[id]'))
@@ -130,6 +141,7 @@ async function draw(refresh=false){
   }
   if(section==='read'&&reading(id))await loadText(reading(id))
   if(turn!==ticket)return
+  reopen()
   await document.fonts.ready
   if(turn!==ticket)return
   if(refresh)window.scrollTo(0,y)
@@ -137,7 +149,7 @@ async function draw(refresh=false){
     // A fresh link should land at the essay. Back and Reload should return
     // to the paragraph the visitor reached after following that link.
     after()
-    history.replaceState({placed:current},'')
+    history.replaceState({...history.state,placed:current},'')
   }
   else if(current)resume(current)
   rendering=false

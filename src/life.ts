@@ -2,7 +2,7 @@ import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
 import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
-import {act, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
+import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {reader} from './store.ts'
 
@@ -50,7 +50,7 @@ function related(id:string) {
   const b=books[book], person=lives[other]
   return `<div class="related">
     <article>${b.art?picture(b.art,true):''}<div><div class="kicker">${guides[book]?'Read the whole book':'Further reading'}</div>
-      <h2>${link('books/'+book,esc(b.title)+' '+icon('arrow'))}</h2><p>${esc(why)}</p></div></article>
+      <h2>${link('books/'+book,arrowTitle(b.title))}</h2><p>${esc(why)}</p></div></article>
     <article>${person.art?picture(person.art,true):''}<div><div class="kicker">${person.discovery?'A life to discover':'Another life'}</div>
       <h2>${personLink(other)}</h2><p>${esc(reason)}</p></div></article></div>`
 }
@@ -58,14 +58,7 @@ function furtherPassages(p:Person){
   const focus=p.deeper[2]
   const refs=Object.entries(extras).filter(([key,r])=>r.person===p.id&&key!=='return')
   refs.sort(([a],[b])=>Number(b===focus)-Number(a===focus))
-  if(!refs.length)return ''
-  return `<nav class="more-passages" aria-label="More passages for ${esc(p.name)}">
-    <div class="kicker">Read a little further</div>
-    ${refs.map(([id,r])=>`<div>
-      ${link('read/'+id,esc(r.title)+' '+icon('arrow'))}
-      <div class="duration">${readingMeta(r.reading)}</div>
-    </div>`).join('')}
-  </nav>`
+  return passageList(refs.map(([id])=>id),'Read a little further')
 }
 export function home(){
   const last=reader.last

@@ -34,8 +34,9 @@ export const books: Record<string, Book> = {
   },
   sayings: {
     title: 'The Sayings of the Desert Fathers', by: 'The alphabetical collection', genre:'Testimony',
-    scope: 'Collected sayings · alphabetical by Greek name',
-    note:'A book for a reader who wants to hear questions as well as answers. The austerity of a reply can be disconcerting. Try reading several encounters under one name before deciding what an elder meant for one particular visitor. Keep the longer narratives in Palladius to hand.',
+    scope: 'Alphabetical by Greek name · 121 pieces in English here',
+    note:'A book for a reader who wants to hear questions as well as answers. The austerity of a reply can be disconcerting. Try reading several encounters under one name before deciding what an elder meant for one particular visitor. Keep the longer narratives in Palladius to hand. For a first evening, try Antony 1–3, Moses 2 and Poemen 91–93. Our free English selection gives every saying under Antony, Moses, Sarah and Syncletica in the 1864 printing, with a single stretch under Poemen.',
+    borrow:'Choose Benedicta Ward for a single volume to carry. If you want to follow the questions about the text, ask for Tim Vivian’s two volumes. The numbering and the number of pieces for each name can vary.',
     editions:[['ward','Choose Ward for its compact alphabetical arrangement. The bookshop describes the volume. It does not offer the full text.'],
       ['apophVivian','Tim Vivian in two volumes for the Greek setting, other readings of the text and an extensive glossary.'],
       ['apophSecond','If you already have the first, this is the volume from theta to omega. Look here for Moses, Poemen, Sarah and Syncletica.'],
@@ -115,10 +116,12 @@ export const people: Person[] = [
        'It takes a year for him to recover. In Palladius, Isidore actually tells him to stop provoking the demons. Moses objects. The elder’s answer takes away even the satisfaction of having won. Christ can give him release, and he can come to the Eucharist. There is food in the Church for a man who cannot make himself whole.',
        'If grace makes freedom possible, might one sign of it be the freedom to lay down an undertaking that once did real good? That question requires company. Exhaustion, missed sleep and injury are reasons to seek help. Nobody needs to repeat this ordeal.'],
       ['What an elder remembers',
-       'Palladius wrote around 420 for a man at court. He had lived among Egyptian monks. He marks some stories as hearsay, others as things Moses recounted. His chapter ends with a priest and his disciples. The much later Church account also tells of racial insults imposed as a test of humility. A community’s admiration for Moses gives no superior the right to administer such a test.']
+       'Palladius wrote around 420 for a man at court. He had lived among Egyptian monks. He marks some stories as hearsay, others as things Moses recounted. His chapter ends with a priest and his disciples. The much later Church account also tells of racial insults imposed as a test of humility.',
+       'The [two stories in the Greek sayings](#/read/moses-council) are harder still to read. In the first, only one part of Moses’ response is visible to the men who devised the test. When they ask him they learn how much the insult troubled him. In the second, the teller lets us hear a man repeating their contempt to himself. We have no way to ask Moses whether that is what he thought. A community’s admiration for him gives no superior the right to administer such a test.',
+       'It would be a pity if this were our last sight of him in council. In [the story of the basket](#/read/moses-basket), the priest is waiting for him. Nobody can begin without him. What he carries on his back changes what the council is able to say to another man.']
     ],
     response:'Notice one burdensome errand that somebody quietly repeats. Ask whether it would help if you took a turn. Let their answer settle the matter.',
-    evidence:[['well','Water, injury, recovery and Communion. Also the accounts of enslavement, ordination and abuse.'],['laus','XIX, especially 1–4 and 8–11. The river, the distances, the finder and the disagreement with Isidore.'],['lausIntro','Biographical notice of Palladius and the dedication to Lausus.']],
+    evidence:[['well','Water, injury, recovery and Communion. Also the accounts of enslavement, ordination and abuse.'],['laus','XIX, especially 1–4 and 8–11. The river, the distances, the finder and the disagreement with Isidore.'],['lausIntro','Biographical notice of Palladius and the dedication to Lausus.'],['sayingsOriginal','Moses 2–4, the basket and the two tests. Read from the foot of col. 281 into col. 284.','page=146'],['mosHar','Harland and Kotrosits distinguish the accounts of the bandit and of his mistreatment and give references to research on race in these texts.',':~:text=On%20the%20other%20hand%2C%20further%20materials%20that%20claim%20to%20know']],
     books:['lausiac-history','sayings'], deeper:['lausiac-history','Open chapter XIX. Follow the two crossings of the Nile before returning to the well. Look for the first person who carries Moses.'],
     next:['antony','Antony starts a garden because bringing bread up a mountain is hard on the people who love him.']
   }

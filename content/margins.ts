@@ -2,7 +2,7 @@
 // the person's evidence list is 1. A section with no separate note gets [].
 export const margins:Record<string,number[][]>={
   antony:[[1],[1],[1],[3,2]],
-  moses:[[2,1],[1,2],[2,1],[3]],
+  moses:[[2,1],[1,2],[2,1],[3,1,4,5]],
   therese:[[1,3,2],[4,5],[1]],
   juliana:[[1,2],[2],[1,2,3]],
   martin:[[1],[2],[1,3],[1]],
@@ -21,7 +21,7 @@ export const margins:Record<string,number[][]>={
   felicity:[[2,3],[1],[1,2]],
   blandina:[[1,2,3],[1]],
   syncletica:[[3,1,2],[3],[4],[5,6],[7,8],[9,2,10,11]],
-  poemen:[[1],[2,3]],
+  poemen:[[1,4],[2,3,1],[5,4],[5]],
   pachomius:[[1,2],[3,4],[1]],
   dorotheos:[[2,3,4],[1]],
   dositheos:[[1,2],[1,3]],

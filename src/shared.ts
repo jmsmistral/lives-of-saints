@@ -1,10 +1,12 @@
-import {art, books, lives, nameFor, origin, pairs, reading, sources, sourceHref, terms} from '../content/library.ts'
+import {art, books, extras, lives, nameFor, origin, pairs, reading, sources, sourceHref, terms} from '../content/library.ts'
 import type {Person, Reading, Citation} from '../content/model.ts'
 import {credits, licences} from '../content/local.ts'
 import {flourish, icon} from './icons.ts'
 import {reader} from './store.ts'
 
 export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+// Keep the arrow with the last word, even across a short mobile line.
+export const arrowTitle=(text:string)=>esc(text).replaceAll(' ·','&nbsp;·').replace(/[^ ]+$/,last=>`<span class="with-arrow">${last} ${icon('arrow')}</span>`)
 // Keep small locators such as “pp. 49–51” intact even at the end of a line.
 export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
@@ -74,21 +76,40 @@ export function evidence(p:Person){
 }
 export function bookLine(id:string,reason?:string) {
   const b=books[id]
-  return `<article class="book-line"><h3>${link('books/'+id,esc(b.title).replaceAll(' ·','&nbsp;·')+' '+icon('arrow'))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
+  return `<article class="book-line"><h3>${link('books/'+id,arrowTitle(b.title))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
 }
 export const passageAccess=(r:Pick<Reading,'source'>)=>sources[r.source].access==='Preview'?'Free excerpt':sources[r.source].access
 export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(['Free','Preview'].includes(sources[r.source].access)?'Open passage':'View edition'),cl)
 export function pairFor(id:string){return pairs.find(x=>x.people.includes(id))}
 export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)
-  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,esc(label||nameFor('read/'+id))+' '+icon('arrow'))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
+  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,arrowTitle(label||nameFor('read/'+id)||id))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
+}
+export function passageList(ids:string[],label:string,limit=4) {
+  if(!ids.length)return ''
+  const local=ids.every(id=>reading(id).local)
+  const rows=ids.map(id=>{
+    const r=reading(id)
+    const num=r.source==='sayingsOriginal'?r.span.match(/\d+(?:–\d+)?/)?.[0]:undefined
+    const where=num?`<span class="saying-n">${num}</span>`:''
+    const title=arrowTitle((extras[id]??lives[id]).title)
+    return `<div class="passage-row">${link('read/'+id,where+'<span>'+title+'</span>')}
+      <div class="duration">${local?r.minutes+' min':readingMeta(r)}</div>
+    </div>`
+  })
+  const extra=rows.length-limit
+  return `<nav class="more-passages" aria-label="${esc(label)}">
+    <div class="passage-heading"><div class="kicker">${esc(label)}</div>${local?'<small>Free to read here</small>':''}</div>
+    ${rows.slice(0,limit).join('')}
+    ${extra>0?`<details><summary>${extra} more ${extra===1?'passage':'passages'}</summary>${rows.slice(limit).join('')}</details>`:''}
+  </nav>`
 }
 export function termsFor(p:Person){
   const used=Object.entries(terms).filter(([,t])=>t.readings.includes(p.id)||p.themes.some(a=>t.term.toLowerCase()===a.toLowerCase()))
   return used.length?`<div class="marginal terms"><div class="kicker">In the margin</div>${used.map(([id,t])=>act('term',t.term,'under',id)).join('')}</div>`:''
 }
 export function personLink(id:string,copy?:string) {
-  return link('lives/'+id,esc(copy||lives[id].name)+' '+icon('arrow'))
+  return link('lives/'+id,arrowTitle(copy||lives[id].name))
 }
 export function pairLink(id:string){
   const pair=pairFor(id)

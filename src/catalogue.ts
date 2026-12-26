@@ -1,7 +1,7 @@
-import {books, guides, lives, nameFor, paths, people, sources, stopId, terms, year} from '../content/library.ts'
+import {books, guides, lives, nameFor, paths, people, reading, selections, sources, stopId, terms, year} from '../content/library.ts'
 import type {Person} from '../content/model.ts'
 import {reader} from './store.ts'
-import {act, bookLine, divider, esc, link, mark, personLink, picture, readLine, refEntry, save, smallAction, titlePage, tools} from './shared.ts'
+import {act, bookLine, divider, esc, link, mark, passageList, personLink, picture, readLine, refEntry, save, smallAction, titlePage, tools} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 
 const normal=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('æ','ae').replaceAll('ø','o').replace(/[‘’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
@@ -64,7 +64,8 @@ function firstListing(id:string) {
   const editions=books[id].editions
   const first=sources[editions[0][0]]
   const access=first.access==='Uncertain'?'Access uncertain':first.access
-  return (editions.length>1?'First reference · ':'')+first.language+' · '+access
+  const local=Object.values(selections[id]??{}).flat().some(k=>reading(k).local)
+  return (local?'Free selection here · ':'')+(editions.length>1?'First edition listed · ':'')+first.language+' · '+access
 }
 function resultBooks(){
   const keys=Object.keys(books).filter(k=>{
@@ -146,10 +147,12 @@ export function bookPage(id:string){
   const last=current<0?'':cursor
   const marker=reader.items[key]?.marker
   const related=people.filter(p=>p.books.includes(id))
+  const passages=Object.entries(selections[id]??{}).map(([person,ids])=>passageList(ids,lives[person].name)).join('')
   const editions=b.editions.length>1?'Choosing an edition':'The edition'
   const access=parts?guideLength(id):firstListing(id)
   const nav=`<nav aria-label="In this book" class="book-jumps">
     ${parts?act('jump','Contents','under','contents'):''}
+    ${passages?act('jump','Passages','under','passages'):''}
     ${last?act('jump','Your place','under','sitting-'+(current+1)):''}
     ${act('jump',b.editions.length>1?'Editions':'Edition','under','editions')}
     ${act('jump','Lives','under','with-this-book')}
@@ -165,6 +168,7 @@ export function bookPage(id:string){
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
     <p class="prose">${esc(b.note)}</p>
     ${readingOrder(id,last)}
+    ${passages?`<section id="passages" tabindex="-1"><h2>Selected passages</h2>${passages}</section>`:''}
     ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>
     ${b.borrow?`<p class="prose">${esc(b.borrow)}</p>`:''}
     ${b.editions.map(entry=>refEntry(entry)).join('')}

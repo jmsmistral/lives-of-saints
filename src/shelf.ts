@@ -1,5 +1,5 @@
 import {books, lives, nameFor, reading, sources} from '../content/library.ts'
-import {act, esc, link, note, save, smallAction, titlePage} from './shared.ts'
+import {act, arrowTitle, esc, link, note, save, smallAction, titlePage} from './shared.ts'
 import {mergeBackups, parseBackup, type Reader} from './state.ts'
 import {privacy, reader, write} from './store.ts'
 import {icon} from './icons.ts'
@@ -18,7 +18,7 @@ export function shelf(){
     const s=pub?sources[pub]:undefined
     return `<article class="shelf-row"><div class="private reorder">${i>0?smallAction('up','Move up · '+name,'up',key):''}${i>=0&&i<keys.length-1?smallAction('down','Move down · '+name,'down',key):''}</div>
       <div><div class="kicker">${({read:'Passage',books:'Book',together:'Pair',lives:'Life',paths:'Path',practices:'Practice'} as Record<string,string>)[type]}${it.read?' · Read':''}</div>
-      <h2>${name?link(key,esc(name)+' '+icon('arrow')):esc(key)}</h2>
+      <h2>${name?link(key,arrowTitle(name)):esc(key)}</h2>
       ${s?`<div class="meta">${esc(s.by)} · ${esc(s.title)} · ${esc(r?.span||book?.scope)} · ${s.access}</div><div class="print-only">${esc(s.edition)} · ${esc(s.url)}</div>`:''}
       ${it.marker?`<p class="private">Bookmark · ${esc(it.marker)}</p>`:''}
       ${it.note?`<p class="personal private">${esc(it.note)}</p>`:''}

@@ -18,6 +18,9 @@ export const bylines:Record<string,string>={
   waldebba:'E. A. Wallis Budge, tr. · 1906',
   walatta:'Translated here from the Geʿez · Conti Rossini, 1912',
   abraam:'From the Arabic · translator unnamed in Leeder, 1918',
+  antonysay:'Antony · translated here from Greek, 1864 printing',
+  mosessay:'Moses · translated here from Greek, 1864 printing',
+  poemensay:'Poemen · translated here from Greek, 1864 printing',
   synlife:'New translation from the Greek · Migne, Paris, 1857',
   syncletica:'From the Greek alphabetical collection · translated here from the printing of 1864',
   sayings:'Translated here from Greek · Patrologia Graeca 65',
@@ -69,6 +72,9 @@ export const credits: Record<string,string>={
   waldebba:'The Life of Takla Hâymânôt · Waldebbâ version, pp. 354–388. English by E. A. Wallis Budge, 1906. Reading divisions and headings supplied. Capitals, punctuation and paragraphing lightly regularised, references to pages of the Geʿez omitted. For the spellings of names check the scan, especially where the accents are faint.',
   walatta:'Galawdewos · from the prologue to the Gädl, p. 2, lines 16–33. English reading version here from the Geʿez, Conti Rossini, 1912. Headings supplied.',
   abraam:'M. A. El-Baramousi El-Saghir · translated from Arabic in S. H. Leeder, Modern Sons of the Pharaohs, pp. 301–304. No translator credited there. Headings supplied, spellings retained.',
+  antonysay:'Apophthegmata Patrum, Greek alphabetical collection, trans. for this reader from PG 65, cols. 76–88. Antony 1–38. Headings, quotation marks and paragraphing supplied. The narrator and the voices heard by the elders are part of the account.',
+  mosessay:'Apophthegmata Patrum, Greek alphabetical collection, trans. for this reader from PG 65, cols. 281–289. Moses 1–18. Headings, quotation marks and paragraphing supplied. In other witnesses the last few pieces form a separate group.',
+  poemensay:'Apophthegmata Patrum, Greek alphabetical collection, trans. for this reader from PG 65, cols. 337–345. A selection, Poemen 63–101, in order. Headings, quotation marks and paragraphing supplied.',
   synlife:'Life and Conduct of Syncletica. Translated here from the Greek of Patrologia Graeca 28, cols. 1488–1557, including the first-person speeches the unnamed writer gives the women. Scripture is translated as heard in this work. Numbers follow the printed sections. Short headings, quotation marks and paragraph breaks added.',
   syncletica:'Sayings of the elders, the eighteen pieces under Syncletica in the Greek of Patrologia Graeca 65, cols. 421–428. Translated for this reader. Brief headings and paragraph breaks added. The numbers follow this printing. Other collections carry more in her name.',
   sayings:'Sayings of the elders · translated here from the Greek alphabetical collection in Patrologia Graeca 65. The titles of individual sayings are supplied.',
@@ -122,6 +128,32 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  antonysay:[
+    [0,'Acedia is the desolation in which even the things one cares for can seem intolerable. Listen for the movement in the answer given to Antony.'],
+    [3,'The names here belong to a collection formed over time. It can bring two elders face to face without giving us a date or a witness for their meeting.'],
+    [11,'A desert story about appearances, with its own interpretation of what the brothers see.'],
+    [13,'In the first story a young man dies before the time he asked for is up. The teller gives no verdict on his fate.'],
+    [18,'The saying about a blow is about retaliation. Seeking safety or protection for someone else is always possible.'],
+    [19,'The first story describes an act of cruelty. This teacher’s demand would be dangerous to follow.'],
+    [21,'The language of the blood and the movements of the body belongs to an old account of desire. The next two sayings shift the ground considerably.'],
+    [32,'These are severe demands in a setting of vowed renunciation. The deprivation described here should not be imitated.'],
+    [36,'The two closing sayings assume a relationship of trust. No one has the right to demand an account of every movement you make.']
+  ],
+  mosessay:[
+    [2,'The following two stories describe racial humiliation, including dehumanising speech turned inward. The tellers present the abuse as a test. Read only if you wish. The next independent story, about the meal, is number 5.'],
+    [8,'A prediction and a story about the killing of monks. Notice whose choice Moses leaves open. His account of his own past carries no judgement on victims of violence.'],
+    [10,'Here dying to someone is the language of a moral struggle. Listen for the later explanation, given in saying 14.'],
+    [13,'Death here names the end of judgement on a neighbour. The last story draws on the beating of an enslaved person and the death of children in Egypt. Its assumption that someone who is beaten can put a stop to the violence is untrue and dangerous.']
+  ],
+  poemensay:[
+    [1,'These stories press a point about passing judgement and repeating rumours. A person who knows of harm may need to say so, seek protection and help to keep others safe.'],
+    [8,'The teacher takes the loss of three members of a family as an image for his own life. Read with particular care if you have lost someone.'],
+    [13,'This story about the cost of the monastic life is told of a group of brothers who close a door on their mother.'],
+    [16,'Some of this counsel on having a low opinion of oneself can wound. Listen also to the limits the speaker sets on whom to trust.'],
+    [27,'The question about leaving the thieves in prison concerns a particular hermit’s response to a theft. Nobody should hesitate to call for help when attacked.'],
+    [30,'The visitor’s thought is deeply distressing to him. Notice how little importance Poemen gives to what he has not chosen.'],
+    [34,'These words are about judgement of oneself. They cannot transfer responsibility for a killing away from a murderer, or make anyone else responsible for another’s actions.']
+  ],
   synlife:[
     [0,'The writer speaks as one of a company. Keep track of we and I, and listen to what they say about their sources.'],
     [9,'The descriptions of eating, the working of the body and the loss of sight belong to a late antique Life. Leave its physiology and fasting practices in their own time.'],
@@ -333,6 +365,57 @@ export const textualNotes:Record<string,Record<number,[string,string]>>={
   abraam:{
     2:['The date and a spelling','The year 1597 in the Coptic calendar corresponds here to 1881. The unusual plural nunnerys is in the printing.'],
     4:['A hand on a head','The reference is to 1 Timothy 5:22. Discernment about ordination is one way of hearing the warning. The priest puts it beside the need to listen to the people.']
+  },
+  antonysay:{
+    0:['A verb that goes on','The final verb is an imperfect, esōzeto. The story leaves him in the course of being saved. What sort of thing has he learnt by seeing someone like himself?'],
+    1:['The second question','An answer directed to a particular person. It tells us nothing about how the unjust acquired the wealth he has noticed.'],
+    5:['The past','What would it take to accept responsibility for a wrong, as in 4, while giving up the work of going over it for ever?'],
+    8:['Against Christ','Listen for 1 Corinthians 8.11–12, where the issue between Christians is food. Then read [Moses cooking for his visitors](#/read/moses-smoke).'],
+    9:['The word for stillness','Hesychia is a quiet in which attention can be kept alive. The word for tautness will come alive in the conversation about the [hunter’s bow](#/read/antony-bow).'],
+    10:['Two readings','The footnote to the printed Greek records an alternative in Latin, “of the heart”. Read with §26 of the Life of Syncletica on what memory brings into a locked house.'],
+    11:['A true report','He can name a fact of the journey. For these brothers a correct report had seemed to prove the trustworthiness of its source. Notice what their question becomes once he has named the donkey.'],
+    12:['A word for coming down','Synkatabainein means to come down alongside. Antony has to adjust what he asks of the brothers. In the Greek printing there is no explicit sentence of disapproval from the hunter.'],
+    13:['A space of time','We are not told what he did, or what he hoped to do during those ten days. The story draws a veil precisely where a curious listener might want it lifted.'],
+    15:['Whose prayers?','The answer sounds hard beside the sayings on what God gives. Look for the change in who must address God, then listen to the end of [the encounter over the porridge](#/read/antony-porridge).'],
+    18:['Three degrees','Matthew 5.39, followed by two lesser demands. In the end it is the elder’s disciple who is issued with an order he can fulfil at once.'],
+    20:['A second chance','For a related image, with a different risk, see [the ship in calm weather](#/read/syncletica-calm). Here it is the people on shore who can sink the wreck.'],
+    21:['Movement and consent','Compare Ephesians 5.18 and Luke 21.34. The elder distinguishes the body’s natural life from a decision of the will.'],
+    23:['Thrice holy','Trisagion means “thrice holy”. Think of the angels’ song in Isaiah 6.3. The teller does not give the words the doctor was singing.'],
+    25:['Which Moses?','The visitor has brought a sentence from the book of Leviticus. Think of the Moses of Sinai here. Ammonas testifies to hearing a voice and sets an exact limit to his evidence.'],
+    28:['Who has to repent?','The expression translated “bowed down in repentance” is literally to make a metanoia. The body can say what a change of mind involves.'],
+    30:['An emperor’s letter','Compare the correspondence in Athanasius’ Life, §81. The exchange with Paul has its own point, which depends on keeping the two forms of address different.'],
+    31:['Love and fear','Compare 1 John 4.18. The fear in that verse has to do with punishment. The compiler has set beside it the call to keep the fear of God always in view.'],
+    33:['Walking distance','The ninth hour falls in the afternoon. The last line gives the distance in road markers. First the two men measure with their own bodies how far a monk can walk between eating and nightfall.'],
+    36:['To whom could I go?','Deuteronomy 32.7 passes the question from father to elders. Compare [Poemen’s ninety-sixth saying](#/read/poemen-thought) on the limits of sitting in a cell.']
+  },
+  mosessay:{
+    0:['More with us','Compare Elisha and his servant in 2 Kings 6.15–17. Both stories move the person who needs courage to a place from which he can see how much company he has.'],
+    1:['What he carries','The Greek of this edition has a basket with holes and sand. Now hear [the answer about carrying sins](#/read/moses-peace) in number 16. The elder can carry something which, to judge by his words here, he cannot even see.'],
+    2:['A question asked after the meeting','The story lets Moses say he was troubled. No one hearing it can use his silence as evidence that the treatment did no harm.'],
+    3:['Whose judgement?','The word applied to him in both stories is Aithiops. In the second, the term of contempt about the skin is difficult even for the editor of this printing, who notes different forms. The Greek has the superior addressed as Pope. This is an Egyptian setting. The anonymous account is no record in Moses’ own hand.'],
+    4:['Two stories about the clergy','It is worth reading the last sentence as slowly as the first. No explanation of the smoke by Moses is recorded. “From Egypt” marks the visitors as coming from the settled land into the desert.'],
+    6:['Ripe or sour','The facing Latin makes the contrast explicit. The little saying about the value of withdrawal now has a narrative attached by its position. What becomes of the visitor who interrupts it?'],
+    9:['What the survivor sees','Matthew 26.52 is addressed in the Gospel to someone who draws a sword to protect Jesus. The word for what concealed the survivor, seira, can mean a rope or cord. The teller needs a witness in the room after the killings.'],
+    12:['Petra','The place name means rock. The account places this story in the cycle about Moses at Scetis. It gives no reason to locate it in the famous city in Jordan.'],
+    13:['A second beginning','A note across the foot of the Greek and Latin pages records witnesses that set a separate heading here, introducing seven chapters sent by Moses to Poemen. The numbering in the body of this copy runs straight on to 18.'],
+    16:['Agreement','In the compressed Greek the things prayed about are left unnamed. The sense seems to be that one cannot ask to be rid of a fault and keep choosing to commit it.'],
+    17:['A bitter image','The exchange uses Psalms 46.1, 25.18 and 118.6, followed by Exodus 12.30. The admonition at the end binds two duties together. The listener must refuse to join in the wrong, and refuse to hate even the person speaking ill of the wrongdoer.']
+  },
+  poemensay:{
+    6:['A source of alms','Compare the Greek form of Proverbs 15.27, where the line about mercy and faith occurs, and 16.6. What does the nameless brother have to do with his hands before he can act on the teaching?'],
+    8:['Two women','Matthew 15.21–28 and 1 Samuel 25.23–35. Ask where the God of the second scene would be if one followed Poemen’s allegory. In the narrative Abigail in fact prevents David committing bloodshed.'],
+    9:['Whose mourning?','The men stop and look and put their question to someone else. There are limits to what their comparison can tell us about the mourner. Compare [the men who witnessed their own mother’s grief](#/read/poemen-mother).'],
+    13:['Just inside','In the Greek the subject of “standing on the inside” has to be supplied. The teller has just named Anoub as well as Poemen. Keep both men at the door as you listen.'],
+    14:['A very short answer','Dikaiōmata can speak of requirements of justice or of righteous acts. The short exchange gives almost no clue to the point of the question. Then come visitors with an allegation about a bishop.'],
+    15:['Dinner','It is the collector who calls the visitors heretics. The story reports their view of the ordination. Poemen’s reply gives us no decision about it.'],
+    23:['The Lord’s own practice','See Matthew 18.21–22. The answer lets the question run back the other way. Could God ask of Peter what he will not do himself?'],
+    24:['Comfort','The Greek and Latin printed here both ask about praying. The reply seems to come from a different conversation, citing Isaiah 40.1. Try pausing between the two before supplying a connection.'],
+    27:['Two betrayals','He is a hesychast, someone dedicated to stillness. It would be possible to hear an outside noise as an intrusion into a peace still intact within. Poemen asks him to consider another order of events.'],
+    29:['Staying awake','Synaxis is a gathering, here of people keeping vigil at worship. The request is for permission to use their hands. Poemen describes what he does with his.'],
+    30:['Against his will','The story concerns the terror of being held responsible for a thought a person hates. Thoughts can recur in spite of a person’s best efforts. Duration is no test of consent.'],
+    34:['A murderer every day','Titus 1.15, and compare 1 John 3.15 on hatred as murder. The elder is startling his questioner out of the habit of comparison. This is no measure of the wrong suffered by a victim.'],
+    36:['When does it stop?','Notice the distinction between acknowledging the act and the endless charge brought by the thought. Help with the second can take time.'],
+    37:['Vessels','See 2 Timothy 2.20–21. The writer asks how something can be useful to the master of a house. Compare the question the brother actually asked.']
   },
   synlife:{
     2:['A little about her childhood','The claim to have listened to her contemporaries is the writer’s. Compare the admission of ignorance in §15. The name of Athanasius is attached to the work in one tradition. The editor discusses difficulties with it immediately above §1.'],
