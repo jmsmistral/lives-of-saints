@@ -80,6 +80,11 @@ function rubric(step:Step){
   const id=extras[step.read]?.person||step.read
   return lives[id]?.name||books[stops[step.read].book].title
 }
+function compareLink(route:Itinerary, step:Step) {
+  const pair=paths[route.id]?.together
+  return pair&&step.kind==='passage'&&step.read===pair.passages[1][0]?
+    link('together/'+route.id,icon('book')+' Read together · '+esc(pair.theme),'under path-pair'):''
+}
 export function readingRow(route:Itinerary, step:Step) {
   const i=route.steps.indexOf(step), r=reading(step.read)
   const active=reader.cursors['paths/'+route.id]===step.key
@@ -90,7 +95,7 @@ export function readingRow(route:Itinerary, step:Step) {
     ${active?'<span class="private">Your place</span>':''}</div>
     <h3>${link(step.key,arrowTitle(scene(step)))}</h3>
     <p>${esc(step.why)}</p>
-    <div class="meta">${r.minutes} min · ${access} · ${locator(r.span)}</div>
+    <div class="meta">${r.minutes} min · ${access} · ${locator(r.span)}</div>${compareLink(route,step)}
     </div></article>`
 }
 function difficulty(id:string){
@@ -166,6 +171,7 @@ export function pathEnd(visit:Visit){
   if(!isYear){
     const book=paths[slug].longer[0]
     return `<section class="path-end">
+      ${compareLink(route,visit.step)}
       ${lookBack?difficulty(slug):''}
       ${!next?`<p class="question">${esc(paths[slug].question)}</p><p>${esc(paths[slug].longer[1])}</p>`:''}
       <div class="closing">

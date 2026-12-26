@@ -146,6 +146,12 @@ for(const route of Object.values(routes)){
 }
 for(const [id,p] of Object.entries(paths)){
   refBook(p.longer[0],id)
+  if(p.together){
+    const [a,b]=p.together.passages
+    const order=p.steps.map(([read])=>read)
+    expect(!pairs.some(pair=>pair.id===id)&&order.includes(a[0])&&order.indexOf(a[0])<order.indexOf(b[0]),id+' invalid path comparison')
+    expect(p.together.theme&&p.together.question&&p.together.bridge&&p.together.passages.every(([key,m])=>personFor(key)&&m),id+' missing comparison or source')
+  }
   checkProse(p.intro,id)
   checkProse(p.difficulty[1],id)
   pictures.add(p.art)

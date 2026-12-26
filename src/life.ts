@@ -1,8 +1,8 @@
 import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
-import type {Pair, Person, Reading} from '../content/model.ts'
-import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
-import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
+import type {Person, Reading} from '../content/model.ts'
+import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
+import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
 import {reader} from './store.ts'
@@ -104,19 +104,26 @@ export function life(p:Person){
     </div>`
 }
 
-export function together(pair:Pair) {
-  const [a,b]=pair.people.map(id=>lives[id])
-  return `<div class="wrap compare">${titlePage(link('paths/first-evenings','The first evenings')+' · Read together',pair.theme)}
-    <div class="parallel">${[a,b].map(p=>`<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
-      <p class="prose">${esc(p.moment)}</p>
-      <div class="meta">${esc(sources[p.reading.source].by)} · <cite>${esc(sources[p.reading.source].title)}</cite> · ${locator(p.reading.span)}</div>
-      <div class="actions">${link('read/'+p.id,'Reopen passage','under')}${act('reading-source','Source','under',p.id)}${note('read/'+p.id)}</div>
-      </article>`).join('')}</div>
+export function together(id:string) {
+  const pair=comparison(id)!, path=paths[id]
+  const key=path?'paths/'+id:'paths/first-evenings'
+  const second=pair.passages[1][0], route=routes[id]
+  const next=path?route.steps[route.steps.findIndex(s=>s.read===second)+1]:undefined
+  const onward=next?link(next.key,'Continue the path '+icon('arrow'),'outline'):nextEvening(second)
+  return `<div class="wrap compare">${titlePage('<span>'+link(key,esc(path?.title??'The first evenings'))+'&nbsp;· Read&nbsp;together</span>',esc(pair.theme))}
+    <div class="parallel">${pair.passages.map(([read,moment])=>{
+      const p=personFor(read)!, r=reading(read), s=sources[r.source]
+      return `<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
+      <p class="prose">${esc(moment)}</p>
+      <div class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${locator(r.span)}</div>
+      <div class="actions">${link((path?key+'/':'read/')+read,'Reopen passage','under')}${act('reading-source','Source','under',read)}${note('read/'+read)}</div>
+      </article>`
+    }).join('')}</div>
     ${divider}
     <div class="together"><h2>${esc(pair.question)}</h2><p>${esc(pair.bridge)}</p>
-    ${pair.id==='who-receives'?link('read/king','Read Matthew 25:35–40 '+icon('arrow'),'under'):''}
-    ${tools('together/'+pair.id)}<small>Both scenes are editorial retellings.</small></div>
-    <div class="closing">${nextEvening(b.id)}${link('paths/first-evenings','Reading order','under')}</div>
+    ${id==='who-receives'?link('read/king','Read Matthew 25:35–40 '+icon('arrow'),'under'):''}
+    ${tools('together/'+id)}<small>Both scenes are editorial retellings.</small></div>
+    <div class="closing">${onward}${link(key,'Reading order','under')}</div>
     </div>`
 }
 export function firstEvenings(){

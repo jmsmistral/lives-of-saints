@@ -6,7 +6,7 @@ import '@fontsource-variable/source-sans-3'
 import './style.css'
 import './journeys.css'
 import {margins} from '../content/margins.ts'
-import {art, books, evenings, lives, nameFor, pairs, paths, reading, stops, terms, visitFor} from '../content/library.ts'
+import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, terms, visitFor} from '../content/library.ts'
 import {act, artCredit, esc, evidence, link, paras, readLine, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {move} from './state.ts'
@@ -115,8 +115,7 @@ function page(section:string,id:string) {
   if(section==='paths'&&!id)return pathsPage()
   if(section==='paths'&&id==='first-evenings')return firstEvenings()
   if(section==='paths'&&Object.hasOwn(paths,id))return pathPage(id)
-  const pair=pairs.find(p=>p.id===id)
-  if(section==='together'&&pair)return together(pair)
+  if(section==='together'&&comparison(id))return together(id)
   return `<div class="narrow">${titlePage('This edition','Page not found')}${link('','Return to the first reading')}</div>`
 }
 async function draw(refresh=false){
@@ -138,7 +137,7 @@ async function draw(refresh=false){
       if(visit.route.month)reader.cursors['paths/year']=current
     }
     if(read&&Object.hasOwn(stops,read))reader.cursors['books/'+stops[read].book]='read/'+read
-    if((['lives','read'].includes(section)&&(evenings.includes(id)||id==='return'))||section==='together')reader.cursors['paths/first-evenings']=current
+    if((['lives','read'].includes(section)&&(evenings.includes(id)||id==='return'))||(section==='together'&&pairs.some(p=>p.id===id)))reader.cursors['paths/first-evenings']=current
     write()
   }
   prefs()

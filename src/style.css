@@ -521,6 +521,7 @@ dialog .kicker{margin-top:1.6rem}
 .parallel article{display:flex;flex-direction:column;align-items:center}
 .parallel .meta{margin-top:auto}
 .compare .page-title{margin:3rem auto 2.4rem}
+.compare .kicker span{text-wrap:balance}
 .compare .divider{margin:1.85rem auto}
 .compare .actions{margin-top:.65rem}
 @media(max-width:1050px){

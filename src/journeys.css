@@ -30,6 +30,9 @@
 .path-reading .path-number{margin:.03em 0}
 .path-reading h3{margin:.2em 0}
 .path-reading .meta{margin-top:.83rem}
+.path-pair{display:inline-block;margin-top:1em;text-wrap:pretty}
+.path-end .path-pair{margin:0 auto 1.1rem}
+.path-pair .icon{margin-right:.25em}
 .path-reading[aria-current]{border-bottom:1px solid var(--gold)}
 .path-reading[aria-current] .path-number{color:var(--wine)}
 .difficulty{padding:2.4rem 0 2rem 4.25rem;border-bottom:1px solid var(--line)}

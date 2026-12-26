@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,parseBackup,mergeBackups} from '../src/state.ts'
-import {nameFor, paths, routes, visitFor} from '../content/library.ts'
-import {passage} from '../src/life.ts'
+import {comparison, nameFor, pairs, paths, routes, visitFor} from '../content/library.ts'
+import {passage, together} from '../src/life.ts'
 import {pathPage} from '../src/journeys.ts'
 
 test('a return shares the original note but has an independent reading position',()=>{
@@ -52,4 +52,26 @@ test('a reading address cannot introduce markup, query parameters or a personal 
   }
   assert.throws(()=>parseBackup(JSON.stringify({...initial(),items:{[entry]:{note:'one'}}})))
   assert.equal(visitFor('paths/desert/unpublished'),undefined)
+})
+
+test('each comparison leads to the two source passages and keeps their own notes',()=>{
+  const ids=[...pairs.map(x=>x.id),...Object.keys(paths).filter(k=>paths[k].together)]
+  for(const id of ids){
+    const pair=comparison(id)!, html=together(id)
+    assert.equal(pair.theme,nameFor('together/'+id))
+    assert.equal(pair.passages.length,2)
+    for(const [read] of pair.passages){
+      const target=paths[id]?'paths/'+id+'/'+read:'read/'+read
+      assert.ok(html.includes('href="#/'+target+'"'),target)
+      assert.ok(html.includes('data-action="reading-source" data-key="'+read+'"'))
+      assert.ok(html.includes('data-action="note" data-key="read/'+read+'"'))
+    }
+    if(!paths[id])continue
+    const second=pair.passages[1][0]
+    const v=visitFor('paths/'+id+'/'+second)!
+    const toPair='href="#/together/'+id+'"'
+    assert.ok(pathPage(id).includes(toPair))
+    assert.ok(passage(second,v).includes(toPair))
+    assert.ok(html.includes('href="#/'+v.route.steps[v.i+1].key+'"'))
+  }
 })

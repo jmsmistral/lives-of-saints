@@ -99,7 +99,7 @@ import cloak from './cloak.ts'
 import household from './household.ts'
 import type {Batch} from './batch.ts'
 import {antonyGuide, closing} from './antony-guide.ts'
-import type {Art, Book, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
+import type {Art, Book, Comparison, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
 import * as first from './first.ts'
 
 const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,infirmary,marburg,scilli,holymountains,gemma,]
@@ -191,13 +191,21 @@ export function visitFor(key:string):Visit|undefined{
   const i=route.steps.findIndex(step=>step.key===key)
   if(i>=0)return {route,step:route.steps[i],i}
 }
+// Path comparisons use the same reading keys and keep the opening sequence intact.
+export function comparison(id:string):Comparison|undefined{
+  if(Object.hasOwn(paths,id))return paths[id].together
+  const pair=pairs.find(x=>x.id===id)
+  if(!pair)return
+  const [a,b]=pair.people
+  return {...pair,passages:[[a,lives[a].moment!],[b,lives[b].moment!]]}
+}
 export function nameFor(key:string) {
   const [type,id]=key.split('/')
   switch(type){
     case 'lives':return Object.hasOwn(lives,id)?lives[id].name:undefined
     case 'read':return readingTitle(id)
     case 'books':return books[id]?.title
-    case 'together':return pairs.find(p=>p.id===id)?.theme
+    case 'together':return comparison(id)?.theme
     case 'paths':{
       if(key==='paths/first-evenings')return 'The first evenings'
       if(key==='paths/year')return 'A year in the company of saints'
