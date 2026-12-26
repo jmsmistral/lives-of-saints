@@ -1,7 +1,7 @@
 import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
-import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sourceHref, sources, stopId, stops, visitFor, workFor, type Visit} from '../content/library.ts'
+import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
@@ -139,7 +139,8 @@ function nextPart(id:string) {
 export function passage(id:string,visit?:Visit){
   const r=reading(id), p=personFor(id), rec=stops[id], s=sources[r.source], key='read/'+id
   const title=rec?.part.title??extras[id]?.title??p?.title
-  const book=rec?.book??workFor(r.source)
+  const book=passageBooks[id]
+  const whole=guides[book]?.some(x=>x.reading.source===r.source)
   const parent=rec?link('books/'+rec.book,esc(books[rec.book].title).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
   const local=r.local, introduction=beforeText(r), firstNote=reader.items['read/antony']?.note
@@ -163,7 +164,7 @@ export function passage(id:string,visit?:Visit){
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span><p>${esc(extras[id].note)}</p></div>`:''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div><p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`:''}
-    <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(guides[book]?'The whole work':'Related book')+' '+icon('arrow'),'under'):''}</div>
+    <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(whole?'The whole work':guides[book]?'Related guide':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${visit?pathEnd(visit):''}
     ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>

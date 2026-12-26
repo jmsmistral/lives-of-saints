@@ -65,7 +65,7 @@ function firstListing(id:string) {
   const first=sources[editions[0][0]]
   const access=first.access==='Uncertain'?'Access uncertain':first.access
   const local=Object.values(selections[id]??{}).flat().some(k=>reading(k).local)
-  return (local?'Free selection here · ':'')+(editions.length>1?'First edition listed · ':'')+first.language+' · '+access
+  return (local?'Free reading here · ':'')+(editions.length>1?'First edition listed · ':'')+first.language+' · '+access
 }
 function resultBooks(){
   const keys=Object.keys(books).filter(k=>{
@@ -169,7 +169,7 @@ export function bookPage(id:string){
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
     <p class="prose">${esc(b.note)}</p>
     ${readingOrder(id,last)}
-    ${passages?`<section id="passages" tabindex="-1"><h2>Selected passages</h2>${passages}</section>`:''}
+    ${passages?`<section id="passages" tabindex="-1"><h2>Related passages</h2>${passages}</section>`:''}
     ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>
     ${b.borrow?`<p class="prose">${esc(b.borrow)}</p>`:''}
     ${b.editions.map(entry=>refEntry(entry)).join('')}

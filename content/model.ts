@@ -31,6 +31,7 @@ export type Art = {
 }
 export type Reading = {
   source: string
+  work?: string // Explicit choice if several books cite this source.
   span: string
   cue: string
   minutes: number

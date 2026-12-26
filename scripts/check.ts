@@ -1,5 +1,5 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
-import {art, books, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
+import {art, books, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
 import {margins} from '../content/margins.ts'
 import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
@@ -71,6 +71,12 @@ for(const p of people){
 for(const [id,r] of Object.entries(extras)){
   expect(lives[r.person],id+' unknown person')
   checkRead(r.reading,id)
+}
+for(const id of [...people.map(p=>p.id),...Object.keys(extras)]){
+  const p=personFor(id)!, r=reading(id), k=passageBooks[id]
+  if(!k&&!Object.values(books).some(b=>cites(b,r.source)))continue
+  expect(k&&p.books.includes(k)&&cites(books[k],r.source)&&selections[k]?.[p.id]?.includes(id),
+    id+' needs a book from the same life citing '+r.source+' (set reading.work for ambiguous editions)')
 }
 for(const [id,b] of Object.entries(books)){
   expect(b.title&&b.note&&b.editions.length&&b.scope&&b.by,id+' incomplete book')

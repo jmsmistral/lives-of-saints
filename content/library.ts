@@ -142,21 +142,23 @@ export function personFor(id:string): Person | undefined {
   if(Object.hasOwn(lives,id))return lives[id]
   if(Object.hasOwn(extras,id))return lives[extras[id].person]
 }
-// A book can have a continuous guide and shorter passages. Only pair a passage
-// with a book that the same portrait recommends and cites in this edition.
+// A source can be both the edition we read and background to another book.
+// Use the same association in both directions, irrespective of catalogue order.
 export const selections:Record<string,Record<string,string[]>>={}
-for(const p of people){
-  const candidates=[p.id,...Object.keys(extras).filter(k=>extras[k].person===p.id)]
-  for(const id of p.books){
-    const ids=candidates.filter(k=>inBook(books[id],reading(k).source))
-    if(ids.length)(selections[id]??={})[p.id]=ids
-  }
+export const passageBooks:Record<string,string>={}
+export function cites(book:Book,source:string){
+  return book.editions.some(([id])=>source===id)||book.partSources?.includes(source)
 }
-function inBook(book:Book, source:string) {
-  return book?.editions.some(([id])=>source===id)||book?.partSources?.includes(source)
-}
-export function workFor(source:string) {
-  return Object.keys(books).find(k=>inBook(books[k],source))
+for(const id of [...people.map(p=>p.id),...Object.keys(extras)]){
+  const p=personFor(id)!, {source,work}=reading(id)
+  const choices=p.books.filter(k=>cites(books[k],source))
+  const direct=choices.filter(k=>books[k].editions[0][0]===source||
+    books[k].partSources?.includes(source)||guides[k]?.some(part=>part.reading.source===source))
+  const matches=direct.length?direct:choices
+  const book=work??(matches.length===1?matches[0]:undefined)
+  if(!book)continue
+  passageBooks[id]=book
+  ;((selections[book]??={})[p.id]??=[]).push(id)
 }
 // The same passage can be read alone, in several paths and as a return.
 // Each visit has a place of its own. Notes and read marks belong to the text.
