@@ -1,0 +1,137 @@
+import {readFileSync,existsSync,writeFileSync} from 'node:fs'
+import {art, books, evenings, extras, guides, lives, pairs, paths, people, reading, sources, stops, terms, year} from '../content/library.ts'
+import type {Reading} from '../content/model.ts'
+
+const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
+function expect(pass:unknown,msg:string){if(!pass)errors.push(msg)}
+function uniq(ids:string[],type:string) {
+  const set=new Set<string>()
+  for(const id of ids){expect(!set.has(id),'Duplicate '+type+' '+id);set.add(id)}
+}
+function source(id:string,where:string){
+  expect(sources[id],where+' unknown source '+id)
+  used.add(id)
+}
+function checkRead(r:Reading,where:string){
+  source(r.source,where)
+  if(r.second)source(r.second.source,where)
+  expect(r.minutes>0&&r.span&&r.cue,where+' missing directions')
+  if(r.local){
+    const [key,a,b]=r.local
+    const path='public/text/'+key+'.json'
+    expect(existsSync(path),where+' missing text')
+    const data=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[]
+    expect(a>=0&&a<=b&&b<data.length&&data.slice(a,b+1).every((x:string[])=>x[0]&&x[1]),where+' invalid reading range')
+    if(sources[key+'Original'])used.add(key+'Original')
+  }
+}
+function refBook(id:string,where:string){
+  expect(books[id],where+' unknown book '+id)
+  referenced.add(id)
+}
+const names=people.map(p=>p.name)
+uniq(names,'person')
+uniq(people.map(p=>p.id).concat(Object.keys(extras),Object.keys(stops)),'reading')
+uniq(people.map(p=>p.scene),'scene')
+uniq(people.map(p=>p.question),'question')
+uniq(people.map(p=>p.response),'response')
+uniq(Object.values(books).map(b=>b.title+' · '+b.by),'work')
+for(const p of people){
+  const id=p.id
+  expect(/^[a-z0-9-]+$/.test(id),id+' unstable ID')
+  expect(p.recognition.length&&p.sections.length&&p.scene&&p.evidence.length&&p.question&&p.response,id+' incomplete life')
+  if(p.extended)expect(p.sections.length>=3,id+' lacks developed sections')
+  for(const [,k] of p.recognition)source(k,id)
+  for(const [k] of p.evidence)source(k,id)
+  expect(p.books.length&&p.books.includes(p.deeper[0]),id+' missing deeper recommendation')
+  for(const k of p.books)refBook(k,id)
+  if(p.art)pictures.add(p.art)
+  expect(lives[p.next[0]]&&p.next[0]!==id&&p.next[1],id+' missing contrasting life')
+  checkRead(p.reading,id)
+}
+for(const [id,r] of Object.entries(extras)){
+  expect(lives[r.person],id+' unknown person')
+  checkRead(r.reading,id)
+}
+for(const [id,b] of Object.entries(books)){
+  expect(b.title&&b.note&&b.editions.length&&b.scope&&b.by,id+' incomplete book')
+  for(const [k,why] of b.editions){source(k,id);expect(why,id+' missing edition note')}
+  if(b.art)pictures.add(b.art)
+}
+for(const [key,parts] of Object.entries(guides)){
+  refBook(key,'Guide')
+  expect(parts.length>=2,'Short guide '+key)
+  let end=-1
+  for(const part of parts){
+    checkRead(part.reading,key)
+    expect(part.title&&part.pause&&part.movement,key+' missing stop details')
+    if(part.reading.local){
+      const [k,a,b]=part.reading.local
+      expect(a===end+1,key+' guide gap at '+a)
+      end=b
+      if(part===parts.at(-1))expect(end+1===JSON.parse(readFileSync('public/text/'+k+'.json','utf8')).length,'Missing ending '+key)
+    }
+  }
+}
+uniq(evenings,'evening')
+uniq(pairs.map(p=>p.id),'pair')
+for(const id of evenings){
+  expect(lives[id]?.extended&&lives[id].moment&&sources[reading(id).source]?.access==='Free',id+' incomplete or paid opening')
+}
+for(const [id,t] of Object.entries(terms)){
+  for(const r of t.readings)expect(reading(r),id+' unknown passage '+r)
+  for(const [k] of t.sources??[])source(k,id)
+}
+for(const [id,p] of Object.entries(paths)){
+  refBook(p.longer[0],id)
+  expect(p.steps.some(([r])=>r===p.returnTo[0]),id+' missing return')
+  for(const [r] of p.steps)expect(reading(r),id+' unknown passage '+r)
+}
+for(const m of year){
+  expect(guides[m.main],'Missing year guide '+m.main)
+  expect(reading(m.companion[0])&&reading(m.revisit[0]),'Missing year passage '+m.question)
+  if(reading(m.companion[0]))expect(sources[reading(m.companion[0]).source].access==='Free','Paid companion '+m.question)
+  for(const [start,end] of m.plan)expect(start>0&&start<=end&&guides[m.main]?.[end-1],'Bad month range '+m.question)
+}
+for(const id of pictures)expect(art[id],'Unknown art '+id)
+for(const [id,a] of Object.entries(art)){
+  expect(existsSync('public/art/'+a.file)&&a.alt&&a.collection&&a.licence&&a.url&&a.checked,id+' missing art or credit')
+}
+for(const [id,s] of Object.entries(sources)){
+  expect(/^https?:\/\//.test(s.url)&&s.title&&s.by&&s.edition&&s.language&&/^\d{4}-\d{2}-\d{2}$/.test(s.checked),id+' incomplete citation')
+}
+const unused=Object.keys(sources).filter(k=>!used.has(k))
+const orphaned=Object.keys(books).filter(k=>!referenced.has(k))
+if(unused.length)errors.push('Unused sources '+unused.join(', '))
+if(orphaned.length)errors.push('Orphaned books '+orphaned.join(', '))
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}
+
+const core=people.filter(p=>p.setting!=='Oriental Orthodox')
+const measures: [string,number,number][]=[
+  ['Individual lives in the core',core.length,120],
+  ...(['Early','Catholic','Eastern Orthodox'] as const).map((k,i):[string,number,number]=>[k+' settings',core.filter(p=>p.setting===k).length,i===0?30:45]),
+  ['Less familiar lives',core.filter(p=>p.discovery).length,60],
+  ['Extended studies',core.filter(p=>p.extended).length,36],
+  ['Less familiar extended studies',core.filter(p=>p.extended&&p.discovery).length,18],
+  ['Distinct substantial works',Object.keys(books).length,60],
+  ['Whole-work guides',Object.keys(guides).length,8],
+  ['Opening readings',evenings.length,14],
+  ['Thematic paths',Object.keys(paths).length,10],
+  ['Months',year.length,12]
+]
+const report=[
+  '# Coverage','',
+  'Calculated from the library with npm run check. Settings are editorial groupings. Commemorations are documented separately within each life. A translation does not count as a second work.','',
+  '| Measure | Actual | Aim |','| --- | ---: | ---: |',
+  ...measures.map(([what,n,target])=>'| '+what+' | '+n+' | '+target+' |'),'',
+  'Additional Oriental Orthodox lives · '+(people.length-core.length),
+  '','Source records · '+Object.keys(sources).length+'  ',
+  'Credited works of art · '+Object.keys(art).length+'  ',
+  'Terms and practices · '+Object.keys(terms).length+'  ',
+  'Complete-book sittings · '+Object.keys(stops).length,'',
+  '## Reading guides','',
+  ...Object.keys(guides).map(k=>'- '+books[k].title+' · '+guides[k].length+' sittings'),
+  '','## Extended studies','',core.filter(p=>p.extended).map(p=>p.name).join(' · '),''
+].join('\n').replace(/ +\n/g,'\n')
+writeFileSync('COVERAGE.md',report)
+console.log(report.split('## Reading guides')[0])

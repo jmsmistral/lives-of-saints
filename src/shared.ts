@@ -1,0 +1,83 @@
+import {art, books, lives, nameFor, origin, pairs, reading, sources, sourceHref, terms} from '../content/library.ts'
+import type {Person, Reading, Citation} from '../content/model.ts'
+import {flourish, icon} from './icons.ts'
+import {reader} from './store.ts'
+
+export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
+export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
+export const roman=(n:number)=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][n]??String(n)
+export const link=(href:string,label:string,cl='text-link')=>`<a class="${cl}" href="#/${href}">${label}</a>`
+export const ext=(url:string,label:string,cl='text-link')=>`<a href="${esc(url)}" class="${cl}" target="_blank" rel="noopener noreferrer">${label} ${icon('external')}<span class="sr"> (opens in a new tab)</span></a>`
+export const act=(action:string,label:string,cl='text-link',key='',attrs='')=>`<button type="button" class="${cl}" data-action="${action}" data-key="${esc(key)}" ${attrs}>${label}</button>`
+export const smallAction=(action:string,label:string,symbol:string,key='')=>act(action,icon(symbol),'icon-button',key,`aria-label="${esc(label)}" title="${esc(label)}"`)
+export function save(key:string){
+  const saved=reader.order.includes(key)
+  return act('save',icon(saved?'saved':'save')+(saved?'Saved':'Save'),'tool',key,`aria-pressed="${saved}" aria-label="${saved?'Remove from shelf':'Save to shelf'} · ${esc(nameFor(key))}"`)
+}
+export function note(key:string){
+  return act('note',icon('note')+(reader.items[key]?.note?'My note':'Note'),'tool',key,`aria-label="${reader.items[key]?.note?'Edit':'Add'} note · ${esc(nameFor(key))}"`)
+}
+export function mark(key:string){
+  const done=!!reader.items[key]?.read
+  const book=key.startsWith('books/')
+  return act('mark', (done?icon('check'):'')+(book?(done?'Whole book read':'Mark whole book read'):(done?'Read':'Mark passage read')),'outline',key,`aria-pressed="${done}"`)
+}
+export const tools=(key:string,withRead=false)=>`<div class="actions">${withRead?mark(key):''}${save(key)}${note(key)}${smallAction('copy','Copy link','copy',key)}</div>`
+export function titlePage(kicker:string,title:string,description='',extras=''){
+  return `<header class="page-title"><div class="kicker">${kicker}</div><h1>${title}</h1>${description?`<p>${description}</p>`:''}${extras}</header>`
+}
+export function artCredit(id:string) {
+  const a=art[id]
+  return `<p><i>${esc(a.title)}</i><br>${esc(a.maker)}, ${esc(a.date)}.<br>${esc(a.collection)}</p><p>${esc(a.licence)} · ${ext(a.url,'Collection record')}<br>Checked ${date(a.checked)}</p>`
+}
+export function picture(id:string,small=false){
+  const a=art[id]
+  if(!a) return ''
+  return `<figure class="${small?'mini':'plate'}"><button class="frame" data-action="art" data-key="${id}" aria-label="View artwork and credit · ${esc(a.title)}"><img ${small?'loading="lazy"':'fetchpriority="high"'} src="./art/${a.file}" alt="${esc(a.alt)}">${small?'':`<span>${icon('expand')}</span>`}</button>${small?'':`<figcaption>${act('art',`<i>${esc(a.title)}</i><span>${esc(a.maker)}, ${a.date}</span>`,'caption',id)}</figcaption>`}</figure>`
+}
+export function date(d:string){
+  return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+}
+export function refEntry([id,where]:Citation,anchor?:string){
+  const s=sources[id]
+  return `<div class="reference"><h3>${ext(sourceHref(id,anchor),esc(s.title))}</h3>
+    <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
+    ${where?`<p class="why">${esc(where)}</p>`:''}
+    <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small></div>`
+}
+export function sourceLinks(r:Reading) {
+  return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')
+}
+export function recognition(p:Person){
+  return p.recognition.map(([church,source,detail])=>`<div class="entry-meta"><span>${church}</span>${ext(sourceHref(source),esc(detail))}</div>`).join('')
+}
+export function evidence(p:Person){
+  const refs=[...p.evidence]
+  for(const [,src,detail] of p.recognition) if(!refs.some(([ref])=>ref===src))refs.push([src,detail])
+  return `<h3 class="kicker">Evidence for this life</h3>${refs.map(ref=>refEntry(ref)).join('')}<h3 class="kicker">Further reading</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
+}
+export function bookLine(id:string,reason?:string) {
+  const b=books[id]
+  return `<article class="book-line"><h3>${link('books/'+id,esc(b.title)+' '+icon('arrow'))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
+}
+export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(sources[r.source].access==='Free'?'Open passage':'View edition'),cl)
+export function pairFor(id:string){return pairs.find(x=>x.people.includes(id))}
+export function readLine(id:string,reason:string,label?:string){
+  const r=reading(id)
+  return `<div class="line-item"><div class="meta">${r.minutes} min · ${sources[r.source].access} · ${esc(r.span)}</div><h3>${link('read/'+id,esc(label||nameFor('read/'+id))+' '+icon('arrow'))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
+}
+export function termsFor(p:Person){
+  const used=Object.entries(terms).filter(([,t])=>t.readings.includes(p.id)||p.themes.some(a=>t.term.toLowerCase()===a.toLowerCase()))
+  return used.length?`<div class="marginal terms"><div class="kicker">In the margin</div>${used.map(([id,t])=>act('term',t.term,'under',id)).join('')}</div>`:''
+}
+export function personLink(id:string,copy?:string) {
+  return link('lives/'+id,esc(copy||lives[id].name)+' '+icon('arrow'))
+}
+export function pairLink(id:string){
+  const pair=pairFor(id)
+  return pair ? link('together/'+pair.id,icon('book')+' Read together','outline'):''
+}
+export function readingMeta(r:Reading) {
+  return `<span>${r.minutes} min</span><span>${sources[r.source].access}${r.local?' in this edition':''}</span>`
+}

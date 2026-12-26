@@ -1,0 +1,160 @@
+import type {Pair, Person, Reading} from '../content/model.ts'
+import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
+import {act, divider, esc, evidence, ext, goSource, link, mark, note, pairFor, pairLink, paras, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
+import {icon, flourish} from './icons.ts'
+import {reader} from './store.ts'
+
+function firstLine(p:Person) {
+  const n=evenings.indexOf(p.id)
+  if(n<0)return `<div class="kicker">${link('lives','Lives')} <i></i> ${esc(p.place)} · ${p.dates}</div>`
+  return `<div class="kicker">${link('paths/first-evenings','The first evenings')} <i></i> ${roman(n+1)} of ${roman(evenings.length)}</div>`
+}
+export function nextEvening(id:string){
+  const ix=evenings.indexOf(id)
+  if(ix<0)return ''
+  if(ix===evenings.length-1)return extras.return?link('read/return','Return to Antony '+icon('arrow'),'under'):''
+  return personLink(evenings[ix+1],'Next · '+lives[evenings[ix+1]].name)
+}
+export function front(p:Person) {
+  const {id,reading:r}=p, s=sources[r.source], key='read/'+id
+  const idx=evenings.indexOf(id)
+  const altName=id==='antony'?'Athanasius':s.by
+  const next=evenings[idx+1]
+  return `<section class="spread ${p.art?'':'unillustrated'}">
+    <div class="opening">
+      ${firstLine(p)}
+      <h1>${esc(p.name)}</h1>
+      <p class="subtitle">${esc(p.title)}</p>
+      <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
+      <p class="question">${esc(p.question)}</p>
+      <div class="reading-ticket">
+        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite> <span class="locator">· ${esc(r.span)}</span></span></div>
+        <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
+        ${!r.local?`<p class="directions">${esc(r.cue)}</p>`:''}
+        <div class="actions">
+          ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
+          ${save(key)}${note(key)}
+        </div>
+        ${!r.local?`<div class="more">${link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under')}${r.second?goSource(r.second,'Second text','under'):''}</div>`:''}
+      </div>
+    </div>
+    ${p.art?picture(p.art):''}
+    ${idx>=0?`<div class="page-turn">${idx>0?link('lives/'+evenings[idx-1],icon('prev')+'<span class="sr">Previous evening</span>','turn'):''}${next?link('lives/'+next,icon('next')+'<span class="sr">Next evening</span>','turn'):''}</div>`:''}
+  </section>`
+}
+function related(id:string) {
+  const p=lives[id], [book,why]=p.deeper,[other,reason]=p.next
+  const b=books[book], person=lives[other]
+  return `<div class="related">
+    <article>${b.art?picture(b.art,true):''}<div><div class="kicker">${guides[book]?'Read the whole book':'Further reading'}</div>
+      <h2>${link('books/'+book,esc(b.title)+' '+icon('arrow'))}</h2><p>${esc(why)}</p></div></article>
+    <article>${person.art?picture(person.art,true):''}<div><div class="kicker">${person.discovery?'A life to discover':'Another life'}</div>
+      <h2>${personLink(other)}</h2><p>${esc(reason)}</p></div></article></div>`
+}
+export function home(){
+  const last=reader.last
+  const p=personFor(last.split('/')[1])||lives.antony
+  const title=nameFor(last)
+  return `<div class="wrap">${last&&title?`<div class="resume"><div><span class="kicker">Your place</span>${link(last,esc(title))}</div>${link(last,'Resume '+icon('arrow'),'outline')}</div>`:''}
+    ${front(p)}
+    <div class="below-actions">${link('lives/'+p.id,icon('book')+' Explore the life','text-link')}${pairLink(p.id)}</div>
+    ${divider}${related(p.id)}
+    <div class="closing">${link('paths/first-evenings','All the first evenings '+icon('arrow'),'under')}</div></div>`
+}
+export function life(p:Person){
+  const key='lives/'+p.id, r='read/'+p.id
+  return `<div class="wrap">${front(p)}
+    <div class="below-actions">${act('after','After reading '+icon('down'))}${pairLink(p.id)}${nextEvening(p.id)}</div>
+    ${divider}
+    <div id="after" tabindex="-1" class="essay">
+      <aside>
+        <div class="marginal"><div class="kicker">The life</div><strong>${esc(p.name)}</strong><div>${p.dates} · ${esc(p.place)}</div>${recognition(p)}${save(key)}${note(key)}</div>
+        ${termsFor(p)}
+      </aside>
+      <article class="prose">
+        <div class="kicker">After reading · Editor’s reflection</div>
+        ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${i===0?act('evidence','1','ref',p.id,'aria-label="Sources for this study"'):''}</h2>${paras(pp)}</section>`).join('')}
+        <div class="suggestion"><span class="kicker">For this evening · A suggestion</span><p>${esc(p.response)}</p></div>
+        ${p.discovery?`<details><summary>Why this life?</summary><p>${esc(p.discovery)}</p></details>`:''}
+        <details id="evidence"><summary>Sources and further reading</summary>${evidence(p)}</details>
+        ${tools(r,true)}
+      </article>
+      <aside class="right-margin"><div class="marginal"><div class="kicker">The witness</div><cite>${esc(sources[p.reading.source].title)}</cite><p>${esc(sources[p.reading.source].by)}</p>${act('evidence','Sources &amp; editions','under',p.id)}<p>${link(r,'Return to the text','under')}</p></div></aside>
+    </div>
+    ${divider}${related(p.id)}
+    <div class="closing">${pairLink(p.id)}${nextEvening(p.id)}</div>
+    </div>`
+}
+
+export function together(pair:Pair) {
+  const [a,b]=pair.people.map(id=>lives[id])
+  return `<div class="wrap compare">${titlePage(link('paths/first-evenings','The first evenings')+' · Read together',pair.theme)}
+    <div class="parallel">${[a,b].map(p=>`<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
+      <p class="prose">${esc(p.moment)}</p>
+      <div class="meta">${esc(sources[p.reading.source].by)} · ${esc(p.reading.span)}</div>
+      <div class="actions">${link('read/'+p.id,'Reopen passage','under')}${act('reading-source','Source','under',p.id)}${note('read/'+p.id)}</div>
+      </article>`).join('')}</div>
+    ${divider}
+    <div class="together"><h2>${esc(pair.question)}</h2><p>${esc(pair.bridge)}</p>
+    ${tools('together/'+pair.id)}<small>Both scenes are editorial retellings.</small></div>
+    <div class="closing">${nextEvening(b.id)}${link('paths/first-evenings','Reading order','under')}</div>
+    </div>`
+}
+export function firstEvenings(){
+  return `<div class="narrow">${titlePage(link('paths','Paths')+' · The first evenings','Learning to notice','Read across each pair, in your own time. After the second sitting, bring the two scenes together. All the texts are free.')}
+    ${pairs.map((pair,i)=>`<section class="pair-row"><div class="kicker">Pair ${roman(i+1)}</div><h2>${pair.theme}</h2>
+      <p>${esc(pair.question)}</p>
+      ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3><p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+esc(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min</span></div>`}).join('')}
+      ${pairLink(pair.people[0])}</section>`).join('')}
+    ${extras.return?`<div class="closing">${link('read/return','One last visit to Antony '+icon('arrow'),'button')}</div>`:''}
+    </div>`
+}
+function nextPart(id:string) {
+  const rec=stops[id]
+  if(!rec) return ''
+  const {book,index}=rec, next=guides[book][index+1]
+  return `<div class="closing">${next?link('read/'+stopId(book,index+1),'Next · '+esc(next.title)+' '+icon('arrow'),'button'):mark('books/'+book)}
+    ${link('books/'+book,'Contents &amp; place','under')}</div>`
+}
+export function passage(id:string){
+  const r=reading(id), p=personFor(id), rec=stops[id], s=sources[r.source], key='read/'+id
+  const title=rec?.part.title??extras[id]?.title??p?.title
+  const book=rec?.book??workFor(r.source)
+  const parent=rec?link('books/'+rec.book,esc(books[rec.book].title))+' · '+(rec.index+1)+' of '+guides[rec.book].length:p?link('lives/'+p.id,esc(p.name)):''
+  const local=r.local, firstNote=reader.items['read/antony']?.note
+  return `<div class="narrow reader">
+    ${titlePage(parent,esc(title))}
+    ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${esc(r.span)}</p>
+      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
+      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
+      <div class="duration"><span>${esc(r.span)}</span>${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
+      <p>${esc(r.cue)}</p>
+      <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
+    </div>`}
+    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${esc(r.second.span)}</div><p>${esc(r.second.cue)}</p>${goSource(r.second,'Open second text')}</div>`:''}
+    ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p>Opening the text…</p></article>`:''}
+    ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div><p>${esc(extras[id]?.note||p.question)}</p></div>`:''}
+    ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
+    ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span><p>${esc(extras[id].note)}</p></div>`:''}
+    ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div><p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`:''}
+    <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,'The whole work '+icon('arrow'),'under'):''}</div>
+    ${p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
+    <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
+  </div>`
+}
+const credits: Record<string,string>={ell:'Translated by H. Ellershaw · 1892'}
+export async function loadText(r:Reading) {
+  const node=document.querySelector<HTMLElement>('.original')
+  if(!node||!r.local)return
+  const [key,from,to]=r.local
+  try{
+    const response=await fetch('./text/'+key+'.json')
+    if(!response.ok) throw new Error()
+    const text:[string,string][]=await response.json()
+    const src=sources[key+'Original']??sources[r.source]
+    node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small>${esc(credits[key]||src.edition)}</small></header>`+
+      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3>${esc(head)}</h3>${paras(body.split('\n'))}</section>`).join('')+
+      `<div class="source-end">${flourish}<div class="meta">End of this reading</div>${ext(src.url,'Transcription and notes','under')} ${goSource(r,'Reference edition','under')}</div>`
+  }catch{node.innerHTML=`<p>The reading copy could not be opened. ${goSource(r,'Open the source','under')}</p>`}
+  node.setAttribute('aria-busy','false')
+}

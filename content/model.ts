@@ -1,0 +1,109 @@
+export type Access = 'Free' | 'Preview' | 'Purchase' | 'Borrow' | 'Uncertain'
+export type Genre = 'Life' | 'Own words' | 'Testimony' | 'Liturgy' | 'Commentary'
+export type Setting = 'Early' | 'Catholic' | 'Eastern Orthodox' | 'Oriental Orthodox'
+export type Church = 'Catholic' | 'Eastern Orthodox' | 'Oriental Orthodox'
+export type Source = {
+  title: string
+  by: string
+  edition: string
+  url: string
+  checked: string
+  access: Access
+  language: string
+}
+export type Sources = Record<string, Source>
+export function source(title: string, by: string, edition: string, url: string,
+  access: Access = 'Free', language = 'English', checked = '2026-12-26'): Source {
+  return {title, by, edition, url, checked, access, language}
+}
+export type Art = {
+  file: string
+  alt: string
+  title: string
+  maker: string
+  date: string
+  collection: string
+  licence: string
+  url: string
+  checked: string
+}
+export type Reading = {
+  source: string
+  span: string
+  cue: string
+  minutes: number
+  anchor?: string
+  local?: [string, number, number]
+  second?: {source: string, span: string, cue: string, anchor?: string}
+}
+export type StudySection = [heading: string, ...paragraphs: string[]]
+export type Citation = [id: string, where: string]
+export type Person = {
+  id: string
+  name: string
+  aliases: string[]
+  dates: string
+  place: string
+  setting: Setting
+  century: number
+  region: string
+  states: string[]
+  themes: string[]
+  recognition: [church: Church, evidence: string, detail: string][]
+  discovery?: string
+  art?: string
+  title: string
+  scene: string
+  question: string
+  reading: Reading
+  sections: StudySection[]
+  response: string
+  evidence: Citation[]
+  books: string[]
+  deeper: Citation
+  next: [person: string, reason: string]
+  moment?: string
+  extended?: boolean
+}
+export type Book = {
+  title: string
+  by: string
+  genre: Genre
+  editions: Citation[]
+  scope: string
+  note: string
+  borrow?: string
+  art?: string
+}
+export type GuidePart = {
+  movement: string
+  title: string
+  reading: Reading
+  pause: string
+}
+export type Pair = {
+  id: string
+  theme: string
+  people: [string, string]
+  question: string
+  bridge: string
+}
+export type Special = {person: string, title: string, note: string, reading: Reading}
+export type Term = {term:string, context:string, text:string[], readings:string[], sources?: Citation[]}
+export type Path = {
+  title: string
+  question: string
+  intro: string
+  steps: [reading: string, reason: string][]
+  difficulty: string
+  returnTo: [reading: string, why: string]
+  longer: [book: string, why: string]
+}
+export type Month = {
+  question: string
+  main: string
+  plan: [start: number, end: number, aim: string][]
+  companion: [passage: string, reason: string]
+  revisit: [passage: string, reason: string]
+  forward: string
+}

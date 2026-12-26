@@ -1,0 +1,49 @@
+# In the Company of Saints · working plan
+
+The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and-Orthodox-Saints-Codex-Prompt.md). Read that first. This checklist tracks work across sessions. Counts must come from the published data. Keep unpublished research out of the catalogue. Local only, no deployment or user accounts.
+
+## 1 · Establish the edition
+
+- [x] Read the whole specification, inspect the folder and tools, initialise Git on main.
+- [x] Check access to texts, attribution, Church evidence and art rights. Record URLs and actual dates. Keep evidence and recommendations distinct.
+- [x] Build lean static TypeScript, linked content, local type and artwork, semantic page shell, reading settings and private storage.
+- [x] Write and typeset Antony and Moses. Make their first readings, comparative view, notes, return and resume work together.
+- [x] Check the first spread on desktop and phone in a real browser. Review screenshots, refine the design and test a reload.
+
+## 2 · The first evenings
+
+- [ ] Inspect all fourteen assigned readings directly, including edition-specific anchors, secondary references and the return at §14.
+- [ ] Write all fourteen extended studies, seven paired readings and a closing invitation with the original Antony note. Review Macrina, her lamp, hands and the sisters’ lament in particular.
+- [ ] Build whole-book reading and a continuous guide to the Ellershaw Life, with shorter sittings, independent state and a place in a paper copy.
+- [ ] Review the complete sequence at reading size, check spacing and navigation and refine before adding the other lives.
+
+## 3 · Build the library in batches
+
+- [ ] Early communities, households, teachers and desert. Aim for 30 early, counting people once. Document recognition separately.
+- [ ] Catholic settings, including Eastern Catholic, married and working lives, across continents. Aim for 45.
+- [ ] Eastern Orthodox settings, including less represented local Churches, across centuries. Aim for 45.
+- [ ] Assess a distinct additional Oriental Orthodox shelf. Record limitations and deliberate omissions.
+- [ ] Check each batch for individual detail, responsible interpretation, variety, discovery reasons, evidence, access and cross-links. Minimum 120 core people, 60 discoveries, 36 extended including 18 discoveries.
+- [ ] Annotated bibliography of 60+ distinct substantial works with linked translations, access, comparative advice, borrow-one choices and at least eight complete reading guides across traditions. Seek the leads in the brief.
+- [ ] Local search over names, questions, places and themes with combined filters. Make all readings, lives, books and paths addressable.
+
+## 4 · Routes and reading tools
+
+- [ ] Ten specified paths with reasons, difficulty, return and longer book. Twelve flexible months with main breaks, companion, free short option, return and handoff question.
+- [ ] Linked practices and terms, theological sources and prudent boundaries. Source notes that preserve position. Selection and gaps.
+- [ ] Shelf for passages, people and books, ordering, markers, private notes, read states, export and validated preview with lossless merge and optional replacement. Privacy and storage failure handling.
+- [ ] Printable reading order and shortlist with edition, passage, access and writing space. Keep private data out of print and URLs.
+
+## 5 · Audit and handover
+
+- [ ] Validate identities, links, provenance, orphan records, route order, coverage, full guide continuity and edition metadata. Distinguish network failures, redirects and dead destinations.
+- [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect desktop, tablet and mobile captures.
+- [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
+
+## Handover log
+
+- 26 December 2026 · Starting with the empty directory and the supplied brief. No remote configured. Node and npm available through nvm. Browser checks use the Playwright CLI.
+
+- First spread · Antony, Moses and “Learning to see” in place. Ellershaw text in public/text/ell.json is the public-domain 1892 text from Wikisource, Preface and chapters 1–44, without apparatus. Verified sequential sections 1–94. The New Advent revision remains external. Palladius XIX and its introduction checked independently.
+- Browser · Desktop 1440/1280, tablet 820 and phones 390/375/320. Initial stale development CSS caused overflow. Production preview is the reference on http://127.0.0.1:4189/. Shortened the first question, moved the first source line up by nearly 300 pixels. Chromium retained a test note and restored y=1511 after reload. Checks and coverage are generated by npm run build and npm test.
+- Next · Complete Antony guide, then six remaining pairs in order. Local research cache .research/page takes ID and URL pairs and stores .html, .meta, .links and .txt. s2–s32 correspond to zero-indexed URLs in the brief. CCEL, ICS and Franciscan Tradition require separate web verification. Use the Playwright wrapper with -s=company and the existing output/playwright/cli.json. Browser files and research cache are ignored by Git.

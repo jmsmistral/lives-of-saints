@@ -1,0 +1,23 @@
+{
+  "name": "in-the-company-of-saints",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && node scripts/check.ts && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test scripts/*.test.ts",
+    "check": "node scripts/check.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "6.0.0",
+    "@fontsource-variable/eb-garamond": "6.0.0",
+    "@fontsource-variable/source-sans-3": "6.0.0"
+  }
+}

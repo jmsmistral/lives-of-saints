@@ -1,0 +1,264 @@
+import '@fontsource-variable/eb-garamond'
+import '@fontsource-variable/eb-garamond/wght-italic.css'
+import '@fontsource-variable/cormorant-garamond'
+import '@fontsource-variable/cormorant-garamond/wght-italic.css'
+import '@fontsource-variable/source-sans-3'
+import './style.css'
+import {art, books, evenings, lives, nameFor, pairs, reading, stops, terms} from '../content/library.ts'
+import {act, artCredit, esc, evidence, link, paras, readLine, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {flourish, icon} from './icons.ts'
+import {move} from './state.ts'
+import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
+import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
+import {booksPage, bookPage, livesPage, filterForm, pathsPage, searchPanel} from './catalogue.ts'
+import {exportShelf, importPanel, preview, restore, shelf} from './shelf.ts'
+
+const main=document.querySelector('main')!
+const modal=document.querySelector('dialog')!
+const header=document.querySelector('#header')!
+const notice=document.querySelector<HTMLElement>('#notice')!
+const footer=document.querySelector('footer')!
+const brand='In the Company of Saints'
+let current='', rendering=false, ticket=0, timer=0, alertTimer=0
+const routes:Record<string,string>={'':'Read',paths:'Paths',lives:'Lives',books:'Books',shelf:'My shelf'}
+function layout(section:string){
+  const tab=section==='read'?'':section==='together'?'paths':section
+  header.innerHTML=`<header class="mast">
+    ${link('','<img src="./mark.svg" alt=""><span>In the Company <i>of</i> Saints</span>','brand')}
+    <nav aria-label="Main">${Object.entries(routes).map(([key,label])=>`<a href="#/${key}" ${tab===key?'aria-current="page"':''}>${key==='shelf'?icon('save'):''}${label}</a>`).join('')}</nav>
+    <div class="utilities">${smallAction('search','Search the library','search')}
+      ${act('settings','Aa','settings-button','','aria-label="Reading settings" title="Reading settings"')}
+    </div></header>
+    <div class="quiet-bar">${act('quiet','Leave quiet reading','under')} ${act('settings','Aa','settings-button','','aria-label="Reading settings"')}</div>`
+  footer.innerHTML=`<span>${flourish} ${brand}</span>${link('paths/first-evenings','The first evenings')}${Object.keys(terms).length?link('practices','Practices &amp; terms'):''}${link('about','About this edition')}${link('shelf','My shelf')}`
+}
+function toast(message:string){
+  clearTimeout(alertTimer)
+  notice.textContent=message
+  alertTimer=window.setTimeout(()=>{notice.textContent=storageIssue},3200)
+}
+function showModal(title:string,html:string,cl=''){
+  modal.className=cl
+  modal.innerHTML=`<div class="modal-heading"><h2 id="dialog-title">${title}</h2>${smallAction('close','Close','close')}</div>${html}`
+  if(!modal.open) modal.showModal()
+  modal.scrollTop=0
+  modal.querySelector<HTMLElement>('[autofocus]')?.focus()
+}
+function settings(){
+  const {size,leading,dark,quiet}=reader.prefs
+  return `<label>Type size <output id="size-out">${size}%</output><input type="range" id="size" min="80" max="165" step="5" value="${size}"></label>
+    <label>Line spacing <output id="leading-out">${leading}%</output><input type="range" id="leading" min="135" max="215" step="5" value="${leading}"></label>
+    <label><input type="checkbox" id="dark" ${dark?'checked':''}> Dark theme</label>
+    <label><input type="checkbox" id="quiet" ${quiet?'checked':''}> Quiet reading</label>
+    <p class="sample prose">A traveller takes the road up the mountain. <i>Who has been expecting him?</i></p>
+    ${act('close','Done','button')}`
+}
+function edit(key:string,isMarker=false){
+  const kind=isMarker?'marker':'note',title=esc(nameFor(key)??key)
+  showModal(isMarker?'Paper bookmark':'A note in the margin',`<p>${title}</p>
+    <label for="edit">${isMarker?'Page, section or place':'Private note'}</label>
+    <textarea autofocus id="edit" rows="${isMarker?3:8}" data-kind="${kind}" data-key="${key}" maxlength="${isMarker?500:60000}">${esc(reader.items[key]?.[kind])}</textarea>
+    <div class="meta" role="status" id="autosave">Changes save as you write.</div>
+    <p class="meta">${privacy}</p><div class="actions">${act('close','Done','button')}${act('erase','Clear '+kind,'under')}</div>`,'private')
+}
+function remember(){
+  if(rendering||!current||!nameFor(current)) return
+  const sections=Array.from(main.querySelectorAll('section[id],article[id]'))
+  const target=sections.findLast(el=>el.getBoundingClientRect().top<=50)
+  reader.positions[current]={y:Math.max(0,scrollY),...(target?{at:target.id,offset:target.getBoundingClientRect().top}:{})}
+  write()
+}
+function resume(key:string){
+  const pos=reader.positions[key]
+  const node=pos?.at?document.getElementById(pos.at):null
+  window.scrollTo(0,node?scrollY+node.getBoundingClientRect().top-(pos.offset??0):pos?.y??0)
+}
+function after(){
+  const el=document.getElementById('after')
+  el?.focus({preventScroll:true})
+  el?.scrollIntoView()
+}
+function about(){
+  return `<div class="narrow">${titlePage('The reader’s guide','About this edition')}
+    <p class="prose">What did this person believe to be true of God and the world that made a life like this possible? Begin with what somebody did. Look again with the person who tells the story.</p>
+    <h2>Type and illustrations</h2>
+    <p>Cormorant Garamond, EB Garamond and Source Sans 3 are stored with this edition. ${['cormorant-garamond','eb-garamond','source-sans-3'].map(k=>`<a class="under" href="./licences/${k}.txt">${k} licence</a>`).join(' · ')}</p>
+    <p>The bee, cross and ornaments were drawn for this guide. Select any illustration for its source and credit.</p>${Object.keys(art).map(id=>`<details><summary>${esc(art[id].title)}</summary>${artCredit(id)}</details>`).join('')}
+    <h2>Your shelf</h2><p>${privacy}</p></div>`
+}
+function page(section:string,id:string) {
+  if(!section)return home()
+  if(section==='about')return about()
+  if(section==='shelf')return shelf()
+  if(section==='lives'&&!id)return livesPage()
+  if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
+  if(section==='read'&&reading(id))return passage(id)
+  if(section==='books'&&!id)return booksPage()
+  if(section==='books'&&Object.hasOwn(books,id))return bookPage(id)
+  if(section==='paths'&&!id)return pathsPage()
+  if(section==='paths'&&id==='first-evenings')return firstEvenings()
+  const pair=pairs.find(p=>p.id===id)
+  if(section==='together'&&pair)return together(pair)
+  return `<div class="narrow">${titlePage('This edition','Page not found')}${link('','Return to the first reading')}</div>`
+}
+async function draw(refresh=false){
+  clearTimeout(timer)
+  if(modal.open)modal.close()
+  if(!refresh) remember()
+  const y=scrollY
+  const turn=++ticket
+  rendering=true
+  const path=location.hash.replace(/^#\/?/,'')
+  const [section='',id='',target='']=/^[a-z0-9/-]*$/.test(path)?path.split('/'):['missing']
+  current=id?section+'/'+id:''
+  if(current && nameFor(current)){
+    reader.last=current
+    if(stops[id])reader.cursors['books/'+stops[id].book]=current
+    if(evenings.includes(id)||id==='return'||section==='together')reader.cursors['paths/first-evenings']=current
+    write()
+  }
+  prefs()
+  layout(section)
+  main.innerHTML=page(section,id)
+  document.title=(main.querySelector('h1')?.textContent||routes[section]||'Reading')+' · '+brand
+  if(!refresh){
+    main.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
+  if(section==='read'&&reading(id))await loadText(reading(id))
+  if(turn!==ticket)return
+  await document.fonts.ready
+  if(turn!==ticket)return
+  if(refresh)window.scrollTo(0,y)
+  else if(target==='after')after()
+  else if(current)resume(current)
+  rendering=false
+}
+function updateEntry(key:string){
+  if(location.hash==='#/shelf'){void draw(true);return}
+  document.querySelectorAll<HTMLButtonElement>('button[data-key]').forEach(el=>{
+    if(el.dataset.key!==key)return
+    const saved=reader.order.includes(key),it=reader.items[key]
+    const action=el.dataset.action
+    if(action==='save'){
+      el.setAttribute('aria-pressed',String(saved))
+      el.setAttribute('aria-label',(saved?'Remove from shelf':'Save to shelf')+' · '+nameFor(key))
+      el.innerHTML=icon(saved?'saved':'save')+(saved?'Saved':'Save')
+    } else if(action==='note'&&el.querySelector('svg')){
+      el.innerHTML=icon('note')+(it?.note?'My note':'Note')
+      el.setAttribute('aria-label',(it?.note?'Edit':'Add')+' note · '+nameFor(key))
+    } else if(action==='mark'){
+      el.setAttribute('aria-pressed',String(!!it?.read))
+      el.innerHTML=(it?.read?icon('check'):'')+(key.startsWith('books/')?(it?.read?'Whole book read':'Mark whole book read'):(it?.read?'Read':'Mark passage read'))
+    }
+  })
+}
+modal.addEventListener('close',()=>{
+  const input=modal.querySelector<HTMLTextAreaElement>('#edit')
+  if(input){
+    const key=input.dataset.key!
+    modal.innerHTML=''
+    if(input.dataset.kind==='marker')void draw(true)
+    else updateEntry(key)
+  }
+})
+document.addEventListener('click',async e=>{
+  if(!(e.target instanceof Element))return
+  const anchor=e.target.closest('a')
+  if(anchor){
+    if(anchor.classList.contains('skip')){e.preventDefault();main.focus();return}
+    if(anchor.target==='_blank'){
+      if(anchor.closest('.opening')){reader.last='read/'+(document.querySelector('.opening [data-action=reading-source]')?.getAttribute('data-key')||'antony');write()}
+      return
+    }
+    if(modal.open)modal.close()
+    if(anchor.hash===location.hash){e.preventDefault();window.scrollTo(0,0)}
+    return
+  }
+  if(e.target===modal){
+    const box=modal.getBoundingClientRect()
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)modal.close()
+  }
+  const btn=e.target.closest<HTMLButtonElement>('[data-action]')
+  if(!btn)return
+  const {action,key=''}=btn.dataset
+  switch(action){
+    case 'close':modal.close();break
+    case 'after':after();break
+    case 'art':showModal('The illustration',`<img src="./art/${art[key].file}" alt="${esc(art[key].alt)}">${artCredit(key)}`,'lightbox');break
+    case 'evidence':showModal(esc(lives[key].name),evidence(lives[key]));break
+    case 'reading-source':showModal('Edition &amp; directions',sourceLinks(reading(key)));break
+    case 'note':edit(key);break
+    case 'marker':edit(key,true);break
+    case 'erase':{
+      const input=modal.querySelector('textarea')!
+      input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();break
+    }
+    case 'settings':showModal('Reading settings',settings(),'settings');break
+    case 'quiet':reader.prefs.quiet=false;prefs();write();break
+    case 'save':{
+      const i=reader.order.indexOf(key)
+      if(i<0)reader.order.push(key)
+      else reader.order.splice(i,1)
+      if(write())toast(i<0?'Saved to My shelf':'Removed from My shelf')
+      updateEntry(key);break
+    }
+    case 'mark':item(key).read=!item(key).read;write();updateEntry(key);break
+    case 'up':case 'down':move(reader.order,key,action==='up'?-1:1);write();await draw(true)
+      main.querySelector<HTMLElement>(`[data-key="${key}"][data-action="${action}"]`)?.focus({preventScroll:true});break
+    case 'print':window.print();break
+    case 'export':exportShelf();break
+    case 'import':showModal('Import a backup',importPanel(),'private');break
+    case 'merge':case 'replace':if(restore(action==='replace')){modal.close();await draw(true);toast('Shelf restored')}break
+    case 'copy':{
+      const share=location.origin+location.pathname+'#/'+key
+      try{await navigator.clipboard.writeText(share);toast('Link copied')}
+      catch{showModal('Copy link',`<input autofocus readonly aria-label="Link" value="${esc(share)}">`);modal.querySelector('input')!.select()}
+      break
+    }
+    case 'search':showModal('Search the library',`<input autofocus type="search" id="quick" placeholder="Name, place, question…" aria-label="Search the library"><div id="matches" aria-live="polite">${searchPanel('')}</div>`);break
+    case 'all-lives':case 'clear':livesPage(key);modal.close();if(location.hash==='#/lives')await draw(true);else location.hash='/lives';break
+    case 'filters':{
+      const grid=document.getElementById('filter-grid')!;grid.hidden=!grid.hidden;btn.setAttribute('aria-expanded',String(!grid.hidden));break
+    }
+    case 'term':{
+      const t=terms[key]
+      showModal(esc(t.term),paras(t.text)+t.readings.map(id=>readLine(id,'')).join(''));break
+    }
+  }
+})
+document.addEventListener('input',e=>{
+  const target=e.target as HTMLInputElement
+  if(target.form){filterForm(target.form);return}
+  switch(target.id){
+    case 'quick':document.querySelector('#matches')!.innerHTML=searchPanel(target.value);break
+    case 'file':if(target.files?.[0])void preview(target.files[0]);break
+    case 'edit':{
+      const key=target.dataset.key!
+      item(key)[target.dataset.kind as 'marker'|'note']=target.value
+      document.getElementById('autosave')!.textContent=write()?'Saved in this browser.':storageIssue
+      break
+    }
+    case 'size':case 'leading':
+      reader.prefs[target.id]=Number(target.value);document.getElementById(target.id+'-out')!.textContent=target.value+'%';prefs();write();break
+    case 'quiet':case 'dark':reader.prefs[target.id]=target.checked;prefs();write();break
+  }
+})
+document.addEventListener('submit',e=>e.preventDefault())
+main.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement){
+    e.target.closest('.spread')?.classList.add('unillustrated')
+    const figure=e.target.closest('figure')
+    if(figure)figure.hidden=true
+  }
+},true)
+history.scrollRestoration='manual'
+window.addEventListener('hashchange',()=>void draw())
+window.addEventListener('pagehide',remember)
+window.addEventListener('scroll',()=>{
+  if(rendering)return
+  clearTimeout(timer)
+  timer=window.setTimeout(remember,180)
+},{passive:true})
+notice.textContent=storageIssue
+void draw()
