@@ -12,18 +12,18 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Extended studies | 113 | 36 |
 | Less familiar extended studies | 65 | 18 |
 | Distinct substantial works | 353 | 60 |
-| Whole-work guides | 56 | 8 |
+| Whole-work guides | 57 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1296
-Credited works of art · 167
+Source records · 1456
+Credited works of art · 175
 Section notes · 466
 Terms and practices · 0
-Complete-book sittings · 812
+Complete-book sittings · 940
 
 ## Reading guides
 
@@ -83,6 +83,7 @@ Complete-book sittings · 812
 - The confessor of the Holy Mountains · 19 sittings
 - The Autobiography of Saint Gemma Galgani · 26 sittings
 - Letters of St. Gemma Galgani · 7 sittings
+- Confessions · 128 sittings
 
 ## Extended studies
 

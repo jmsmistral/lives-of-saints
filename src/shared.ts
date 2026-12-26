@@ -52,22 +52,27 @@ export function picture(id:string,small=false){
 export function date(d:string){
   return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 }
-export function refEntry([id,where,loc]:Citation,anchor?:string){
+export function refEntry([id,where,loc]:Citation,anchor?:string,also:Citation[]=[]){
   const s=sources[id]
   return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title).replaceAll(' ·','&nbsp;·'))}</h3>
     <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
     ${where?`<p class="why">${esc(where)}</p>`:''}
+    ${also.map(([,label,at])=>`<p>${ext(sourceHref(id,at),esc(label),'under')}</p>`).join('')}
     <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small></div>`
 }
 export function sourceLinks(r:Reading) {
   const key=r.local?.[0]
   const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])}${licences[key]?' '+ext(licences[key],'Licence','under'):''}</p></div>`:''
   const witnesses=new Map<string,Citation>()
+  for(const ref of r.references??[])witnesses.set(JSON.stringify(ref),ref)
   if(r.local){
     const [file,from,to]=r.local
     for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(JSON.stringify(citation),citation)
   }
-  const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+[...witnesses.values()].map(ref=>refEntry(ref)).join(''):''
+  const groups:Record<string,Citation[]>={}
+  for(const ref of witnesses.values())(groups[ref[0]]??=[]).push(ref)
+  const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+Object.values(groups)
+    .map(([ref,...others])=>refEntry(ref,undefined,others)).join(''):''
   return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further
 }
 export function recognition(p:Person){

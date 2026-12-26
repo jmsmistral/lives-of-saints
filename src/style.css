@@ -232,7 +232,7 @@ details .kicker{margin:2em 0 1em}
 .collation .under{padding:.3em .1em;text-wrap:balance}
 .source-end{text-align:center;margin-top:2em}
 .source-end .fleur{margin:0 auto .75rem}
-.source-end .under{margin:.4em .5em}
+.source-end .under{display:inline-block;margin:.4em .5em;text-wrap:balance;max-width:calc(100% - 1em)}
 .finish{justify-content:center}
 .parallel>article{text-align:center;padding:0 1.4rem}
 .parallel .mini,.parallel .fleur{margin:0 auto 1.3rem}

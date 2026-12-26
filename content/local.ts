@@ -7,6 +7,8 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  confessions:'Translated by J. G. Pilkington · 1886 edition',
+  aug8:'Translated by J. G. Pilkington · 1886 edition',
   'holy-mountains':'Translated here from the Russian in Nikodim’s February collection',
   canticle:'Francis of Assisi · new translation from Umbrian',
   carthage:'At the gate · translated here from the Latin in Robinson, 1891',
@@ -63,6 +65,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  confessions:{13:'ben285',54:'ben287',115:'ben288',122:'ben290',128:'ben301',208:'ben302',222:'ben303',240:'benDeath',411:'ben304'},
   kyamtha:{2:'twoNames'},
   tovma:{2:'tatevTwo'},
   narek:{0:'gregoryCross',2:'gregoryChrist',7:'gregoryDesk'},
@@ -70,6 +73,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  confessions:'Augustine, Confessions, tr. J. G. Pilkington in Nicene and Post-Nicene Fathers, first series, vol. 1, ed. Philip Schaff. Public-domain text via Wikisource, compared with the Buffalo printing of 1886, pp. 45–207. All thirteen books. Editorial headings, summaries and footnotes omitted. Transcription slips corrected, paragraphing and punctuation lightly edited. Reading titles, prompts and notes supplied here.',
   'holy-mountains':'The confessor of the Holy Mountains. New translation of the complete account in the Russian February volume compiled by Nikodim (Kononov), 10 February. Based on the 33 paragraphs of the Azbyka text. Public-domain work. Headings, Roman numbers, punctuation and shorter paragraphs supplied. The source note and discrepancies with the OCA retelling are discussed in the reading notes.',
   canticle:'Francis of Assisi, Canticle of Brother Sun. Translated here from the Umbrian printed by Paul Sabatier in Speculum perfectionis, Paris, 1898, §120, pp. 234–235. Stanza breaks supplied.',
   carthage:'The Passion of S. Perpetua XVIII. New English translation of Robinson’s Latin text, pp. 86 and 88, Cambridge University Press, 1891. His Greek text faces it. Public domain. Title and paragraphing supplied.',
@@ -134,7 +138,7 @@ export const credits: Record<string,string>={
   ascent:'Translated by David Lewis · 1906 · reading paragraphs added',
   scudder:'Translated by Vida D. Scudder · 1905 · reading paragraphs added',
   gkc:'G. K. Chesterton · Hodder and Stoughton, 1923',
-  aug8:'Translated by J. G. Pilkington · 1887',
+  aug8:'Augustine, Confessions VIII, tr. J. G. Pilkington. Public-domain text via Wikisource, compared with the 1886 printing. Chapters V, VI and XII without editorial headings and notes.',
   poss:'Translated by H. T. Weiskotten · 1919',
   ben:'Translated by P. W. · 1911 edition',
   ell:'Translated by H. Ellershaw · 1892',
@@ -146,6 +150,16 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  confessions:[
+    [0,'You will hear Augustine address God even when he seems to be talking to himself. Try reading a few sentences aloud. I.1 means Book I, paragraph 1.'],
+    [12,'The small boy’s prayer concerns a punishment which is also shown in the fresco.'],
+    [136,'This passage includes a bloody scene at the games.'],
+    [148,'A girl still too young to marry is promised in marriage. A woman has to leave her son. Both appear here in a story told by the man at its centre.'],
+    [225,'In this household even a child asking for water could be refused it. Read for the influence of the servants over the girl who would become Augustine’s mother. Leave the discipline in its historical setting.'],
+    [227,'Augustine commends advice to women whose husbands beat them. He also reports the beating of servants. No one causes another person’s violence by speaking up, or owes anyone silence or continued exposure to danger.'],
+    [284,'These paragraphs end with an account of sexual dreams and a question about responsibility in sleep.'],
+    [288,'A searching account of the writer’s anxieties about pleasure in eating. It offers no rule for anyone else’s diet or fast.'],
+  ],
   'holy-mountains':[
     [0,'A Russian Life for 10 February, collected after the death of the man whose story it tells. Trofim will have two other names.'],
     [1,'In his sixteenth year means he has turned fifteen. The superior threatens the runaway boy with violence.'],
@@ -389,6 +403,65 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  confessions:{
+    0:['More than an admission','One act of speaking can acknowledge a sin, profess faith and give praise. Try to hear all three senses of confession in the title. There will be a remarkable test of them in Book X when Augustine turns to the man he is as he writes.',
+      [['augNotes1','O’Donnell on the title']]],
+    13:['The hand on the boy’s cheek','In the first scene of Gozzoli’s frescoes in San Gimignano a schoolmaster has a hand on either side of a small face. Look across the square. Another boy is being held over someone’s back to be beaten. Watch what becomes of that red gown when [the pupil has pupils of his own](#/read/confessions-33). The painter has given Roman Africa the school of his own time.',
+      [['benInst','The school · scene 1','primary']]],
+    16:['A little salt','The cross and the salt belong to the welcome of someone preparing for baptism. In Roman Africa even a child who might wait for years to be baptised could already have a position in the worshipping community. Listen to the insistence with which he asks to go further when he is sick.',
+      [['augNotes1','The catechumenate in I.17','CB1C11S17']]],
+    28:['The printer is innocent','The little shock at seeing a “uman being” on the page is the translator’s way of making us hear someone spoil the first sound of the Latin word for a human being, homo. How long did the offence against a person take to register?',
+      [['augLatin1','Latin · I.29','TB1C18S29']]],
+    54:['An examination in Carthage?','The eyes of the painter move from a speaker to a very conspicuous book. A fifteenth-century university has come to stand for education in rhetoric, the art of speaking well. Augustine never says he faced this panel. He has quite a different group of young judges in mind.',
+      [['benInst','Gozzoli’s university · scene 2','orator']]],
+    58:['A former hearer','The men in question follow Mani. Augustine spent years among the hearers, those who supported the more strictly disciplined elect. Even eating could be understood as a work of release for the divine light caught in matter. A former adherent, arguing against this teaching, has made the hunger of the human mind the test of what it can live on.',
+      [['augNotes3','O’Donnell on the language of food','CB3C6S10'],['augHelp','Tornau · life and intellectual formation','Life']]],
+    77:['What did his friend want?','Set this beside [the sick child who asked to be baptised](#/read/confessions-4). The friend is unable to speak at the moment of baptism. The first words Augustine gives him afterwards check a presumption about his will. We are never told what was known of his wishes beforehand. This story cannot answer a question about consent at a bedside today.',
+      [['augNotes4','On baptism in sickness','CB4C4S8']]],
+    101:['Heat or heart?','He has been speaking of a closed heart. Then the psalm takes over. The digital text at Wikisource has “heart” once more, where the print and the Latin, a calore tuo, give us the heat of the sun. The same psalm will appear with another number in older books.',
+      [['pilkScan','The line in print','page=91'],['augLatin5','Latin · V.1','TB5C1S1'],['augPs19','Psalm 19:5–7, numbered 18 in the Latin Psalter','23019007'+webText('nothing escapes its heat')]]],
+    115:['The woman he leaves behind','[Monica](#/read/monica) will have her own story in Book IX. Here her son’s interpretation of God’s dealings with her rests on a distinction only he can make for us. What did she ask God to prevent? What did she most want him to grant? Look for her twice in the surviving part of the fresco.',
+      [['benInst','Monica in prayer · scene 3','Monnica-prays']]],
+    122:['A class keeping very still','In the picture almost every pupil has someone to talk to. The dog looks like a model of attention. Where, in the picture or in the text, would you look for a sign that the teacher might go unpaid?',
+      [['augGoz','The position of this scene in the cycle']]],
+    128:['Did people ever read silently?','Augustine is watching a particular man with very little time, in a room that anybody seems free to enter. His guesses about the silence tell us as much about the demands of visitors as about habits of reading. It would take a great deal more evidence to show that other ancient readers could not read silently. The fresco brings the two men into conversation.',
+      [['augNotes6','The silent reader','CB6C3S3'],['benInst','Ambrose and his visitors · scene 9','Ambrose']]],
+    148:['Whose consent do we hear?','“Wanted two years” means lacked two years. The girl is still about two years below what counted as marriageable age. O’Donnell sets beside the sentence the legal reckoning of twelve for a girl. We do not hear her speak. Look at the things that are arranged in this paragraph without a name attached to the verb.',
+      [['augNotes6','On the passives and the question of age','CB6C13S23']]],
+    150:['A family before the proposed marriage','“Mistress” may suggest a brief affair. [The earlier account](#/read/confessions-19) stresses fidelity to one woman. They had lived together for about fourteen years and had a son, Adeodatus. Her decision about the rest of her life is reported here by the man who says he could not do the same. Neither her words nor her name have reached us in this book.',
+      [['augNotes6','O’Donnell on the separation','CB6C15S25'],['augNotes4','Their earlier life · IV.2','CB4C2S2'],['augHelp','The mother of Adeodatus · §9','GendWomeSexu']]],
+    164:['The books on the table','We have no list of precisely what Augustine read in Latin from the Greek tradition of Plato. He reads it back through John’s Gospel. Be careful about crediting the Christian sentences here to a Greek philosopher. Augustine will tell us how far the resemblance goes, and where he thinks it breaks down.',
+      [['augHelp','Tornau · Augustine’s Platonism','PhilTradAuguPlat'],['augNotes7','O’Donnell on the books','CB7C9S13']]],
+    207:['What did the voice say?','First there is a sound Augustine cannot place. Then a memory of Antony supplies a way to understand it. Compare [the first two chapters of Antony’s Life](#/read/life-of-antony-1). There a young man hears the Gospel read in church. Neither story is a rule for finding an answer by opening a book at random.',
+      [['augNotes8','Antony and the words of Paul','CB8C12S29']]],
+    208:['A second pair of hands','One hand follows the writing. Another reaches out for the book. Read the two decisions in the order in which Augustine gives them. How much turns on Alypius having the freedom to read a little further than his friend?',
+      [['benInst','The reader and his friend · scene 10','Paul']]],
+    222:['What are they singing?','The letters behind the baptism in the fresco begin the hymn Te Deum. An old story has Ambrose and Augustine improvising it together. Augustine tells us what listening to the hymns of the Church did to him. He gives us no title. He names his son and Alypius as his companions in baptism.',
+      [['augGoz','The inscription and the legend'],['augNotes9','The group at the font','CB9C6S14']]],
+    224:['The man has a name','Severus had earned a living as a butcher. Ambrose tells his sister that the people who supported him when he lost his sight could testify on his behalf. Some disputed the cure. Read §§2 and 12 of that letter beside “uncorrupted” here. Ambrose describes the condition of bones and the place of a severed head. For the bishop the dead can defend a frightened church without injuring its enemies. His testimony gives the report a setting. It cannot settle what happened to the man’s eyes.',
+      [['augAmbrose','The dispute and the witnesses · §17',webText('They deny that the blind man received sight')],['augAmbrose','The protection Ambrose asks for · §10',webText('what sort of champions I desire')],['augCity22','Augustine tells the story again · XXII.8',webText('The miracle which was wrought at Milan')],['augNotes9','June 386 and the accounts of the finding','CB9C7S16']]],
+    228:['What brought about the peace?','The women who suffer the beating have no part in the written verdict on the new sweetness of the household. The next paragraph deserves to be read very slowly. What might change if Monica’s practice of sifting reports of other people’s faults were applied here?'],
+    240:['Words that came back in the morning','The first two stanzas of an evening hymn. Here is a fresh translation. “God, creator of all and ruler of the sky, you clothe the day in the beauty of light, the night in the kindness of sleep, so that rest may give tired limbs back to their work, lift weary minds and loosen the grip of grief.” You will hear [the first line again](#/read/confessions-100).',
+      [['augNotes9','On the hymn of Ambrose','CB9C12S32'],['augLatin9','The verses in IX.32','TB9C12S32']]],
+    245:['The first time he names her','Only here, after her death and his long prayer for her, do we learn his mother’s name from Augustine. Look for Monnicae in the Latin. How much can the simple act of saying a name at the altar contain?',
+      [['augLatin9','The final petition','TB9C13S37'],['augHelp','Tornau · the two women in the story','GendWomeSexu']]],
+    279:['Is a negative missing?','The first question reads “as they are willing to be deceived” in the printed English. The Latin has falli nollent. Try reading it as “because they would not want to be deceived, they refuse to be shown that they are mistaken”. Then compare what he says a few lines later. Why might an attachment to the truth itself make the discovery of an error so painful?',
+      [['pilkScan','Pilkington · p. 152','page=164'],['augLatin10','The Latin of the question','TB10C23S34']]],
+    283:['Who went out looking?','Pass from the past tense to the present, from a cry he heard to a thirst he still has. At the start of the book [he put his questions to the sea and sky](#/read/confessions-73). If God is within, why is so much of this sentence about the senses?'],
+    295:['A memory at second hand','He recounts a custom attributed to Athanasius on the authority of what he has heard. Against it he sets something of which we already have [his own account](#/read/confessions-64). Listen for the change between what he thinks about the Church’s singing and what he fears about his own listening.'],
+    335:['A different question in the web text','At the point where he asks whether the long time we speak of might lie ahead of us, Wikisource has “Is it nature?” The print reads “Is it future?” The argument depends upon the second reading.',
+      [['pilkScan','The question on p. 169','page=181'],['augLatin11','Latin · XI.20','TB11C15S20']]],
+    350:['Before this was an example','Go back to [the morning after Monica’s burial](#/read/confessions-69). This is the line her son remembered in bed. To give us a unit of time he uses words which the reader, too, can now remember. When he falls silent, how much of the earlier sorrow can we still hear?',
+      [['augNotes9','The hymn in IX.32','CB9C12S32'],['augNotes11','The return of the hymn','CB11C27S35']]],
+    354:['Pulled in different directions','Augustine uses a family of Latin words for stretching and reaching. In the psalm our attention stretches between memory and expectation. Now the singer himself feels stretched almost to breaking point. Who can gather that life into one? Try §39 beside the appeal to the mediator [at the end of Book X](#/read/confessions-90).',
+      [['augLatin11','Latin · XI.39','TB11C29S39'],['augHelp','Creation and time · §10','CreaTime']]],
+    391:['What two readers can share','Suppose we could decide exactly what Moses had in mind. Would that tell us whether he was right? Augustine asks what it takes for a truth to become visible to two readers neither of whom can see inside the other. The answer will set a limit on what either reader can own.'],
+    411:['A little hole beside the sea','In a medieval story the boy is trying to empty the sea into a hole on the shore. How much harder to fit the life of God into a human mind. The story is one way of picturing a difficulty. Augustine himself asks us to try an experiment. Can I pull my being, my knowing and my willing apart? Even if I could explain their unity, what right would I have to say I now understood the Trinity?',
+      [['benInst','The scene on the left · 12','legends'],['augGoz','The encounter on the shore']]],
+    446:['Who is made in God’s image?','The subordination of a wife to her husband has been made part of an account of the order of creation. Look again at [§33](#/read/confessions-123), where women and men share the spiritual judgement that Augustine calls dominion. What does he have to say about the mind here to hold both positions together? Where would you press the argument?',
+      [['augHelp','Tornau · gender and the image of God','GendWomeSexu']]],
+    451:['Our work, our rest','[The first prayer](#/read/confessions-1) belongs to a part of creation that wants to speak. What would it mean for the Creator to be able to work and rest through such creatures? Read aloud the last two paragraphs without trying to get to the end of that question.'],
+  },
   'holy-mountains':{
     0:['Which account?', 'At the head of the Life an endnote points back to a spiritual periodical for the year Ioannikios died, 1882. The compilation was published in 1906–12. The later English on the OCA site has many of the same details. None of these is an account written by the boy. The two principal versions both say 1823. A note added to a memoir gives 1832.', [['ioRus','Note 11 · Russian','note11'+webText('1882 г. Отечественные подвижники')],['ioPress','Publication of the series · Russian'],['ioTobias','Compare note 15 to the memoir · Russian'],['ioEng','The commemoration in English']]],
     4:['What the listener can do','The elder is a priest as well as a guide. Two things have happened by the end of the scene. One man has spoken in the presence of another, and a sin confessed to God has been forgiven. The account puts the two so close together that the authority of the man guiding the prayer could easily be misunderstood. Read the final paragraph in the Orthodox account of penance.', [['ioConfess','Penance · The Orthodox Faith']]],

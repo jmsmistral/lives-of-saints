@@ -37,7 +37,7 @@ export const margins:Record<string,number[][]>={
   basil:[[1,3,4],[1],[2,5]],
   'gregory-nyssa':[[2,1,3],[1,4]],
   athanasius:[[1,3],[2,1],[4,5]],
-  augustine:[[1,4],[2,3],[3,5]],
+  augustine:[[1,4,5],[2,3],[3,4,6]],
   chrysostom:[[2,3],[1,4,5]],
   olympias:[[2,4,5],[1,2],[1],[3,4]],
   ephrem:[[2],[1],[3,4]],

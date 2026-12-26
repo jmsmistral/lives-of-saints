@@ -25,6 +25,7 @@ const ranges = new Map<string,Set<number>>()
 function checkRead(r:Reading,where:string){
   source(r.source,where)
   if(r.second)source(r.second.source,where)
+  for(const [ref,label] of r.references??[]){source(ref,where);expect(label,where+' missing parallel reference label')}
   expect(r.minutes>0&&r.span&&r.cue,where+' missing directions')
   if(r.local){
     const [key,a,b]=r.local

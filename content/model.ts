@@ -37,6 +37,7 @@ export type Reading = {
   minutes: number
   anchor?: string
   local?: [string, number, number]
+  references?: Citation[] // Parallel texts and witnesses for this reading
   second?: {source: string, span: string, cue: string, anchor?: string}
 }
 export type StudySection = [heading: string, ...paragraphs: string[]]

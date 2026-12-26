@@ -178,7 +178,7 @@ export function passage(id:string,visit?:Visit){
   </div>`
 }
 function readingCopy(key:string,body:string) {
-  if(key==='canticle'||key==='assisi')return body.split(/\n\n/).map(stanza=>{
+  if(key==='canticle'||key==='assisi'||key==='confessions')return body.split(/\n\n/).map(stanza=>{
     if(!stanza.includes('\n'))return '<p>'+esc(stanza)+'</p>'
     const lines=stanza.split('\n').map(line=>`<span>${esc(line)}</span>`)
     return `<p class="stanza">${lines.join('\n')}</p>`
