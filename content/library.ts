@@ -1,3 +1,4 @@
+import jerico from './jerico.ts'
 import rakunai from './rakunai.ts'
 import uganda from './uganda.ts'
 import kateri from './kateri.ts'
@@ -64,7 +65,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,]
+const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){
