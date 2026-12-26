@@ -6,6 +6,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  parumala:'Mar Gregorios · translated here from the Malayalam of his 1895 journey',
   nisibis:'From the Greek Life and Martyrdom · translated here from the Venice printing of 1744',
   serugh:'Jacob of Serugh · English selections by Dom Hugh Connolly, 1908',
   batnan:'From the panegyric ascribed to George · translated here through Latin',
@@ -51,6 +52,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  parumala:'Mar Gregorios Geevarghese, Oorslem Yathra Vivaranam (1895). Selections translated from the Malayalam text, pp. 41, 52 and 55–56 as reprinted by Sophia Books, Kottayam, web edition, 2005. The last three sections form one continuous passage. Divisions and headings added. The bishop sometimes speaks of himself in the plural.',
   nisibis:'Greek Life and Martyrdom of Febronia, under the name of Thomais. New English selections from Acta Sanctorum Junii V, Venice, 1744, §§4, 6–8, 20, 34, 38, 43. The section numbers are those printed beside the text. Headings and paragraph breaks supplied. For the omission in §34 see the note there.',
   serugh:'Jacob of Serugh · trans. Dom Hugh Connolly, 1908, The Downside Review 27, pp. 278–287. Public domain transcription by Roger Pearse, 2005, checked against the printed pages. […] marks a row of points in print. Reading headings and some paragraph breaks supplied. Page markers and footnotes omitted, a few printing slips, punctuation and capitals regularised.',
   batnan:'Through Assemani’s Latin, preserved by Abbeloos in De vita et scriptis Sancti Jacobi, 1867, pp. 35–37. A free rendering of the Syriac. The first […] includes badly damaged verses. See the textual note on the word in brackets.',
@@ -222,6 +224,10 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  parumala:{
+    0:['Reading the letters','“English letters” here means the Latin alphabet. The bishop tells us what he made out in 1895. The notes to the Malayalam edition place this on the Mount of Olives.'],
+    4:['The hand he cannot see','Earlier in the book there are other hands he can see. Read the last paragraph on p. 52, where the pilgrims have to board a ship in rough water.']
+  },
   nisibis:{
     0:['Two ages', 'The Greek calls the city Sibapolis. It also makes Febronia eighteen here. In §7 she has lived eighteen years in the convent already and was two when she came. The Syriac account in English gives twenty. These are ages in a story set in the reign of Diocletian.'],
     1:['A door and a curtain', 'The women of the city are permitted to listen. Hieria asks to talk. The disparaging description of her religion belongs to a Christian storyteller imagining how she would plead for the meeting.'],

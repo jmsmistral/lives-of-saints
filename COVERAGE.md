@@ -11,19 +11,19 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 68 | 60 |
 | Extended studies | 108 | 36 |
 | Less familiar extended studies | 61 | 18 |
-| Distinct substantial works | 333 | 60 |
-| Whole-work guides | 48 | 8 |
+| Distinct substantial works | 337 | 60 |
+| Whole-work guides | 49 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
-Additional Oriental Orthodox lives · 8
+Additional Oriental Orthodox lives · 9
 
-Source records · 1163
-Credited works of art · 159
-Section notes · 431
+Source records · 1178
+Credited works of art · 160
+Section notes · 437
 Terms and practices · 0
-Complete-book sittings · 647
+Complete-book sittings · 659
 
 ## Reading guides
 
@@ -75,6 +75,7 @@ Complete-book sittings · 647
 - The Life of Takla Hâymânôt · Waldebbâ · 14 sittings
 - Book of Lamentations · 45 sittings
 - The Life and Martyrdom of Febronia · 15 sittings
+- Oorslem Yathra Vivaranam · Journey to Jerusalem · 12 sittings
 
 ## Extended studies
 

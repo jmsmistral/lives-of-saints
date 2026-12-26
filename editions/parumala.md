@@ -1,0 +1,17 @@
+# Journey to Jerusalem
+
+Mar Gregorios Geevarghese, [Oorslem Yathra Vivaranam](https://archive.org/details/OorslemYathraVivaranam). Mar Thomas Press, Kottayam, 1895. The [Sophia Books web edition](https://archive.org/download/OorslemYathraVivaranam/Oorslem_Yathra_Vivaranam.pdf) dates from October 2005. It gives the first edition as Karkidakam, July–August 1895, and the second as November 1895. The title and imprint are on sheet 1, a reproduction of the first page from the Konat Library copy on sheet 5, to the left of the opening in re-set type. The twelve sittings use pp. 10–56. Page 57 has errata, then the modern endnotes begin. Pages 10 and 56 stand on the right of their respective spreads.
+
+## Three passages
+
+The new English readings are from the Malayalam words of the nineteenth-century author. These are selections from the book, with editorial headings and paragraph breaks. The font encoding in the PDF makes the extracted text unreliable. Consult the pages visually. The introductions, notes and final study in the modern volume have not been translated.
+
+- P. 41, sheet 21. Two sentences beginning with the Frenchwoman’s purchase. The reported finding of Malayalam on a tablet headed Sanskrit is the pilgrim’s own. “English letters” refers to the script in which he reads the words. The Mount of Olives appears also in note 172. No claim is made here about a tablet on the wall today.
+- P. 52, sheet 26. Last paragraph, beginning at the change in the sea. The first two sentences, the date of departure and assistance with tickets, are outside the selection. The passage ends with payment to the boatmen. Compare pp. 24–27 on the outward crossing.
+- Pp. 55–56, sheet 28. From കടശി after Amen to the closing blessing. The voice moves in and out of a plural that can be the bishop speaking for himself, or the party. Keep “we” even where it is awkward. The account of prayer repeatedly uses തോന്നി, “it seemed”. “Stuck fast” preserves the physical force of ഒട്ടിച്ചേർന്നതുപോലെ. In the last sentence the people are to be made participants in the suffering and death of Christ.
+
+## A related witness
+
+[The speech](https://www.syriacchristianity.in/StGG/pilgrimage.htm) and the travelogue have distinct endings. Compare [the images from P. N. Chacko](https://www.syriacchristianity.in/StGG/Centenary/Speech_in_Malayalam.htm) with [Ezhuthukal, pp. 89–91](https://archive.org/download/EzhuthukalStGregorios/Ezhuthukal_st_gregorios.pdf#page=89), especially the two amounts in rupees, the name Pulayar, the term for fellow creatures and the sequence of proposed admissions. The uncredited English translation omits the larger figure and repeats part of a sentence in the passage on prayer. The English selection in the reader takes its figures from the travelogue, not this translation.
+
+For an account of access to roads and government schools, see [Tomy Joseph, pp. 79–82](https://www.mappilaheritagelibrary.com/wp-content/uploads/2018/10/empowerment-of-dalits-and-the-role-of-dalit-movements-in-kerala-a-study-of-kottayam-district.pdf#page=94). These events in Travancore illuminate the conditions of the passage. They do not establish a meeting or causal relation between Ayyankali and Gregorios. The distinction between the bishop’s proposal and the later account of separate foundations at Chennithala and Kalikunnu matters. See [Onattu, p. 16](https://sbgocnj.org/wp-content/uploads/2025/12/048bf-malankara-sabha-english-quarterly-oct-dec-2025.pdf#page=16).
