@@ -1,4 +1,5 @@
 import {s, type Batch} from './batch.ts'
+import taylor from './taylor.ts'
 import type {Special} from './model.ts'
 
 const carmel='Archives du Carmel de Lisieux'
@@ -27,6 +28,7 @@ export default {
     lisPictures:s('Du sourire de la Vierge à l’entrée au Carmel',carmel,'In La vie en images. See the commentary on A 50v below the drawing by Charles Jouvenot. The reference to the image links to a photograph of it.','https://archives.carmeldelisieux.fr/naissance-dune-sainte/iconographie-theresienne/la-vie-en-images/du-sourire-de-la-vierge-a-lentree-au-carmel/','Free','French'),
     lisPicture:s('Image de Notre-Dame des Victoires',carmel,'The holy picture on which the Carmel identifies the flower. Direct photograph, recto of the picture.','https://archives.carmeldelisieux.fr/wp-content/uploads/2022/08/PRI-21-v_image_lt.jpg','Free','Image')
   },
+  guides:{'story-of-a-soul':taylor},
   extras:{
     'therese-christmas':choice('The last Christmas for the shoes','lis5','Chapter V · pp. 73–75','73',4,0,0,'Read from the opening of the chapter to the net full of fish. Notice the sound of the father’s voice at each end of the scene.','If holding back her tears were the whole story this would be a rather sad Christmas. Who else has recovered something? Where does she put the work of Jesus?'),
     'therese-flower':choice('What came away with the flower','lis5','Chapter V · pp. 82–83','82',4,1,1,'Begin when she has settled matters with Céline. Read through the comparison of the stem and the ties that bind her to earth. A plate intervenes between the two pages.','Both of them cry. Would that be possible if the test of conversion at Christmas were never again to shed a tear?'),

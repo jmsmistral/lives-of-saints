@@ -12,7 +12,7 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Extended studies | 109 | 36 |
 | Less familiar extended studies | 62 | 18 |
 | Distinct substantial works | 342 | 60 |
-| Whole-work guides | 50 | 8 |
+| Whole-work guides | 51 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 2 | 10 |
 | Months | 0 | 12 |
@@ -23,7 +23,7 @@ Source records · 1217
 Credited works of art · 162
 Section notes · 448
 Terms and practices · 0
-Complete-book sittings · 683
+Complete-book sittings · 726
 
 ## Reading guides
 
@@ -77,6 +77,7 @@ Complete-book sittings · 683
 - The Life and Martyrdom of Febronia · 15 sittings
 - Oorslem Yathra Vivaranam · Journey to Jerusalem · 12 sittings
 - The Life and Regimen of the Blessed and Holy Syncletica · 24 sittings
+- Story of a Soul · 43 sittings
 
 ## Extended studies
 
