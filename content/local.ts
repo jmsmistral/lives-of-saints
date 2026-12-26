@@ -1,6 +1,11 @@
 import type {Reading} from './model.ts'
 
+// Licensing of specific modern editions used as the basis for a translation.
+export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
+
 export const credits: Record<string,string>={
+  polotsk:'Life and Praise of Euphrosyne · translated here from the Slavonic in A. Sapunov’s 1888 printing. Titles and reading breaks supplied.',
+  lviv:'Short Life · Lviv Historical Museum, MS 108, ff. 133v–135v. Translated here from Yulia Zhurina’s edition, Slavistica Vilnensis 65.2 (2020), pp. 133–134, CC BY 4.0. Headings and paragraph breaks supplied.',
   enclosure:'Neophytos the Recluse · translated here from the Greek printed by F. E. Warren in 1882. The list of places follows Stephanis’s punctuation. Headings and paragraph breaks supplied.',
   peking:'Nikolai Adoratskii · report dated 16 May 1884. Translated here from the 1912 Russian printing. Headings and paragraphing supplied.',
   shizijie:'The Beijing account · translated here from the Russian of 1917, III, pp. 14–15, including the final “now”. Dates as given in the account, without calendar conversion.',
@@ -49,6 +54,19 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  polotsk:[
+    [0,'The narrator addresses a gathering. A boyar is a nobleman. Listen for the first appearance of food.'],
+    [3,'Here the habit of the angels means the clothing and the way of life of a nun.'],
+    [5,'Holy Wisdom is the cathedral of St Sophia in Polotsk. Keep the severe fasting and long vigils in their monastic setting.'],
+    [6,'In the Life the angel has a message for two people.'],
+    [8,'The sister whose father is Boris will come to the monastery later. She is a cousin.'],
+    [13,'The writer calls this maternal love. Attend to what it might be like to be taught with the threat of fire.'],
+    [14,'Two men are called Luke here. One is the patriarch in Constantinople. The painter is traditionally identified with the Evangelist.'],
+    [16,'The Life gives the girls words of their own. Their mother’s grief takes just one line.'],
+    [17,'Eupraxia is the cousin we met as Zvenislava. The narrator calls her a sister.'],
+    [20,'The holy mysteries here are the body and blood of Christ in the Eucharist.']
+  ],
+  lviv:[[0,'Holy Wisdom is the cathedral of St Sophia. Who can speak for herself in this telling?']],
   enclosure:[
     [0,'Neophytos has just been tonsured, his hair cut as he takes up the life of a monk. He is at the monastery of St John Chrysostom in Cyprus.'],
     [1,'A fruitless search among the caves has left him far from Cyprus. Latros is in Asia Minor.'],
@@ -120,6 +138,22 @@ export const introductions: Record<string,[index:number, note:string][]>={
   ],
   stefan:[[0,'Stefan, writing about his own father, praises the persecution of dissenters. His account includes mutilation.']],
   han:[[5,'Dallet recounts Joseph’s torture and violent death. The first words are Joseph’s as reported in this later account.']]
+}
+
+export const textualNotes:Record<string,Record<number,[string,string]>>={
+  lviv:{
+    3:['Seven or seven hundred?', 'The short text on p. 134 looks like seven, with the next two words run together. The longer account on p. 14 has seven hundred. The unusual spelling of the day in the short version is read here in the light of the unambiguous Tuesday in the longer one.'],
+    4:['Which sister?', 'Euphemia is named twice in this copy, first as the younger woman given the tonsure and then as the abbess’s sister. The longer telling gives the monasteries to Eudokia, the girl who came to learn her letters.'],
+    5:['The river and the date', 'The word for the river breaks off in the printed text. Brackets mark the restoration. This version gives the 23rd for both feast and death. The longer one opens on the 23rd and ends on the 24th.']
+  },
+  polotsk:{
+    14:['The icon in the two accounts','Compare the much smaller escort in the short account in Lviv. The number is difficult to read there. In the longer telling the messenger goes to Constantinople. It is the emperor’s men who travel on to Ephesus.'],
+    16:['The girls’ names', 'The same girl is Kiraanna on p. 16 and Kiroanna on p. 17. We use the second spelling in both places. The short account has Kyriana.'],
+    21:['Why two dates?', 'The heading on the first page gives the day for reading this Life as 23 May. The narrator dates her death to the 24th on p. 21. Both days are attested for her commemoration. Neither telling gives a year of death.']
+  },
+  enclosure:{
+    0:['The stream in the desert', 'Warren places a comma after St Sabas. The revised Greek edition by Stephanis places it after Souka instead. Following that reading here gives the torrent its name.']
+  }
 }
 
 export function beforeText(r:Reading){

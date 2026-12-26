@@ -203,6 +203,10 @@ details .kicker{margin:2em 0 1em}
 .original section h3{position:absolute;right:calc(100% + 1.4rem);top:.21rem;font:500 1.15rem/1.25 var(--serif);color:var(--wine);width:112px;text-align:right;text-wrap:balance}
 .original section h3.inset{position:static;width:auto;color:var(--red);text-align:left;font:italic 500 calc(1.48rem * var(--factor))/1.2 var(--serif);margin:1.75em 0 .67em}
 .original section:first-of-type h3.inset{margin-top:0}
+.original .textual-note{border:0;padding:0 0 .2rem;margin:-.35rem 0 1.2rem}
+.original .textual-note summary{width:fit-content;font-size:calc(1rem * var(--factor));padding:.2rem 0}
+.original .textual-note[open] summary{margin-bottom:.35rem}
+.original .textual-note p{font-size:var(--small);line-height:1.48;color:var(--soft);margin:.3rem 0 .4rem .23rem;padding-left:1em;border-left:1px solid var(--gold)}
 .source-end{text-align:center;margin-top:2em}
 .source-end .fleur{margin:0 auto .75rem}
 .source-end .under{margin:.4em .5em}

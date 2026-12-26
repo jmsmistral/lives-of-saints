@@ -1,5 +1,5 @@
 import {margins} from '../content/margins.ts'
-import {credits, beforeText} from '../content/local.ts'
+import {credits, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
 import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
 import {act, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
@@ -181,6 +181,11 @@ function readingCopy(key:string,body:string) {
   }
   return html.join('')
 }
+function textualNote(key:string,index:number) {
+  const note=textualNotes[key]?.[index]
+  if(!note)return ''
+  return `<details class="textual-note"><summary>${esc(note[0])}</summary><p>${esc(note[1])}</p></details>`
+}
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')
   if(!node||!r.local)return
@@ -190,8 +195,8 @@ export async function loadText(r:Reading) {
     if(!response.ok) throw new Error()
     const text:[string,string][]=await response.json()
     const src=sources[key+'Original']??sources[r.source]
-    node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small>${esc(credits[key]||src.edition)}</small></header>`+
-      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}</section>`).join('')+
+    node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small>${esc(credits[key]||src.edition)}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
+      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${textualNote(key,from+i)}</section>`).join('')+
       `<div class="source-end">${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
   }catch{node.innerHTML=`<p>The reading copy could not be opened. ${goSource(r,'Open the source','under')}</p>`}
   node.setAttribute('aria-busy','false')

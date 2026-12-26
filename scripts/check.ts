@@ -1,7 +1,7 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, evenings, extras, guides, lives, pairs, paths, people, reading, sources, stops, terms, year} from '../content/library.ts'
 import {margins} from '../content/margins.ts'
-import {credits,introductions} from '../content/local.ts'
+import {credits,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
 const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
@@ -91,6 +91,10 @@ for(const [key,parts] of Object.entries(guides)){
 for(const [key,notes] of Object.entries(introductions)){
   for(const [n,text] of notes)expect(ranges.get(key)?.has(n)&&text,key+' unused introduction '+n)
 }
+for(const [key,notes] of Object.entries(textualNotes)){
+  for(const [n,[title,text]] of Object.entries(notes))expect(ranges.get(key)?.has(+n)&&title&&text,key+' unused text note '+n)
+}
+for(const [key,url] of Object.entries(licences))expect(credits[key]&&url.startsWith('https://'),key+' invalid licence')
 for(const key of Object.keys(credits))expect(ranges.has(key),key+' unused text credit')
 uniq(evenings,'evening')
 uniq(pairs.map(p=>p.id),'pair')
