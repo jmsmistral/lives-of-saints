@@ -12,18 +12,18 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Extended studies | 108 | 36 |
 | Less familiar extended studies | 61 | 18 |
 | Distinct substantial works | 342 | 60 |
-| Whole-work guides | 49 | 8 |
+| Whole-work guides | 50 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1194
+Source records · 1198
 Credited works of art · 162
-Section notes · 443
+Section notes · 446
 Terms and practices · 0
-Complete-book sittings · 659
+Complete-book sittings · 683
 
 ## Reading guides
 
@@ -76,6 +76,7 @@ Complete-book sittings · 659
 - Book of Lamentations · 45 sittings
 - The Life and Martyrdom of Febronia · 15 sittings
 - Oorslem Yathra Vivaranam · Journey to Jerusalem · 12 sittings
+- The Life and Regimen of the Blessed and Holy Syncletica · 24 sittings
 
 ## Extended studies
 

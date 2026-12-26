@@ -159,6 +159,7 @@ export function passage(id:string){
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
+    ${local&&rec?.part.skip?`<p>${link('read/'+rec.part.skip[0],esc(rec.part.skip[1]),'under')}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p>Opening the text…</p></article>`:''}
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${goSource(r.second,'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div><p>${esc(extras[id]?.note||p.question)}</p></div>`:''}
@@ -186,7 +187,7 @@ function readingCopy(key:string,body:string) {
 function textualNote(key:string,index:number) {
   const note=textualNotes[key]?.[index]
   if(!note)return ''
-  return `<details class="textual-note"><summary>${esc(note[0])}</summary><p>${esc(note[1])}</p></details>`
+  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection([note[1]])}</details>`
 }
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')

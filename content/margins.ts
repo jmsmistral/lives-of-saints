@@ -20,7 +20,7 @@ export const margins:Record<string,number[][]>={
   perpetua:[[1,4,5,3],[1],[2]],
   felicity:[[2,3],[1],[1,2]],
   blandina:[[1,2,3],[1]],
-  syncletica:[[1,2],[1],[1,2]],
+  syncletica:[[3,1,2],[3],[4],[5,6],[7,8],[9,2,10,11]],
   poemen:[[1],[2,3]],
   pachomius:[[1,2],[3,4],[1]],
   dorotheos:[[2,3,4],[1]],

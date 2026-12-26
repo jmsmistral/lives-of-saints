@@ -83,7 +83,7 @@ for(const [key,parts] of Object.entries(guides)){
   let end=-1
   for(const part of parts){
     checkRead(part.reading,key)
-    if(part.skip)expect(reading(part.skip[0]) && part.skip[1] && !part.reading.local,key+' invalid alternative stop')
+    if(part.skip)expect(reading(part.skip[0]) && part.skip[1] && reading(part.skip[0])!==part.reading,key+' invalid alternative stop')
     expect(part.title&&part.pause&&part.movement,key+' missing stop details')
     if(part.reading.local){
       const [k,a,b]=part.reading.local
@@ -104,7 +104,10 @@ for(const [key,notes] of Object.entries(introductions)){
   for(const [n,text] of notes)expect(ranges.get(key)?.has(n)&&text,key+' unused introduction '+n)
 }
 for(const [key,notes] of Object.entries(textualNotes)){
-  for(const [n,[title,text]] of Object.entries(notes))expect(ranges.get(key)?.has(+n)&&title&&text,key+' unused text note '+n)
+  for(const [n,[title,text]] of Object.entries(notes)){
+    expect(ranges.get(key)?.has(+n)&&title&&text,key+' unused text note '+n)
+    for(const [,route] of text.matchAll(/\]\(#\/read\/([^)]+)\)/g))expect(reading(route),key+' unknown passage in textual note '+route)
+  }
 }
 for(const [key,url] of Object.entries(licences))expect(credits[key]&&url.startsWith('https://'),key+' invalid licence')
 for(const key of Object.keys(credits))expect(ranges.has(key),key+' unused text credit')
