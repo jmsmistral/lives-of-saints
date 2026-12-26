@@ -30,11 +30,11 @@ export function front(p:Person) {
       <div class="reading-ticket">
         <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite> <span class="locator">· ${esc(r.span)}</span></span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
-        ${!r.local?`<p class="directions">${esc(r.cue)}</p>`:''}
         <div class="actions">
           ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
           ${save(key)}${note(key)}
         </div>
+        ${!r.local?`<p class="directions">${esc(r.cue)}</p>`:''}
         ${!r.local?`<div class="more">${link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under')}${r.second?goSource(r.second,'Second text','under'):''}</div>`:''}
       </div>
     </div>
@@ -91,7 +91,7 @@ export function together(pair:Pair) {
   return `<div class="wrap compare">${titlePage(link('paths/first-evenings','The first evenings')+' · Read together',pair.theme)}
     <div class="parallel">${[a,b].map(p=>`<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
       <p class="prose">${esc(p.moment)}</p>
-      <div class="meta">${esc(sources[p.reading.source].by)} · ${esc(p.reading.span)}</div>
+      <div class="meta">${esc(sources[p.reading.source].by)} · <cite>${esc(sources[p.reading.source].title)}</cite> · ${esc(p.reading.span)}</div>
       <div class="actions">${link('read/'+p.id,'Reopen passage','under')}${act('reading-source','Source','under',p.id)}${note('read/'+p.id)}</div>
       </article>`).join('')}</div>
     ${divider}
@@ -143,7 +143,7 @@ export function passage(id:string){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-const credits: Record<string,string>={ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
+const credits: Record<string,string>={aug8:'Translated by J. G. Pilkington · 1887',poss:'Translated by H. T. Weiskotten · 1919',ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')
   if(!node||!r.local)return
