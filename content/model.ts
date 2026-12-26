@@ -83,6 +83,7 @@ export type GuidePart = {
   title: string
   reading: Reading
   pause: string
+  skip?: [resumeAt: string, invitation: string]
 }
 export type Pair = {
   id: string

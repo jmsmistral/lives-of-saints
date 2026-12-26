@@ -83,6 +83,7 @@ for(const [key,parts] of Object.entries(guides)){
   let end=-1
   for(const part of parts){
     checkRead(part.reading,key)
+    if(part.skip)expect(reading(part.skip[0]) && part.skip[1] && !part.reading.local,key+' invalid alternative stop')
     expect(part.title&&part.pause&&part.movement,key+' missing stop details')
     if(part.reading.local){
       const [k,a,b]=part.reading.local

@@ -155,6 +155,7 @@ export function passage(id:string){
       <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
       <p>${esc(r.cue)}</p>
+      ${rec?.part.skip?`<p>${link('read/'+rec.part.skip[0],esc(rec.part.skip[1]),'under')}</p>`:''}
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}

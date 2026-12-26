@@ -6,6 +6,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  nisibis:'From the Greek Life and Martyrdom · translated here from the Venice printing of 1744',
   serugh:'Jacob of Serugh · English selections by Dom Hugh Connolly, 1908',
   batnan:'From the panegyric ascribed to George · translated here through Latin',
   tovma:'Tovma of Metsop · translated here from Classical Armenian · Paris, 1860',
@@ -50,6 +51,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  nisibis:'Greek Life and Martyrdom of Febronia, under the name of Thomais. New English selections from Acta Sanctorum Junii V, Venice, 1744, §§4, 6–8, 20, 34, 38, 43. The section numbers are those printed beside the text. Headings and paragraph breaks supplied. For the omission in §34 see the note there.',
   serugh:'Jacob of Serugh · trans. Dom Hugh Connolly, 1908, The Downside Review 27, pp. 278–287. Public domain transcription by Roger Pearse, 2005, checked against the printed pages. […] marks a row of points in print. Reading headings and some paragraph breaks supplied. Page markers and footnotes omitted, a few printing slips, punctuation and capitals regularised.',
   batnan:'Through Assemani’s Latin, preserved by Abbeloos in De vita et scriptis Sancti Jacobi, 1867, pp. 35–37. A free rendering of the Syriac. The first […] includes badly damaged verses. See the textual note on the word in brackets.',
   tovma:'Selections from the History of Tamerlane and His Successors · translated here from Tovma, Paris, 1860, pp. 34–35, 50–51 and 53. Headings and paragraphs supplied. Teacher generally renders vardapet. Names lightly simplified. Compare Robert Bedrosian’s version in the notes to the Life.',
@@ -109,6 +111,10 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  nisibis:[
+    [0,'The men on their way to the city are carrying orders against Christians.'],
+    [5,'The body of Febronia has been returned to the convent after her execution. The women speak of her wounds.']
+  ],
   serugh:[[0,'Connolly abridges the sermon in several places. Here and in the Holy Week fragment, brackets with dots mark the long breaks in the printing.']],
   waldebba:[
     [1,'The story of a family begins under threat of sexual violence in a raid.'],
@@ -216,6 +222,14 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  nisibis:{
+    0:['Two ages', 'The Greek calls the city Sibapolis. It also makes Febronia eighteen here. In §7 she has lived eighteen years in the convent already and was two when she came. The Syriac account in English gives twenty. These are ages in a story set in the reign of Diocletian.'],
+    1:['A door and a curtain', 'The women of the city are permitted to listen. Hieria asks to talk. The disparaging description of her religion belongs to a Christian storyteller imagining how she would plead for the meeting.'],
+    3:['What is a sister?', 'In the preceding sentence Febronia recognised the woman as a stranger. Read the word sister from both sides of the conversation. A woman of the city has already used it of a nun she has yet to meet.'],
+    5:['A voice in Syriac', 'The gap marks a few words of Syriac preserved in Greek letters. Brock and Harvey, note 29, warn that the transcription is corrupt. The English renders the Greek writer’s own explanation. Compare Mark 5.41. The preceding plural, holy bodies, is present in the Greek. The last speaker in that lament is Hieria here. Check note 27 in the Syriac translation for Etheria, also spelt Aitheria.'],
+    6:['Until the third prayer', 'In their translation from Syriac, Brock and Harvey take us through to the prayers of the Third Hour. Here we have kept the more literal Greek. The act of worship begins at midnight in both.'],
+    7:['A second informant', 'Lysimachos is the young official sent out with Selenos at the start. The first person at the close is the narrative’s claim about its authority. Compare the historical introduction in Holy Women of the Syrian Orient.']
+  },
   batnan:{
     0:['What did the child receive?', 'At line 106 the Latin has aquam, water. On the facing page Abbeloos protests that the Syriac does not say it. Water occurs in the comparison immediately before this, which may explain the addition. Of the fifteen or sixteen lines that followed, he could scarcely make out two whole verses. The lines in the local reading are the part in square brackets in his Latin, taken over from Assemani.']
   },
