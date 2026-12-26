@@ -183,6 +183,10 @@ details .kicker{margin:2em 0 1em}
 .band p{font-size:var(--small);color:var(--soft);margin:.65em 0}
 .band .actions{margin-top:.3em}
 .band+.band{border-top:0;margin-top:-1.5em}
+@media(max-width:460px){
+  .reader .band .actions{justify-content:space-evenly;gap:.35rem .75rem;margin-top:1.2rem}
+  .reader .band .actions>.button{flex-basis:100%}
+}
 .source-heading{margin-bottom:2rem}
 .source-heading h2{margin:.3em 0}
 .source-heading small{display:block}

@@ -91,7 +91,7 @@ export function bookPage(id:string){
   return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,esc(b.title),esc(b.by))}
     ${b.art?picture(b.art,true):''}
     <div class="meta">${esc(b.scope)}</div><p class="prose">${esc(b.note)}</p>
-    <div class="actions">${parts?link(last||'read/'+stopId(id,0),(last?'Resume':'Begin the book')+' '+icon('arrow'),'button'):''}${save(key)}${act('marker','Paper bookmark','tool',key)}${act('note','Book note','tool',key)}</div>
+    <div class="actions">${parts?link(last||'read/'+stopId(id,0),(last?'Resume':'Begin reading')+' '+icon('arrow'),'button'):''}${save(key)}${act('marker','Paper bookmark','tool',key)}${act('note','Book note','tool',key)}</div>
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
     ${parts?`<div class="contents" id="contents"><h2>Reading order</h2><p class="meta">${parts.length} sittings · ${sources[parts[0].reading.source].access} · Times are for the text</p>${parts.map((part,i)=>{
       const partId=stopId(id,i)
