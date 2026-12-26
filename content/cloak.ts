@@ -62,7 +62,8 @@ export default {
       discovery:'Listen to Yup’ik parish memory while the witnesses are still close enough to tell us what happened to a child’s old clothes.',
       title:'What the children were asked to keep',scene:'Olga gave clothes her children had worn to other families in Kwethluk. If the children saw someone wearing a familiar garment, she asked them to say nothing about it.',
       question:'Who has the right to tell the story of a gift?',
-      reading:{source:'olg',span:'A Matushka in the Manner of the Saints',minutes:3,cue:'Read this section to the heading about illness and death. Matushka is an affectionate title for a priest’s wife. For the children’s instructions, see Wigglesworth, p. 4.',anchor:webText('A Matushka in the Manner of the Saints')},
+      reading:{source:'olg',span:'A Matushka in the Manner of the Saints',minutes:3,cue:'Read this section to the heading about illness and death. Matushka is an affectionate title for a priest’s wife. The account includes her work with survivors of abuse.',anchor:webText('A Matushka in the Manner of the Saints'),
+        second:{source:'olgEarly',span:'p. 4 · the children’s clothes',cue:'In the paragraph after the indented quotation, read from the priest’s vestments to the instruction about the clothes. Stop before the figures for the seminary.',anchor:'page=4'}},
       moment:'A garment given away might come back into view on a neighbour. Olga asked her children to leave its history unspoken. The gift could become wholly somebody else’s.',
       sections:[
         ['The second time you see a coat','The early account collected by Kevin Wigglesworth makes a remarkable demand on the children. A gift might still have a string attached long after it had left their house. The former owner could identify it in public. A child wearing it could be made to feel like a walking piece of evidence of somebody else’s kindness.',

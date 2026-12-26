@@ -14,7 +14,7 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Distinct substantial works | 342 | 60 |
 | Whole-work guides | 51 | 8 |
 | Opening readings | 14 | 14 |
-| Thematic paths | 2 | 10 |
+| Thematic paths | 3 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 10

@@ -32,6 +32,23 @@ const paths: Record<string,Path> = {
     difficulty:['One of them saw a face','If it was the gentleness of Christ’s gaze that sustained Silouan, what help is that to a woman to whom God seems to have closed his eyes? We cannot lend her someone else’s experience. Nor have we grounds to tell her that God has withdrawn to teach her something. Even Thérèse’s belief that her own ordeal came when she could bear it gives no measure for the endurance of another. If we want to know what faithfulness might look like, we could begin at the other end of the correspondence.'],
     returnTo:['alphonsa-march','Read again as the recipient. Where does she move from the state of her conscience to what is happening to her body? If your reply were to include a prayer, what else would it need to include?'],
     longer:['story-of-a-soul','Read the whole story Thérèse tells, and notice how often a person in the room can answer her back. Compare her prayer for heaven late in the book with the child’s confidence at the beginning.']
+  },
+  household:{
+    title:'A household as a place of holiness',
+    question:'Who makes time for another person’s prayer?',
+    art:'zelie',
+    intro:'A letter goes home to Alençon. Someone in the family has been able to get away to church and light a candle for the others. The letter brings them good news about money too. It will mean more work.',
+    steps:[
+      ['errands','Listen to Louis tell Zélie in 1863 how worried he is about her. Only a few words separate his advice about rest from the news about the lace.'],
+      ['zelie','Six years or so later, on another trip to Paris, it is Zélie we hear. She has her own idea of who has been looking after Louis. How late has she herself been up looking after the shop?'],
+      ['louis','Now it is November 1877. Their mother has died and the five girls are in Lisieux. Keep an eye on the pace at which the lace has to be finished. Who can afford to slow down on Sunday?'],
+      ['olga','Two things made in a house in Kwethluk will find their way to the altar, bread and the priest’s clothes. Then read what his wife asks of the children. What part can a child have in the work of giving?'],
+      ['juliana','Go back several centuries to a Russian household. The short Life tells us how readily Juliana could find time for prayer. What does it say about the one change to her time that she actually requested?'],
+      ['juliana-village','Look again at the widow. In a longer account, what she wants is to go to church. What stands in her way now?']
+    ],
+    difficulty:['What Marie might have said','Louis counts on Marie to be an example. Juliana’s husband counts on her to stay. They have good reasons. If we praise the devotion of wife or daughter, whose account are we accepting of what that devotion cost? A person can freely offer a great deal. It is a serious matter to spend that offering in advance. Even to call work prayer can be a way of leaving someone without a moment in which to pray.'],
+    returnTo:['louis','Read the last line as a prayer. His wife can no longer assemble a piece of lace or take a child off Marie’s hands. What does Louis still believe he can ask of her? What could he be asking of himself?'],
+    longer:['juliana-of-lazarevo','Follow a household into a famine. Make a little room for the woman who carries the gifts and the servants who leave. Your first encounter in this Russian account will be with two married women in Egypt.']
   }
 }
 export default paths
