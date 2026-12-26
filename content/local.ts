@@ -1,6 +1,7 @@
 import type {Reading} from './model.ts'
 
 export const credits: Record<string,string>={
+  thomais:'Translated here from the Greek of Delehaye, 1925 · short selections from an anonymous Life. Headings and reading breaks supplied.',
   arta:'Attributed to Job the monk · translated here from the Greek of Moustoxydes, 1843. Headings supplied.',
   korisa:'Teodosije of Hilandar · Life of Peter of Koriša. English reading translation here from the Slavonic in Novaković, 1871 and 1884. Section numbers from 1871. English headings and paragraph breaks supplied.',
   studenica:'Sava of Serbia · Life of Simeon. Translated here from the Slavonic, Šafařík’s 1873 edition. Section headings and paragraph breaks supplied.',
@@ -41,6 +42,12 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  thomais:[
+    [0,'Her parents have pressed her into a marriage. Her husband Stephen tries to stop her giving alms. Listen to the way she sings a psalm.'],
+    [1,'Stephen beats his wife. At the turn to the last paragraph follow the change in whom the writer means by “him”.'],
+    [2,'The author tells this as an appearance of Thomaïs to a convent of nuns after her death.'],
+    [3,'Stephen abused Thomaïs for years. This story of deliverance at her grave is the last in the writer’s series of miracles.']
+  ],
   arta:[
     [0,'The opening genealogy adds a generation. Read for the claim to power the author wants to make.'],
     [4,'The charge of sorcery comes from the narrator. The woman he accuses has no voice here.'],

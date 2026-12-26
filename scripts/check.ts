@@ -1,5 +1,6 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, evenings, extras, guides, lives, pairs, paths, people, reading, sources, stops, terms, year} from '../content/library.ts'
+import {margins} from '../content/margins.ts'
 import {credits,introductions} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
@@ -34,6 +35,13 @@ function refBook(id:string,where:string){
   expect(books[id],where+' unknown book '+id)
   referenced.add(id)
 }
+for(const [id,entries] of Object.entries(margins)){
+  const p=lives[id]
+  expect(p&&entries.length===p.sections.length&&entries.some(e=>e.length),id+' check note placement')
+  for(const refs of entries){
+    expect(new Set(refs).size===refs.length&&refs.every(n=>p?.evidence[n-1]),id+' invalid source in margin')
+  }
+}
 const names=people.map(p=>p.name)
 uniq(names,'person')
 uniq(people.map(p=>p.id).concat(Object.keys(extras),Object.keys(stops)),'reading')
@@ -43,6 +51,7 @@ uniq(people.map(p=>p.response),'response')
 uniq(Object.values(books).map(b=>b.title+' · '+b.by),'work')
 for(const p of people){
   const id=p.id
+  expect(margins[id],id+' missing study notes in content/margins.ts')
   expect(/^[a-z0-9-]+$/.test(id),id+' unstable ID')
   expect(p.recognition.length&&p.sections.length&&p.scene&&p.evidence.length&&p.question&&p.response,id+' incomplete life')
   if(p.extended)expect(p.sections.length>=3,id+' lacks developed sections')
@@ -137,6 +146,7 @@ const report=[
   'Additional Oriental Orthodox lives · '+(people.length-core.length),
   '','Source records · '+Object.keys(sources).length+'  ',
   'Credited works of art · '+Object.keys(art).length+'  ',
+  'Section notes · '+Object.values(margins).flat().filter(a=>a.length).length+'  ',
   'Terms and practices · '+Object.keys(terms).length+'  ',
   'Complete-book sittings · '+Object.keys(stops).length,'',
   '## Reading guides','',

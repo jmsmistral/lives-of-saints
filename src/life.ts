@@ -1,3 +1,4 @@
+import {margins} from '../content/margins.ts'
 import {credits, beforeText} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
 import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
@@ -75,6 +76,12 @@ export function home(){
     ${divider}${related(p.id)}
     <div class="closing">${link('paths/first-evenings','All the first evenings '+icon('arrow'),'under')}</div></div>`
 }
+function reference(p:Person,i:number,heading:string) {
+  const sections=margins[p.id]
+  if(!sections[i].length)return ''
+  const n=sections.slice(0,i+1).filter(refs=>refs.length).length
+  return act('margin',String(n),'ref',p.id,`data-section="${i}" aria-label="Note ${n} · Sources for ${esc(heading)}" aria-haspopup="dialog"`)
+}
 export function life(p:Person){
   const key='lives/'+p.id, r='read/'+p.id
   return `<div class="wrap">${front(p)}
@@ -87,7 +94,7 @@ export function life(p:Person){
       </aside>
       <article class="prose">
         <div class="kicker">After reading · Editor’s reflection</div>
-        ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${i===0?act('evidence','1','ref',p.id,'aria-label="Sources for this study"'):''}</h2>${paras(pp)}</section>`).join('')}
+        ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${reference(p,i,head)}</h2>${paras(pp)}</section>`).join('')}
         <div class="suggestion"><span class="kicker">For this evening · A suggestion</span><p>${esc(p.response)}</p></div>
         ${furtherPassages(p)}
         ${p.discovery?`<details><summary>Why this life?</summary><p>${esc(p.discovery)}</p></details>`:''}

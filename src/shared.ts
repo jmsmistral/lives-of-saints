@@ -53,7 +53,12 @@ export function sourceLinks(r:Reading) {
   return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')
 }
 export function recognition(p:Person){
-  return p.recognition.map(([church,source,detail])=>`<div class="entry-meta"><span>${church}</span>${ext(sourceHref(source),esc(detail))}</div>`).join('')
+  const groups=new Map<string,string[]>()
+  for(const [church,source,detail] of p.recognition){
+    if(!groups.has(church))groups.set(church,[])
+    groups.get(church)!.push(ext(sourceHref(source),esc(detail)))
+  }
+  return Array.from(groups,([church,links])=>`<div class="entry-meta"><span>${esc(church)}</span>${links.join('')}</div>`).join('')
 }
 export function evidence(p:Person){
   const refs=[...p.evidence]

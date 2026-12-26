@@ -4,8 +4,9 @@ import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '@fontsource-variable/source-sans-3'
 import './style.css'
+import {margins} from '../content/margins.ts'
 import {art, books, evenings, lives, nameFor, pairs, reading, stops, terms} from '../content/library.ts'
-import {act, artCredit, esc, evidence, link, paras, readLine, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {act, artCredit, esc, evidence, link, paras, readLine, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {move} from './state.ts'
 import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
@@ -41,6 +42,7 @@ function showModal(title:string,html:string,cl=''){
   modal.className=cl
   modal.innerHTML=`<div class="modal-heading"><h2 id="dialog-title">${title}</h2>${smallAction('close','Close','close')}</div>${html}`
   if(!modal.open) modal.showModal()
+  else modal.querySelector<HTMLElement>('[data-action="close"]')?.focus({preventScroll:true})
   modal.scrollTop=0
   modal.querySelector<HTMLElement>('[autofocus]')?.focus()
 }
@@ -196,6 +198,12 @@ document.addEventListener('click',async e=>{
       break
     }
     case 'art':showModal('The illustration',`<img src="./art/${art[key].file}" alt="${esc(art[key].alt)}">${artCredit(key)}`,'lightbox');break
+    case 'margin':{
+      const p=lives[key], index=Number(btn.dataset.section)
+      const notes=margins[key][index].map(n=>refEntry(p.evidence[n-1])).join('')
+      showModal(esc(p.sections[index][0]),notes+'<div class="actions">'+act('evidence','All sources for '+esc(p.name),'under',key)+'</div>')
+      break
+    }
     case 'evidence':showModal(esc(lives[key].name),evidence(lives[key]));break
     case 'reading-source':showModal('Edition &amp; directions',sourceLinks(reading(key)));break
     case 'note':edit(key);break
