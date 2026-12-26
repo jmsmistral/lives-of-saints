@@ -1,0 +1,67 @@
+import {s,webText,type Batch} from './batch.ts'
+const work='skandar'
+const author='Hanna Skandar'
+const title='Saint Sharbel · From His Contemporaries to Our Era'
+const historian='Bernard Heyberger'
+const history='Saint Charbel Makhlouf, or the Consecration of Maronite Identity'
+const question=webText('Que représente donc une telle vie')
+const vows=webText('Mais la vocation comporte toujours')
+const national='charbel-identity'
+const longer='charbel-daher'
+const plate={licence:'CC BY-SA 4.0 · JPEG reading copy',licenceUrl:'https://creativecommons.org/licenses/by-sa/4.0/',checked:'2026-12-26',collection:'Wikimedia Commons'}
+export default {
+  sources:{
+    catechism:s('Compendium of the Catechism of the Catholic Church','Catholic Church','English edition. Promulgated 28 June 2005. Question numbers are followed by references to the full Catechism.','https://press.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html'),
+    chaBook:s(title,author,'English version, edited by Patricia Angelides and Yolla Bseibes. Introduction dated 19 July 2009. A public copy with two printed pages per spread. The old production stamps are unreliable for dating. Use the file page in the viewer.','https://cnp-files.s3.amazonaws.com/uploads/s5lbhn6gflp04b8lacsw/Saint-Sharbel-From-His-Contemporaries-To-Our-Era.pdf'),
+    chaD:s('Saint Sharbel','Paul Daher','English, 212 pp. The Family of Saint Sharbel Ireland. The listing does not give the translator.','https://familyofsaintsharbelireland.com/product/saint-sharbel-by-paul-daher/','Purchase'),
+    chaAnn:s('Life of Saint Charbel','Monastery of St Maron, Annaya','Brief English account and chronology. For the beatification the body and the timeline disagree. The December date in the timeline agrees with the Vatican.','https://saintcharbel.com/saint-charbel-biography/'),
+    chaP:s('Canonisation de Charbel Makhlouf','Paul VI','9 October 1977. Listen for the change of scale from the mountain to the whole Church.','https://www.vatican.va/content/paul-vi/fr/homilies/1977/documents/hf_p-vi_hom_19771009.html','Free','French'),
+    chaJP:s('To the Maronite Community','John Paul II','10 February 2000. The Maronite celebration of the Jubilee in Rome.','https://www.vatican.va/content/john-paul-ii/en/speeches/2000/jan-mar/documents/hf_jp-ii_spe_20000210_maronite-church.html'),
+    chaHist:s(history,historian,'In Middle Eastern and European Christianity, 16th–20th Century, Edinburgh University Press, 2023, ch. 10, pp. 245–63. Cambridge Core, opening summary online.','https://www.cambridge.org/core/books/abs/middle-eastern-and-european-christianity-16th20th-century/saint-charbel-makhlouf-or-the-consecration-of-maronite-identity/6E162ED236542FE44A694A80EB6E74CE','Preview'),
+    chaHistNote:s('Ruptures and Continuities · Lebanon’s Art Galleries in the 1980s','Monique Bellan','Manazir, 2025. For chapter authorship and further context, see notes 35–37 on file page 10.','https://bop.unibe.ch/manazir/article/download/11601/15949')
+  },
+  art:{
+    chaW:{...plate,file:'chaW.jpg',size:[1600,611],title:'The church and monastery at Annaya',maker:'Paul Saad',date:'29 January 2012',url:'https://commons.wikimedia.org/wiki/File:Pan_Annaya_in_Winter.JPG',alt:'Stone terraces climb the hill to a pale monastery with a red roof. The church rises on the left under low cloud.'},
+    chaA:{...plate,file:'chaA.jpg',size:[754,534],title:'Charbel remembered at Annaya',maker:'Fayadjimmy',date:'6 March 2021',url:'https://commons.wikimedia.org/wiki/File:SaintCharbelAnnaya.jpg',alt:'A standing figure of Charbel with an arm raised, framed by an evergreen and a low stone wall.'}
+  },
+  books:{
+    [work]:{title,by:author,genre:'Testimony',art:'chaW',scope:'Life in many voices · 73 PDF pages in double spreads',
+      note:'Begin here for a whole Life. A page can make half a dozen fresh starts. For a first pass take the introduction on p. 5, the journey to the hermitage on pp. 7–13, then pp. 22–28, 37–39 and 54–58. Go back to the beginning for a slower reading. Notice when the compiler assigns a Gospel verse to an incident. Look especially for a speaker who admits to drawing a conclusion. The book goes well beyond the burial into accounts of wonders.',
+      editions:[['chaBook','Start with the short introduction on the right. Skandar explains why we often cannot get back from a story to the person who told it. For his lists of materials turn to pp. 127–28.','page=3'],['chaAnn','Keep the monastery timeline open for the outline. Do not try to fit all the memories of the same event into a single chronology.']]},
+    [longer]:{title:'Saint Sharbel',by:'Paul Daher',genre:'Life',scope:'Devotional biography · English edition, 212 pages',
+      note:'For a reader who prefers a continuous account and a paper book. Read it alongside the testimony about the hermitage. When the narrator speaks of an interior disposition, ask who else in the little house could have known it. I could verify the listing only.',
+      editions:[['chaD','The Irish distributors give the length and language. For the free English book use Skandar.']]},
+    [national]:{title:history,by:historian,genre:'Commentary',art:'chaA',scope:'A historian on the making of a public image · 19 pages',
+      note:'Read the short summary after the homily. The subject has shifted to Lebanon a half-century and more after the monk’s death. How could a man who left so little by way of a written record come to say so much about what it meant to be Lebanese? Seek the full chapter through a library.',
+      editions:[['chaHist','Scroll to Summary. The four names over the chapter are the editors of this collection of Heyberger’s work.'],['chaHistNote','For a further discussion including art and politics, begin with the passage attached to notes 35–37.','page=10']]}
+  },
+  extras:{
+    'annaya-parsley':{person:'charbel',title:'The stems of the parsley',note:'How many people have to think about his food when Charbel no longer takes responsibility for deciding when he will eat? Listen for a companion who needs to get back in time. The practices in this collection can be dangerous. Leave the experiment on the page.',
+      reading:{source:'chaBook',span:'Chapter II · G, 5–8 · p. 23',minutes:3,anchor:'page=12',cue:'On the right begin at no. 5, with Maron Abbud. Stop after the visitor describes a meal and his own comfortable bed, just before no. 9.'}},
+    'annaya-roof':{person:'charbel',title:'Reading Antony on the roof',note:'Abbot Andari gets a chapter to read aloud. He thinks he knows why. How much easier it would have been to end the story with an edifying word from the hermit. Look twice at the year of the first meeting and the way the next visit is dated.',
+      reading:{source:'chaBook',span:'Read This Chapter · pp. 26–28',minutes:7,anchor:'page=14',cue:'Start at no. 3 at the foot of the left page. Follow the visits, the cooking and the search on the roof. Stop on the next spread before Professor in Theology.'}},
+    'annaya-family':{person:'charbel',title:'His brother and sister arrive',note:'Charbel refuses to see his family. What does he ask the other hermit to do instead? Skandar sends the reader to Matthew 12.46–50, where Jesus points out those who do his Father’s will. Would you read the Gospel differently if you had just made the journey from the village?',
+      reading:{source:'chaBook',span:'The Family of Sharbel · pp. 37–38',minutes:1,anchor:'page=19',cue:'Start at no. 2 at the foot of the right page. Turn the page and stop before no. 3.'}},
+    'annaya-mass':{person:'charbel',title:'A long elevation',note:'It takes a companion to recognise that something has gone wrong. What could anyone else see of the priest’s struggle? Wait for the second Sunday before deciding how to read the title of this section.',
+      reading:{source:'chaBook',span:'Chapter III · B, 1–2 · p. 54',minutes:2,anchor:'page=28',cue:'Read Kafa’s recollection on the left page from the beginning of The Last Mass. Stop before the account of the child.'}}
+  },
+  people:[
+    {id:'charbel',name:'Charbel Makhlouf',aliases:['Sharbel','Sharbal Makhlūf','Charbel of Lebanon','Yousef Antoun Makhlouf','شربل مخلوف'],dates:'1828–1898',century:19,region:'Lebanon',place:'Annaya, Mount Lebanon · Maronite Church',setting:'Catholic',states:['Hermit','Monk','Priest','Carer','Farm worker'],themes:['Care of the sick','Solitude','Fasting','Manual labour','Love of neighbour','The Eucharist','Obedience','Illness','Detachment','Family','Silence'],art:'chaW',extended:true,
+      recognition:[['Catholic','chaP','Maronite monk · canonised by Paul VI on 9 October 1977'],['Catholic','chaJP','John Paul II to the Maronite community · §3']],
+      title:'The back of his habit',
+      scene:'One morning at St Maron’s, as Charbel came out of another monk’s cell to go and say Mass, Ephrem Nakad stopped him. He had seen something on the back of Charbel’s habit that Charbel himself could hardly have seen.',
+      question:'In a house full of brothers, who can still be left with nobody to care for him?',
+      reading:{source:'chaBook',span:'II · Q, 6 · p. 38',minutes:2,anchor:'page=20',cue:'On the left page, at the bottom, read no. 6 from Ephrem’s account of local custom to the end of the page. Then read the single sentence about souls in purgatory immediately above no. 5.'},
+      sections:[
+        ['What a village gave','A monk who grew old could count on a relative or a man from home to look after him, Ephrem tells us. Moussa Ehmej’s fellow villager was himself too old. Charbel slept on the floor beside Moussa. By morning there was spittle all over his habit. He changed it on Ephrem’s advice.',
+          'Look back a few lines in Hanna Skandar’s book. Charbel had a particular concern for those among the dead who had nobody to pray for them. For Catholics the dead undergoing purification can still be helped by the prayers of the living. Who would notice a gap in that provision? The arrangement of these small stories suggests that the man who looked for such a gap in his own house looked for it among the dead as well.'],
+        ['How far to go from home','Youssef, a farmer’s son in Bekaa Kafra, lost his father as a small child. Skandar says the army had pressed him into service transporting grain. When Youssef himself left for the monastery in 1851, his family tried to bring him back. He took the name Charbel, studied Syriac, Arabic and theology, and was ordained in 1859. After years of labour at Annaya he was allowed to go to the hermitage of Peter and Paul in 1875.',
+          'There is a cost here that another person paid. His mother’s grief is acknowledged in the words Paul VI quotes from Paul Daher. Skandar says that when a brother and sister later came to the hermitage they were to be given food and sent home. Charbel would pray for them. He would not see them. Would they have understood this as love?'],
+        ['A second hermit','Paul VI speaks of twenty-three years of complete solitude. Read that phrase with a picture of Charbel carrying a goatskin bag of provisions up to the other hermits. Or listen to Kafa on a Sunday when the priest held the Host aloft longer than usual. Makarios, the man who told him when to fry the onions, knew enough to come close and see the pain he was in.',
+          'Austere obedience had made Charbel dependent on a companion even for the time of his meal. The pope asks what Christ’s grace could make possible through such a life. He also puts a duty of discernment on those in authority. If we attend only to the extraordinary things the hermit went without, we can miss the human knowledge it took to put a chair beside the altar.']
+      ],
+      response:'Think about one of the ways help is organised where you live. Whom does it assume everyone has?',
+      evidence:[['chaBook','Skandar’s introduction is dated 2009, more than a century after the death. Read it with his list of earlier inquiries and witnesses on pp. 127–28. These are edited recollections, not a diary.','page=3'],['chaBook','Childhood through ordination, pp. 7–10. The duties of the hermits are on p. 13.','page=4'],['chaBook','Abbot Andari, pp. 26–28. The two visits do not line up neatly in time.','page=14'],['chaBook','Family, prayer for the dead, Ephrem’s account and the habit, pp. 37–38.','page=19'],['chaBook','Kafa, p. 54. For the death on Christmas Eve 1898, see pp. 55–56.','page=28'],['catechism','For Catholic teaching on prayer for the dead, questions 210–11.',webText('210. What is purgatory')],['chaAnn','The timeline gives 15 February 1875 for the move. See also the monastery’s account of the lamp.'],['chaP','Paul VI on his mother, citing Daher’s French Life at p. 63. Then the years of solitude. He dates the beatification to 5 December 1965.',webText('Ecoutez les paroles')],['chaP','Three paragraphs on the austere portrait and a possible objection. Read through the citation of Matthew.',question],['chaP','For the compressed account of the two forms of monastic life.',vows]],
+      books:[work,longer,national,'australia-jubilee'],deeper:[work,'Two visitors watch Makarios and Charbel prepare lunch. One of them finds himself reading the Life of Antony to Charbel.','annaya-roof'],next:['iakovos','The young visitors to Charbel can barely touch his hand. On Evia a deacon has trouble getting his own hand back. What is a priest to do with other people’s reverence?']}
+  ]
+} satisfies Batch

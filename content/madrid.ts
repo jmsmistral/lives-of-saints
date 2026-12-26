@@ -43,7 +43,7 @@ export default {
     'isidore-cruz':{title:'Vida de San Isidro Labrador · con la de Santa María de la Cabeza',by:'Nicolás José de la Cruz',genre:'Life',scope:'Spanish Lives · 328 and 52 numbered pages after preliminary matter',
       note:'For readers of Spanish who want a fuller account of María in her own right. Begin with the appended Life. This is an eighteenth-century record of a developed tradition. Compare the space the two figures now occupy with the single kitchen scene in the earliest narrative.',
       editions:[['isBook','The regional library record for the 1790 printing. Look for Fichero PDF. If the viewer is unavailable, the museum essay traces the earlier tradition.'],['isMadrid','For the two scenes on the medieval ark and the later account of the river crossing.']]},
-    'isidore-novena':{title:'Novena to St. Isidore',by:'Catholic Rural Life',genre:'Liturgy',scope:'Modern Catholic devotion · nine readings and prayers',
+    'isidore-novena':{title:'Novena to St. Isidore',by:'Catholic Rural Life',genre:'Prayer',scope:'Modern Catholic devotion · nine readings and prayers',
       note:'A novena is a devotion spread over nine days. Begin with day four. What difference does it make to hear a psalm about the limits of labour immediately before Paul’s demand that each work for a living? Return to the Life after the prayers to see how much of it remains awkward.',
       editions:[['isNovena','Use the nine links on this page for the full sequence. A devotion for voluntary use.'],['isWork','Day four, from the first antiphon to the short lesson and response.'],['isHome','Day two, ending with a bishop’s reflection on how to order a day.']]}
   },

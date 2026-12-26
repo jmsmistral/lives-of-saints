@@ -7,7 +7,7 @@ import {flourish, icon} from './icons.ts'
 const normal=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('æ','ae').replaceAll('ø','o').replace(/[‘’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
 export const period=(n:number)=>n<6?'1st–5th centuries':n<=10?'6th–10th centuries':n<=15?'11th–15th centuries':n<=18?'16th–18th centuries':'19th century onwards'
 const filters: Record<string,(p:Person)=>string[]>={
-  Tradition:p=>[...p.recognition.map(a=>a[0]),...(p.setting==='Early'?['Early lives']:[]),...(p.recognition.length>1?['Shared veneration']:[])],
+  Tradition:p=>[...p.recognition.map(a=>a[0]),...(p.setting==='Early'?['Early lives']:[]),...(new Set(p.recognition.map(([church])=>church)).size>1?['Shared veneration']:[])],
   Period:p=>[period(p.century)],
   Region:p=>[p.region],
   'State of life':p=>p.states,
@@ -57,7 +57,7 @@ export function booksPage(){
     <details class="borrow"><summary>If I can borrow only one book</summary>${Object.entries(books).filter(([,b])=>b.borrow).map(([id,b])=>bookLine(id,b.borrow)).join('')}</details>
     <form id="book-filter" role="search">
       <label class="search-field">${icon('search')}<input type="search" name="q" aria-label="Search books" value="${esc(bookSearch)}" placeholder="Search by title, saint, author or translator"></label>
-      <div class="filter-row"><label>Read <select name="genre"><option value="">All kinds</option>${options(['Own words','Life','Testimony','Liturgy','Commentary'],genre)}</select></label><label><input type="checkbox" name="full" ${full?'checked':''}> Whole-work guides</label>${link('shelf','Print shortlist','under')}</div>
+      <div class="filter-row"><label>Read <select name="genre"><option value="">All kinds</option>${options(['Own words','Life','Testimony','Prayer','Commentary'],genre)}</select></label><label><input type="checkbox" name="full" ${full?'checked':''}> Whole-work guides</label>${link('shelf','Print shortlist','under')}</div>
     </form>
     <div id="results">${resultBooks()}</div>
     </div>`

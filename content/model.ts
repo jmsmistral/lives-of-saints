@@ -1,5 +1,5 @@
 export type Access = 'Free' | 'Preview' | 'Purchase' | 'Borrow' | 'Uncertain'
-export type Genre = 'Life' | 'Own words' | 'Testimony' | 'Liturgy' | 'Commentary'
+export type Genre = 'Life' | 'Own words' | 'Testimony' | 'Prayer' | 'Commentary'
 export type Setting = 'Early' | 'Catholic' | 'Eastern Orthodox' | 'Oriental Orthodox'
 export type Church = 'Catholic' | 'Eastern Orthodox' | 'Oriental Orthodox'
 export type Source = {
