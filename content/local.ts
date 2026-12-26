@@ -4,6 +4,7 @@ import type {Reading} from './model.ts'
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
 export const credits: Record<string,string>={
+  walatta:'Galawdewos · from the prologue to the Gädl, p. 2, lines 16–33. English reading version here from the Geʿez, Conti Rossini, 1912. Headings supplied.',
   abraam:'M. A. El-Baramousi El-Saghir · translated from Arabic in S. H. Leeder, Modern Sons of the Pharaohs, pp. 301–304. No translator credited there. Headings supplied, spellings retained.',
   sayings:'Sayings of the elders · translated here from the Greek alphabetical collection in Patrologia Graeca 65. The titles of individual sayings are supplied.',
   polotsk:'Life and Praise of Euphrosyne · translated here from the Slavonic in A. Sapunov’s 1888 printing. Titles and reading breaks supplied.',
@@ -56,6 +57,9 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  walatta:[
+    [0,'He has been watching a bee work. She has brought flowers and water home to the hive, the rock or the hollow tree.']
+  ],
   abraam:[
     [3,'A word now often used as an insult means here that the woman could not speak. Keep the difference between a healing reported by the priest and a promise made to anyone who asks. The sequence of events in the next story cannot tell us why a man died.']
   ],
@@ -146,6 +150,9 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  walatta:{
+    1:['Reading the pronouns','The writer breaks into the first person, then addresses a group. A little further on he calls to both monks and nuns. In this printing his own name is missing from the beginning. See the note to p. 1.']
+  },
   abraam:{
     2:['The date and a spelling','The year 1597 in the Coptic calendar corresponds here to 1881. The unusual plural nunnerys is in the printing.'],
     4:['A hand on a head','The reference is to 1 Timothy 5:22. Discernment about ordination is one way of hearing the warning. The priest puts it beside the need to listen to the people.']
