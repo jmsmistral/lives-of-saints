@@ -7,6 +7,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  'holy-mountains':'Translated here from the Russian in Nikodim’s February collection',
   canticle:'Francis of Assisi · new translation from Umbrian',
   carthage:'At the gate · translated here from the Latin in Robinson, 1891',
   pass:'R. E. Wallis, translator · Ante-Nicene Fathers III',
@@ -69,6 +70,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  'holy-mountains':'The confessor of the Holy Mountains. New translation of the complete account in the Russian February volume compiled by Nikodim (Kononov), 10 February. Based on the 33 paragraphs of the Azbyka text. Public-domain work. Headings, Roman numbers, punctuation and shorter paragraphs supplied. The source note and discrepancies with the OCA retelling are discussed in the reading notes.',
   canticle:'Francis of Assisi, Canticle of Brother Sun. Translated here from the Umbrian printed by Paul Sabatier in Speculum perfectionis, Paris, 1898, §120, pp. 234–235. Stanza breaks supplied.',
   carthage:'The Passion of S. Perpetua XVIII. New English translation of Robinson’s Latin text, pp. 86 and 88, Cambridge University Press, 1891. His Greek text faces it. Public domain. Title and paragraphing supplied.',
   scilli:'Passio sanctorum Scillitanorum. The complete short Latin account on pp. 112, 114 and 116 in J. Armitage Robinson, ed., The Passion of S. Perpetua, Cambridge University Press, 1891. Public domain. New English translation. The three divisions, headings, paragraph breaks and punctuation are editorial.',
@@ -144,6 +146,25 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  'holy-mountains':[
+    [0,'A Russian Life for 10 February, collected after the death of the man whose story it tells. Trofim will have two other names.'],
+    [1,'In his sixteenth year means he has turned fifteen. The superior threatens the runaway boy with violence.'],
+    [2,'His father will bind him by the feet.'],
+    [3,'His new monastery is at Sviatohirsk, in present-day Ukraine. An obedience is a task given to a monk.'],
+    [5,'The elder’s account of a struggle with demons reaches us through his novice. The men’s treatment of their bodies belongs to their history.'],
+    [6,'Timon and Ioannikios are names given to Trofim as he takes on the commitments of a monk. A skete is a small settlement for a more solitary life.'],
+    [9,'The monk has no idea who is living in the forest. The civil authorities require people to carry documents.'],
+    [13,'Now a deacon, Ioannikios is ill in the infirmary. The icon is an image of Christ’s face. Read the promise in the story closely.'],
+    [14,'The priest who hears confessions asks the advice of his own confessor. A penance here has a purpose. The question is whether it can achieve it.'],
+    [16,'The Holy Mysteries here are the Body and Blood of Christ. The priest is called out at night to give communion to a dying man.'],
+    [18,'The priest remembers what he said to a young woman and what she said to him. She dies after childbirth.'],
+    [19,'This passage describes the effects of cancer in painful detail. The way this man received communion belongs to the story. Questions about care and the sacraments belong with the sick person, their medical team and their priest.'],
+    [20,'The writer describes possession, violence and healing, with a brief account involving children. His interpretations are those of the Life. The Book of Needs contains prayers for a priest’s use. No one should be restrained or denied medical care on the strength of such a story.'],
+    [24,'Two women have travelled a long way to church. The following paragraph uses demeaning language about adults with intellectual disabilities.'],
+    [28,'The Holy Mysteries in this passage mean the Eucharist. These are words reported of a nineteenth-century priest. Bring questions of readiness and frequency to your own priest.'],
+    [30,'Two accidents are described in detail.'],
+    [31,'The people the monk calls his own are his parents. Notice the neighbours at his bedside.']
+  ],
   scilli:[[0,'Carthage, 17 July 180. A proconsul governed the province. The genius of the emperor is the spirit associated with him from birth. The oath is a religious act. The hearing ends with a death sentence.']],
   marburg:[
     [0,'Four women gave evidence in Marburg in 1235, a little over three years after Elizabeth’s death. Someone has made their words into a life. A landgrave was a territorial lord. Here he is Ludwig of Thuringia. The psalter is a book of psalms.'],
@@ -368,6 +389,22 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  'holy-mountains':{
+    0:['Which account?', 'At the head of the Life an endnote points back to a spiritual periodical for the year Ioannikios died, 1882. The compilation was published in 1906–12. The later English on the OCA site has many of the same details. None of these is an account written by the boy. The two principal versions both say 1823. A note added to a memoir gives 1832.', [['ioRus','Note 11 · Russian','note11'+webText('1882 г. Отечественные подвижники')],['ioPress','Publication of the series · Russian'],['ioTobias','Compare note 15 to the memoir · Russian'],['ioEng','The commemoration in English']]],
+    4:['What the listener can do','The elder is a priest as well as a guide. Two things have happened by the end of the scene. One man has spoken in the presence of another, and a sin confessed to God has been forgiven. The account puts the two so close together that the authority of the man guiding the prayer could easily be misunderstood. Read the final paragraph in the Orthodox account of penance.', [['ioConfess','Penance · The Orthodox Faith']]],
+    5:['The worm','The word as transmitted on the site, насыпающего, makes little sense here. I have understood неусыпающего, sleepless. Compare the description in the English Life. Neither man’s reported discipline is a proposal for how to treat yourself or someone in your care.', [['ioEng','The kettle and the floorboards',webText('Noticing that there were bedbugs')]]],
+    10:['What the wax can do', 'A man beyond the protection of his papers dies in the care of a parish priest. In Russian the peasant says Leonty bade Ioannikios live long, a way of breaking the news that Leonty himself has died. Look back at [what he asked of Ioannikios](#/read/holy-mountains-7) the day they met.'],
+    13:['The face on the cloth','The Life expects its readers to know the tradition that Christ once sent an image of his own face to a sick man. In the church story for 16 August you can read of the cloth, water, a messenger and a king. What does this particular image allow a sick man to recognise?', [['ioCloth','The icon from Edessa · 16 August']]],
+    14:['How severe?', 'For the women’s verdict the Russian uses жестоким, which I have rendered “cruel”. The other English account has “rude”. A bow can be a profound inclination or a prostration. The priest gives no account of talking to the women afterwards. Read on to learn what he thinks a penance can do to a soul.', [['ioEng','Compare the recollection in English',webText('At first, Father Ioannikios admitted')]]],
+    15:['An unexpected concession','The word ослабу can be understood as a relaxation of a requirement. If someone is already inclined to avoid receiving communion, a prohibition can make the avoidance easier. The other version in English understands the consequence as further weakness. Both versions end with the question of what a particular person can bear.', [['ioEng','The words on deprivation of communion',webText('It is not beneficial to deprive a penitent')],['ioConfess','The place of communion in penance']]],
+    18:['What was he putting away?', 'In the Russian, a дароносица is the case for carrying the consecrated Gifts on a visit. The other English version says chalice. The Russian transcription leaves some of the speech marks to the reader. I have given the last sentence to the narrator. The account of childbirth tells us something the mother herself is never heard to tell the priest.', [['ioEng','The final moments in the English version',webText('I began unwillingly')]]],
+    20:['A verse missing in some Bibles','This text of Matthew includes a verse absent from many copies. In some English Bibles look below verse 20 for a note on 21. Mark 9.29 is a parallel. Do not draw a rule about fasting for someone ill from either text.', [['ioMatthew','The translators’ note on 17:21','48017021-1'+webText('But this kind does not come out')]]],
+    21:['Hope and certainty', 'In the Russian he goes home in full hope of recovery. The English account for the feast makes him sure he has been cured. Notice the earlier point about communion. How far does the evidence about the man extend after he goes home?', [['ioEng','Compare the departure for the Kuban',webText('assured of his complete cure')]]],
+    23:['Three voices','Try to separate what the young man experienced, what the priest thought explained it and what the narrator believes can be said of all who come to him. The Church’s prayer for the sick is a request, with room for a very different future from the one the writer gives this man.', [['ioAnoint','Holy Unction · The Orthodox Faith']]],
+    25:['A reference back which goes nowhere','Where have we already heard of Fedya? His earlier visit is missing from this telling of the Life. The other English version calls him Theophilos and gives a date. Both writers see the friendship as a sign of kindness. We hear very little about what any of these adults wanted from the community or from the man who befriended them.', [['ioEng','Theophilos in the English Life',webText('Theophilos was not the only one')]]],
+    29:['A warning that takes a sentence','Have you read the book straight through? Compare this warning with [the first story in it](#/read/io-field) and the second one. Read the little details of the gifts as carefully as the warning. Would you know what to give him?'],
+    32:['Two kinds of prayer at a bedside', 'Anointing and the prayers for a departing soul come on different days and have different purposes. The description of the body covers a very short time. The burial closes the Russian account. For the later history, including the recovery of his remains in 2008, read the closing paragraphs of the account at the monastery.', [['ioAnoint','The distinction in the last paragraph'],['ioThere','Closing notices · Russian',webText('7 июля 2008 г.')],['ioSong','What the singers ask of him now']]]
+  },
   canticle:{
     0:['Who is doing the praising?', 'In the first invitation Francis sings with all the creatures. Then the word changes. The Umbrian per can suggest several things. We have used “through”. Try “for” at the first mention of water, then “by”. Does she have a voice? When someone forgives, is God praised by the very act of forgiving? For the distinction between the two deaths, hear the promise to the church in Smyrna.',[['frPoetics','Ardissino on cum and per · in Italian','page=46'],['frCantRead','The sun and the word for day · line 7','page=7'],['revTwo','Revelation 2:11 and note','74002011'+webText('The victor shall not be harmed')],['frCanticle','Another translation into English']]]
   },
