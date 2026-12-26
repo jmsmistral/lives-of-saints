@@ -76,6 +76,10 @@ for(const [id,b] of Object.entries(books)){
   expect(b.title&&b.note&&b.editions.length&&b.scope&&b.by,id+' incomplete book')
   for(const [k,why] of b.editions){source(k,id);expect(why,id+' missing edition note')}
   if(b.art)pictures.add(b.art)
+  for(const src of b.partSources??[]){
+    expect(used.has(src),id+' unlinked chapter '+src)
+    source(src,id)
+  }
 }
 for(const [key,parts] of Object.entries(guides)){
   refBook(key,'Guide')
@@ -104,7 +108,8 @@ for(const [key,notes] of Object.entries(introductions)){
   for(const [n,text] of notes)expect(ranges.get(key)?.has(n)&&text,key+' unused introduction '+n)
 }
 for(const [key,notes] of Object.entries(textualNotes)){
-  for(const [n,[title,text]] of Object.entries(notes)){
+  for(const [n,[title,text,witnesses]] of Object.entries(notes)){
+    for(const [id,label] of witnesses??[]){source(id,key+' note '+n);expect(label,key+' missing witness label')}
     expect(ranges.get(key)?.has(+n)&&title&&text,key+' unused text note '+n)
     for(const [,route] of text.matchAll(/\]\(#\/read\/([^)]+)\)/g))expect(reading(route),key+' unknown passage in textual note '+route)
   }

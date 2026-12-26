@@ -73,6 +73,7 @@ export type Book = {
   by: string
   genre: Genre
   editions: Citation[]
+  partSources?: string[]  // Separate chapter or folio URLs belonging to a listed edition
   scope: string
   note: string
   borrow?: string

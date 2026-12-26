@@ -16,6 +16,22 @@ const paths: Record<string,Path> = {
     difficulty:['Two claims on the same hands','The men mean to see their mother again. She goes away glad of that promise. To discount her joy would be a curious way of honouring her. But she has asked what harm there could be in seeing them now, and has had no answer. Does hope of the resurrection give a son the right to ask this of her? A story told in praise of renunciation gives us no leave to abandon a dependant.'],
     returnTo:['poemen-knees','Listen again for who first breaks the silence with the man who cannot bring himself to speak. Perhaps one freedom the desert offered was the freedom to be the one who has to move. Who had to move in the story at the door?'],
     longer:['syncletica','Stay with one teacher long enough for the question to come back to her. What happens when the woman who knows which cloth will tear is herself so ill that others must decide how to care for her?']
+  },
+  absence:{
+    title:'Prayer when God seems absent',
+    question:'Is the loss of consolation a loss of faith?',
+    art:'alP',
+    intro:'A woman writes about the silence of God and sends the letter to someone who can reply. A biographer can turn the page and tell us how a long ordeal ended. Someone writing a letter from inside it cannot do that.',
+    steps:[
+      ['alphonsa-march','In Kerala, Alphonsa tries to account for a silence. Follow her enquiry into what she might have done wrong. When the search turns up nothing, is she any freer?'],
+      ['teresa','A woman who teaches prayer spends some of the time allotted to it watching the hourglass. Read §7 very slowly. Who can be counted upon to keep this friendship alive?'],
+      ['therese-night','Now take a question quite different from how to stay in the room. What if death takes you nowhere? Listen for the change from telling a story to praying for the company at the table.'],
+      ['silent-answer','Take just the opening of Sophrony’s portrait of Silouan. Months of prayer, a cry of despair, a look which lasts a lifetime. What might we forget about the months if we knew the end in advance?'],
+      ['silouan-hope','Years later Silouan reported a word about hell. The abbot of the Essex monastery begins at the other end of that saying. Read him for the relation between memory and hope. Leave this account of severe self-accusation aside if it would trouble you.']
+    ],
+    difficulty:['One of them saw a face','If it was the gentleness of Christ’s gaze that sustained Silouan, what help is that to a woman to whom God seems to have closed his eyes? We cannot lend her someone else’s experience. Nor have we grounds to tell her that God has withdrawn to teach her something. Even Thérèse’s belief that her own ordeal came when she could bear it gives no measure for the endurance of another. If we want to know what faithfulness might look like, we could begin at the other end of the correspondence.'],
+    returnTo:['alphonsa-march','Read again as the recipient. Where does she move from the state of her conscience to what is happening to her body? If your reply were to include a prayer, what else would it need to include?'],
+    longer:['story-of-a-soul','Read the whole story Thérèse tells, and notice how often a person in the room can answer her back. Compare her prayer for heaven late in the book with the child’s confidence at the beginning.']
   }
 }
 export default paths

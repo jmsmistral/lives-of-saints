@@ -14,12 +14,12 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Distinct substantial works | 342 | 60 |
 | Whole-work guides | 50 | 8 |
 | Opening readings | 14 | 14 |
-| Thematic paths | 1 | 10 |
+| Thematic paths | 2 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1199
+Source records · 1217
 Credited works of art · 162
 Section notes · 448
 Terms and practices · 0

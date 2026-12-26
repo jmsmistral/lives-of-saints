@@ -1,4 +1,4 @@
-import type {Reading} from './model.ts'
+import type {Reading, Citation} from './model.ts'
 
 // Licensing of specific modern editions used as the basis for a translation.
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
@@ -6,6 +6,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  fleur:'Translated here from the edited French text of 1912',
   kyamtha:'From the Sunday prayer book · translated here from Malayalam, 1902',
   vattasseril:'Geevarghese of Vattasseril · translated here from the Malayalam of 1908',
   parumala:'Mar Gregorios · translated here from the Malayalam of his 1895 journey',
@@ -60,6 +61,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  fleur:'Thérèse of Lisieux, Histoire d’une âme écrite par elle-même, Cent vingt-cinquième mille, 1912. New translations of selections from V, IX, X and XI, made from the French printing. Facsimiles of the BnF pages at Wikisource. Paragraphs and headings here are editorial. For an English translation based on the separate manuscripts see John Clarke.',
   kyamtha:'Kyamtha Prarthanakramam with the order of Qurbana, Kottayam, 1902. Selections newly translated from the Malayalam. From the beginning of the notice by Vattasseril Geevarghese Kathanar and Konattu Mathan Kathanar, pp. i–ii, and eight petitions from the service, pp. 29–30. Paragraphs and subheadings added. The prayer belongs to the liturgy. Neither priest claims to be its author.',
   vattasseril:'Geevarghese of Vattasseril, Mathopadesa Sarangal, third edition, Kottayam, 1908. Three passages newly translated from Malayalam, main text only. Chapter XIV after the opening definition through point 2, p. 24. Chapter XIX on what the saints know, p. 31, and two sentences on the mediation of Christ near the end, p. 32. Subheadings and paragraph breaks supplied. See the book for two English editions with Scripture references.',
   parumala:'Mar Gregorios Geevarghese, Oorslem Yathra Vivaranam (1895). Selections translated from the Malayalam text, pp. 41, 52 and 55–56 as reprinted by Sophia Books, Kottayam, web edition, 2005. The last three sections form one continuous passage. Divisions and headings added. The bishop sometimes speaks of himself in the plural.',
@@ -128,6 +130,15 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  fleur:[
+    [0,'Thérèse was thirteen. Looking back, she tells of a change she calls conversion. Listen for the difference between being made to grow up and finding herself able to do so.'],
+    [1,'The queen is Thérèse, so called by her father Louis. At fourteen she needs permission to try to enter the Carmelite convent.'],
+    [2,'Thérèse writes about a fear of annihilation. Her language about sin and suffering belongs to the prayer she offers. She cannot speak for everyone who finds belief impossible, or decide how much another person can bear.'],
+    [5,'A longer version of the winter walk. The printed text differs in small ways from the notebook quoted in the opening pair.'],
+    [8,'She has just told her prioress how happy she was to give up ten minutes of prayer to help a sick sister. Now comes a sound she finds hard to bear while she prays.'],
+    [9,'She speaks to Jesus. The military language and the desire for martyrdom belong to her imagination of a life in the Church. This selection stops before her catalogue of torments.'],
+    [10,'Thérèse has been imagining other lives she might have led, from priest to missionary, and even the deaths of the martyrs. We leave out the details of those deaths. Now she opens Saint Paul.']
+  ],
   antonysay:[
     [0,'Acedia is the desolation in which even the things one cares for can seem intolerable. Listen for the movement in the answer given to Antony.'],
     [3,'The names here belong to a collection formed over time. It can bring two elders face to face without giving us a date or a witness for their meeting.'],
@@ -293,7 +304,21 @@ export const introductions: Record<string,[index:number, note:string][]>={
   han:[[5,'Dallet recounts Joseph’s torture and violent death. The first words are Joseph’s as reported in this later account.']]
 }
 
-export const textualNotes:Record<string,Record<number,[string,string]>>={
+export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  fleur:{
+    0:['A shorter remark','In the notebook the father is tired after midnight Mass and expresses relief that it is the last year. The judgement about what is childish is part of the printed version. The last paragraph looks back to Luke 5.5. Who casts the net in the Gospel?', [['lisChristmas','A · 45r, the shoes']]],
+    1:['Where did she put it?','On the handwritten page she cannot recall his words. She knows exactly what he did. She tells of putting the flower in her copy of the Imitation at a chapter on loving Jesus above everything. Here the flower is fixed to a picture. The Carmel shows the picture in question, with a dark stem across the figure. The two accounts could both be true. Neither supplies a sequence.', [['lisFlower','A · 50v, the book'],['lisPicture','The picture'],['lisPictures','The archive’s caption',':~:text=Th%C3%A9r%C3%A8se%20a%20coll%C3%A9%20cette%20fleur']]],
+    2:['From them to us','See John 1.5 and Luke 18.13–14. In the Gospel a man in the Temple asks mercy for himself. Thérèse turns his prayer into a plural. At both mentions of her brothers the handwritten page has simply “frères”. This printing adds first “unbelieving”, then “guilty”. Keep an eye on the word “them” too. The distance has not gone away.', [['lisTable','C · 6r, the prayer']]],
+    3:['What has gone missing','At the point where the comparison resumes, the notebook has an interruption. Near the bottom of C 6r Thérèse tells her prioress that the little tale has suddenly turned into a prayer. She wonders what interest her reader can find in these disordered thoughts. How differently would we read this neatly arranged chapter if the editor had left that in?', [['lisTable','C · 6r, last six lines'],['lisGen','The making of the book']]],
+    4:['Inward or intense?','The printed page has intense where the notebook has intime, inward or private. The difference matters. Thérèse is thinking about a grief no one can see. Her question concerns the love for which she bears it. There is no warrant here for inflicting pain, concealing a need or measuring faith by the severity of distress.', [['lisFears','C · 7r, near the foot']]],
+    5:['A practical reading of Matthew','The hidden service takes its language from Matthew 6.4 and 25.40. The hourglass belongs to the person who needs to go. Put it beside [Teresa’s hourglass](#/read/teresa), which tells her how much longer she must stay.'],
+    6:['Whose hands?','Before the music on C 29v, Thérèse describes Saint-Pierre trying to manage her bread with damaged hands. A few lines later is the smile. Pay attention to the parenthesis in which she tells us when she found out what Saint-Pierre thought of it.', [['lisMusic','C · 29v, opening lines']]],
+    7:['How many instruments?','In the notebook it is one instrument. In this printing it has become several. Even the remembered sound, before we get to the imagined room, comes to us through the hands of an editor.', [['lisMusic','C · 29v, lower half']]],
+    8:['The noise of two shells','The printed book suggests a rosary. On C 30v, near the top, she compares the sound to two shells rubbing together. A simile tells us how the listener heard it. It cannot tell us what the other sister was doing. The joke about quiet works particularly well alongside [Teresa on the prayer of quiet](#/read/life-of-teresa-15), chapter XIV, §1.', [['lisNoise','C · 30v, the noise']]],
+    9:['Two desires','She imagines a priest at the Eucharist. She also imagines Francis declining ordination. Here we learn how Thérèse understood Francis. That is a separate question from what can be established about his life.'],
+    10:['Bending down to look again','On p. 213 the line about lowering herself is set in quotation marks and attributed in a footnote to John of the Cross. Look at the foot of B 3r and the turn to 3v. It is Mary Magdalene bending down by the empty tomb who shows Thérèse how to keep looking. Compare John 20.11–16.', [['lisMagdalen','B · 3r, last lines'],['lisHeart','B · 3v, first lines']]],
+    11:['What she supplied','Read 1 Corinthians 12.12–31 and the opening of chapter 13. The heart as an organ within the body is Thérèse’s way of crossing from one chapter to the other. Notice her correction of the word “joy” in her account of what happened next.', [['lisHeart','B · 3v, the heart']]]
+  },
   kyamtha:{
     0:['Sunday', 'The compilers speak of each Sunday as a feast of the Resurrection. The book includes the order for the Eucharist, or Qurbana.'],
     2:['At the foot of the leaf', 'Suthara is the last office in the evening group. The notice goes on to say where to find the concluding prayers and which parts to leave out when lay people are praying without a priest. In the last two lines on the page the same word follows each name. Kathanar means priest.'],

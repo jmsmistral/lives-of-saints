@@ -11,6 +11,7 @@ const access=(route:Itinerary)=>{
   const list=route.steps.map(step=>reading(step.read))
   if(list.every(r=>r.local&&!r.second))return 'Free here'
   const labels=new Set(list.flatMap(r=>[r.local?'Free':passageAccess(r),...(r.second?[passageAccess(r.second)]:[])]))
+  if([...labels].every(label=>label==='Free'||label==='Free excerpt'))return 'Free'
   return [...labels].join(' & ')
 }
 function resumeVisit(id:string){

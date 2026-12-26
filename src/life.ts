@@ -1,7 +1,7 @@
 import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
-import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, visitFor, workFor, type Visit} from '../content/library.ts'
+import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sourceHref, sources, stopId, stops, visitFor, workFor, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
@@ -185,7 +185,8 @@ function readingCopy(key:string,body:string) {
 function textualNote(key:string,index:number) {
   const note=textualNotes[key]?.[index]
   if(!note)return ''
-  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection([note[1]])}</details>`
+  const copies=note[2]?.map(([id,title,anchor])=>ext(sourceHref(id,anchor),esc(title),'under')).join('')
+  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection([note[1]])}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')

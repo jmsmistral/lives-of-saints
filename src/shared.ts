@@ -1,6 +1,6 @@
 import {art, books, extras, lives, nameFor, origin, pairs, reading, sources, sourceHref, terms} from '../content/library.ts'
 import type {Person, Reading, Citation} from '../content/model.ts'
-import {credits, licences} from '../content/local.ts'
+import {credits, licences, textualNotes} from '../content/local.ts'
 import {flourish, icon} from './icons.ts'
 import {reader} from './store.ts'
 
@@ -60,7 +60,13 @@ export function refEntry([id,where,loc]:Citation,anchor?:string){
 export function sourceLinks(r:Reading) {
   const key=r.local?.[0]
   const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])}${licences[key]?' '+ext(licences[key],'Licence','under'):''}</p></div>`:''
-  return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local
+  const witnesses=new Map<string,Citation>()
+  if(r.local){
+    const [file,from,to]=r.local
+    for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(citation[0],citation)
+  }
+  const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+[...witnesses.values()].map(ref=>refEntry(ref)).join(''):''
+  return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further
 }
 export function recognition(p:Person){
   const groups=new Map<string,string[]>()

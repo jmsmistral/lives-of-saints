@@ -224,6 +224,8 @@ details .kicker{margin:2em 0 1em}
 .original .textual-note summary{width:fit-content;font-size:calc(1rem * var(--factor));padding:.2rem 0}
 .original .textual-note[open] summary{margin-bottom:.35rem}
 .original .textual-note p{font-size:var(--small);line-height:1.48;color:var(--soft);margin:.3rem 0 .4rem .23rem;padding-left:1em;border-left:1px solid var(--gold)}
+.collation{display:flex;flex-wrap:wrap;gap:.3rem 1.15em;margin-left:1.15em}
+.collation .under{padding:.3em .1em;text-wrap:balance}
 .source-end{text-align:center;margin-top:2em}
 .source-end .fleur{margin:0 auto .75rem}
 .source-end .under{margin:.4em .5em}

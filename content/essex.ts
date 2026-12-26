@@ -49,7 +49,7 @@ export default {
       editions:[['sophHPrev','Start with the editorial explanation on pp. 9–10, especially the use of brackets.','page=9'],['sophHear','For the full book. Some passages overlap the smaller selection Words of Life.']]}
   },
   extras:{
-    'silent-answer':{person:'silouan',title:'When there seems to be no answer',note:'The narrator describes an early crisis of prayer. Silouan’s much later counsel about hell belongs to a different occasion. What remains with him after the moment of vision has passed?',
+    'silent-answer':{person:'silouan',title:'The look he never forgot',note:'The narrator describes an early crisis of prayer. Silouan’s much later counsel about hell belongs to a different occasion. What remains with him after the moment of vision has passed?',
       reading:{source:'silouanEssex',span:'Printed p. 1 · first three paragraphs',anchor:'page=13',minutes:2,cue:'On file page 13, read from the introduction of Simeon through the sentence announcing whom this book will be about. Stop before St John. '+mercy}},
     'silouan-hope':{person:'silouan',title:'Where the abbot would begin',note:'The abbot begins with hope. For him this means remembering a person, Christ risen from the dead. This is commentary on a word received by a particular monk, never an injunction to imagine yourself damned.',
       reading:{source:'siloEssex',span:'Archimandrite Peter · two paragraphs',minutes:3,anchor:webText('The second part'),cue:'Search for the second part of the saying. Read the paragraph explaining why to begin there, then the one about Silouan’s later life and the warning about knowing one’s measure. Stop before the question about why saints go so far. Leave this passage aside if it troubles you.'}},
