@@ -4,14 +4,14 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 | Measure | Actual | Aim |
 | --- | ---: | ---: |
-| Individual lives in the core | 73 | 120 |
+| Individual lives in the core | 74 | 120 |
 | Early settings | 30 | 30 |
-| Catholic settings | 22 | 45 |
+| Catholic settings | 23 | 45 |
 | Eastern Orthodox settings | 21 | 45 |
 | Less familiar lives | 39 | 60 |
-| Extended studies | 61 | 36 |
+| Extended studies | 62 | 36 |
 | Less familiar extended studies | 32 | 18 |
-| Distinct substantial works | 152 | 60 |
+| Distinct substantial works | 156 | 60 |
 | Whole-work guides | 20 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
@@ -19,8 +19,8 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 Additional Oriental Orthodox lives · 0
 
-Source records · 473
-Credited works of art · 80
+Source records · 481
+Credited works of art · 82
 Terms and practices · 0
 Complete-book sittings · 284
 
@@ -49,4 +49,4 @@ Complete-book sittings · 284
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres
