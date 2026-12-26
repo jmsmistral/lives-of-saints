@@ -11,19 +11,19 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 68 | 60 |
 | Extended studies | 108 | 36 |
 | Less familiar extended studies | 61 | 18 |
-| Distinct substantial works | 314 | 60 |
-| Whole-work guides | 46 | 8 |
+| Distinct substantial works | 319 | 60 |
+| Whole-work guides | 47 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
-Additional Oriental Orthodox lives · 4
+Additional Oriental Orthodox lives · 5
 
-Source records · 1087
-Credited works of art · 151
-Section notes · 411
+Source records · 1106
+Credited works of art · 155
+Section notes · 416
 Terms and practices · 0
-Complete-book sittings · 587
+Complete-book sittings · 632
 
 ## Reading guides
 
@@ -73,6 +73,7 @@ Complete-book sittings · 587
 - Anba Abraam the Friend of the Poor · 8 sittings
 - Portrait of Walatta Petros · 3 sittings
 - The Life of Takla Hâymânôt · Waldebbâ · 14 sittings
+- Book of Lamentations · 45 sittings
 
 ## Extended studies
 

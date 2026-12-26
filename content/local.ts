@@ -6,6 +6,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  narek:'Selected prayers · translated here from Classical Armenian · Venice, 1827',
   debre:'E. A. Wallis Budge, tr. · 1906',
   waldebba:'E. A. Wallis Budge, tr. · 1906',
   walatta:'Translated here from the Geʿez · Conti Rossini, 1912',
@@ -40,10 +41,12 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  narek:{0:'gregoryCross',2:'gregoryChrist',7:'gregoryDesk'},
   debre:{0:'tekleField',3:'tekleBirds'}
 }
 
 export const credits: Record<string,string>={
+  narek:'Gregory of Narek · from prayers 12, 14, 72 and 92. New English selections from the Armenian in the 1827 Venice printing, pp. 56–58, 64–65, 366–367 and 474. Paragraphing and headings supplied. The letters follow the divisions in Samuelian’s English edition. See the notes for the different division at 12.',
   debre:'The Life of Takla Hâymânôt · Dabra Lîbânôs, ch. CIV, the opening of CIX and CX. E. A. Wallis Budge, tr., London, 1906. Reading headings and paragraphs supplied, folio references omitted.',
   waldebba:'The Life of Takla Hâymânôt · Waldebbâ version, pp. 354–388. English by E. A. Wallis Budge, 1906. Reading divisions and headings supplied. Capitals, punctuation and paragraphing lightly regularised, references to pages of the Geʿez omitted. For the spellings of names check the scan, especially where the accents are faint.',
   walatta:'Galawdewos · from the prologue to the Gädl, p. 2, lines 16–33. English reading version here from the Geʿez, Conti Rossini, 1912. Headings supplied.',
@@ -205,6 +208,14 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  narek:{
+    0:['Which name was it?', 'Gregory is playing on the Greek sense of his own name. The two words for it here are Armenian. The first, Արթուն, means awake. The second, Հսկող, means someone who keeps watch. See also note 11 to the English prayer in Samuelian.'],
+    1:['Why the jump?', 'These are selections. Between them the poet heaps up words for the shame of a public judgement. He asks that the words which he has written against himself may spare him from having to hear them from the mouth of God. There is one more petition between this and the close.'],
+    4:['What comes next', 'The poet will ask about his eyes, prayers, bowed head, knees. See how many ways there are of asking for help. The passage here stops at the hands.'],
+    5:['Where the selection ends','Read on in the full prayer to see what Gregory has to say about Aaron and the priesthood. Compare those polemical lines with what Jesus actually says of the priest in Luke 10:31.'],
+    7:['The words for nightfall','On pp. 57–58 in the Venice edition the little heading and letter Դ begin well before the skylight, at the request for sweetness. The same lines fall under C in Samuelian. Here the selection crosses into his D up to the prayer of all the elect. The tracks at the door are difficult. Compare Samuelian, p. 37, who sees the outer surface of the door.'],
+    9:['Two go-betweens','Միջնորդ can mean a mediator or intercessor. Samuelian understands the pair to be mallets. Listen to how the two pieces of wood act between heaven and earth. The sound must carry, and yet even here the poet can be frightened.']
+  },
   debre:{
     2:['A saying about light','Budge gives John 1:5 for comparison. The evangelist speaks there of the light shining in darkness. The sentence given to Jesus in the Life has a different form and speaker.']
   },
