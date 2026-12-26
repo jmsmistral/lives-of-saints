@@ -1,6 +1,7 @@
 import type {Reading} from './model.ts'
 
 export const credits: Record<string,string>={
+  enclosure:'Neophytos the Recluse · translated here from the Greek printed by F. E. Warren in 1882. The list of places follows Stephanis’s punctuation. Headings and paragraph breaks supplied.',
   peking:'Nikolai Adoratskii · report dated 16 May 1884. Translated here from the 1912 Russian printing. Headings and paragraphing supplied.',
   shizijie:'The Beijing account · translated here from the Russian of 1917, III, pp. 14–15, including the final “now”. Dates as given in the account, without calendar conversion.',
   blondina:'Blondina Gobjilă · two fragments translated here from the Romanian memoir extract at Egumenița. The ellipsis takes us past the words she attributes to Christ. Heading supplied.',
@@ -48,6 +49,13 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  enclosure:[
+    [0,'Neophytos has just been tonsured, his hair cut as he takes up the life of a monk. He is at the monastery of St John Chrysostom in Cyprus.'],
+    [1,'A fruitless search among the caves has left him far from Cyprus. Latros is in Asia Minor.'],
+    [2,'Part of the text is lost. A torrent has been diverted. Here it breaks back into the garden.'],
+    [3,'The signal comes from a wooden board, the semantron.'],
+    [4,'The recluse is telling his brothers what to do when he dies.']
+  ],
   peking:[[0,'The Octoechos is a book of services arranged in eight musical modes. A priest-monk is a monk ordained to the priesthood. Nikolai, who tells the story, had a hand in the work.']],
   shizijie:[[0,'Beijing, 1900. Christian households are under attack during the Boxer Uprising. This story includes the death of a teacher and the flight of a family.']],
   blondina:[[0,'Kazan, in prison. She dreams of Jesus crucified at the little window of the cell. As he moves his head in pain more blood flows.']],
