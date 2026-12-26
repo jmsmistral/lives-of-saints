@@ -4,26 +4,26 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 | Measure | Actual | Aim |
 | --- | ---: | ---: |
-| Individual lives in the core | 119 | 120 |
+| Individual lives in the core | 120 | 120 |
 | Early settings | 30 | 30 |
 | Catholic settings | 45 | 45 |
-| Eastern Orthodox settings | 44 | 45 |
-| Less familiar lives | 67 | 60 |
-| Extended studies | 107 | 36 |
-| Less familiar extended studies | 60 | 18 |
-| Distinct substantial works | 304 | 60 |
-| Whole-work guides | 42 | 8 |
+| Eastern Orthodox settings | 45 | 45 |
+| Less familiar lives | 68 | 60 |
+| Extended studies | 108 | 36 |
+| Less familiar extended studies | 61 | 18 |
+| Distinct substantial works | 306 | 60 |
+| Whole-work guides | 43 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 0
 
-Source records · 1022
-Credited works of art · 145
-Section notes · 389
+Source records · 1035
+Credited works of art · 146
+Section notes · 394
 Terms and practices · 0
-Complete-book sittings · 550
+Complete-book sittings · 562
 
 ## Reading guides
 
@@ -69,7 +69,8 @@ Complete-book sittings · 550
 - Accounts of the Martyrs of the Chinese Orthodox Church · 11 sittings
 - The Testamentary Rule · 14 sittings
 - Life and Praise of Euphrosyne · 9 sittings
+- Жизнеописание старца · Life of the elder · 12 sittings
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres · Giuseppe Moscati · Gianna Beretta Molla · Luke of Simferopol · Theophan the Recluse · Paisios the Athonite · Arsenios of Cappadocia · Iakovos of Evia · Rafqa of Jrabta · Charbel Makhlouf · Nimatullah al-Hardini · Joseph of Damascus · Alphonsa of the Immaculate Conception · Kuriakose Elias Chavara · Euphrasia Eluvathingal · Herman of Alaska · Innocent of Alaska · Jacob Netsvetov · Nicholas of Japan · Andrew Kim Taegon · Teresa Kim Im-i · Joseph Im Ch’i-baek · Kateri Tekakwitha · Charles Lwanga · Joseph Mukasa Balikuddembe · Kizito · Peter To Rot · Laura Montoya · Óscar Romero · Maximilian Kolbe · Mary MacKillop · André Bessette · Anê Lê Thị Thành · Sava of Serbia · Simeon the Myrrh-gusher · Peter of Koriša · Theodora of Arta · Thomaïs of Lesbos · Tamar of Georgia · Ketevan of Kakheti · John of Rila · Blandina of Iași · Mitrofan of Beijing · Marina Xu of Beijing · Neophytos the Recluse · Euphrosyne of Polotsk
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres · Giuseppe Moscati · Gianna Beretta Molla · Luke of Simferopol · Theophan the Recluse · Paisios the Athonite · Arsenios of Cappadocia · Iakovos of Evia · Rafqa of Jrabta · Charbel Makhlouf · Nimatullah al-Hardini · Joseph of Damascus · Alphonsa of the Immaculate Conception · Kuriakose Elias Chavara · Euphrasia Eluvathingal · Herman of Alaska · Innocent of Alaska · Jacob Netsvetov · Nicholas of Japan · Andrew Kim Taegon · Teresa Kim Im-i · Joseph Im Ch’i-baek · Kateri Tekakwitha · Charles Lwanga · Joseph Mukasa Balikuddembe · Kizito · Peter To Rot · Laura Montoya · Óscar Romero · Maximilian Kolbe · Mary MacKillop · André Bessette · Anê Lê Thị Thành · Sava of Serbia · Simeon the Myrrh-gusher · Peter of Koriša · Theodora of Arta · Thomaïs of Lesbos · Tamar of Georgia · Ketevan of Kakheti · John of Rila · Blandina of Iași · Mitrofan of Beijing · Marina Xu of Beijing · Neophytos the Recluse · Euphrosyne of Polotsk · John of Valamo
