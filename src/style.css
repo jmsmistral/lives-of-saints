@@ -217,6 +217,9 @@ details .kicker{margin:2em 0 1em}
 .source-heading small{display:block}
 .original{margin:2.7rem auto}
 .original section{position:relative}
+.original .stanza{line-height:calc(var(--leading) * .96);break-inside:avoid}
+.stanza span{display:block;padding-left:1.4em;text-indent:-1.4em}
+.stanza span+span{margin-left:.72em}
 .original section h3{position:absolute;right:calc(100% + 1.4rem);top:.21rem;font:500 1.15rem/1.25 var(--serif);color:var(--wine);width:112px;text-align:right;text-wrap:balance}
 .original section h3.inset{position:static;width:auto;color:var(--red);text-align:left;font:italic 500 calc(1.48rem * var(--factor))/1.2 var(--serif);margin:1.75em 0 .67em}
 .original section:first-of-type h3.inset{margin-top:0}

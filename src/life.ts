@@ -171,6 +171,11 @@ export function passage(id:string,visit?:Visit){
   </div>`
 }
 function readingCopy(key:string,body:string) {
+  if(key==='canticle'||key==='assisi')return body.split(/\n\n/).map(stanza=>{
+    if(!stanza.includes('\n'))return '<p>'+esc(stanza)+'</p>'
+    const lines=stanza.split('\n').map(line=>`<span>${esc(line)}</span>`)
+    return `<p class="stanza">${lines.join('\n')}</p>`
+  }).join('')
   const lines=body.split(/\n+/)
   if(key!=='gkc')return paras(lines)
   // Preserve emphasis and the one four-line stanza. All transcription text is escaped first.

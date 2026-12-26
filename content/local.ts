@@ -6,6 +6,8 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  canticle:'Francis of Assisi · new translation from Umbrian',
+  assisi:'From the longer Mirror of Perfection · translated here from Latin',
   infirmary:'Anonymous Life · translated here through the Latin of Balthasar Corderius',
   fleur:'Translated here from the edited French text of 1912',
   kyamtha:'From the Sunday prayer book · translated here from Malayalam, 1902',
@@ -62,6 +64,8 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  canticle:'Francis of Assisi, Canticle of Brother Sun. Translated here from the Umbrian printed by Paul Sabatier in Speculum perfectionis, Paris, 1898, §120, pp. 234–235. Stanza breaks supplied.',
+  assisi:'Mirror of Perfection, longer version. Translated here from Speculum perfectionis, ed. Paul Sabatier, Paris, 1898, §§121–124. Headings and paragraphing supplied. The date and age are those in the text.',
   infirmary:'Vita S. Dosithei, §§1–19. New English translation of the complete narrative through the Latin of Balthasar Corderius in Acta Sanctorum, February III, 23 February, pp. 387–390, Victor Palmé, 1865. Villanova copy at Internet Archive. Public domain. Titles, paragraphing and names in Greek forms are editorial. The preliminary discussion, marginal summaries and editors’ notes are outside the translation.',
   fleur:'Thérèse of Lisieux, Histoire d’une âme écrite par elle-même, Cent vingt-cinquième mille, 1912. New translations of selections from V, IX, X and XI, made from the French printing. Facsimiles of the BnF pages at Wikisource. Paragraphs and headings here are editorial. For an English translation based on the separate manuscripts see John Clarke.',
   kyamtha:'Kyamtha Prarthanakramam with the order of Qurbana, Kottayam, 1902. Selections newly translated from the Malayalam. From the beginning of the notice by Vattasseril Geevarghese Kathanar and Konattu Mathan Kathanar, pp. i–ii, and eight petitions from the service, pp. 29–30. Paragraphs and subheadings added. The prayer belongs to the liturgy. Neither priest claims to be its author.',
@@ -132,6 +136,11 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  assisi:[
+    [0,'The friars are with Francis in Assisi in 1226. Their story comes to us in a compilation from about ninety years later. Listen for the two quite different audiences for a song.'],
+    [1,'In this later Life Francis asks his doctor how long he has to live. Another visitor has a strong idea of what a dying saint should be like. Whose example might the singers be able to follow?'],
+    [3,'Francis died on the evening of 3 October 1226. We have left the unfamiliar date and age given at the end of this Life. See the note below.']
+  ],
   infirmary:[
     [0,'Abba, father, is a form of address used for a monk. Two brothers here are related by birth. The others are brothers by their common life.'],
     [3,'A frightened boy is given a rule of fasting. This belongs to his story. It offers no guidance for the diet of a young person.'],
@@ -318,6 +327,15 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  canticle:{
+    0:['Who is doing the praising?', 'In the first invitation Francis sings with all the creatures. Then the word changes. The Umbrian per can suggest several things. We have used “through”. Try “for” at the first mention of water, then “by”. Does she have a voice? When someone forgives, is God praised by the very act of forgiving? For the distinction between the two deaths, hear the promise to the church in Smyrna.',[['frPoetics','Ardissino on cum and per · in Italian','page=46'],['frCantRead','The sun and the word for day · line 7','page=7'],['revTwo','Revelation 2:11 and note','74002011'],['frCanticle','Another translation into English']]]
+  },
+  assisi:{
+    0:['Who tells us this?', 'Sabatier’s edition put the name of Brother Leo on its title page. There is good reason to read this as a later compilation, possibly made about 1317–18. We can hear how a community understood the last days of its founder. We cannot take down what Elias said from a witness in the room.',[['frAnon','Franciscan Authors · the anonymous compiler','SpeculumPerfectionis'],['frLecture','Noel Muscat on the two Mirrors','page=3']]],
+    1:['What did he call the doctor?', 'The man’s name in Latin is Bonus Johannes. There are several readings for the word Francis uses instead. Here we leave the puzzling Bembegnate of Sabatier’s text in place. Compare his variants at the foot of p. 238 with Brother John in the version quoted by Tom Nairn. What difference would it make to this conversation if you could address a doctor as brother?', [['frSpec','The disputed word','page=469'],['frSister','The Franciscan comparison',':~:text=a%20doctor%20from%20the%20city%20of%20Arezzo']]],
+    2:['A second audience','One brother has worried what the people outside might think of all this singing. Another wants everyone to hear how cheerful the dying man was. There is a difference between the joy Francis claims for himself and the example expected of him. A person who is dying owes nobody a display of joy. Look at the grief the two singers bring to the words.'],
+    3:['The year and the age','The Mirror gives forty years and the year 1227, on the Roman date corresponding to 4 October. Sabatier questions the age and explains the year by a different way of reckoning when a year begins, the Pisan style. We have left the text as it stands. See Benedict XVI for the evening of 3 October 1226.',[['frSpec','The final lines and note 1','page=477'],['frAudience','The account of the transitus, or passing',':~:text=on%20the%20evening%20of%203%20October%201226']]]
+  },
   infirmary:{
     0:['Who is the great elder?','The narrative begins with Dorotheos, still a pupil. Correspondence with Barsanuphius and John about caring for the sick also survives. The history of hospitals by Sung Hyun Nam puts the two kinds of evidence side by side.',[['dos388','Continue the Latin at the top of p. 388'],['doroJ','Read the discussion and notes, pp. 8–10','page=8']]],
     2:['Who brought him up?','The Latin calls him the officer’s favourite. Note d on the last page suggests a son and compares another rendering. The Orthodox Church in America calls the officer his grandfather. The boy’s account of himself is exceptionally short.',[['dos390','See note d on p. 390'],['doroO','Read the first paragraph of the calendar Life']]],

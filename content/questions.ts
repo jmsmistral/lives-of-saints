@@ -84,6 +84,23 @@ const paths: Record<string,Path> = {
     difficulty:['What becomes of Guite?','It is one thing for a woman to ask Christ to take her place and another to wish it for her sister. If God sees Christ alone in a person, is there anyone left to love? In the prayer Elizabeth still calls herself a creature. Athanasius has gone to some trouble to explain why the wood itself is dear. But what would you hope to hear the Father say?'],
     returnTo:['dijon','Listen to the voice Elizabeth gives the Father in the middle of the letter. He sees his Christ. Whom does he address? Then let the little girls come back into the picture. They can tell one pair of arms from another.'],
     longer:['praise-of-glory','Follow Elizabeth through the recollections of the Carmel. There is a chapter in which a sister needs help in a hurry. Look for the relation between that interruption, a life given to praise and the later account of what happened on 21 November 1904.']
+  },
+  creation:{
+    title:'Is creation a gift?',
+    question:'What would it mean to have water for a sister?',
+    art:'hNOAA',
+    intro:'A river leaves a garden buried under stones. Far to the north a man carries a little of the sea home to put on his soil. Before coming to Francis of Assisi, spend a little time in the company of these gardeners.',
+    steps:[
+      ['neo-river','Begin with Neophytos in Cyprus. Pause over the question that opens the passage. What does he want to make sure the brothers will be allowed to keep?'],
+      ['herman-soil','Cross to Spruce Island. Follow the seaweed and the salt as far as a winter meal. In the Life of Herman of Alaska, who else owes something to the sea?'],
+      ['clare','Stay with the salt. At the end of a letter to Agnes of Prague, Clare finds something else that needs seasoning. Hear her letter first as a woman trying to decide what to put on the table, then as the person whose fasting worries her.'],
+      ['francis-table','Clare has been trying to recall the instructions of Francis. Now let him remember the beginnings of his own community. The brothers can give away all their possessions. Can they afford to have no neighbours?'],
+      ['canticle','From the brothers in their patched tunics to Brother Sun. Read through the whole family. Is there a single line about the beauty of the earth in which we could forget our dependence on her?'],
+      ['francis-wall','Now let the words be heard through a wall. The Mirror tells us of praises sung to comfort laymen, without specifying the song in this passage. Consider the particular anxiety that keeps these men up at night. Who expects to own what?']
+    ],
+    difficulty:['A word for foul weather','Every kind of weather has a place in the song. Can I thank God for rain on the day it ruins my neighbour’s garden? The singer includes those who endure distress. He offers no explanation of how it came to them. It is quite possible to be ready to praise God for a world of water and sunlight and unwilling to put a hand to the stones. What kind of praise would that be?'],
+    returnTo:['neo-river','Look again at what Neophytos puts under God’s providence. Does he mean the flood? Which would be the greater disaster, another flood or a decision to take the garden away? At a meal today you might wonder whose labour has brought water to your table and kept it out of your house.'],
+    longer:['enclosure','Read the Rule of Neophytos, beginning with his account of how he came to be looking for a cave. Lay chapter 18 about the garden beside the eighteenth canon in chapter 23. Who has a right to the food? Who might go away hungry?']
   }
 }
 export default paths
