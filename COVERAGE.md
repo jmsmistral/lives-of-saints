@@ -11,19 +11,19 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 68 | 60 |
 | Extended studies | 108 | 36 |
 | Less familiar extended studies | 61 | 18 |
-| Distinct substantial works | 307 | 60 |
-| Whole-work guides | 43 | 8 |
+| Distinct substantial works | 310 | 60 |
+| Whole-work guides | 44 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
-Additional Oriental Orthodox lives · 1
+Additional Oriental Orthodox lives · 2
 
-Source records · 1049
-Credited works of art · 147
-Section notes · 398
+Source records · 1062
+Credited works of art · 148
+Section notes · 402
 Terms and practices · 0
-Complete-book sittings · 562
+Complete-book sittings · 570
 
 ## Reading guides
 
@@ -70,6 +70,7 @@ Complete-book sittings · 562
 - The Testamentary Rule · 14 sittings
 - Life and Praise of Euphrosyne · 9 sittings
 - Жизнеописание старца · Life of the elder · 12 sittings
+- Anba Abraam the Friend of the Poor · 8 sittings
 
 ## Extended studies
 

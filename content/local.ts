@@ -4,6 +4,7 @@ import type {Reading} from './model.ts'
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
 export const credits: Record<string,string>={
+  abraam:'M. A. El-Baramousi El-Saghir · translated from Arabic in S. H. Leeder, Modern Sons of the Pharaohs, pp. 301–304. No translator credited there. Headings supplied, spellings retained.',
   sayings:'Sayings of the elders · translated here from the Greek alphabetical collection in Patrologia Graeca 65. The titles of individual sayings are supplied.',
   polotsk:'Life and Praise of Euphrosyne · translated here from the Slavonic in A. Sapunov’s 1888 printing. Titles and reading breaks supplied.',
   lviv:'Short Life · Lviv Historical Museum, MS 108, ff. 133v–135v. Translated here from Yulia Zhurina’s edition, Slavistica Vilnensis 65.2 (2020), pp. 133–134, CC BY 4.0. Headings and paragraph breaks supplied.',
@@ -55,6 +56,9 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  abraam:[
+    [3,'A word now often used as an insult means here that the woman could not speak. Keep the difference between a healing reported by the priest and a promise made to anyone who asks. The sequence of events in the next story cannot tell us why a man died.']
+  ],
   polotsk:[
     [0,'The narrator addresses a gathering. A boyar is a nobleman. Listen for the first appearance of food.'],
     [3,'Here the habit of the angels means the clothing and the way of life of a nun.'],
@@ -142,6 +146,10 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  abraam:{
+    2:['The date and a spelling','The year 1597 in the Coptic calendar corresponds here to 1881. The unusual plural nunnerys is in the printing.'],
+    4:['A hand on a head','The reference is to 1 Timothy 5:22. Discernment about ordination is one way of hearing the warning. The priest puts it beside the need to listen to the people.']
+  },
   sayings:{
     1:['Upstairs or outside?', 'The Greek has dōmation, a room, after the verb for going up. I have followed the facing Latin and the Coptic account in placing the prayer on the roof. The whole scene is told about Sarah. There is no account in her own hand here.'],
     3:['One word twice', 'Logismos is the word behind both the warning and the reply. It can mean a thought or a way of thinking. Hear the echo before deciding how much of the elders’ judgement of women Sarah shares.'],
