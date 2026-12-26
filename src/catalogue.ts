@@ -1,47 +1,76 @@
-import {books, guides, lives, paths, people, reading, selections, sources, stopId, terms} from '../content/library.ts'
-import type {Person} from '../content/model.ts'
+import {books,extras,guides,lives,people,personFor,reading,selections,sources,stopId,terms,paths} from '../content/library.ts'
+import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
-import {act, bookLine, divider, esc, link, mark, passageList, personLink, picture, readLine, refEntry, save, smallAction, titlePage, tools} from './shared.ts'
+import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,readLine,refEntry,save,smallAction,titlePage} from './shared.ts'
 import {icon} from './icons.ts'
-
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
-export const period=(n:number)=>n<6?'1st–5th centuries':n<=10?'6th–10th centuries':n<=15?'11th–15th centuries':n<=18?'16th–18th centuries':'19th century onwards'
-const filters: Record<string,(p:Person)=>string[]>={
-  Tradition:p=>[...p.recognition.map(a=>a[0]),...(p.setting==='Early'?['Early lives']:[]),...(new Set(p.recognition.map(([church])=>church)).size>1?['Shared veneration']:[])],
-  Period:p=>[period(p.century)],
-  Region:p=>[p.region],
-  'State of life':p=>p.states,
-  Practice:p=>p.themes,
-  Length:p=>p.reading.minutes<=5?['5 min or less','10 min or less']:p.reading.minutes<=10?['10 min or less']:['Over 10 min'],
-  Access:p=>[...(sources[p.reading.source].access==='Preview'?['Free','Free excerpt']:[sources[p.reading.source].access]),...(p.reading.local?['In this edition']:[])]
-}
-type SearchState={q:string, filters:Record<string,string>,discovery:boolean,extended:boolean}
-const empty=():SearchState=>({q:'',filters:{},discovery:false,extended:false})
-let state=empty(), bookSearch='', genre='', full=false
-const haystack=new Map(people.map(p=>[p.id,normal([p.name,...p.aliases,p.title,p.scene,p.question,p.place,p.region,p.setting,p.community,...p.themes,...p.states,p.discovery,...p.sections.flat(),p.response,p.themes.some(x=>x==='Manual labour')?'work':null,p.states.includes('Parent')?'care at home family':null].join(' '))]))
-const fits=(str:string,q:string)=>normal(q).split(' ').every(word=>word.length<3||str.includes(word))
-export function matches(p:Person,filter:SearchState){
-  const {q,discovery,extended}=filter
-  return (!discovery||p.discovery)&&(!extended||p.extended)&&fits(haystack.get(p.id)!,q)&&Object.entries(filter.filters).every(([key,value])=>!value||filters[key](p).includes(value))
-}
+import {emptyBooks,emptyLives,facets,findBooks,findLives,findPassages,findPaths,localSelection,type BookState,type SearchState} from './indices.ts'
+export {matches,period} from './indices.ts'
+
 const options=(items:string[],value:string)=>items.map(v=>`<option ${v===value?'selected':''}>${esc(v)}</option>`).join('')
-function resultLives(){
-  const arr=people.filter(p=>matches(p,state)).sort((a,b)=>a.name.localeCompare(b.name,'en'))
-  return `<div class="count" role="status">${arr.length} ${arr.length===1?'life':'lives'}</div>${arr.length?arr.map(p=>`<article class="index-row">
-    <div>${p.community?`<div class="label">${link('lives/companion','Companion shelf')} · ${esc(p.community)}</div>`:''}<h2>${personLink(p.id)}</h2><div class="meta">${esc(p.place)} · ${p.dates}</div>
-    ${p.extended?'<small>Extended study</small>':''}</div>
-    <div><p>${esc(state.discovery?p.discovery:p.scene)}</p>${link('read/'+p.id,esc(p.title)+' · '+p.reading.minutes+' min','under')}</div>${save('lives/'+p.id)}</article>`).join(''):'<p>No lives match this combination. Try a name, place or practice, or clear the filters.</p>'}`
+function searchField(label:string,value:string,placeholder:string){
+  return `<label class="search-field">${icon('search')}<input type="search" id="search" name="q" aria-label="${label}" autocomplete="off" value="${esc(value)}" placeholder="${placeholder}"></label>`
 }
-export function livesPage(q?:string){
-  if(q!==undefined) state={...empty(),q}
-  return `<div class="wrap index">${titlePage('An index of lives','Lives','Try a place, a question or a name. Follow a less familiar voice into the collection.',link('lives/companion','Companion shelf · Oriental Orthodox lives '+icon('arrow'),'under'))}
-    <form id="lives-filter" role="search"><label class="search-field">${icon('search')}<input type="search" aria-label="Search lives" name="q" value="${esc(state.q)}" placeholder="Search lives, places, work, prayer…"></label>
-    <div class="filter-row"><label><input type="checkbox" name="discovery" ${state.discovery?'checked':''}> Less familiar lives</label>
-    <label><input type="checkbox" name="extended" ${state.extended?'checked':''}> Extended studies</label>
-    ${act('filters','Filters '+icon('down'),'text-link','',`aria-expanded="${!!Object.values(state.filters).some(Boolean)}" aria-controls="filter-grid"`)}${act('clear','Clear all','under')}</div>
-    <div id="filter-grid" ${Object.values(state.filters).some(Boolean)?'':'hidden'}>${Object.entries(filters).map(([name,fn])=>`<label>${name}<select name="${name}"><option value="">Any</option>${options([...new Set(people.flatMap(fn))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),state.filters[name])}</select></label>`).join('')}</div></form>
-    <div id="results">${resultLives()}</div></div>`
+const wrapSelect=(label:string,control:string,value:string)=>`<label>${label}<span class="pick">
+  <span class="picked" aria-hidden="true">${esc(value)}${icon('down')}</span>${control}</span></label>`
+const selection=(title:string,count:number,singular:string,plural:string)=>`<div class="count" role="status">${count} ${count===1?singular:plural}${title?' · '+esc(title):''}</div>`
+const returnToSearch=act('jump','Return to search '+icon('up'),'under index-return','search')
+export function invitation(topic:string):SearchState{
+  return {...emptyLives(),discovery:true,filters:{Practice:topic,Length:'5 min or less',Access:'English'}}
+}
+function resultLives(state:SearchState){
+  const result=findLives(state)
+  const names=Object.values(state.filters).filter(Boolean)
+  const path=normal(state.q).includes(' ')&&!names.length&&!state.discovery&&!state.extended?findPaths(state.q)[0]:undefined
+  const trail=path?`<p class="path-hit">Follow the question · ${link('paths/'+path,arrowTitle(paths[path].title),'under')}</p>`:''
+  const heading=selection(names.join(' · '),result.length,'life','lives')+trail
+  if(!result.length)return heading+`<div class="no-hits"><p>No life matches this search. Try part of a name or remove a filter.</p>${act('clear','Show all lives','under')}</div>`
+  return heading+result.map(({p,id,alias,suggestion})=>{
+    const r=reading(id)
+    const s=sources[r.source]
+    const access=r.local?'Read here':s.access==='Preview'?'Free excerpt':s.access
+    const language=r.local||s.language==='English'?'':' · '+esc(s.language)
+    return `<article class="index-row">
+      <div class="index-who">${p.community?`<div class="label">${link('lives/companion',esc(p.community))}</div>`:''}
+        <h2>${personLink(p.id)}</h2>
+        ${alias?`<div class="alias">${esc(alias)}</div>`:''}
+        <div class="meta">${esc(p.place)} · ${esc(p.dates)}</div>
+        ${p.extended?'<small>Extended study</small>':''}</div>
+      <div><p>${esc(suggestion?.invitation??(state.discovery?p.discovery:p.scene))}</p>
+        <div class="choice">${link('read/'+id,esc(suggestion?readingLabel(id):p.title),'under')}
+          <span class="meta">${r.minutes} min · ${access}${language}</span></div></div>
+      ${save('lives/'+p.id)}</article>`
+  }).join('')+(result.length>5?returnToSearch:'')
+}
+function readingLabel(id:string){
+  return lives[id]?.title??extras[id].title
+}
+export function livesPage(state:SearchState=emptyLives()){
+  const active=Object.values(state.filters).filter(Boolean).length
+  const open=state.open??false
+  return `<div class="wrap index">
+    <header class="catalogue-heading">
+      <div><h1>Lives</h1>
+        ${link('lives/companion','Oriental Orthodox shelf '+icon('arrow'),'under')}
+      </div>
+      <div class="five-minutes"><div class="kicker">Five minutes with someone new</div>
+        ${Object.keys(questions).map(k=>act('suggest',arrowTitle(k),'text-link',k)).join('')}</div>
+    </header>
+    <form id="lives-filter" role="search">
+      ${searchField('Search lives',state.q,'Name, place, work, question…')}
+      <div class="filter-row">
+        <label><input type="checkbox" name="discovery" ${state.discovery?'checked':''}> Less familiar lives</label>
+        <label><input type="checkbox" name="extended" ${state.extended?'checked':''}> Extended studies</label>
+        ${act('filters','Filters <span id="filter-total">'+(active?'('+active+')':'')+'</span> '+icon('down'),'text-link','',`aria-expanded="${open}" aria-controls="filter-grid"`)}
+        ${act('clear','Clear all','under')}
+      </div>
+      <div id="filter-grid" ${open?'':'hidden'}>
+        ${facets.map(([name,opts])=>wrapSelect(name,`<select name="${name}"><option value="">Any</option>${options(opts,state.filters[name])}</select>`,state.filters[name]||'Any')).join('')}
+        ${act('apply','Show results '+icon('down'),'outline')}
+      </div>
+    </form>
+    <div id="results" tabindex="-1">${resultLives(state)}</div></div>`
 }
 export function companions(){
   const other=people.filter(p=>p.community)
@@ -61,63 +90,127 @@ export function companions(){
       <p>These Churches form a communion distinct from the Eastern Orthodox Churches. All the lives on this shelf can also be found by name in the ${link('lives','main index','under')}.</p>
     </aside></div>`
 }
+
 function firstListing(id:string) {
   const editions=books[id].editions
   const first=sources[editions[0][0]]
   const access=first.access==='Uncertain'?'Access uncertain':first.access
-  const local=Object.values(selections[id]??{}).flat().some(k=>reading(k).local)
-  return (local?'Free reading here · ':'')+(editions.length>1?'First edition listed · ':'')+first.language+' · '+access
+  return (localSelection(id)?'Free reading here · ':'')+(editions.length>1?'First listing · ':'')+first.language+' · '+access
 }
-function resultBooks(){
-  const keys=Object.keys(books).filter(k=>{
-    const b=books[k]
-    return (!full||guides[k])&&(!genre||b.genre===genre)&&fits(normal([b.title,b.by,b.note,...b.editions.map(([id])=>Object.values(sources[id]).join(' ')),...people.filter(p=>p.books.includes(k)).map(p=>p.name)].join(' ')),bookSearch)
-  }).sort((a,b)=>books[a].title.localeCompare(books[b].title))
-  return `<div class="count" role="status">${keys.length} ${keys.length===1?'work':'works'}</div>${keys.map(k=>{
-    const b=books[k]
-    return `<div class="index-row"><div><div class="kicker">${b.genre}</div><p>${esc(b.scope)}</p><small>${esc(guides[k]?'Whole-work guide · '+guideLength(k):firstListing(k))}</small></div>${bookLine(k)}${save('books/'+k)}</div>`
-  }).join('')}`
+
+export function oneBook(i:number) {
+  const [,key,source]=interests[i]??interests[0]
+  const b=books[key],s=sources[source]
+  const url=s.url
+  return `<article class="one">
+    ${b.art?picture(b.art,true):''}<div><h2>${link('books/'+key,arrowTitle(b.title))}</h2>
+    <div class="meta">${esc(b.by)}</div>
+    <p>${esc(b.borrow)}</p>
+    <div class="meta">${esc(s.title)} · ${esc(s.edition)}</div>
+    <div class="actions">${ext(url,s.access==='Free'?'Open the text':'View this edition','under')}
+      <small>${s.access==='Uncertain'?'Access uncertain':s.access} · ${esc(s.language)}</small>
+      ${save('books/'+key)}</div></div></article>`
 }
-export function booksPage(guidesOnly=false){
-  if(guidesOnly){full=true;genre=bookSearch=""}
-  return `<div class="wrap index">${titlePage('The annotated library','Books','Meet someone in their own words, follow a witness or stay with a complete Life. Save your choices to print a shortlist.')}
-    <details class="borrow"><summary>If I can borrow only one book</summary>${Object.entries(books).filter(([,b])=>b.borrow).map(([id,b])=>bookLine(id,b.borrow)).join('')}</details>
+function resultBooks(state:BookState){
+  const result=findBooks(state)
+  const header=selection('',result.length,'work','works')
+  if(!result.length)return header+`<div class="no-hits"><p>No books match these choices. Try a surname or a shorter title.</p>${act('clear-books','Show all books','under')}</div>`
+  return header+result.map(({id,b})=>{
+    const parts=guides[id]
+    const last=reader.cursors['books/'+id]
+    const resume=last&&parts?.some((_,i)=>last==='read/'+stopId(id,i))
+    return `<article class="index-row index-book">
+      <div class="index-who">
+        <div class="kicker">${b.genre}</div>
+        <h2>${link('books/'+id,arrowTitle(b.title))}</h2>
+        <div class="meta">${esc(b.by)}</div>
+      </div>
+      <div><p>${esc(state.borrow?b.borrow:b.note)}</p>
+        <div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
+        <div class="choice">${parts?link(resume?last:'read/'+stopId(id,0),resume?'Resume':'First sitting','under'):''}
+          <small>${esc(parts?guideLength(id):firstListing(id))}</small></div>
+      </div>
+      ${save('books/'+id)}
+    </article>`
+  }).join('')+(result.length>5?returnToSearch:'')
+}
+export function booksPage(state:BookState=emptyBooks(),interest=0){
+  return `<div class="wrap index">
+    <header class="catalogue-heading">
+      <div><h1>Books</h1>${link('shelf','Print a shortlist from My shelf '+icon('arrow'),'under')}</div>
+      <p>Read a Life, hear the saint’s own voice or stay with a whole book.</p>
+    </header>
+    <details class="borrow"><summary>If I can borrow only one book</summary>
+      ${wrapSelect('What would you like to read?',`<select id="interest">${interests.map(([label],i)=>`<option value="${i}" ${interest===i?'selected':''}>${esc(label)}</option>`).join('')}</select>`,(interests[interest]??interests[0])[0])}
+      <div id="chosen-book">${oneBook(interest)}</div>
+    </details>
     <form id="book-filter" role="search">
-      <label class="search-field">${icon('search')}<input type="search" name="q" aria-label="Search books" value="${esc(bookSearch)}" placeholder="Search by title, saint, author or translator"></label>
-      <div class="filter-row"><label>Read <select name="genre"><option value="">All kinds</option>${options(['Own words','Life','Testimony','Prayer','Commentary'],genre)}</select></label><label><input type="checkbox" name="full" ${full?'checked':''}> Whole-work guides</label>${link('shelf','Print shortlist','under')}</div>
+      ${searchField('Search books',state.q,'Title, author or translator…')}
+      <div class="filter-row">
+        <label>Read <select name="genre"><option value="">All kinds</option>${options(['Own words','Life','Testimony','Prayer','Commentary'],state.genre)}</select></label>
+        <label><input type="checkbox" name="full" ${state.full?'checked':''}> Whole-work guides</label>
+        <label><input type="checkbox" name="borrow" ${state.borrow?'checked':''}> Library choices</label>
+        <label><input type="checkbox" name="az" ${state.az?'checked':''}> A–Z by title</label>
+        ${act('clear-books','Clear all','under')}
+      </div>
     </form>
-    <div id="results">${resultBooks()}</div>
-    </div>`
+    <div id="results" tabindex="-1">${resultBooks(state)}</div>
+  </div>`
 }
 export function filterForm(form:HTMLFormElement){
   const data=new FormData(form),q=String(data.get('q')||'')
   const results=document.querySelector('#results')!
   if(form.id==='lives-filter'){
-    state={q,discovery:data.has('discovery'),extended:data.has('extended'),filters:Object.fromEntries(Object.keys(filters).map(k=>[k,String(data.get(k)||'')]))}
-    results.innerHTML=resultLives()
+    const filters=Object.fromEntries(facets.map(([name])=>[name,String(data.get(name)??'')]))
+    const open=!document.getElementById('filter-grid')!.hidden
+    const state={q,discovery:data.has('discovery'),extended:data.has('extended'),filters,open}
+    const n=Object.values(filters).filter(Boolean).length
+    document.getElementById('filter-total')!.textContent=n?'('+n+')':''
+    history.replaceState({...history.state,search:state},'')
+    results.innerHTML=resultLives(state)
   }
   if(form.id==='book-filter'){
-    bookSearch=q;full=data.has('full');genre=String(data.get('genre')||'')
-    results.innerHTML=resultBooks()
+    const state={q,genre:String(data.get('genre')??''),full:data.has('full'),borrow:data.has('borrow'),az:data.has('az')}
+    history.replaceState({...history.state,search:state},'')
+    results.innerHTML=resultBooks(state)
   }
 }
 export function searchPanel(q:string) {
-  if(!normal(q))return '<p>Search across lives, works and the reading guide. Try “Moses the Black” or “prayer”.</p>'+link('practices','Practices &amp; terms '+icon('arrow'))
-  const found=people.filter(p=>matches(p,{...empty(),q})).sort((a,b)=>Number(fits(normal([b.name,...b.aliases].join(' ')),q))-Number(fits(normal([a.name,...a.aliases].join(' ')),q)))
-  const show=(title:string,links:string[])=>links.length?`<h3 class="kicker">${title}</h3>${links.slice(0,6).join('')}`:''
-  const rows=show('Lives',found.map(p=>personLink(p.id,p.name+' · '+p.place)))+
-    show('Books',Object.keys(books).filter(id=>fits(normal(books[id].title+' '+books[id].by),q)).map(id=>link('books/'+id,esc(books[id].title))))+
-    show('Paths & practices',[...Object.keys(paths).filter(id=>fits(normal(paths[id].title+' '+paths[id].question),q)).map(id=>link('paths/'+id,paths[id].title)),...findTerms(q).map(id=>link('practices/'+id,terms[id].term))])
-  return rows?rows+(found.length?act('all-lives','See matching lives & filters '+icon('arrow'),'under',q):''):'<p>Nothing found. Try a shorter search.</p>'
+  if(!normal(q))return `<p>Search a name, place, title or question. Try “Iuliania”, “the lamp” or “prayer at work”.</p>
+    ${link('practices','Practices &amp; terms '+icon('arrow'))}`
+  const found=findLives({...emptyLives(),q})
+  const works=findBooks({...emptyBooks(),q},true)
+  const passages=findPassages(q)
+  const show=(title:string,links:string[],more='')=>links.length?`<section><h3 class="kicker">${title}</h3>${links.join('')}${more}</section>`:''
+  const readings=found.filter(item=>item.suggestion).map(item=>item.id)
+  const direct=readings.length?readings.map(id=>({id,title:readingLabel(id),by:personFor(id)!.name})):passages
+  const matches=findTerms(q)
+  const journeys=findPaths(q)
+  const topics=show('Paths &amp; practices',[...journeys.map(id=>link('paths/'+id,esc(paths[id].title))),
+    ...matches.map(id=>link('practices/'+id,esc(terms[id].term)))].slice(0,5))
+  const directTerm=matches.some(id=>[terms[id].term,...terms[id].aliases??[]].some(word=>normal(word).replace(/^the /,'')===normal(q).replace(/^the /,'')))
+  const topicsFirst=!readings.length&&(directTerm||journeys.some(id=>[paths[id].title,paths[id].question].some(sentence=>normal(sentence)===normal(q))))
+  const livesGroup=show('Lives',found.slice(0,4).map(({p,alias})=>
+    link('lives/'+p.id,esc(p.name)+`<small>${esc(alias||p.place)}</small>`)),
+    act('all-lives','Matching lives &amp; filters '+icon('arrow'),'under',q))
+  const passageGroup=show('Passages',direct.slice(0,4).map(({id,title,by})=>link('read/'+id,esc(title)+`<small>${esc(by)} · ${reading(id).minutes} min</small>`)))
+  const bookGroup=show('Books',works.slice(0,4).map(({id,b})=>link('books/'+id,esc(b.title)+'<small>'+esc(b.by)+'</small>')),
+      act('all-books','Search the book index '+icon('arrow'),'under',q))
+  const results=readings.length?passageGroup+livesGroup+bookGroup:
+    works[0]?.score===50?bookGroup+livesGroup+passageGroup:
+    passages[0]?.score>=8&&(found[0]?.score??0)<35?passageGroup+livesGroup+bookGroup:
+    livesGroup+passageGroup+bookGroup
+  return (topicsFirst?topics+results:results+topics)||'<p>Nothing found. Try a shorter search.</p>'
 }
+
 export function guideLength(id:string) {
   const parts=guides[id]
   if(!parts)return ''
   const minutes=parts.reduce((total,part)=>total+part.reading.minutes,0)
   const hours=minutes<240?Math.round(minutes/30)/2:Math.round(minutes/60)
-  const total=minutes<90?minutes+' min':hours+' hours'
+  const total=minutes<90?minutes+' minutes':hours.toString().replace('.5','½')+' hours'
   const access=[...new Set(parts.map(({reading:r})=>r.local?'Free':sources[r.source].access))].join(' / ')
-  return parts.length+' sittings · '+access+' · About '+total+' of reading'
+  return parts.length+' sittings · '+access+' · About '+total
 }
 function bookHeading(title:string) {
   const [main,...subtitle]=title.split(' · ')
@@ -160,7 +253,7 @@ export function bookPage(id:string){
     ${act('jump','Lives','under','with-this-book')}
   </nav>`
   return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,bookHeading(b.title),esc(b.by),nav)}
-    <div class="book-info">${b.art?picture(b.art,true):''}<div><div class="meta">${esc(b.scope)}</div>
+    <div class="book-info">${b.art?picture(b.art,true):''}<div><div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
     <div class="locator">${esc(access)}</div></div></div>
     <div class="actions">
       ${parts?link(last||'read/'+stopId(id,0),(last?'Resume · '+(current+1)+' of '+parts.length:'Begin reading')+' '+icon('arrow'),'button'):''}

@@ -1,0 +1,89 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {books, extras, guides, lives, paths, people, personFor, reading, sources, stops} from '../content/library.ts'
+import {additionalStates, interests, questions, subjectsByWord} from '../content/finding.ts'
+import {emptyBooks, emptyLives, facets, findBooks, findLives, findPassages, findPaths} from '../src/indices.ts'
+import {invitation, searchPanel} from '../src/catalogue.ts'
+import {normal} from '../src/find.ts'
+
+test('Every displayed name and variant, across scripts, leads back to the person',()=>{
+  for(const p of people){
+    for(const q of [p.name,...p.aliases]){
+      const hits=findLives({...emptyLives(),q})
+      assert.ok(hits.some(row=>row.p===p&&row.score>=50),q+' · '+p.name)
+      if(q===p.name)assert.equal(hits[0]?.p,p,q)
+    }
+  }
+  for(const [q,id] of [['Therese','therese'],['St. Thérèse of Lisieux','therese'],['Moses the Black','moses'],['Iuliania','juliana'],['MAKRINA','macrina'],['金任伊','teresa-kim'],['Иулиания','juliana'],['Θωμαις','thomais'],['John of the Cross','john-cross']]){
+    assert.equal(findLives({...emptyLives(),q})[0]?.p.id,id,q)
+  }
+  const names=findLives({...emptyLives(),q:'Therese'})
+  assert.equal(names[1]?.alias,'Thérèse Kim')
+  assert.equal(names[1]?.p.id,'teresa-kim')
+  assert.notEqual(normal('മാതാ'),normal('മത'))
+})
+test('Place, question, occupation and subject searches have actual reading links',()=>{
+  for(const names of [...Object.values(subjectsByWord),Object.keys(additionalStates).join(' ')]){
+    for(const key of names.split(' '))assert.ok(Object.hasOwn(lives,key),key)
+  }
+  for(const [q,id] of [['Carthage','speratus'],['Cappadocia','macrina'],['Kerala','chavara'],['lace','zelie'],['physician','luke'],['lamp Macrina','macrina'],['care at home in France','louis'],['doctor prayer at work','gianna']]){
+    assert.ok(findLives({...emptyLives(),q}).some(row=>row.p.id===id),q)
+  }
+  assert.ok(!findLives({...emptyLives(),q:'France'}).some(row=>row.p.id==='frances'))
+  assert.ok(findLives({...emptyLives(),q:'Catholic prayer at work'}).every(row=>row.p.recognition.some(([church])=>church==='Catholic')))
+  assert.equal(findLives({...emptyLives(),q:'zzz nowhere in this book'}).length,0)
+  for(const [k,p] of Object.entries(paths)){
+    assert.ok(findPaths(p.question).includes(k))
+    assert.ok(findPaths(p.title).includes(k))
+  }
+  for(const [q,route] of [['Jesus Prayer','practices/jesus-prayer'],['THEOSIS','practices/theosis'],['What is a human being?','paths/desire'],['the lamp','read/'],['Moses the Black','lives/moses'],['Prayer at work','read/martha-candle']]){
+    assert.ok(searchPanel(q).match(/href="#\/([^"]+)"/)?.[1].startsWith(route),q)
+  }
+  assert.ok(!searchPanel('"<b onfocus=foo>').includes('<b onfocus'))
+})
+test('Combined filters use the selected reading, including its own duration, language and access',()=>{
+  for(const [key,values] of facets){
+    for(const v of values)assert.ok(findLives({...emptyLives(),filters:{[key]:v}}).length,v)
+  }
+  for(const [topic,options] of Object.entries(questions)){
+    const short=findLives(invitation(topic))
+    assert.ok(short.length>=4)
+    for(const {id,p} of short){
+      const r=reading(id)
+      assert.ok(r.minutes<=5&&p.discovery)
+      assert.ok(r.local||sources[r.source].language==='English')
+      assert.ok(r.local||['Free','Preview'].includes(sources[r.source].access))
+      assert.ok(options.some(([key])=>id===key))
+    }
+    assert.deepEqual(findLives({...emptyLives(),q:topic}).map(row=>row.id),options.map(([key])=>key))
+    assert.equal(new Set(options.map(([id])=>personFor(id)?.id)).size,options.length)
+  }
+  const filters={Tradition:'Eastern Orthodox',Region:'Eastern Europe & Siberia',Period:'19th century onwards','State of life':'Worker',Practice:'Prayer at work',Length:'3 min or less',Access:'Free'}
+  const selected=findLives({...emptyLives(),discovery:true,extended:true,filters})
+  assert.deepEqual(selected.map(x=>x.id),['martha-candle'])
+  assert.equal(findLives({...emptyLives(),filters:{...filters,Region:'Oceania'}}).length,0)
+})
+test('A reading can be found by title, including alternatives and whole-work sittings',()=>{
+  for(const id of ['macrina','bells','martha-candle','life-of-antony-1','confessions-128','return']){
+    const title=(lives[id]??extras[id]??stops[id].part).title
+    const found=findPassages(title)
+    assert.ok(found.some(hit=>hit.id===id&&hit.score>=8),title)
+  }
+})
+test('Works and recommended editions are distinct entries',()=>{
+  assert.equal(findBooks(emptyBooks())[0]?.id,'life-of-antony')
+  assert.equal(findBooks(emptyBooks(true)).length,Object.keys(guides).length)
+  for(const [key,b] of Object.entries(books)){
+    const hits=findBooks({...emptyBooks(),q:b.title})
+    assert.ok(hits.some(h=>h.id===key&&h.score===50),b.title)
+    assert.ok(hits[0]?.score===50)
+  }
+  assert.ok(findBooks({...emptyBooks(),q:'McCarthy',genre:'Own words'}).some(h=>h.id==='confessio'))
+  assert.ok(findBooks({...emptyBooks(),q:'Lydia Black'}).some(h=>h.id==='jacob-journals'))
+  assert.equal(new Set(interests.map(([label])=>label)).size,interests.length)
+  for(const [interest,work,edition] of interests){
+    const b=books[work]
+    assert.ok(b.borrow&&b.editions.some(([id])=>id===edition),interest)
+    assert.ok(sources[edition].checked&&sources[edition].url.startsWith('https:'),interest)
+  }
+})

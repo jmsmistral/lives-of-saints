@@ -50,15 +50,16 @@ export function termsFor(p:Person) {
   return `<div class="marginal terms"><div class="kicker">In the margin</div>${links.map(button).join('')}${lookupButton(p.id)}</div>`
 }
 
-const searchField=(target:string)=>`<label class="search-field">${icon('search')}<input type="search" id="${target}" aria-label="Find a practice or term" autocomplete="off" spellcheck="false" placeholder="Find a word, such as nepsis"></label>`
+const searchField=(target:string,value='')=>`<label class="search-field">${icon('search')}<input type="search" id="${target}" value="${esc(value)}" aria-label="Find a practice or term" autocomplete="off" spellcheck="false" placeholder="Find a word, such as nepsis"></label>`
 const termName=(id:string)=>esc(terms[id].term)+(headwords[id]?` <i>${esc(headwords[id])}</i>`:'')
 const fullLink=(key:string)=>link('practices/'+key,termName(key))
-export function practiceIndex(){
+export function practiceIndex(value=''){
+  const html=termResults(value)
   return `<div class="wrap vocabulary">
     ${titlePage('A companion to the readings','Practices &amp; terms','Begin with a word, or with the person who taught us to listen for it.')}
-    ${searchField('practice-search')}
-    <div id="practice-results" aria-live="polite"></div>
-    <div id="chapters">${chapters.map(({title,art,keys,lead,reading},i)=>`<section id="chapter-${i}" class="word-chapter">
+    ${searchField('practice-search',value)}
+    <div id="practice-results" aria-live="polite">${html}</div>
+    <div id="chapters" ${html?'hidden':''}>${chapters.map(({title,art,keys,lead,reading},i)=>`<section id="chapter-${i}" class="word-chapter">
       ${picture(art,true)}
       <div class="chapter-head"><span class="chapter-n">${roman(i+1)}</span><h2>${esc(title)}</h2>
         <p>${esc(lead)}</p>${link('read/'+reading,esc(personFor(reading)!.name)+' '+icon('arrow'),'under')}</div>

@@ -224,7 +224,7 @@ export default {
   people:[{
     id,name,dates:'c. 950 – c. 1003',century:11,setting:'Oriental Orthodox',community:monastery,region:'Armenia',place:'Narek · south of Lake Van, historic Vaspurakan, now in Turkey',
     art:hands,states:['Monastic','Priest','Teacher','Writer'],themes:['Watchfulness','Compunction','Repentance','Intercession','Poetry','Scripture','Grace','Visions','Resurrection'],
-    aliases:['Grigor Narekatsi','Grigor Naregatsi','Grigor Narekats‘i','Gregory of Nareg','Գրիգոր Նարեկացի','Holy Translators','Narekavank','Book of Prayer','Armenian Apostolic Church','Doctor of the Church'],
+    aliases:['Grigor Narekatsi','Grigor Naregatsi','Grigor Narekats‘i','Gregory of Nareg','Գրիգոր Նարեկացի'],
     recognition:[['Oriental Orthodox',saint,monastery+' · among the Holy Translators at the joint feast that includes Nerses the Gracious.'],['Catholic',roman,'General Roman Calendar · optional memorial, 27 February. Doctor of the Church.']],
     title:'The name he was given in the water',extended:true,
     scene:'A monk who has been praised for his holiness thinks back to his baptism. He hears his name first as a promise, then as evidence against him.',

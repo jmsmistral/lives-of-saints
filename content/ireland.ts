@@ -57,6 +57,8 @@ export default {
       editions:[['briLife','Stokes, English text with printed page markers. Start at 51. To find the story about the loom, go to 83.','pb.51']]}
   },
   extras:{
+    'shepherd-prayer':{person:'patrick',title:'Before the voice in the night',note:'Read the last sentence again. There is something the old man can see about the boy that the boy could hardly have told us. Patrick is remembering a time of enslavement. The numbers belong to his memories, and the snow to the work he had little choice about doing.',
+      reading:{source:'patConf',span:'§16 · with the sheep',minutes:1,anchor:'C16_eng',cue:'Read both paragraphs of §16 in McCarthy’s English text. Stop before the dream of the ship in §17. What grows alongside the habit of prayer?'}},
     captives:{person:'patrick',title:'A letter to be read in public',note:'Patrick remembers white robes still fresh from baptism. Where might the person reading this letter be standing?',
       reading:{source:'patEp',span:'Letter to the soldiers · §§1–4 and 21',minutes:4,anchor:'E01_eng',cue:'Read through his three causes for grief in §4, then go to the final paragraph, §21. The passage speaks of killing and enslavement.'}},
     loom:{person:'brigid',title:'A beam from a loom',note:'This time Brigid is the person being fed. Look at what an act of hospitality can cost the host.',

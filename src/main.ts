@@ -7,6 +7,7 @@ import './style.css'
 import './journeys.css'
 import './practices.css'
 import './about.css'
+import './catalogue.css'
 import {about, register, creditList} from './about.ts'
 import './print.css'
 import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './practices.ts'
@@ -19,7 +20,8 @@ import {move} from './state.ts'
 import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
 import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
-import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel} from './catalogue.ts'
+import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel, invitation, oneBook} from './catalogue.ts'
+import {emptyLives, emptyBooks} from './indices.ts'
 import {exportShelf, importPanel, preview, restore, shelf} from './shelf.ts'
 
 const main=document.querySelector('main')!
@@ -116,15 +118,14 @@ function page(section:string,id:string) {
   if(!section)return home()
   if(section==='about'&&!id)return about()
   if(section==='about'&&(id==='texts'||id==='plates'))return register(id,history.state?.credit??'')
-  if(section==='practices'&&!id)return practiceIndex()
+  if(section==='practices'&&!id)return practiceIndex(history.state?.word)
   if(section==='practices'&&Object.hasOwn(terms,id))return practicePage(id)
   if(section==='shelf')return shelf()
-  if(section==='lives'&&!id)return livesPage()
+  if(section==='lives'&&!id)return livesPage(history.state?.search)
   if(section==='lives'&&id==='companion')return companions()
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
   if(section==='read'&&reading(id))return passage(id)
-  if(section==='books'&&!id)return booksPage()
-  if(section==='books'&&id==='guides')return booksPage(true)
+  if(section==='books'&&(!id||id==='guides'))return booksPage(history.state?.search??emptyBooks(id==='guides'),history.state?.interest)
   if(section==='books'&&Object.hasOwn(books,id))return bookPage(id)
   if(section==='paths'&&!id)return pathsPage()
   if(section==='paths'&&id==='first-evenings')return firstEvenings()
@@ -137,7 +138,7 @@ function page(section:string,id:string) {
 async function draw(refresh=false){
   clearTimeout(timer)
   if(modal.open)modal.close()
-  if(!refresh) remember()
+  if(!refresh&&current&&nameFor(current))remember()
   displayed=location.hash
   const y=scrollY
   const turn=++ticket
@@ -178,7 +179,17 @@ async function draw(refresh=false){
     history.replaceState({...history.state,placed:current},'')
   }
   else if(current&&nameFor(current))resume(current)
-  else if(history.state?.indexY)window.scrollTo(0,history.state.indexY)
+  else{
+    if(history.state?.indexY)window.scrollTo(0,history.state.indexY)
+    if(history.state?.from){
+      const prior=Array.from(main.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')).find(a=>{
+        if(a.hash!==history.state.from)return false
+        const {top,bottom}=a.getBoundingClientRect()
+        return top>=0&&bottom<=innerHeight&&!a.closest('details:not([open])')
+      })
+      prior?.focus({preventScroll:true})
+    }
+  }
   rendering=false
 }
 function updateEntry(key:string){
@@ -214,6 +225,17 @@ modal.addEventListener('close',()=>{
     else updateEntry(key)
   }
 })
+function updateCatalogue(form:HTMLFormElement){
+  filterForm(form)
+  if(form.id==='book-filter'){
+    const hash=history.state.search.full?'#/books/guides':'#/books'
+    if(hash!==location.hash){
+      history.replaceState(history.state,'',hash)
+      displayed=hash
+      current=hash.slice(2)==='books'?'':'books/guides'
+    }
+  }
+}
 document.addEventListener('click',async e=>{
   if(!(e.target instanceof Element))return
   const anchor=e.target.closest('a')
@@ -224,7 +246,12 @@ document.addEventListener('click',async e=>{
       return
     }
     if(modal.open)modal.close()
-    if(anchor.hash&&anchor.hash!==location.hash)remember()
+    if(anchor.hash&&anchor.hash!==location.hash){
+      remember()
+      if(main.contains(anchor)&&(!current||!nameFor(current))){
+        history.replaceState({...history.state,from:anchor.hash},'')
+      }
+    }
     if(anchor.hash===location.hash){e.preventDefault();window.scrollTo(0,0)}
     return
   }
@@ -284,9 +311,42 @@ document.addEventListener('click',async e=>{
       break
     }
     case 'search':showModal('Search the library',`<input autofocus type="search" id="quick" placeholder="Name, place, question…" aria-label="Search the library"><div id="matches" aria-live="polite">${searchPanel('')}</div>`);break
-    case 'all-lives':case 'clear':livesPage(key);modal.close();if(location.hash==='#/lives')await draw(true);else location.hash='/lives';break
-    case 'filters':{
-      const grid=document.getElementById('filter-grid')!;grid.hidden=!grid.hidden;btn.setAttribute('aria-expanded',String(!grid.hidden));break
+    case 'all-lives':case 'all-books':case 'suggest':{
+      if(modal.open)modal.close()
+      remember()
+      const inBooks=action==='all-books'
+      const search=action==='suggest'?invitation(key):{...(inBooks?emptyBooks():emptyLives()),q:key}
+      history.pushState({search},'',inBooks?'#/books':'#/lives')
+      await draw()
+      if(action==='suggest')document.getElementById('results')?.focus({preventScroll:true})
+      else document.getElementById('search')?.focus({preventScroll:true})
+      break
+    }
+    case 'clear':case 'clear-books':{
+      const form=document.querySelector<HTMLFormElement>('main form[role="search"]')!
+      for(const input of form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')){
+        if(input instanceof HTMLInputElement&&input.type==='checkbox')input.checked=false
+        else{
+          input.value=''
+          const display=input.closest('.pick')?.querySelector('.picked')
+          if(display)display.firstChild!.textContent='Any'
+        }
+      }
+      updateCatalogue(form)
+      document.getElementById('search')?.focus()
+      break
+    }
+    case 'filters':case 'apply':{
+      const grid=document.getElementById('filter-grid')!
+      grid.hidden=action==='apply'||!grid.hidden
+      main.querySelector('[data-action="filters"]')!.setAttribute('aria-expanded',String(!grid.hidden))
+      history.replaceState({...history.state,search:{...emptyLives(),...history.state?.search,open:!grid.hidden}},'')
+      if(action==='apply'){
+        const results=document.getElementById('results')!
+        results.focus({preventScroll:true})
+        results.scrollIntoView({block:'start'})
+      }
+      break
     }
     case 'lookup':showModal('Practices &amp; terms',lookup(key),'lexicon');break
     case 'term':{
@@ -309,13 +369,24 @@ document.addEventListener('click',async e=>{
 })
 document.addEventListener('input',e=>{
   const target=e.target as HTMLInputElement
-  if(target.form){filterForm(target.form);return}
+  if(target instanceof HTMLSelectElement){
+    const display=target.closest('.pick')?.querySelector('.picked')
+    if(display)display.firstChild!.textContent=target.selectedOptions[0].text
+  }
+  if(target.form){updateCatalogue(target.form);return}
   switch(target.id){
     case 'lookup-search':case 'practice-search':{
       const inside=target.id==='lookup-search'
+      if(!inside)history.replaceState({...history.state,word:target.value},'')
       const html=termResults(target.value,inside)
       document.getElementById(inside?'lookup-results':'practice-results')!.innerHTML=html
       document.getElementById(inside?'lookup-list':'chapters')!.hidden=!!html
+      break
+    }
+    case 'interest':{
+      const selected=Number(target.value)
+      history.replaceState({...history.state,interest:selected},'')
+      document.getElementById('chosen-book')!.innerHTML=oneBook(selected)
       break
     }
     case 'credit-query':{
@@ -336,7 +407,14 @@ document.addEventListener('input',e=>{
     case 'quiet':case 'dark':reader.prefs[target.id]=target.checked;prefs();write();break
   }
 })
-document.addEventListener('submit',e=>e.preventDefault())
+document.addEventListener('submit',e=>{
+  e.preventDefault()
+  if(e.target instanceof HTMLFormElement&&e.target.matches('form[role=search]')){
+    const first=main.querySelector<HTMLElement>('#results article h2 a, #results .no-hits button')
+    first?.focus({preventScroll:true})
+    document.getElementById('results')?.scrollIntoView({block:'start'})
+  }
+})
 main.addEventListener('error',e=>{
   if(e.target instanceof HTMLImageElement){
     e.target.closest('.spread')?.classList.add('unillustrated')
@@ -345,7 +423,9 @@ main.addEventListener('error',e=>{
   }
 },true)
 history.scrollRestoration='manual'
-window.addEventListener('hashchange',()=>void draw())
+// Back between two different searches on #/lives also needs to redraw.
+window.addEventListener('popstate',()=>void draw())
+window.addEventListener('hashchange',()=>{if(location.hash!==displayed)void draw()})
 window.addEventListener('pagehide',remember)
 window.addEventListener('scroll',()=>{
   if(rendering)return
