@@ -1,8 +1,8 @@
 import {margins} from '../content/margins.ts'
-import {credits, beforeText, licences, textualNotes} from '../content/local.ts'
+import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
 import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
-import {act, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
+import {act, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {reader} from './store.ts'
 
@@ -31,7 +31,7 @@ export function front(p:Person) {
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
       <div class="reading-ticket">
-        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite>&nbsp;· ${locator(r.span)}</span></div>
+        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
         <div class="actions">
           ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
@@ -95,7 +95,7 @@ export function life(p:Person){
       </aside>
       <article class="prose">
         <div class="kicker">After reading · Editor’s reflection</div>
-        ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${reference(p,i,head)}</h2>${paras(pp)}</section>`).join('')}
+        ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${reference(p,i,head)}</h2>${reflection(pp)}</section>`).join('')}
         <div class="suggestion"><span class="kicker">For this evening · A suggestion</span><p>${esc(p.response)}</p></div>
         ${furtherPassages(p)}
         ${p.discovery?`<details><summary>Why this life?</summary><p>${esc(p.discovery)}</p></details>`:''}
@@ -149,9 +149,9 @@ export function passage(id:string){
   const local=r.local, introduction=beforeText(r), firstNote=reader.items['read/antony']?.note
   return `<div class="narrow reader">
     ${titlePage(parent,esc(title))}
-    ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title)}</cite>&nbsp;· ${locator(r.span)}</p>
+    ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
-      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
+      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)} · <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite></div>
       <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
       <p>${esc(r.cue)}</p>
@@ -196,9 +196,9 @@ export async function loadText(r:Reading) {
     if(!response.ok) throw new Error()
     const text:[string,string][]=await response.json()
     const src=sources[key+'Original']??sources[r.source]
-    node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small>${esc(credits[key]||src.edition)}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
-      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${textualNote(key,from+i)}</section>`).join('')+
-      `<div class="source-end">${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
+    node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
+      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${textualNote(key,from+i)}${picture(plates[key]?.[from+i]||'')}</section>`).join('')+
+      `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
   }catch{node.innerHTML=`<p>The reading copy could not be opened. ${goSource(r,'Open the source','under')}</p>`}
   node.setAttribute('aria-busy','false')
 }

@@ -1,5 +1,6 @@
 import {art, books, lives, nameFor, origin, pairs, reading, sources, sourceHref, terms} from '../content/library.ts'
 import type {Person, Reading, Citation} from '../content/model.ts'
+import {credits, licences} from '../content/local.ts'
 import {flourish, icon} from './icons.ts'
 import {reader} from './store.ts'
 
@@ -7,6 +8,10 @@ export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('
 // Keep small locators such as “pp. 49–51” intact even at the end of a line.
 export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
+// Restrict links in editorial prose to passages which have a stable ID.
+export function reflection(pp:string[]){
+  return paras(pp).replace(/\[([^\]]+)\]\(#\/read\/([a-z0-9-]+)\)/g,(_,title,id)=>link('read/'+id,title,'passage-link'))
+}
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
 export const roman=(n:number)=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][n]??String(n)
 export const link=(href:string,label:string,cl='text-link')=>`<a class="${cl}" href="#/${href}">${label}</a>`
@@ -50,7 +55,9 @@ export function refEntry([id,where,loc]:Citation,anchor?:string){
     <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small></div>`
 }
 export function sourceLinks(r:Reading) {
-  return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')
+  const key=r.local?.[0]
+  const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])}${licences[key]?' '+ext(licences[key],'Licence','under'):''}</p></div>`:''
+  return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local
 }
 export function recognition(p:Person){
   const groups=new Map<string,string[]>()

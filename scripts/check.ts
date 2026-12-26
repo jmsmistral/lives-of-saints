@@ -1,7 +1,7 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, evenings, extras, guides, lives, pairs, paths, people, reading, sources, stops, terms, year} from '../content/library.ts'
 import {margins} from '../content/margins.ts'
-import {credits,introductions,licences,textualNotes} from '../content/local.ts'
+import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
 const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
@@ -65,6 +65,7 @@ for(const p of people){
   for(const k of p.books)refBook(k,id)
   if(p.art)pictures.add(p.art)
   expect(lives[p.next[0]]&&p.next[0]!==id&&p.next[1],id+' missing contrasting life')
+  for(const line of p.sections.flat())for(const [,route] of line.matchAll(/\]\(#\/read\/([^)]+)\)/g))expect(reading(route),id+' unknown passage in reflection '+route)
   checkRead(p.reading,id)
 }
 for(const [id,r] of Object.entries(extras)){
@@ -89,6 +90,13 @@ for(const [key,parts] of Object.entries(guides)){
       end=b
       if(part===parts.at(-1))expect(end+1===JSON.parse(readFileSync('public/text/'+k+'.json','utf8')).length,'Missing ending '+key)
     }
+  }
+}
+for(const key in bylines)expect(credits[key],key+' missing full credit')
+for(const [key,images] of Object.entries(plates)){
+  for(const [n,id] of Object.entries(images)){
+    expect(ranges.get(key)?.has(+n),key+' image outside reading '+n)
+    pictures.add(id)
   }
 }
 for(const [key,notes] of Object.entries(introductions)){

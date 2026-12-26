@@ -116,7 +116,7 @@ async function draw(refresh=false){
   current=id?section+'/'+id:''
   if(current && nameFor(current)){
     reader.last=current
-    if(stops[id])reader.cursors['books/'+stops[id].book]=current
+    if(section==='read'&&Object.hasOwn(stops,id))reader.cursors['books/'+stops[id].book]=current
     if(evenings.includes(id)||id==='return'||section==='together')reader.cursors['paths/first-evenings']=current
     write()
   }
@@ -133,7 +133,12 @@ async function draw(refresh=false){
   await document.fonts.ready
   if(turn!==ticket)return
   if(refresh)window.scrollTo(0,y)
-  else if(target==='after')after()
+  else if(target==='after'&&history.state?.placed!==current){
+    // A fresh link should land at the essay. Back and Reload should return
+    // to the paragraph the visitor reached after following that link.
+    after()
+    history.replaceState({placed:current},'')
+  }
   else if(current)resume(current)
   rendering=false
 }

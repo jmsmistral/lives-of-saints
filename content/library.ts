@@ -1,3 +1,4 @@
+import tekle from './tekle.ts'
 import laketana from './laketana.ts'
 import abraam from './abraam.ts'
 import sarah from './sarah.ts'
@@ -85,7 +86,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,]
+const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){
@@ -114,19 +115,20 @@ for (const [book,parts] of Object.entries(guides)) {
   parts.forEach((part,index)=>{stops[stopId(book,index)]={book,index,part}})
 }
 export function reading(id:string): Reading {
-  return lives[id]?.reading ?? extras[id]?.reading ?? stops[id]?.part.reading
+  return lives[id]?.reading ?? extras[id]?.reading ?? stops[id]?.part?.reading
 }
 export function readingTitle(id:string) {
-  if (lives[id]) return lives[id].name+' · '+lives[id].title
-  if (extras[id]) return lives[extras[id].person].name+' · '+extras[id].title
-  if (stops[id]) return books[stops[id].book].title+' · '+stops[id].part.title
+  if (Object.hasOwn(lives,id)) return lives[id].name+' · '+lives[id].title
+  if (Object.hasOwn(extras,id)) return lives[extras[id].person].name+' · '+extras[id].title
+  if (Object.hasOwn(stops,id)) return books[stops[id].book].title+' · '+stops[id].part.title
   return ''
 }
 export function sourceHref(id:string,anchor?:string) {
   return sources[id].url + (anchor ? '#'+anchor : '')
 }
 export function personFor(id:string): Person | undefined {
-  return lives[id] ?? lives[extras[id]?.person]
+  if(Object.hasOwn(lives,id))return lives[id]
+  if(Object.hasOwn(extras,id))return lives[extras[id].person]
 }
 export function workFor(source:string) {
   return Object.keys(books).find(k=>books[k].editions.some(([ref])=>ref===source))
@@ -134,7 +136,7 @@ export function workFor(source:string) {
 export function nameFor(key:string) {
   const [type,id]=key.split('/')
   switch(type){
-    case 'lives':return lives[id]?.name
+    case 'lives':return Object.hasOwn(lives,id)?lives[id].name:undefined
     case 'read':return readingTitle(id)
     case 'books':return books[id]?.title
     case 'together':return pairs.find(p=>p.id===id)?.theme

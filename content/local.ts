@@ -3,7 +3,49 @@ import type {Reading} from './model.ts'
 // Licensing of specific modern editions used as the basis for a translation.
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
+// A short attribution at the start of the reading. Longer credits and
+// transcription notes travel with the edition and are also printed.
+export const bylines:Record<string,string>={
+  debre:'E. A. Wallis Budge, tr. · 1906',
+  waldebba:'E. A. Wallis Budge, tr. · 1906',
+  walatta:'Translated here from the Geʿez · Conti Rossini, 1912',
+  abraam:'From the Arabic · translator unnamed in Leeder, 1918',
+  sayings:'Translated here from Greek · Patrologia Graeca 65',
+  polotsk:'Translated here from Slavonic · Sapunov, 1888',
+  lviv:'Translated here from Yulia Zhurina’s edition, 2020 · CC BY 4.0',
+  enclosure:'Translated here from the Greek · Warren, 1882',
+  peking:'Translated here from Russian · 1912',
+  shizijie:'Translated here from Russian · 1917. Dates as printed.',
+  blondina:'Two fragments translated here from Romanian · Egumenița',
+  veniamin:'Indirect speech translated here from Romanian',
+  ketevan:'Prose reading here from the Georgian verse',
+  tamar:'Translated here from Georgian · Javakhishvili, 1944',
+  thomais:'Translated here from Greek · Delehaye, 1925',
+  arta:'Translated here from Greek · Moustoxydes, 1843',
+  korisa:'Translated here from Slavonic · Novaković, 1871 and 1884',
+  studenica:'Translated here from Slavonic · Šafařík, 1873',
+  stefan:'Translated here from Slavonic · Šafařík, 1873',
+  retord:'Translated here from the French of 1844',
+  berneux:'Translated here from the French of 1843',
+  leocadie:'One sentence translated here from the French letter, 1882',
+  kolbe:'One clause translated here from German · 1941',
+  laura:'Brief excerpts translated here from Spanish',
+  ashe:'Two Kings of Uganda, 1890 · hymn omitted',
+  kateri:'Translated here from French · 1887',
+  kip:'William Ingraham Kip, tr. · 1847',
+  crossing:'Translated here from Charles Dallet’s French · 1874',
+  han:'Translated here from Charles Dallet’s French · 1874',
+  tokyo:'Translated here from Russian · Julian, then Gregorian dates',
+  atka:'Translated here from the Russian column · 1840'
+}
+
+export const plates:Record<string,Record<number,string>>={
+  debre:{0:'tekleField',3:'tekleBirds'}
+}
+
 export const credits: Record<string,string>={
+  debre:'The Life of Takla Hâymânôt · Dabra Lîbânôs, ch. CIV, the opening of CIX and CX. E. A. Wallis Budge, tr., London, 1906. Reading headings and paragraphs supplied, folio references omitted.',
+  waldebba:'The Life of Takla Hâymânôt · Waldebbâ version, pp. 354–388. English by E. A. Wallis Budge, 1906. Reading divisions and headings supplied. Capitals, punctuation and paragraphing lightly regularised, references to pages of the Geʿez omitted. For the spellings of names check the scan, especially where the accents are faint.',
   walatta:'Galawdewos · from the prologue to the Gädl, p. 2, lines 16–33. English reading version here from the Geʿez, Conti Rossini, 1912. Headings supplied.',
   abraam:'M. A. El-Baramousi El-Saghir · translated from Arabic in S. H. Leeder, Modern Sons of the Pharaohs, pp. 301–304. No translator credited there. Headings supplied, spellings retained.',
   sayings:'Sayings of the elders · translated here from the Greek alphabetical collection in Patrologia Graeca 65. The titles of individual sayings are supplied.',
@@ -57,6 +99,19 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  waldebba:[
+    [1,'The story of a family begins under threat of sexual violence in a raid.'],
+    [3,'There are deaths in these stories of conversion. We hear the voice of a Christian community remembering its struggle. We lack the testimony of the people whose worship it opposed.'],
+    [6,'A lethal ordeal follows. The people consumed in this fire have no second speech.'],
+    [15,'The severe fasting in this account belongs to the story of a hermit. Watch what he asks God to provide for the people who find him.'],
+    [19,'No one needs to take a risk with a wild animal to prove their trust in God. Fear can be an excellent warning.'],
+    [20,'In the story by the water, notice when the narrator begins to speak of a young man. Leave the cause of anyone’s illness today out of this story.'],
+    [22,'The writer pictures an innocence like a child’s. No one should be asked to share a bed or give up a safe boundary as a test of purity.'],
+    [24,'This story of healing uses language for deafness and speech loss which can wound today. It gives us no grounds for attributing a disability to an evil power.'],
+    [25,'The writer believes he knows the source of Abel’s exceptional vow. It would be dangerous to imitate his refusal of food. Bring concerns about fasting to someone qualified to help, including a doctor and a trusted pastor.'],
+    [27,'The next page describes grave bodily injury in a sealed cell and a miraculous survival without water. No one can live this way by natural means. Skip to the second visit of Christ if the account would be painful.'],
+    [33,'These accounts of healing at a tomb end in a promise. They belong to a community’s prayer. No one can guarantee a cure or ask you to forgo treatment.']
+  ],
   walatta:[
     [0,'He has been watching a bee work. She has brought flowers and water home to the hive, the rock or the hollow tree.']
   ],
@@ -150,6 +205,23 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  debre:{
+    2:['A saying about light','Budge gives John 1:5 for comparison. The evangelist speaks there of the light shining in darkness. The sentence given to Jesus in the Life has a different form and speaker.']
+  },
+  waldebba:{
+    0:['Behind the translation','For the Geʿez and an Italian translation Budge points to Carlo Conti Rossini’s edition, Rome, 1896. The page numbers in the headings here are for the English.'],
+    4:['The governor’s names','At baptism Ḳârâra Wedem becomes Gabra Wâḥad. The printing also has Kafar Wedem here and Gabra Wedem in the story of the basket. Watch the pair of prisoners. The story seems to require just one governor.'],
+    6:['A psalm and a stick','Budge cites Psalm 68:1 and wonders if the victorious staff refers to the wood for the fire.'],
+    8:['The growth of a pupil','For the branches and the cedars Budge gives Psalms 80:11 and 92:12.'],
+    16:['The sound of a poem','Compare Psalm 27:1–3, the reference given at the foot of the printed page.'],
+    18:['A prayer for help','The note in the printing points to Psalm 22:19. In the New American Bible the corresponding appeal is in verse 20.'],
+    20:['Two uses of water','The English has baptize twice in quite different circumstances. A nun is washed with water over which Tekle has prayed. Later a young man is baptized and anointed. Be slow to infer a second sacramental baptism for the nun. Compare the Ethiopian Church on one baptism and on the uses of holy water. Both are linked from the study.'],
+    24:['A missing word','On p. 377 the printed text reads that mayest. Supply thou after that.'],
+    30:['An earlier name','Compare Fesḥâna Ṣĕyôn near the beginning on p. 356 with Feshḥâ Ṣĕyôn here.'],
+    31:['Who followed him?','The gloss Elijah is printed on p. 384. For the successor compare Abba Elisha in chapter CX of the Dabra Lîbânôs version.'],
+    32:['Three days, three months','Both intervals occur on pp. 385–386. The story of a deacon’s return also takes a different form in chapter CXI of the longer Life.'],
+    33:['Translation','Here the word means the solemn removal of the saint’s remains to another resting place. The story includes more than one move.']
+  },
   walatta:{
     1:['Reading the pronouns','The writer breaks into the first person, then addresses a group. A little further on he calls to both monks and nuns. In this printing his own name is missing from the beginning. See the note to p. 1.']
   },
