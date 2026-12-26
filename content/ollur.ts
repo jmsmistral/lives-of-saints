@@ -1,0 +1,98 @@
+import {s,webText,sequence,type Batch} from './batch.ts'
+const person='euphrasia'
+const name='Euphrasia Eluvathingal'
+const title='A Biography of Saint Euphrasia'
+const author='Chrisologa Moothedan CMC'
+const book='moothedan'
+const volume='euBio'
+const letters='Mother Euphrasia Letters'
+const collection='From Hiding to Glory · Saint Euphrasia'
+const editor='Cleopatra CMC, editor'
+const essay='St Chavara and the Mystic St Euphrasia'
+const friar='Thomas Kadankavil CMI'
+export default {
+  sources:{
+    euBio:s(title,author,'St Euphrasia Publications, Pilgrim Centre, Ollur, Thrissur, 2016. The last chapter is by Cleopatra CMC. Use the printed page numbers in the PDF.','https://steuphrasia.com/wp-content/uploads/2024/07/4-Eng-Biography-of-St-Euphrasia.pdf'),
+    eLet:s(letters,name,'Translated from Malayalam and edited by Cleopatra CMC. Carmel International Publishing House, Trivandrum, second edition, August 2016. ISBN 9789380483511. Add one to the printed number for the file page.','https://steuphrasia.com/wp-content/uploads/2024/07/5-Eng-Letters-of-St-Euphrasia.pdf'),
+    eLife:s(collection,editor,'Euphrasia Publications, St Mary’s Convent, Ollur, 2014. Essays for the canonisation. See especially Sobel CMC, The Pure Lamp of Love, pp. 51–66.','https://steuphrasia.com/wp-content/uploads/2024/07/1-Eng-From-Hiding-To-Glory.pdf'),
+    euAcademic:s(essay,friar,'Herald of the East 11.2, July–December 2015, pp. 237–54. Chavara Library.','https://chavaralibrary.in/UploadedFiles/Articles/Article_PDF_Herald%20of%20the%20East%20Volume%2011%2C%20Issue%202%2C%20July-December%202015%20Pages%20237-2543_12_2019_2_03_35_AM.pdf'),
+    euVa:s('Euphrasia of the Sacred Heart of Jesus','Holy See','Account prepared for the beatification in 2006. See the section on prayer and abandonment for the fate of the letters.','https://www.vatican.va/content/dam/wss/news_services/liturgy/saints/ns_lit_doc_20061203_eufrasia_en.html'),
+    euSt:s('History · St Euphrasia','St Euphrasia Pilgrim Centre, Ollur','The community’s account of her childhood and the changes in the local Church that took her from Koonammavu to Ambazhakad.','https://steuphrasia.com/history/')
+  },
+  art:{
+    euphAr:{file:'euphAr.jpg',size:[1600,1068],title:'The bed kept at Ollur',maker:'Jpullokaran',date:'20 May 2011',collection:'Wikimedia Commons',alt:'A narrow bed under glass at the convent museum. Flowers lie on the white cover below a painting of Euphrasia on her deathbed.',licence:'CC BY-SA 3.0 · resized',licenceUrl:'https://creativecommons.org/licenses/by-sa/3.0/',url:'https://commons.wikimedia.org/wiki/File:Ollur025.jpg',checked:'2026-12-26'}
+  },
+  books:{
+    [book]:{title,by:author,genre:'Life',scope:'A Carmelite portrait in fourteen chapters, with the story of the cause',art:'euphAr',
+      note:'Begin and end with the people who came to her bedside. The biographer writes as a member of the same congregation, sometimes turning from history to a prayer for your household. In the last chapter the woman who worked on the cause tells how a bundle of letters surfaced. The guide covers the book, including the preliminary pages and chronology.',
+      borrow:'For the whole story in English, use the free edition from Ollur. Keep the letters to hand if you want to check where a witness leaves off and an interpreter begins.',
+      editions:[[volume,'Read the preface on pp. 16–17. The author explains her debt to a Malayalam Life by Perigrin, edited by Cleopatra.','page=16'],['euVa','A short alternative. Also read the later canonisation record under Sources.']]},
+    'ollur-letters':{title:letters,by:name,genre:'Own words',scope:'Letters to Bishop John Menachery and other surviving papers',
+      note:'Written under obedience, sometimes with an explicit request for destruction. The editor honours the preservation of the letters. You may wish to stay with the passages on other people’s care or turn to the memories printed in From Hiding to Glory. Pay attention to the words in brackets and the editor’s footnotes.',
+      editions:[['eLet','Start at p. 49 with the editor’s guide to the handwriting, drawings and requests for secrecy. Then read 8 and 59.','page=50']]},
+    'ollur-witnesses':{title:collection,by:editor,genre:'Testimony',scope:'Essays that draw on letters, remembered words and earlier accounts',
+      note:'For the women who actually lived with her. In Sobel’s essay, follow the change from an unnamed worker in the kitchen to the voices of Mariamkutty, Anna and Annamma. Where possible, check which book has already transmitted a story.',
+      editions:[['eLife','Start with the essay on love, pp. 51–66. Read the testimonies on pp. 52–53, 59–60 and 64 together.','page=51']]},
+    'ollur-carmel':{title:essay,by:friar,genre:'Commentary',scope:'Two currents of Carmelite prayer in Kerala',
+      note:'Kadankavil takes silence and activity as two ways to read the inheritance of Carmel. Try exchanging the roles for a while. Follow Euphrasia into a kitchen and Chavara into a poem.',
+      editions:[['euAcademic','Read the abstract, then pp. 253–54. The argument depends on an inheritance passed on through a community. The two never met.','page=17']]}
+  },
+  guides:{[book]:[
+    ...sequence(volume,'I · A story told from the end',[
+      ['Who brings the book to us?', 'Opening pages through contents · pp. 1–18',9,'Follow the title pages and tributes through to the preface. At the list of chapters, notice the change of author promised for the last.','Where is Moothedan translating, where is she composing and where does she tell you that she is interpreting?','page=1'],
+      ['A flower from a wreath','1 · pp. 19–22',6,'Read the opening chapter, from the Song of Songs to the jasmine kept in a bottle.','The biographer offers a guess about the last moment. How does hearing from someone who was there change the distance between you and the bed?','page=19'],
+      ['What a mother tells','2 · pp. 23–31',13,'Read the whole chapter on home. Note the standing of Antony’s family and the first signs of loss.','Whose Life did Rosa hear as a child? Watch for its return when the family is in trouble.','page=23'],
+      ['Where to pitch the tent','3 · pp. 32–39',12,'Take the chapter on Rosa’s wish to enter. Read the passage from Sirach, her father’s plans and the account of Koonammavu.','How does a writer who already knows where Rosa belongs convey what it took for a girl to tell her father?','page=32'],
+      ['Two reports','4 · pp. 40–45',9,'Read the chapter on the boarding school, the illness and what Mother Anjes wrote.','Who could decide whether Rosa stayed? What weight could an account of a vision have, once another woman put it in a letter?','page=40'],
+      ['The journey to Trichur','5 · pp. 46–49',6,'Read through to the gift of a place to live. Note the division of the congregation and the bestowal of a new name.','Which changes in her life have their origin in decisions about Church boundaries?','page=46'],
+      ['A ring and a crowd','6 · pp. 50–61',17,'Take the whole chapter, from the early community through the account drawn from letter 37.','Set what the villagers could have seen on the day of profession beside what she described to her bishop. What does each account add to the promise of a lifetime?','page=50']
+    ]),
+    ...sequence(volume,'II · Responsibility for other people',[
+      ['Under direction','7 · pp. 62–64',5,'Begin the chapter on the novices. Stop before the heading on her example at the top of p. 65.','See how close together the order to tell everything and the request for destruction stand on p. 64. If you honour both voices, what happens to your reading of this Life?','page=62'],
+      ['Five months','7 · pp. 65–70',9,'From the heading on her example, follow one novice’s distress. Stop at the end of the quotation at the foot of p. 70.','The letters give the novice’s words through someone responsible for her. What does the mistress acknowledge she cannot do?','page=65'],
+      ['At the edge of the pond','7 · pp. 71–77',11,'Finish the chapter, including Katherena’s recollection on p. 74 and the brief instructions on prayer at the end.','One woman prays while the others carry earth. Follow the party back to the kitchen before you decide what to make of that division of labour.','page=71'],
+      ['The superior and the statue','8 · pp. 78–84',10,'Read the whole account of her term of office. Look for the kitchen worker who describes the statue.','What can an appeal to the Sacred Heart mean to the person who must take a decision? What can it mean to a person affected by it?','page=78'],
+      ['News from the family','9 · pp. 85–89',8,'Follow the loss of standing and income through to the prayer for families.','The author sets these losses beside the life of Rose of Lima. What might a brother have wanted to tell us about the same events?','page=85'],
+      ['Waiting before the Eucharist','10 · pp. 90–96',11,'Begin with her transfer and the image of the vine. Stop before the heading on the Crucified on p. 97.','A passage from a pope writing after her death helps Moothedan interpret her practice. Which claims here depend on the letters?','page=90'],
+      ['Others in the room','10 · pp. 97–101',8,'Finish the chapter on her devotions with intercession, the dead and the biographer’s summary of union.','How does the person who has come to her scarcely able to speak enter the account of a life of prayer?','page=97'],
+      ['Time to stay','11 · pp. 102–08',11,'Read from the opening claim about her knowledge of hearts to the account of Sister Gasper.','Distinguish the claim of a cure from the request for a few more days in the house. Which of these could another sister have offered?','page=102'],
+      ['A voice rising','12 · pp. 109–17',14,'Read the whole chapter on service. Listen for the voices that recall her temper as well as those that praise her.','Which seems to have carried further into other people’s memories, a flare of anger or the work of recovering from it?','page=109']
+    ]),
+    ...sequence(volume,'III · Who remembers whom?',[
+      ['The hands they lifted','13 · pp. 118–19',4,'Read the short thirteenth chapter to the change of author. Compare the bedside in chapter one.','What does a blessing require of the person who wants to receive it?','page=118'],
+      ['Who is she?','14 · pp. 120–25',9,'Cleopatra takes up the story. Read from the sound of the bell through the problem of the tomb. Stop before the heading about the letters entrusted to Mother Borgia.','At what point does the story begin to be told in the first person? What is at stake for the woman telling it?','page=120'],
+      ['The bundle on the shelf','14 · pp. 125–28',5,'Begin at the heading about Mother Borgia near the foot of p. 125. Stop at Initial Steps on p. 128.','The provincial treasurer needs papers for a survey. Put the delight of finding the letters beside what you read on p. 64.','page=125'],
+      ['The room opened to visitors','14 · pp. 128–34',10,'From Initial Steps through the final thanksgiving and the celebrations of January 2015. Stop at Footnotes on p. 134.','Who first gathered around the room, and who had responsibility for judging what people reported there?','page=128'],
+      ['Dates for two lives','Notes and chronology · pp. 134–48',8,'Read the notes and follow the chronology from the founding of the congregation to the last celebration on p. 146. Turn through the closing leaves.','How many years of the record belong to Euphrasia’s life after her death in the memory and worship of her community?','page=134']
+    ])
+  ]},
+  extras:{
+    'ollur-kitchen':{person,title:'Removed from the kitchen',reading:{source:'eLet',span:'Letter 8 · pp. 74–75',anchor:'page=75',minutes:3,cue:'Read both pages, including the editor’s note on the request for discretion. The letter is addressed to her spiritual father.'},note:'She had liked the job. Did she also do it for God? Consider why delight in the work might leave her in doubt about that.'},
+    'ollur-jasmine':{person,title:'A request for jasmine',reading:{source:'eLet',span:'Letter 18 · end · pp. 106–07',anchor:'page=107',minutes:2,cue:'Begin in the last lines of p. 106 at her wish to see her director. Read to the instruction below the signature. This was a private letter.'},note:'How many quite different things does she ask him for? One of them is the reason to hesitate before reading another letter.'},
+    'ollur-work':{person,title:'The words she wrote out',reading:{source:volume,span:'7 · pp. 76–77',anchor:'page=76',minutes:3,cue:'Begin at the top of p. 76. Read through the five instructions, stopping at Charity for all.'},note:'Read the three prepositions in the fourth instruction very slowly. Does each name a different relationship with Jesus in the course of a day’s work?'},
+    'ollur-worker':{person,title:'In the dining room after supper',reading:{source:'eLife',span:'Sobel · p. 59',anchor:'page=59',minutes:3,cue:'Read the page, beginning at The Glory of Hard Work. Listen first to Mariamkutty and then to Sister Anna. Stop before p. 60.'},note:'The severe restrictions on food and drink described here could do real harm. Leave them on the page. How would the meal have tasted to someone for whom she had made chutney?'},
+    'ollur-blessing':{person,title:'The last blessing',reading:{source:'eLife',span:'Sobel · p. 64',anchor:'page=64',minutes:2,cue:'From two days before her death through to the heading on gratitude. Look for Annamma’s name.'},note:'Compare the visit of the convent workers with the visits of people from outside. In whose hands does the story leave the power of blessing?'}
+  },
+  people:[
+    {id:person,name,aliases:['Rose Eluvathingal','Rosa Eluvathingal','Euphrasia of the Sacred Heart of Jesus','Eufrasia Eluvathingal','Euphrasiamma','Evuprasiamma'],dates:'1877–1952',place:'Kattoor and Ollur, Kerala · Syro-Malabar Church',region:'South Asia',setting:'Catholic',century:20,states:['Religious sister','Teacher','Letter writer'],themes:['Discernment','Prayer','Obedience','Community','Mercy','Friendship','Letters','Work','Eucharist','Intercession','Anger'],art:'euphAr',extended:true,
+      recognition:[['Catholic','chv14','Congregation of the Mother of Carmel · canonised 23 November 2014 · pp. 58–59']],
+      discovery:'A woman whose private letters survived against her wishes asks what might happen to a novice if the official record of her failings survives.',
+      title:'Time for a second vote',
+      scene:'At the Carmelite convent in Ollur a vote had gone against a novice. All the beads but one were black. The result was in the house chronicle. Now there was talk of sending her away to another convent. Euphrasia, who had charge of the novices, wanted an answer from the bishop before the vehicle left in the morning.',
+      question:'Why does it matter to her what a bishop might happen to read years later?',
+      reading:{source:'eLet',span:'Letter 59 · end · pp. 286–87',anchor:'page=287',minutes:3,cue:'On p. 286 begin halfway down at the fresh address “Dear respected Father!” Read to the end, including the three notes. The bishop kept letters she had asked him to destroy. The second text offers a shorter alternative.',second:{source:volume,span:'7 · pp. 74–75',anchor:'page=74',cue:'Begin at the heading about the Good Shepherd. Read through the paragraph on the advocate, stopping before the heading on formation.'}},
+      sections:[
+        ['The person who would have to go','Euphrasia can imagine the novice holding office one day in this very house. Let the community have a chance to think better of her first. A second entry in the book might save her from having to answer for the first.',
+          'The biographer breaks off her quotation to admire the skill of the advocate. Go on a few lines in the letter. Euphrasia proposes sending another sister in her place. What the journey meant to that woman we have no means of knowing from this exchange.'],
+        ['What her director kept','Rose had gone to school in Koonammavu, at the convent Chavara helped to found. Illness came close to costing her a place. In 1900 she made her vows at Ollur. When Bishop John Menachery required her to report her inner life to him, the letters that followed took in her fears about her motives, accounts of visions, the needs of others and a request for cuttings of jasmine.',
+          'In more than one she asks him to tear up the page. Her congregation sees providence in the survival of those papers. It is possible to feel gratitude for the knowledge they give us and unease that we can read them at all.',
+          'She helped train the novices from 1904 and became superior in 1913. Among the women she helped was Mariam Thresia, who would decide that the convent was not her place. To form someone in prayer can mean helping them become free to go.'],
+        ['What the kitchen knew','When she taught the novices to pray she wrote out short prayers for them. Moothedan gives a list of instructions that takes the women from washing dishes into the life of Christ. An act done for him can be done in his company and even in him. What might that last step mean?',
+          'Try the account of Sobel, another sister of her congregation. Euphrasia was angry with Sister Beatrice for scolding the kitchen workers. She went back to ask forgiveness for her own sharpness. Her reason for intervening remained. The workers depended on the sisters. Sobel recalls words about the impossibility of seeking mercy from God while abusing that dependence.',
+          'The sisters had a name for the woman who spent so long before the Eucharist. They called her a tabernacle that could move. Perhaps one place to look for the presence of Christ is in that second journey to Beatrice.']
+      ],
+      response:'If an old judgement of someone keeps coming to mind, give a more recent encounter as much room. It is all right to leave another person’s confidences out of your notes.',
+      evidence:[['eLet','The edition dates letter 59 to 22 May 1907. The poll and the proposal to send another sister are on pp. 286–87.','page=285'],[volume,'The quotation in chapter 7 gives 1906, stops short of the substitution and is followed by the author’s assessment. See pp. 74–75.','page=74'],['euSt','School and the move to the new foundation.'],['chv14','Biographical notice, p. 32, and formula of canonisation, pp. 58–59.','page=17'],['euVa','Menachery’s order, the nickname, Eucharistic prayer and her years in office.'],['eLet','See pp. 27–28 for the illness and Mariam Thresia. The chronology on p. 40 distinguishes care of novices from formal appointment in 1910.','page=28'],['mBeat','The Vatican account dates the stay at Ollur to 1912.',webText('In 1912 he made arrangements')],['eLet','On requests to tear up the letters, see p. 49 and the end of letter 18 on p. 107. Compare p. 41 on their transfer in 1969.','page=50'],[volume,'How the letters came to light again. Look under The Missing Letters.','page=127'],[volume,'The prayers she wrote for novices and the five instructions on pp. 76–77.','page=76'],['eLife','Sobel on Beatrice, dependence and the exchange that followed, pp. 52–53. This is a recollection retold, with a reference to an earlier source.','page=52']],
+      books:[book,'ollur-letters','ollur-witnesses','ollur-carmel'],deeper:[book,'Try the page of instructions she gave the novices. Then go back to chapter one, to see who came to visit the dying woman.','ollur-work'],next:['mariam','Read about the visitor who left Ollur. How did she recognise a call that her bishop found difficult to place?']}
+  ]
+} satisfies Batch
