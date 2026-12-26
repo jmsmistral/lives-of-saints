@@ -4,6 +4,8 @@ import {flourish, icon} from './icons.ts'
 import {reader} from './store.ts'
 
 export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+// Keep small locators such as “pp. 49–51” intact even at the end of a line.
+export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
 export const roman=(n:number)=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][n]??String(n)
@@ -67,7 +69,7 @@ export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl
 export function pairFor(id:string){return pairs.find(x=>x.people.includes(id))}
 export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)
-  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${esc(r.span)}</div><h3>${link('read/'+id,esc(label||nameFor('read/'+id))+' '+icon('arrow'))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
+  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,esc(label||nameFor('read/'+id))+' '+icon('arrow'))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
 }
 export function termsFor(p:Person){
   const used=Object.entries(terms).filter(([,t])=>t.readings.includes(p.id)||p.themes.some(a=>t.term.toLowerCase()===a.toLowerCase()))

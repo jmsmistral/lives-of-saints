@@ -1,5 +1,6 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, evenings, extras, guides, lives, pairs, paths, people, reading, sources, stops, terms, year} from '../content/library.ts'
+import {credits,introductions} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
 const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
@@ -12,12 +13,16 @@ function source(id:string,where:string){
   expect(sources[id],where+' unknown source '+id)
   used.add(id)
 }
+const ranges = new Map<string,Set<number>>()
 function checkRead(r:Reading,where:string){
   source(r.source,where)
   if(r.second)source(r.second.source,where)
   expect(r.minutes>0&&r.span&&r.cue,where+' missing directions')
   if(r.local){
     const [key,a,b]=r.local
+    expect(credits[key],where+' missing translation credit for '+key)
+    if(!ranges.has(key))ranges.set(key,new Set())
+    for(let n=a;n<=b;n++)ranges.get(key)?.add(n)
     const path='public/text/'+key+'.json'
     expect(existsSync(path),where+' missing text')
     const data=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[]
@@ -74,6 +79,10 @@ for(const [key,parts] of Object.entries(guides)){
     }
   }
 }
+for(const [key,notes] of Object.entries(introductions)){
+  for(const [n,text] of notes)expect(ranges.get(key)?.has(n)&&text,key+' unused introduction '+n)
+}
+for(const key of Object.keys(credits))expect(ranges.has(key),key+' unused text credit')
 uniq(evenings,'evening')
 uniq(pairs.map(p=>p.id),'pair')
 for(const id of evenings){

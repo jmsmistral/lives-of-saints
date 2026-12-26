@@ -92,6 +92,7 @@ h3{font-size:1.7rem}
 .reading-ticket{border-top:1px solid var(--line);padding-top:1.38rem}
 .rubric{display:flex;align-items:baseline;gap:.6em;font-size:calc(1.29rem * var(--factor));font-weight:500;line-height:1.27;letter-spacing:-.012em}
 .rubric .icon{align-self:flex-start;color:var(--gold);stroke-width:1.4}
+.range{white-space:nowrap}
 .locator{font:560 .98rem/1.4 var(--sans);color:var(--soft);margin-top:.45em}
 .duration{display:flex;gap:.3em 1.1em;align-items:baseline;flex-wrap:wrap;font-size:.96rem;margin-top:.38rem}
 .duration span+span:before{content:"·";display:inline-block;color:var(--gold);margin:0 .45em}
@@ -249,7 +250,8 @@ form[role=search]{max-width:900px;margin:0 auto 2.4rem}
 .book-jumps button{min-height:40px}
 .book-info{display:flex;align-items:center;gap:1.4rem;margin:1.7rem 0 1rem}
 .book-info .mini{width:84px}
-.book-info .locator{font-weight:530}
+.book-info .range{white-space:nowrap}
+.locator{font-weight:530}
 .book>.actions{gap:.55rem 1.4rem;margin:1rem 0 1.6rem}
 .book :is(h2,section)[tabindex]{scroll-margin-top:2rem}
 .toc-number{font-size:1.25em;color:var(--gold);min-width:1.2em;font-variant-numeric:lining-nums}
@@ -478,11 +480,12 @@ dialog .kicker{margin-top:1.6rem}
 .reader .page-title{margin-bottom:1rem}
 .reader .page-title h1{margin-bottom:.22em}
 .local-head{text-align:center;margin-bottom:1.8rem}
-.local-head p{font-size:var(--small);margin:.1em 0}
+.local-head p{font-size:var(--small);margin:.1em 0;text-wrap:balance}
 .local-head .duration{justify-content:center}
 .rail{position:sticky;float:right;top:2rem;display:flex;flex-direction:column;align-items:start;width:110px;margin-right:-160px;margin-top:1.5rem}
 .rail .icon-button{min-width:22px}
-.local-head+.rail+.original{margin:1rem 0 2rem}
+.before-text{margin:1.05rem auto 1.4rem;color:var(--soft);font:italic 400 var(--small)/1.44 var(--serif)}
+.local-head+.rail+.original,.before-text+.original{margin:1rem 0 2rem}
 .original .source-heading{padding-top:1.6rem;border-top:1px solid var(--line);display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap;margin-bottom:1.6rem}
 .directions{font-size:var(--small);line-height:1.38;color:var(--soft)}
 .parallel article{display:flex;flex-direction:column;align-items:center}

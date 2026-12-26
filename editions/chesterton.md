@@ -52,3 +52,5 @@ We used a [second transcription](https://gutenberg.net.au/ebooks09/0900611h.html
 | 170 | DO | no |
 | 174 | — | social. Precisely the thing which these enthusiasts |
 | 183 | vas | was |
+
+A second comparison with the page images resolved word divisions on pp. 43, 52, 70, 78, 80, 94, 99, 108, 127, 148, 163 and 181. Among them, on p. 80, “maybe” reads “may be”. We retain the hyphen in “thanks-giving” on p. 182 for the play on “giving” immediately before it.

@@ -1,6 +1,7 @@
+import {credits, beforeText} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
 import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
-import {act, divider, esc, evidence, ext, goSource, link, mark, note, pairFor, pairLink, paras, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
+import {act, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {reader} from './store.ts'
 
@@ -28,7 +29,7 @@ export function front(p:Person) {
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
       <div class="reading-ticket">
-        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite>&nbsp;· ${esc(r.span)}</span></div>
+        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title)}</cite>&nbsp;· ${locator(r.span)}</span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
         <div class="actions">
           ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
@@ -105,7 +106,7 @@ export function together(pair:Pair) {
   return `<div class="wrap compare">${titlePage(link('paths/first-evenings','The first evenings')+' · Read together',pair.theme)}
     <div class="parallel">${[a,b].map(p=>`<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
       <p class="prose">${esc(p.moment)}</p>
-      <div class="meta">${esc(sources[p.reading.source].by)} · <cite>${esc(sources[p.reading.source].title)}</cite> · ${esc(p.reading.span)}</div>
+      <div class="meta">${esc(sources[p.reading.source].by)} · <cite>${esc(sources[p.reading.source].title)}</cite> · ${locator(p.reading.span)}</div>
       <div class="actions">${link('read/'+p.id,'Reopen passage','under')}${act('reading-source','Source','under',p.id)}${note('read/'+p.id)}</div>
       </article>`).join('')}</div>
     ${divider}
@@ -119,7 +120,7 @@ export function firstEvenings(){
   return `<div class="narrow">${titlePage(link('paths','Paths')+' · The first evenings','Learning to notice','Read across each pair, in your own time. After the second sitting, bring the two scenes together. All the texts are free.')}
     ${pairs.map((pair,i)=>`<section class="pair-row"><div class="kicker">Pair ${roman(i+1)}</div><h2>${pair.theme}</h2>
       <p>${esc(pair.question)}</p>
-      ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3><p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+esc(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min</span></div>`}).join('')}
+      ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3><p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+locator(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min</span></div>`}).join('')}
       ${pairLink(pair.people[0])}</section>`).join('')}
     ${extras.return?`<div class="closing">${link('read/return','One last visit to Antony '+icon('arrow'),'button')}</div>`:''}
     </div>`
@@ -137,19 +138,20 @@ export function passage(id:string){
   const book=rec?.book??workFor(r.source)
   const parent=rec?link('books/'+rec.book,esc(books[rec.book].title).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
-  const local=r.local, firstNote=reader.items['read/antony']?.note
+  const local=r.local, introduction=beforeText(r), firstNote=reader.items['read/antony']?.note
   return `<div class="narrow reader">
     ${titlePage(parent,esc(title))}
-    ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${esc(r.span)}</p>
+    ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title)}</cite>&nbsp;· ${locator(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
-      <div class="locator">${esc(r.span)}</div>
+      <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
       <p>${esc(r.cue)}</p>
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
+    ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p>Opening the text…</p></article>`:''}
-    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${esc(r.second.span)}</div><p>${esc(r.second.cue)}</p>${goSource(r.second,'Open second text')}</div>`:''}
+    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${goSource(r.second,'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div><p>${esc(extras[id]?.note||p.question)}</p></div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span><p>${esc(extras[id].note)}</p></div>`:''}
@@ -159,7 +161,6 @@ export function passage(id:string){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-const credits: Record<string,string>={korisa:'Teodosije of Hilandar · Life of Peter of Koriša. English reading translation here from the Slavonic in Novaković, 1871 and 1884. Section numbers from 1871. English headings and paragraph breaks supplied.',studenica:'Sava of Serbia · Life of Simeon. Translated here from the Slavonic, Šafařík’s 1873 edition. Section headings and paragraph breaks supplied.',stefan:'Stefan the First-Crowned · Life of Simeon, end of chapter VI. Translated here from the Slavonic, Šafařík’s 1873 edition. Heading and paragraph breaks supplied.',retord:'Pierre Retord to the parish priest of Salles, 10 February 1843 · translated here from the French of 1844. Period language retained. Headings and paragraph breaks added.',berneux:'Siméon Berneux to Masson and Simonin, 25 August 1841 · translated here from the French of 1843. Headings added.',leocadie:'André Bessette to Léocadie · 31 January 1882. One sentence translated here from the French in the Oratory’s photograph. Heading supplied.',kolbe:'Maximilian Kolbe to Maria Kolbe, Auschwitz, 15 June 1941 · one clause translated here from the German. Heading supplied.',laura:'Laura Montoya · brief excerpts translated here from Spanish. Titles supplied. See the source for the surrounding passage.',ashe:'Robert P. Ashe · Two Kings of Uganda, London, 1890. Headings supplied. The ellipsis on pp. 219–20 marks the omission of two lines of a hymn and their translation.',kateri:'Claude Chauchetière · translated here from the French of the 1887 edition. Catherine is Kateri. Headings and paragraph breaks added.',kip:'Pierre Cholenec · letter of 27 August 1715. English by William Ingraham Kip, 1847. Period language retained, headings and reading breaks added.',crossing:'Andrew Kim · letters to Libois, 1845. Translated here from Charles Dallet’s French edition, 1874. Reading divisions and headings added.',han:'Translated here from the French in Charles Dallet, Histoire de l’église de Corée, volume II, Paris, 1874. Headings and reading breaks added.',tokyo:'Nicholas of Japan · from the diaries, volume V · translated here from Russian. Each entry gives the Julian date first, then the Gregorian.',atka:'From the prefaces to the 1840 catechism. Translated here from the Russian column alongside Unangam Tunuu. Headings and reading breaks added.',aminak:'Aminak recalls a massacre before the Orthodox mission. He has just described a ship he thought was Spanish. Translated here from Holmberg’s German, 1856.',rafqa:'Narine Fares Agle · two sentences translated here from the French in Cattaneo, p. 18',porres:'José Manuel Valdés · Lima, 1863 · translated here from Spanish, reading breaks added',valdizan:'Hermilio Valdizán · Rome, 1913 · translated here from Spanish',vannini:'Josephine Vannini · letter 58 · two sentences translated here from the Italian',camillus:'Cicatelli and Dolera · English edition of 1850 · reading breaks added',fullerton:'Georgiana Fullerton · Sadlier edition · reading breaks added',dijon:'Translated by the Benedictines of Stanbrook · 1914 · reading paragraphs added',juan:'David Lewis · 1897 · paragraph breaks added',ascent:'Translated by David Lewis · 1906 · reading paragraphs added',scudder:'Translated by Vida D. Scudder · 1905 · reading paragraphs added',gkc:'G. K. Chesterton · Hodder and Stoughton, 1923',aug8:'Translated by J. G. Pilkington · 1887',poss:'Translated by H. T. Weiskotten · 1919',ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
 function readingCopy(key:string,body:string) {
   const lines=body.split('\n')
   if(key!=='gkc')return paras(lines)

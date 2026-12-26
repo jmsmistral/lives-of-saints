@@ -1,0 +1,99 @@
+import type {Reading} from './model.ts'
+
+export const credits: Record<string,string>={
+  arta:'Attributed to Job the monk · translated here from the Greek of Moustoxydes, 1843. Headings supplied.',
+  korisa:'Teodosije of Hilandar · Life of Peter of Koriša. English reading translation here from the Slavonic in Novaković, 1871 and 1884. Section numbers from 1871. English headings and paragraph breaks supplied.',
+  studenica:'Sava of Serbia · Life of Simeon. Translated here from the Slavonic, Šafařík’s 1873 edition. Section headings and paragraph breaks supplied.',
+  stefan:'Stefan the First-Crowned · Life of Simeon, end of chapter VI. Translated here from the Slavonic, Šafařík’s 1873 edition. Heading and paragraph breaks supplied.',
+  retord:'Pierre Retord to the parish priest of Salles, 10 February 1843 · translated here from the French of 1844. Period language retained. Headings and paragraph breaks added.',
+  berneux:'Siméon Berneux to Masson and Simonin, 25 August 1841 · translated here from the French of 1843. Headings added.',
+  leocadie:'André Bessette to Léocadie · 31 January 1882. One sentence translated here from the French in the Oratory’s photograph. Heading supplied.',
+  kolbe:'Maximilian Kolbe to Maria Kolbe, Auschwitz, 15 June 1941 · one clause translated here from the German. Heading supplied.',
+  laura:'Laura Montoya · brief excerpts translated here from Spanish. Titles supplied. See the source for the surrounding passage.',
+  ashe:'Robert P. Ashe · Two Kings of Uganda, London, 1890. Headings supplied. The ellipsis on pp. 219–20 marks the omission of two lines of a hymn and their translation.',
+  kateri:'Claude Chauchetière · translated here from the French of the 1887 edition. Catherine is Kateri. Headings and paragraph breaks added.',
+  kip:'Pierre Cholenec · letter of 27 August 1715. English by William Ingraham Kip, 1847. Period language retained, headings and reading breaks added.',
+  crossing:'Andrew Kim · letters to Libois, 1845. Translated here from Charles Dallet’s French edition, 1874. Reading divisions and headings added.',
+  han:'Translated here from the French in Charles Dallet, Histoire de l’église de Corée, volume II, Paris, 1874. Headings and reading breaks added.',
+  tokyo:'Nicholas of Japan · from the diaries, volume V · translated here from Russian. Each entry gives the Julian date first, then the Gregorian.',
+  atka:'From the prefaces to the 1840 catechism. Translated here from the Russian column alongside Unangam Tunuu. Headings and reading breaks added.',
+  aminak:'Aminak recalls a massacre before the Orthodox mission. He has just described a ship he thought was Spanish. Translated here from Holmberg’s German, 1856.',
+  rafqa:'Narine Fares Agle · two sentences translated here from the French in Cattaneo, p. 18',
+  porres:'José Manuel Valdés · Lima, 1863 · translated here from Spanish, reading breaks added',
+  valdizan:'Hermilio Valdizán · Rome, 1913 · translated here from Spanish',
+  vannini:'Josephine Vannini · letter 58 · two sentences translated here from the Italian',
+  camillus:'Cicatelli and Dolera · English edition of 1850 · reading breaks added',
+  fullerton:'Georgiana Fullerton · Sadlier edition · reading breaks added',
+  dijon:'Translated by the Benedictines of Stanbrook · 1914 · reading paragraphs added',
+  juan:'David Lewis · 1897 · paragraph breaks added',
+  ascent:'Translated by David Lewis · 1906 · reading paragraphs added',
+  scudder:'Translated by Vida D. Scudder · 1905 · reading paragraphs added',
+  gkc:'G. K. Chesterton · Hodder and Stoughton, 1923',
+  aug8:'Translated by J. G. Pilkington · 1887',
+  poss:'Translated by H. T. Weiskotten · 1919',
+  ben:'Translated by P. W. · 1911 edition',
+  ell:'Translated by H. Ellershaw · 1892',
+  mart:'Translated by Alexander Roberts · 1894',
+  ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
+  mac:'Translated by W. K. Lowther Clarke · 1916',
+  pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'
+}
+
+// Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
+export const introductions: Record<string,[index:number, note:string][]>={
+  arta:[
+    [0,'The opening genealogy adds a generation. Read for the claim to power the author wants to make.'],
+    [4,'The charge of sorcery comes from the narrator. The woman he accuses has no voice here.'],
+    [5,'The opening describes torture. The writer goes on to report cures at Theodora’s tomb.']
+  ],
+  korisa:[
+    [6,'Peter leaves his sister while she sleeps. In the lament the author gives her, she asks to die.'],
+    [9,'The account of exposure and hunger is dangerous to imitate. What does Peter do when someone brings him bread?'],
+    [11,'Listen for a voice the author has already let us hear. Who does he say is speaking this time?'],
+    [20,'In the last scene by the river the storyteller describes a violent assault.']
+  ],
+  ell:[
+    [3,'What does Antony learn by going from one person to another? Notice, too, where his sister goes.'],
+    [6,'Athanasius gives the tempter the form of a black child. His association of skin colour with evil deserves resistance.'],
+    [8,'The account of the beating in the tombs is severe. Follow the friend who comes with bread.'],
+    [14,'Once the door opens, look for the people in sorrow and the people who have fallen out.']
+  ],
+  mac:[[20,'After the prayer, watch what her brother can still make out as the light changes.']],
+  mart:[
+    [3,'Stay with the people watching Martin before you read the dream.'],
+    [8,'Chapter 8 tells of the suicide of an enslaved man and of what Martin is said to have done next.']
+  ],
+  ter:[
+    [124,'Listen for the way Teresa speaks to God in the middle of telling you how hard it is to pray.'],
+    [449,'The confessor speculates about the cause of Teresa’s illness. His words are no warrant for blaming a sick person.']
+  ],
+  pass:[
+    [5,'A father is beaten before his daughter. Notice whose pain she says she feels.'],
+    [6,'Perpetua remembers her little brother’s illness and death, with a distressing description of his face.'],
+    [14,'This account of childbirth under sentence of death comes from the narrator. Felicity’s words reach us through that voice.'],
+    [17,'The deaths in the arena are described in detail. You can leave the story at the two women standing together.']
+  ],
+  ben:[
+    [2,'Gregory describes deliberate injury as a response to temptation. Do not imitate it.'],
+    [4,'Gregory gives a demon the appearance of a black child. Question the association. And notice who actually receives the blow.']
+  ],
+  scudder:[
+    [0,'Catherine is writing to one particular woman in the heat of summer. Leave the directions about food and drink with Agnese.'],
+    [1,'Catherine describes severe difficulty with eating. Her letter asks for help. It gives no rule for a fast.'],
+    [4,'The name Niccolò comes from the introduction in this edition. Watch for the moment he speaks.']
+  ],
+  kip:[[3,'A friend has noticed the effects of Kateri’s self-inflicted injuries. The priest telling the story is the man they consult.']],
+  porres:[[1,'When Valdés writes of “the discipline”, he means physical punishment.']],
+  retord:[
+    [2,'The bishop describes torture and a forced act of desecration. Watch for the difference between what a body is made to do and what a person wills.'],
+    [5,'The sisters are tortured and deceived. Their names are easy to confuse with the names of the other prisoners.']
+  ],
+  stefan:[[0,'Stefan, writing about his own father, praises the persecution of dissenters. His account includes mutilation.']],
+  han:[[5,'Dallet recounts Joseph’s torture and violent death. The first words are Joseph’s as reported in this later account.']]
+}
+
+export function beforeText(r:Reading){
+  if(!r.local)return ''
+  const [key,from,to]=r.local
+  return (introductions[key]??[]).filter(([i])=>i>=from&&i<=to).map(([,s])=>s).join(' ')
+}
