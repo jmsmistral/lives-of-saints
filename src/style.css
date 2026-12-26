@@ -450,6 +450,7 @@ dialog .kicker{margin-top:1.6rem}
 
 .opening .long-name{font-size:clamp(3rem,4.6vw,4.4rem);text-wrap:balance}
 .spread.unillustrated .opening{padding-inline:0}
+.spread.unillustrated + .below-actions{max-width:680px}
 @media(min-width:981px) and (max-height:820px){
   .opening .long-name{font-size:clamp(3rem,4.3vw,3.65rem)}
   .opening:has(.directions) .rubric{font-size:calc(1.19rem * var(--factor))}
@@ -465,9 +466,15 @@ dialog .kicker{margin-top:1.6rem}
 }
 @media(max-width:700px){
   .spread .plate{margin-top:2.2rem}
+  .spread.unillustrated{max-width:520px}
+  .unillustrated + .below-actions{margin-top:1.4rem}
+  .reading-ticket{display:flex;flex-direction:column}
+  .reading-ticket .directions{order:1;margin-bottom:0}
+  .reading-ticket .more{order:2}
+  .reading-ticket .actions{margin-top:.88rem}
   .page-turn{top:-.85rem;right:-.65rem;column-gap:.25rem}
   .opening .kicker{max-width:calc(100% - 4rem);gap:.7em}
-  .unillustrated .opening .kicker{max-width:none}
+  .spread:not(:has(.page-turn)) .opening .kicker{max-width:none}
   .opening .long-name{font-size:clamp(2.63rem,10vw,3.8rem)}
   .original section h3.inset{font-size:calc(1.34rem * var(--factor))}
 }

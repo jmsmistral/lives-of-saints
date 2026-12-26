@@ -4,25 +4,25 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 | Measure | Actual | Aim |
 | --- | ---: | ---: |
-| Individual lives in the core | 14 | 120 |
-| Early settings | 5 | 30 |
+| Individual lives in the core | 26 | 120 |
+| Early settings | 17 | 30 |
 | Catholic settings | 5 | 45 |
 | Eastern Orthodox settings | 4 | 45 |
-| Less familiar lives | 5 | 60 |
-| Extended studies | 14 | 36 |
-| Less familiar extended studies | 5 | 18 |
-| Distinct substantial works | 25 | 60 |
-| Whole-work guides | 6 | 8 |
+| Less familiar lives | 13 | 60 |
+| Extended studies | 20 | 36 |
+| Less familiar extended studies | 7 | 18 |
+| Distinct substantial works | 38 | 60 |
+| Whole-work guides | 9 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 0
 
-Source records · 78
-Credited works of art · 15
+Source records · 129
+Credited works of art · 26
 Terms and practices · 0
-Complete-book sittings · 93
+Complete-book sittings · 128
 
 ## Reading guides
 
@@ -32,7 +32,10 @@ Complete-book sittings · 93
 - Matushka Olga Michael of Alaska · 5 sittings
 - The Life of St. Teresa of Jesus · 41 sittings
 - Life of St. Macrina · 10 sittings
+- The Passion of Perpetua and Felicitas · 7 sittings
+- Life of St. Mary of Egypt · 12 sittings
+- Dialogues II · Of the Life and Miracles of St. Benedict · 16 sittings
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia

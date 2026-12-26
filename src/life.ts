@@ -143,7 +143,7 @@ export function passage(id:string){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-const credits: Record<string,string>={ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916'}
+const credits: Record<string,string>={ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')
   if(!node||!r.local)return
