@@ -23,7 +23,7 @@ export function front(p:Person) {
   return `<section class="spread ${p.art?'':'unillustrated'}">
     <div class="opening">
       ${firstLine(p)}
-      <h1>${esc(p.name)}</h1>
+      <h1 class="${p.name.length>20?'long-name':''}">${esc(p.name)}</h1>
       <p class="subtitle">${esc(p.title)}</p>
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
@@ -96,6 +96,7 @@ export function together(pair:Pair) {
       </article>`).join('')}</div>
     ${divider}
     <div class="together"><h2>${esc(pair.question)}</h2><p>${esc(pair.bridge)}</p>
+    ${pair.id==='who-receives'?link('read/king','Read Matthew 25:35–40 '+icon('arrow'),'under'):''}
     ${tools('together/'+pair.id)}<small>Both scenes are editorial retellings.</small></div>
     <div class="closing">${nextEvening(b.id)}${link('paths/first-evenings','Reading order','under')}</div>
     </div>`
@@ -142,7 +143,7 @@ export function passage(id:string){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-const credits: Record<string,string>={ell:'Translated by H. Ellershaw · 1892'}
+const credits: Record<string,string>={ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916'}
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')
   if(!node||!r.local)return
@@ -153,8 +154,8 @@ export async function loadText(r:Reading) {
     const text:[string,string][]=await response.json()
     const src=sources[key+'Original']??sources[r.source]
     node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small>${esc(credits[key]||src.edition)}</small></header>`+
-      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3>${esc(head)}</h3>${paras(body.split('\n'))}</section>`).join('')+
-      `<div class="source-end">${flourish}<div class="meta">End of this reading</div>${ext(src.url,'Transcription and notes','under')} ${goSource(r,'Reference edition','under')}</div>`
+      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${paras(body.split('\n'))}</section>`).join('')+
+      `<div class="source-end">${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
   }catch{node.innerHTML=`<p>The reading copy could not be opened. ${goSource(r,'Open the source','under')}</p>`}
   node.setAttribute('aria-busy','false')
 }

@@ -18,12 +18,14 @@ export function source(title: string, by: string, edition: string, url: string,
 }
 export type Art = {
   file: string
+  size: [width:number, height:number]
   alt: string
   title: string
   maker: string
   date: string
   collection: string
   licence: string
+  licenceUrl?: string
   url: string
   checked: string
 }
@@ -37,7 +39,7 @@ export type Reading = {
   second?: {source: string, span: string, cue: string, anchor?: string}
 }
 export type StudySection = [heading: string, ...paragraphs: string[]]
-export type Citation = [id: string, where: string]
+export type Citation = [id: string, where: string, anchor?: string]
 export type Person = {
   id: string
   name: string

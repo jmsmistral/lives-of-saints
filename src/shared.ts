@@ -29,19 +29,20 @@ export function titlePage(kicker:string,title:string,description='',extras=''){
 }
 export function artCredit(id:string) {
   const a=art[id]
-  return `<p><i>${esc(a.title)}</i><br>${esc(a.maker)}, ${esc(a.date)}.<br>${esc(a.collection)}</p><p>${esc(a.licence)} · ${ext(a.url,'Collection record')}<br>Checked ${date(a.checked)}</p>`
+  return `<p><i>${esc(a.title)}</i><br>${esc(a.maker)}, ${esc(a.date)}.<br>${esc(a.collection)}</p><p>${a.licenceUrl?ext(a.licenceUrl,a.licence):esc(a.licence)} · ${ext(a.url,'Collection record')}<br>Checked ${date(a.checked)}</p>`
 }
 export function picture(id:string,small=false){
   const a=art[id]
   if(!a) return ''
-  return `<figure class="${small?'mini':'plate'}"><button class="frame" data-action="art" data-key="${id}" aria-label="View artwork and credit · ${esc(a.title)}"><img ${small?'loading="lazy"':'fetchpriority="high"'} src="./art/${a.file}" alt="${esc(a.alt)}">${small?'':`<span>${icon('expand')}</span>`}</button>${small?'':`<figcaption>${act('art',`<i>${esc(a.title)}</i><span>${esc(a.maker)}, ${a.date}</span>`,'caption',id)}</figcaption>`}</figure>`
+  const [width,height]=a.size
+  return `<figure class="${small?'mini':'plate'}" style="--ratio:${width/height};--native:${width+16}px"><button class="frame" data-action="art" data-key="${id}" aria-label="View artwork and credit · ${esc(a.title)}"><img ${small?'loading="lazy"':'fetchpriority="high"'} width="${width}" height="${height}" src="./art/${a.file}" alt="${esc(a.alt)}">${small?'':`<span>${icon('expand')}</span>`}</button>${small?'':`<figcaption>${act('art',`<i>${esc(a.title)}</i><span>${esc(a.maker)}, ${a.date}</span>`,'caption',id)}</figcaption>`}</figure>`
 }
 export function date(d:string){
   return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 }
-export function refEntry([id,where]:Citation,anchor?:string){
+export function refEntry([id,where,loc]:Citation,anchor?:string){
   const s=sources[id]
-  return `<div class="reference"><h3>${ext(sourceHref(id,anchor),esc(s.title))}</h3>
+  return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title))}</h3>
     <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
     ${where?`<p class="why">${esc(where)}</p>`:''}
     <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small></div>`

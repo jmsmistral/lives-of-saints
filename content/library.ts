@@ -1,13 +1,32 @@
+import lamp from './lamp.ts'
+import known from './known.ts'
+import place from './place.ts'
+import table from './table.ts'
+import cloak from './cloak.ts'
+import household from './household.ts'
+import type {Batch} from './batch.ts'
+import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
 import * as first from './first.ts'
 
-export const people: Person[] = [...first.people]
-export const sources: Sources = {...first.sources}
-export const books: Record<string,Book> = {...first.books}
-export const art: Record<string,Art> = {...first.art}
-export const pairs: Pair[] = [...first.pairs]
-export const guides: Record<string,GuidePart[]> = {}
-export const extras: Record<string,Special> = {}
+const batches: Batch[] = [household,cloak,table,place,known,lamp,]
+function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
+  const out:Record<string,T>={}
+  for(const batch of batches){
+    for(const [k,v] of Object.entries(get(batch)??{})){
+      if(Object.hasOwn(out,k))throw new Error("Duplicate key "+k)
+      out[k]=v
+    }
+  }
+  return out
+}
+export const people: Person[] = [...first.people,...batches.flatMap(b=>b.people??[])]
+export const sources: Sources = {...first.sources,...group(b=>b.sources)}
+export const books: Record<string,Book> = {...first.books,...group(b=>b.books)}
+export const art: Record<string,Art> = {...first.art,...group(b=>b.art)}
+export const pairs: Pair[] = [...first.pairs,...batches.flatMap(b=>b.pairs??[])]
+export const guides: Record<string,GuidePart[]> = {'life-of-antony':antonyGuide,...group(b=>b.guides)}
+export const extras: Record<string,Special> = {return:closing,...group(b=>b.extras)}
 export const paths: Record<string,Path> = {}
 export const terms: Record<string,Term> = {}
 export const year: Month[] = []

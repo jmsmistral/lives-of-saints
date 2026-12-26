@@ -41,19 +41,19 @@ export const books: Record<string, Book> = {
 }
 export const art: Record<string, Art> = {
   wilderness: {
-    file:'wilderness.jpg', title:'Saint Anthony the Abbot in the Wilderness', maker:'Sano di Pietro', date:'c. 1440',
+    file:'wilderness.jpg',size:[1183,1620], title:'Saint Anthony the Abbot in the Wilderness', maker:'Sano di Pietro', date:'c. 1440',
     collection:'The Metropolitan Museum of Art, New York · Robert Lehman Collection, 1975 · 1975.1.27',
     licence:'Public domain · The Met Open Access', url:'https://www.metmuseum.org/art/collection/search/458967', checked:'2026-12-26',
     alt:'An elderly Antony, his halo bright against the hillside, draws back on a winding road. Behind him the sky is streaked with gold.'
   },
   blessing: {
-    file:'blessing.jpg', title:'Saint Anthony Leaving His Monastery', maker:'Master of the Osservanza', date:'c. 1430–35',
+    file:'blessing.jpg',size:[1200,1641], title:'Saint Anthony Leaving His Monastery', maker:'Master of the Osservanza', date:'c. 1430–35',
     collection:'National Gallery of Art, Washington · Samuel H. Kress Collection',
     licence:'Public domain · NGA Open Access', url:'https://www.nga.gov/artworks/41631-saint-anthony-leaving-his-monastery', checked:'2026-12-26',
     alt:'A young Antony bows on the steps as an older monk raises a hand in blessing.'
   },
   nile: {
-    file:'420448.jpg', title:'View on the Nile near Cairo', maker:'Thomas Seddon', date:'c. 1855',
+    file:'420448.jpg',size:[1600,878], title:'View on the Nile near Cairo', maker:'Thomas Seddon', date:'c. 1855',
     collection:'The Metropolitan Museum of Art, New York · Purchase, Brooke Russell Astor Bequest, 2013 · 2013.75',
     licence:'Public domain · The Met Open Access', url:'https://www.metmuseum.org/art/collection/search/420448', checked:'2026-12-26',
     alt:'Boats and palm trees reflected in the Nile. A much later view of the river in Palladius’s story of Moses.'
@@ -92,7 +92,7 @@ export const people: Person[] = [
   {
     id:'moses', name:'Moses of Scetis', aliases:['Moses the Black','Moses the Ethiopian','Moses the Robber','Moses of Scete','Abba Moses','Murin'],
     place:'Scetis, Egypt', dates:'4th century', century:4, setting:'Early', region:'North Africa', states:['Monastic','Priest','Convert'],themes:['Repentance','Manual labour','Confession','Mercy','Prayer','Discernment','Fasting'],
-    recognition:[['Eastern Orthodox','well','Orthodox Church in America · 28 August']],
+    recognition:[['Eastern Orthodox','well','Orthodox Church in America · 28 August'],['Catholic','mci','Byzantine Catholic Church of Pittsburgh · 28 August']],
     discovery:'The story usually told about a robber changing his life leaves out the long interval when he could change his conduct more readily than his dreams.',
     art:'nile', extended:true, title:'The distance to the well',
     scene:'At night Moses went round the cells of the older monks. He took their water pots away, filled them and brought them back. In the morning someone coming to draw water found Moses himself lying at the well.',
