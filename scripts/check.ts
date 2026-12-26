@@ -1,5 +1,5 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
-import {art, books, evenings, extras, guides, lives, pairs, paths, people, reading, sources, stops, terms, year} from '../content/library.ts'
+import {art, books, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
 import {margins} from '../content/margins.ts'
 import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
@@ -120,10 +120,25 @@ for(const [id,t] of Object.entries(terms)){
   for(const r of t.readings)expect(reading(r),id+' unknown passage '+r)
   for(const [k] of t.sources??[])source(k,id)
 }
+uniq(Object.values(paths).map(p=>p.title),'path title')
+uniq(Object.values(routes).flatMap(p=>p.steps.map(s=>s.key)),'path step')
+for(const route of Object.values(routes)){
+  for(const stage of route.steps)expect(visitFor(stage.key)?.step===stage,stage.key+' invalid address')
+}
 for(const [id,p] of Object.entries(paths)){
   refBook(p.longer[0],id)
-  expect(p.steps.some(([r])=>r===p.returnTo[0]),id+' missing return')
-  for(const [r] of p.steps)expect(reading(r),id+' unknown passage '+r)
+  pictures.add(p.art)
+  expect(p.steps.length>=3&&p.steps.some(([r])=>r===p.returnTo[0]),id+' missing readings or return')
+  expect(p.steps.slice(0,2).some(([r])=>personFor(r)?.discovery),id+' include a less familiar voice near the beginning')
+  expect(p.question&&p.intro&&p.difficulty.every(Boolean)&&p.returnTo[1]&&p.longer[1],id+' missing guidance')
+  for(const [r,why] of p.steps){
+    const rec=reading(r)
+    expect(rec&&why,id+' missing passage or reason '+r)
+    if(rec){
+      expect(rec.local||['Free','Preview'].includes(sources[rec.source]?.access),id+' paid reading '+r)
+      if(rec.second)expect(sources[rec.second.source]?.access==='Free',id+' paid companion '+r)
+    }
+  }
 }
 for(const m of year){
   expect(guides[m.main],'Missing year guide '+m.main)

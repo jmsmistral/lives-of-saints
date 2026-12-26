@@ -1,3 +1,4 @@
+import questions from './questions.ts'
 import reeds from './reeds.ts'
 import loom from './loom.ts'
 import spindle from './spindle.ts'
@@ -113,7 +114,7 @@ export const art: Record<string,Art> = {...first.art,...group(b=>b.art)}
 export const pairs: Pair[] = [...first.pairs,...batches.flatMap(b=>b.pairs??[])]
 export const guides: Record<string,GuidePart[]> = {'life-of-antony':antonyGuide,...group(b=>b.guides)}
 export const extras: Record<string,Special> = {return:closing,...group(b=>b.extras)}
-export const paths: Record<string,Path> = {}
+export const paths: Record<string,Path> = questions
 export const terms: Record<string,Term> = {}
 export const year: Month[] = []
 export const lives: Record<string,Person> = Object.fromEntries(people.map(p=>[p.id,p]))
@@ -152,6 +153,33 @@ for(const p of people){
 export function workFor(source:string) {
   return Object.keys(books).find(k=>books[k].editions.some(([ref])=>ref===source))
 }
+// The same passage can be read alone, in several paths and as a return.
+// Each visit has a place of its own. Notes and read marks belong to the text.
+type Kind = 'passage'|'main'|'companion'|'return'
+type Stage = {key:string, read:string, why:string, kind:Kind}
+export type Itinerary = {id:string, title:string, steps:Stage[], month?:number}
+export type Visit = {route:Itinerary, step:Stage, i:number}
+export const routes:Record<string,Itinerary>={}
+function stage(route:string, kind:Kind, [read,why]:[string,string]):Stage{
+  return {key:'paths/'+route+'/'+(kind==='return'?'again':read),read,why,kind}
+}
+for(const [id,p] of Object.entries(paths)){
+  routes[id]={id,title:p.title,steps:[...p.steps.map(x=>stage(id,'passage',x)),stage(id,'return',p.returnTo)]}
+}
+year.forEach((m,i)=>{
+  const id='month-'+(i+1)
+  const steps=m.plan.flatMap(([a,b,aim])=>Array.from({length:b-a+1},(_,j)=>
+    stage(id,'main',[stopId(m.main,a+j-1),aim])))
+  steps.push(stage(id,'companion',m.companion),stage(id,'return',m.revisit))
+  routes[id]={id,title:m.question,steps,month:i+1}
+})
+export function visitFor(key:string):Visit|undefined{
+  const [section,id]=key.split('/')
+  if(section!=='paths'||!Object.hasOwn(routes,id))return
+  const route=routes[id]
+  const i=route.steps.findIndex(step=>step.key===key)
+  if(i>=0)return {route,step:route.steps[i],i}
+}
 export function nameFor(key:string) {
   const [type,id]=key.split('/')
   switch(type){
@@ -159,7 +187,14 @@ export function nameFor(key:string) {
     case 'read':return readingTitle(id)
     case 'books':return books[id]?.title
     case 'together':return pairs.find(p=>p.id===id)?.theme
-    case 'paths':return id==='first-evenings'?'The first evenings':id==='year'?'A year in the company of saints':paths[id]?.title
+    case 'paths':{
+      if(key==='paths/first-evenings')return 'The first evenings'
+      if(key==='paths/year')return 'A year in the company of saints'
+      if(key===type+'/'+id)return routes[id]?.title
+      const visit=visitFor(key)
+      if(visit)return (visit.step.kind==='return'?'Return · ':'')+readingTitle(visit.step.read)
+      return
+    }
     case 'practices':return terms[id]?.term
   }
 }

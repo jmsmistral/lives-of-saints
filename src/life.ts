@@ -1,9 +1,10 @@
 import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Pair, Person, Reading} from '../content/model.ts'
-import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, workFor} from '../content/library.ts'
+import {art, books, evenings, extras, guides, lives, nameFor, pairs, personFor, reading, sources, stopId, stops, visitFor, workFor, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
+import {pathEnd,pathNav,resumeLine} from './journeys.ts'
 import {reader} from './store.ts'
 
 function firstLine(p:Person) {
@@ -62,9 +63,10 @@ function furtherPassages(p:Person){
 }
 export function home(){
   const last=reader.last
-  const p=personFor(last.split('/')[1])||lives.antony
+  const v=visitFor(last)
+  const p=personFor(v?.step.read||last.split('/')[1])||lives.antony
   const title=nameFor(last)
-  return `<div class="wrap">${last&&title?`<div class="resume"><div><span class="kicker">Your place</span>${link(last,esc(title))}</div>${link(last,'Resume '+icon('arrow'),'outline')}</div>`:''}
+  return `<div class="wrap">${last&&title?`<div class="resume"><div><span class="kicker">${v?esc(v.route.title):'Your place'}</span>${link(last,esc(title))}</div>${link(last,'Resume '+icon('arrow'),'outline')}</div>`:''}
     ${front(p)}
     <div class="below-actions">${link('lives/'+p.id,icon('book')+' Explore the life','text-link')}${pairLink(p.id)}</div>
     ${divider}${related(p.id)}
@@ -118,11 +120,12 @@ export function together(pair:Pair) {
     </div>`
 }
 export function firstEvenings(){
-  return `<div class="narrow">${titlePage(link('paths','Paths')+' · The first evenings','Learning to notice','Read across each pair, in your own time. After the second sitting, bring the two scenes together. All the texts are free.')}
-    ${pairs.map((pair,i)=>`<section class="pair-row"><div class="kicker">Pair ${roman(i+1)}</div><h2>${pair.theme}</h2>
+  return `<div class="narrow">${titlePage(link('paths','Paths')+' · The first evenings','Learning to notice','Read across each pair, in your own time. After the second sitting, bring the two scenes together. All the texts are free.',resumeLine('first-evenings'))}
+    ${pairs.map((pair,i)=>`<section class="pair-row" id="pair-${i+1}"><div class="kicker">Pair ${roman(i+1)}</div><h2>${pair.theme}</h2>
       <p>${esc(pair.question)}</p>
       ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3><p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+locator(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min</span></div>`}).join('')}
       ${pairLink(pair.people[0])}</section>`).join('')}
+    ${tools("paths/first-evenings")}
     ${extras.return?`<div class="closing">${link('read/return','One last visit to Antony '+icon('arrow'),'button')}</div>`:''}
     </div>`
 }
@@ -133,7 +136,7 @@ function nextPart(id:string) {
   return `<div class="closing">${next?link('read/'+stopId(book,index+1),'Next · '+esc(next.title)+' '+icon('arrow'),'button'):mark('books/'+book)}
     ${link('books/'+book,'Contents &amp; place','under')}</div>`
 }
-export function passage(id:string){
+export function passage(id:string,visit?:Visit){
   const r=reading(id), p=personFor(id), rec=stops[id], s=sources[r.source], key='read/'+id
   const title=rec?.part.title??extras[id]?.title??p?.title
   const book=rec?.book??workFor(r.source)
@@ -141,6 +144,7 @@ export function passage(id:string){
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
   const local=r.local, introduction=beforeText(r), firstNote=reader.items['read/antony']?.note
   return `<div class="narrow reader">
+    ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
     ${local?`<div class="local-head"><p>${esc(s.by)} · <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
@@ -160,12 +164,13 @@ export function passage(id:string){
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span><p>${esc(extras[id].note)}</p></div>`:''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div><p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`:''}
     <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(guides[book]?'The whole work':'Related book')+' '+icon('arrow'),'under'):''}</div>
-    ${p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
+    ${visit?pathEnd(visit):''}
+    ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
 function readingCopy(key:string,body:string) {
-  const lines=body.split('\n')
+  const lines=body.split(/\n+/)
   if(key!=='gkc')return paras(lines)
   // Preserve emphasis and the one four-line stanza. All transcription text is escaped first.
   const html=[]

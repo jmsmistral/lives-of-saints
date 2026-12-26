@@ -25,7 +25,8 @@ export function save(key:string){
   return act('save',icon(saved?'saved':'save')+(saved?'Saved':'Save'),'tool',key,`aria-pressed="${saved}" aria-label="${saved?'Remove from shelf':'Save to shelf'} · ${esc(nameFor(key))}"`)
 }
 export function note(key:string){
-  return act('note',icon('note')+(reader.items[key]?.note?'My note':'Note'),'tool',key,`aria-label="${reader.items[key]?.note?'Edit':'Add'} note · ${esc(nameFor(key))}"`)
+  const label=key.startsWith('paths/')?(reader.items[key]?.note?'My path note':'Path note'):(reader.items[key]?.note?'My note':'Note')
+  return act('note',icon('note')+label,'tool',key,`aria-label="${reader.items[key]?.note?'Edit':'Add'} note · ${esc(nameFor(key))}"`)
 }
 export function mark(key:string){
   const done=!!reader.items[key]?.read

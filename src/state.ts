@@ -33,6 +33,12 @@ function ref(id:unknown): asserts id is string {
   valid(/^(read|lives|together|books|paths|practices)\/[a-z0-9][a-z0-9-]*$/.test(id),'Unknown type of entry')
 }
 
+// Only reading positions may include a third, public path segment.
+function place(id:unknown): asserts id is string {
+  str(id,250)
+  if(!/^paths\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/.test(id))ref(id)
+}
+
 // Keep well-formed IDs from other editions. They can be exported again.
 export function parseBackup(json:string): Reader {
   valid(json.length<=5_000_000,'The backup is too large')
@@ -41,7 +47,7 @@ export function parseBackup(json:string): Reader {
   valid(v.version===1,'Unrecognised backup version')
   valid(Array.isArray(v.order) && new Set(v.order).size===v.order.length,'Invalid or duplicated shelf entries')
   v.order.forEach(ref)
-  if(v.last!=='') ref(v.last)
+  if(v.last!=='') place(v.last)
   dict(v.prefs,Object.keys(initial().prefs))
   range(v.prefs.size,80,165)
   range(v.prefs.leading,135,215)
@@ -56,7 +62,7 @@ export function parseBackup(json:string): Reader {
   }
   dict(v.positions)
   for(const [id,pos] of Object.entries(v.positions)){
-    ref(id)
+    place(id)
     dict(pos,['y','at','offset'])
     range(pos.y,0,5_000_000)
     if(pos.at!==undefined) {
@@ -68,7 +74,7 @@ export function parseBackup(json:string): Reader {
   dict(v.cursors)
   for(const [id,val] of Object.entries(v.cursors)){
     ref(id)
-    ref(val)
+    place(val)
   }
   return v as unknown as Reader
 }

@@ -99,7 +99,8 @@ export type Path = {
   question: string
   intro: string
   steps: [reading: string, reason: string][]
-  difficulty: string
+  art: string
+  difficulty: [title: string, argument: string]
   returnTo: [reading: string, why: string]
   longer: [book: string, why: string]
 }

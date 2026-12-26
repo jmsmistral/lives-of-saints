@@ -1,8 +1,8 @@
-import {books, guides, lives, nameFor, paths, people, reading, selections, sources, stopId, terms, year} from '../content/library.ts'
+import {books, guides, lives, paths, people, reading, selections, sources, stopId, terms} from '../content/library.ts'
 import type {Person} from '../content/model.ts'
 import {reader} from './store.ts'
 import {act, bookLine, divider, esc, link, mark, passageList, personLink, picture, readLine, refEntry, save, smallAction, titlePage, tools} from './shared.ts'
-import {flourish, icon} from './icons.ts'
+import {icon} from './icons.ts'
 
 const normal=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('æ','ae').replaceAll('ø','o').replace(/[‘’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
 export const period=(n:number)=>n<6?'1st–5th centuries':n<=10?'6th–10th centuries':n<=15?'11th–15th centuries':n<=18?'16th–18th centuries':'19th century onwards'
@@ -77,7 +77,8 @@ function resultBooks(){
     return `<div class="index-row"><div><div class="kicker">${b.genre}</div><p>${esc(b.scope)}</p><small>${esc(guides[k]?'Whole-work guide · '+guideLength(k):firstListing(k))}</small></div>${bookLine(k)}${save('books/'+k)}</div>`
   }).join('')}`
 }
-export function booksPage(){
+export function booksPage(guidesOnly=false){
+  if(guidesOnly){full=true;genre=bookSearch=""}
   return `<div class="wrap index">${titlePage('The annotated library','Books','Meet someone in their own words, follow a witness or stay with a complete Life. Save your choices to print a shortlist.')}
     <details class="borrow"><summary>If I can borrow only one book</summary>${Object.entries(books).filter(([,b])=>b.borrow).map(([id,b])=>bookLine(id,b.borrow)).join('')}</details>
     <form id="book-filter" role="search">
@@ -174,11 +175,4 @@ export function bookPage(id:string){
     ${b.editions.map(entry=>refEntry(entry)).join('')}
     <div class="actions">${parts?act('jump','Return to reading order '+icon('up'),'under','contents'):mark(key)}</div>
     <h2 id="with-this-book" tabindex="-1">In these lives</h2><div class="actions">${related.map(p=>personLink(p.id)).join('')}</div></div>`
-}
-export function pathsPage(){
-  return `<div class="narrow">${titlePage('Choose a reading','Paths','Begin with an evening, follow a question or give a whole book your attention.')}
-    <section class="line-item"><div class="kicker">The first evenings</div><h2>${link('paths/first-evenings','Learning to notice '+icon('arrow'))}</h2><p>Read in pairs. Begin beside Antony in Egypt and watch the people he watches.</p></section>
-    ${year.length?`<section class="line-item"><h2>${link('paths/year','A year in the company of saints '+icon('arrow'))}</h2></section>`:''}
-    ${Object.entries(paths).map(([id,path])=>`<section class="line-item"><h2>${link('paths/'+id,esc(path.title)+' '+icon('arrow'))}</h2><p>${esc(path.question)}</p></section>`).join('')}
-    ${divider}<h2>Stay with a book</h2>${Object.keys(guides).map(id=>bookLine(id)).join('')}</div>`
 }

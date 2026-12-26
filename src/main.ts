@@ -4,14 +4,16 @@ import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '@fontsource-variable/source-sans-3'
 import './style.css'
+import './journeys.css'
 import {margins} from '../content/margins.ts'
-import {art, books, evenings, lives, nameFor, pairs, reading, stops, terms} from '../content/library.ts'
+import {art, books, evenings, lives, nameFor, pairs, paths, reading, stops, terms, visitFor} from '../content/library.ts'
 import {act, artCredit, esc, evidence, link, paras, readLine, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {move} from './state.ts'
 import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
-import {booksPage, bookPage, livesPage, companions, filterForm, pathsPage, searchPanel} from './catalogue.ts'
+import {pathsPage, pathPage} from './journeys.ts'
+import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel} from './catalogue.ts'
 import {exportShelf, importPanel, preview, restore, shelf} from './shelf.ts'
 
 const main=document.querySelector('main')!
@@ -108,9 +110,11 @@ function page(section:string,id:string) {
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
   if(section==='read'&&reading(id))return passage(id)
   if(section==='books'&&!id)return booksPage()
+  if(section==='books'&&id==='guides')return booksPage(true)
   if(section==='books'&&Object.hasOwn(books,id))return bookPage(id)
   if(section==='paths'&&!id)return pathsPage()
   if(section==='paths'&&id==='first-evenings')return firstEvenings()
+  if(section==='paths'&&Object.hasOwn(paths,id))return pathPage(id)
   const pair=pairs.find(p=>p.id===id)
   if(section==='together'&&pair)return together(pair)
   return `<div class="narrow">${titlePage('This edition','Page not found')}${link('','Return to the first reading')}</div>`
@@ -124,22 +128,28 @@ async function draw(refresh=false){
   rendering=true
   const path=location.hash.replace(/^#\/?/,'')
   const [section='',id='',target='']=/^[a-z0-9/-]*$/.test(path)?path.split('/'):['missing']
-  current=id?section+'/'+id:''
+  const visit=section==='paths'&&target?visitFor(path):undefined
+  const read=visit?.step.read||(section==='read'?id:'')
+  current=visit?.step.key||(id?section+'/'+id:'')
   if(current && nameFor(current)){
     reader.last=current
-    if(section==='read'&&Object.hasOwn(stops,id))reader.cursors['books/'+stops[id].book]=current
-    if(evenings.includes(id)||id==='return'||section==='together')reader.cursors['paths/first-evenings']=current
+    if(visit){
+      reader.cursors['paths/'+id]=current
+      if(visit.route.month)reader.cursors['paths/year']=current
+    }
+    if(read&&Object.hasOwn(stops,read))reader.cursors['books/'+stops[read].book]='read/'+read
+    if((['lives','read'].includes(section)&&(evenings.includes(id)||id==='return'))||section==='together')reader.cursors['paths/first-evenings']=current
     write()
   }
   prefs()
   layout(section)
-  main.innerHTML=page(section,id)
+  main.innerHTML=visit?passage(read,visit):page(section,id)
   document.title=(main.querySelector('h1')?.textContent||routes[section]||'Reading')+' · '+brand
   if(!refresh){
     main.focus({preventScroll:true})
     window.scrollTo(0,0)
   }
-  if(section==='read'&&reading(id))await loadText(reading(id))
+  if(read&&reading(read))await loadText(reading(read))
   if(turn!==ticket)return
   reopen()
   await document.fonts.ready
@@ -165,7 +175,7 @@ function updateEntry(key:string){
       el.setAttribute('aria-label',(saved?'Remove from shelf':'Save to shelf')+' · '+nameFor(key))
       el.innerHTML=icon(saved?'saved':'save')+(saved?'Saved':'Save')
     } else if(action==='note'&&el.querySelector('svg')){
-      el.innerHTML=icon('note')+(it?.note?'My note':'Note')
+      el.innerHTML=icon('note')+(key.startsWith('paths/')?(it?.note?'My path note':'Path note'):(it?.note?'My note':'Note'))
       el.setAttribute('aria-label',(it?.note?'Edit':'Add')+' note · '+nameFor(key))
     } else if(action==='note'&&key.startsWith('books/')){
       el.textContent=it?.note?'My book note':'Book note'
