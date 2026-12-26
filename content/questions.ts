@@ -66,6 +66,24 @@ const paths: Record<string,Path> = {
     difficulty:['The patient’s afternoon','If Christ himself has been hurt by a word spoken in anger, why is the story so much more interested in the man on the floor than in the one in the bed? Even a true story about grace can leave someone out. To be forgiven might let the carer go back into the room. The sick man may have good reason to hope that someone else will come in his place.'],
     returnTo:['dos-again','This time follow the other attendants. They go in after him. They go for the elder. Between them they make it possible for him to come back. Where might the grace for which Augustine asks at the end of his chapter be at work in this room?'],
     longer:['mary-of-egypt','Begin with a monk who has done just about everything a monk could do. Follow the changes in what he wants from the stranger he sees in the distance. Who is still to be converted at the end?']
+  },
+  sharing:{
+    title:'What does it mean to share in God’s life?',
+    question:'If only Christ is holy, how can there be a single saint?',
+    art:'paten',
+    intro:'Just before Communion the people hear themselves called holy. The choir answers that one alone is holy. A Greek bishop found a way into this exchange by telling a story about his own hand.',
+    steps:[
+      ['iakovos','Paul looks back over twenty years of friendship with Iakovos. Listen for the words of the Liturgy. Read them again in the service book. What do the people stand to receive from the one person the choir calls holy?'],
+      ['panel','Take Paul’s astonishing claim about becoming God back to Alexandria. In §14 of Athanasius, who is the Image and who is made in his likeness? Let the picture help with §54.3. Notice which way the inheritance passes.'],
+      ['mountain','You might expect the light on two faces to mean much the same thing. In a sermon on the Transfiguration, Gregory Palamas distinguishes the case of Moses from that of Christ. Now see what happens to the eyes of the disciples.'],
+      ['palamas','Follow Gregory through an ordinary week of prayer before reading the Orthodox account of the dispute. On his understanding of theosis, or deification, the creature can never grasp the Creator’s essence. Why does it matter so much to him that the divine energies, God at work, are themselves uncreated?'],
+      ['dijon','Come indoors on a Sunday in Dijon. Elizabeth is reading Paul the Apostle. She thinks her sister is particularly well placed to understand adoption. What can Guite learn from the weight of a child in her arms?'],
+      ['dijon-grace','Read two Catholic accounts of the gift Elizabeth is writing about. In §1997 follow the work of Father, Son and Spirit in Baptism. Does the warning about experience in §2005 trouble you after the sermon on the mountain? Look closely at what Joan is being asked to certify about herself.'],
+      ['dijon-prayer','Go back to the previous November. Elizabeth asks the Father to see his Son when he looks at her. How far does she dare to take the analogy with the Incarnation? Read as far as her last address to the Three.']
+    ],
+    difficulty:['What becomes of Guite?','It is one thing for a woman to ask Christ to take her place and another to wish it for her sister. If God sees Christ alone in a person, is there anyone left to love? In the prayer Elizabeth still calls herself a creature. Athanasius has gone to some trouble to explain why the wood itself is dear. But what would you hope to hear the Father say?'],
+    returnTo:['dijon','Listen to the voice Elizabeth gives the Father in the middle of the letter. He sees his Christ. Whom does he address? Then let the little girls come back into the picture. They can tell one pair of arms from another.'],
+    longer:['praise-of-glory','Follow Elizabeth through the recollections of the Carmel. There is a chapter in which a sister needs help in a hurry. Look for the relation between that interruption, a life given to praise and the later account of what happened on 21 November 1904.']
   }
 }
 export default paths
