@@ -10,9 +10,9 @@ export const arrowTitle=(text:string)=>esc(text).replaceAll(' ·','&nbsp;·').re
 // Keep small locators such as “pp. 49–51” intact even at the end of a line.
 export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
-// Restrict links in editorial prose to passages which have a stable ID.
+// Editorial links to a particular reading, optionally in its path.
 export function reflection(pp:string[]){
-  return paras(pp).replace(/\[([^\]]+)\]\(#\/read\/([a-z0-9-]+)\)/g,(_,title,id)=>link('read/'+id,title,'passage-link'))
+  return paras(pp).replace(/\[([^\]]+)\]\(#\/((?:read|paths\/[a-z0-9-]+)\/[a-z0-9-]+)\)/g,(_,title,key)=>link(key,title,'passage-link'))
 }
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
 export const roman=(n:number)=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][n]??String(n)
@@ -63,7 +63,7 @@ export function sourceLinks(r:Reading) {
   const witnesses=new Map<string,Citation>()
   if(r.local){
     const [file,from,to]=r.local
-    for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(citation[0],citation)
+    for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(JSON.stringify(citation),citation)
   }
   const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+[...witnesses.values()].map(ref=>refEntry(ref)).join(''):''
   return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further

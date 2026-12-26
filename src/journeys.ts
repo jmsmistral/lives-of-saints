@@ -1,6 +1,6 @@
 import {books, evenings, extras, guides, lives, nameFor, paths, reading, routes, sources, stops, visitFor, year, type Itinerary, type Visit} from '../content/library.ts'
 import {reader} from './store.ts'
-import {act, arrowTitle, divider, esc, link, locator, note, passageAccess, picture, roman, titlePage, tools} from './shared.ts'
+import {act, arrowTitle, divider, esc, link, locator, note, passageAccess, picture, reflection, roman, titlePage, tools} from './shared.ts'
 import {guideLength} from './catalogue.ts'
 import {icon} from './icons.ts'
 
@@ -23,7 +23,7 @@ function pathName(visit:Visit){
 }
 function waymark(visit:Visit){
   const {i,route,step}=visit
-  if(step.kind==='return')return 'Return'
+  if(step.kind==='return')return 'Final reading'
   if(step.kind==='companion')return 'Companion'
   return (i+1)+' of '+route.steps.length
 }
@@ -95,7 +95,7 @@ export function readingRow(route:Itinerary, step:Step) {
 }
 function difficulty(id:string){
   const [head,body]=paths[id].difficulty
-  return `<aside class="difficulty"><div class="kicker">A difficulty</div><h3>${esc(head)}</h3><p>${esc(body)}</p></aside>`
+  return `<aside class="difficulty"><div class="kicker">A difficulty</div><h3>${esc(head)}</h3>${reflection([body])}</aside>`
 }
 function longerBook(id:string){
   const [long,reason]=paths[id].longer, b=books[long]
@@ -118,7 +118,7 @@ export function pathPage(id:string){
       <div class="kicker">${link('paths','Paths')} <i></i> Question ${roman(i+1)}</div>
       <h1>${esc(p.title)}</h1>
       <p class="question">${esc(p.question)}</p>
-      <p class="prose">${esc(p.intro)}</p>
+      <div class="prose">${reflection([p.intro])}</div>
       <div class="meta">${route.steps.length-1} readings and a return · ${minutes(route)} min · ${access(route)}</div>
       <div class="actions">
         ${link(step?step.step.key:route.steps[0].key,(step?'Resume · '+waymark(step):'Begin reading')+' '+icon('arrow'),'button')}

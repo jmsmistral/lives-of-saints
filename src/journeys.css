@@ -71,8 +71,8 @@
   .path-head h1{font-size:clamp(2.8rem,8.4vw,3.5rem)}
   .path-head .actions{justify-content:center;gap:1rem 1.9rem}
   .path .divider{margin:2em auto}
-  .path-reading{gap:.8rem;grid-template-columns:1.65rem 1fr}
-  .path-reading .path-number{font-size:1.18rem}
+  .path-reading{gap:.86rem;grid-template-columns:2.15rem minmax(0,1fr)}
+  .path-reading .path-number{font-size:1.06rem}
   .difficulty{padding-left:2.45rem}
   .longer{padding-top:2.25em}
   .longer .mini{float:right;width:25%;margin:0 0 1em 1em}

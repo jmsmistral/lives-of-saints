@@ -10,6 +10,12 @@ function uniq(ids:string[],type:string) {
   const set=new Set<string>()
   for(const id of ids){expect(!set.has(id),'Duplicate '+type+' '+id);set.add(id)}
 }
+function checkProse(text:string,where:string){
+  for(const [,key] of text.matchAll(/\]\(#\/([^)]+)\)/g)){
+    const read=/^read\/([a-z0-9-]+)$/.exec(key)
+    expect(read?reading(read[1]):visitFor(key),where+' unknown internal link '+key)
+  }
+}
 function source(id:string,where:string){
   expect(sources[id],where+' unknown source '+id)
   used.add(id)
@@ -65,12 +71,13 @@ for(const p of people){
   for(const k of p.books)refBook(k,id)
   if(p.art)pictures.add(p.art)
   expect(lives[p.next[0]]&&p.next[0]!==id&&p.next[1],id+' missing contrasting life')
-  for(const line of p.sections.flat())for(const [,route] of line.matchAll(/\]\(#\/read\/([^)]+)\)/g))expect(reading(route),id+' unknown passage in reflection '+route)
+  for(const line of p.sections.flat())checkProse(line,id)
   checkRead(p.reading,id)
 }
 for(const [id,r] of Object.entries(extras)){
   expect(lives[r.person],id+' unknown person')
   checkRead(r.reading,id)
+  checkProse(r.note,id)
 }
 for(const id of [...people.map(p=>p.id),...Object.keys(extras)]){
   const p=personFor(id)!, r=reading(id), k=passageBooks[id]
@@ -117,7 +124,7 @@ for(const [key,notes] of Object.entries(textualNotes)){
   for(const [n,[title,text,witnesses]] of Object.entries(notes)){
     for(const [id,label] of witnesses??[]){source(id,key+' note '+n);expect(label,key+' missing witness label')}
     expect(ranges.get(key)?.has(+n)&&title&&text,key+' unused text note '+n)
-    for(const [,route] of text.matchAll(/\]\(#\/read\/([^)]+)\)/g))expect(reading(route),key+' unknown passage in textual note '+route)
+    checkProse(text,key)
   }
 }
 for(const [key,url] of Object.entries(licences))expect(credits[key]&&url.startsWith('https://'),key+' invalid licence')
@@ -138,6 +145,8 @@ for(const route of Object.values(routes)){
 }
 for(const [id,p] of Object.entries(paths)){
   refBook(p.longer[0],id)
+  checkProse(p.intro,id)
+  checkProse(p.difficulty[1],id)
   pictures.add(p.art)
   expect(p.steps.length>=3&&p.steps.some(([r])=>r===p.returnTo[0]),id+' missing readings or return')
   expect(p.steps.slice(0,2).some(([r])=>personFor(r)?.discovery),id+' include a less familiar voice near the beginning')

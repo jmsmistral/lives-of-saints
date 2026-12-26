@@ -121,6 +121,28 @@ const paths: Record<string,Path> = {
     difficulty:['When everybody is tired','A patient needs to have her feet warmed. A woman at the end of a shift needs to get home. To praise the first woman as an image of God and to treat the second as a piece of hospital equipment would be a very strange reading of the Gospel. Yet both women can be cold while I am getting my thoughts right about this. What change would let somebody go home on time and leave the ward in good hands? Who could press for it?'],
     returnTo:['maria-paris','Begin at the market this time. If you are the visitor and she tells you she can take no more in, what might be the first thing to take off her hands? Would you ask her before doing it?'],
     longer:['open-door','Read Jim Forest’s whole account. In the seventh sitting listen to Evdokia, who has come to join the community. Whose prayers and whose idea of a religious life might have to give way to keep the door open?']
+  },
+  freedom:{
+    title:'A different freedom',
+    question:'How can someone resist an injustice without surrendering to hatred?',
+    art:'anhPhat',
+    intro:'A clerk asks a woman whether she consents to do a thing which has already been done to her by force. A governor reads out a sentence of death from a tablet. What would we know of these people’s freedom if we had only the paperwork? Some of these accounts describe torture and killing. You can skip ahead to [the letters from Compiègne](#/paths/freedom/dimitri).',
+    steps:[
+      ['ane-cross','In Nam Định a woman is dragged over a cross. Her bishop thinks he knows what Anê’s cries meant. By the end we can check his account against her answer. Listen for the person who takes a risk before then.'],
+      ['speratus','Here the clerk would have had plenty to write. Read all the way through the short hearing at Carthage. Listen to the woman who says she wants to be what she is. What becomes of her sentence when the official reads out his?'],
+      ['felicity','A generation later in the same city. Felicity is enslaved, under sentence and in labour. We depend on a narrator who interprets her pain for us. Who undertakes to look after the life she has brought into the world?'],
+      ['perpetua-gate','At the gate of the arena the prisoners win an argument over clothes. Notice which word the woman uses for what is at stake. A few lines later the men are threatening the crowd. Can you tell from their gestures whether they hate the man who condemned them?'],
+      ['certificates','From a Roman court to a parish in occupied Paris. This time the man making the record knows just who is going to come looking at it. Read the reason Father Dimitri gives for the false entry.'],
+      ['dimitri','The priest is now a prisoner. Compare his quite ordinary remark to his wife about the church in the camp with the extraordinary thing Yura tells his friends about life there. Who can still go with them to the altar?'],
+      ['kolbe','Take a few seconds over what a prisoner in Auschwitz tells his mother through the censor. If God cares about everyone, is there anyone at all in that camp whom the sentence leaves out?'],
+      ['kolbe-boxer','Listen to a man who tried to stop someone hurting Kolbe. Give the boxer a hearing. Would you have let go?'],
+      ['kolbe-roll','This time Kolbe is in a position to intervene. Hear the other man out first. He wants to live. Imagine trying to interrupt a killing by asking a question.'],
+      ['romero-brother','In El Salvador a bishop at a funeral speaks to murderers who may be listening to the radio. What does he want for them? What has he already asked the authorities to do?'],
+      ['silouan-enemies','John Breck brings us to a monk of Athos. Silouan thinks I could spend a lifetime rightly denouncing an injustice and miss something essential about God. Whose help would I need even to begin to pray for an enemy?']
+    ],
+    difficulty:['The man with the printing press','Before his arrest Kolbe had printed an antisemitic lie about a Jewish conspiracy. In [an exchange of letters about his publications](#/read/kolbe-paper) there is a dispute over the importance of what he wrote. What is the use of asking whether he loved the men who killed him if we never ask how he used the power he had over other people’s good name? We have very little access to the last thoughts of a dying man. Some of us have a good deal of say over what gets repeated about our neighbours.'],
+    returnTo:['ane-cross','Suppose the catechist had decided to wait for Anê to speak for herself. This time read the question about civil protection especially slowly. Is there a danger to someone else I have the power to interrupt? No one owes an abuser a meeting, silence or another chance to do them harm.'],
+    longer:['passion','In the second sitting, hear what it was like to be questioned in Carthage as Perpetua herself remembers it. What does she feel when her father is struck? Read to the last blow of the whole account. Consider how much the narrator wants us to believe about freedom.']
   }
 }
 export default paths

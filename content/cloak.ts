@@ -81,7 +81,7 @@ export default {
       books:['olga-witnesses','olga-prayer'],deeper:['olga-witnesses','Follow the footnotes from the gift of clothing to a child’s account of her parents. Then read how these memories were being offered to the Church in 2008.'],next:['martin','The spectators in Amiens make a gift painfully public. Martin sees its recipient again in a dream.']}
   ],
   pairs:[{id:'who-receives',theme:'Who receives the gift?',people:['martin','olga'],question:'A cloak can be divided in an instant. What does mercy look like when the need returns every winter?',bridge:'Read Matthew 25:35–40 alongside these two gifts. The king remembers the acts of the just. The just themselves have to ask when any of this happened. Why might it be a mercy to be remembered by God and forgotten by a donor?'}],
-  extras:{king:{person:'martin',title:'When did we see you?',note:'Read back to the list of needs after hearing the king’s reply. What, precisely, surprised the people who had met them?',reading:{source:'matt25',span:'Matthew 25:35–40',cue:'Read from verse 35 through the king’s answer in verse 40.',minutes:2,anchor:'48025035'}}},
+  extras:{king:{person:'martin',title:'When did we see you?',note:'Read back to the list of needs after hearing the king’s reply. What, precisely, surprised the people who had met them?',reading:{source:'matt25',span:'Matthew 25:35–40',cue:'Read from verse 35 through the king’s answer in verse 40.',minutes:2,anchor:'48025035'+webText('For I was hungry and you gave me food')}}},
   guides:{
     'life-of-martin':guide,
     'olga-witnesses':sequence('olgEarly','Before the glorification · PDF',[

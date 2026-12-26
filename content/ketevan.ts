@@ -86,7 +86,7 @@ export default {
       ['ketCommission','p. 160, Ioane Avalishvili of Kvatakhevi, H 284. The name of the patron in the English entry is Ketaon. Dimensions 9 × 6.5 cm. Compare the Georgian entry on p. 63.',page(160)],
       ['ketReports','Murman Papashvili, pp. 16–17, and Sergo Vardosanidze, p. 26. Compare Kartvelishvili, pp. 59–60. These readings of the missionary evidence differ. I do not infer a Catholic commemoration.',page(16)],
       ['ketTitus','25a and d · შეიყაროსა and შეეყაროსა. Here and in the plain web text the first line has “one day”. The 2017 editor prefers “together” and gives the other reading at p. 28, note 9.',t+'25'],
-      ['ketPaul','1 Thessalonians 4.13–18. Especially the order of events in verses 16 and 17.','60004013'],
+      ['ketPaul','1 Thessalonians 4.13–18. Especially the order of events in verses 16 and 17.','60004013'+webText('We do not want you to be unaware')],
       [e,'p. 60, note 14 on the son’s fear. The questions about happiness and memory are mine.',page(60)],
       [e,'Stanzas 29–47, then p. 71, note 26 on Communion. The poet speaks of Christ’s blood. Dos Anjos mentions bread. Grigol Dodorkeli tells of reserved Communion in the absence of a priest. A description of persecution cannot establish a personal sacramental rule.',page(29)],
       [x,'The refusal and its consequences. Read with caution. The author calls the friars French. For the Portuguese mission see the studies below.'],

@@ -1,3 +1,4 @@
+import {webText} from './batch.ts'
 import type {Reading, Citation} from './model.ts'
 
 // Licensing of specific modern editions used as the basis for a translation.
@@ -7,6 +8,9 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
   canticle:'Francis of Assisi · new translation from Umbrian',
+  carthage:'At the gate · translated here from the Latin in Robinson, 1891',
+  pass:'R. E. Wallis, translator · Ante-Nicene Fathers III',
+  scilli:'Translated here from the Latin · Robinson, 1891',
   marburg:'The testimony at Marburg · translated here from Latin',
   assisi:'From the longer Mirror of Perfection · translated here from Latin',
   infirmary:'Anonymous Life · translated here through the Latin of Balthasar Corderius',
@@ -66,6 +70,8 @@ export const plates:Record<string,Record<number,string>>={
 
 export const credits: Record<string,string>={
   canticle:'Francis of Assisi, Canticle of Brother Sun. Translated here from the Umbrian printed by Paul Sabatier in Speculum perfectionis, Paris, 1898, §120, pp. 234–235. Stanza breaks supplied.',
+  carthage:'The Passion of S. Perpetua XVIII. New English translation of Robinson’s Latin text, pp. 86 and 88, Cambridge University Press, 1891. His Greek text faces it. Public domain. Title and paragraphing supplied.',
+  scilli:'Passio sanctorum Scillitanorum. The complete short Latin account on pp. 112, 114 and 116 in J. Armitage Robinson, ed., The Passion of S. Perpetua, Cambridge University Press, 1891. Public domain. New English translation. The three divisions, headings, paragraph breaks and punctuation are editorial.',
   marburg:'Dicta quatuor ancillarum. New English reading of the complete shorter narrative in Albert Huyskens, ed., Quellenstudien zur Geschichte der hl. Elisabeth, Marburg, 1908, pp. 112–140. Public domain. Paragraphs, headings, punctuation and some modern forms of names supplied here. The page numbers are those of the Latin edition. The longer medieval version and the editor’s notes are separate.',
   assisi:'Mirror of Perfection, longer version. Translated here from Speculum perfectionis, ed. Paul Sabatier, Paris, 1898, §§121–124. Headings and paragraphing supplied. The date and age are those in the text.',
   infirmary:'Vita S. Dosithei, §§1–19. New English translation of the complete narrative through the Latin of Balthasar Corderius in Acta Sanctorum, February III, 23 February, pp. 387–390, Victor Palmé, 1865. Villanova copy at Internet Archive. Public domain. Titles, paragraphing and names in Greek forms are editorial. The preliminary discussion, marginal summaries and editors’ notes are outside the translation.',
@@ -133,11 +139,12 @@ export const credits: Record<string,string>={
   mart:'Translated by Alexander Roberts · 1894',
   ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
   mac:'Translated by W. K. Lowther Clarke · 1916',
-  pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'
+  pass:'The Passion of the Holy Martyrs Perpetua and Felicitas. Translated by R. E. Wallis, Ante-Nicene Fathers III, Wikisource transcription. Public domain. Here the ancient preface, six chapters and invocation. Printed summaries and editorial footnotes omitted. Paragraphs divided for reading. Compare the 1903 American printing, pp. 699–706.'
 }
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  scilli:[[0,'Carthage, 17 July 180. A proconsul governed the province. The genius of the emperor is the spirit associated with him from birth. The oath is a religious act. The hearing ends with a death sentence.']],
   marburg:[
     [0,'Four women gave evidence in Marburg in 1235, a little over three years after Elizabeth’s death. Someone has made their words into a life. A landgrave was a territorial lord. Here he is Ludwig of Thuringia. The psalter is a book of psalms.'],
     [4,'Isentrud remembers Elizabeth and her husband Ludwig at table. The women of the court go hungry in what they believe to be a matter of justice. No one should be deprived of food for another person’s conscience.'],
@@ -332,11 +339,14 @@ export const introductions: Record<string,[index:number, note:string][]>={
     [124,'Listen for the way Teresa speaks to God in the middle of telling you how hard it is to pray.'],
     [449,'The confessor speculates about the cause of Teresa’s illness. His words are no warrant for blaming a sick person.']
   ],
+  carthage:[[0,'Carthage. Condemned Christians reach the gate of the arena. The editor calls their death a second baptism. The Egyptian is a figure in Perpetua’s dream of a struggle with the devil. This passage ends after the crowd demands a whipping.']],
   pass:[
+    [1,'The catechumens are preparing for baptism. Listen for the moment the narrator gives way to the first person.'],
     [5,'A father is beaten before his daughter. Notice whose pain she says she feels.'],
     [6,'Perpetua remembers her little brother’s illness and death, with a distressing description of his face.'],
     [14,'This account of childbirth under sentence of death comes from the narrator. Felicity’s words reach us through that voice.'],
-    [17,'The deaths in the arena are described in detail. You can leave the story at the two women standing together.']
+    [17,'Before anyone enters the arena there is one last decision to make about their clothes.'],
+    [18,'The violence is explicit. You can leave the story as soon as the two women stand together in VI.3. The narrator’s praise of their deaths is no invitation to seek harm.']
   ],
   ben:[
     [2,'Gregory describes deliberate injury as a response to temptation. Do not imitate it.'],
@@ -359,13 +369,27 @@ export const introductions: Record<string,[index:number, note:string][]>={
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
   canticle:{
-    0:['Who is doing the praising?', 'In the first invitation Francis sings with all the creatures. Then the word changes. The Umbrian per can suggest several things. We have used “through”. Try “for” at the first mention of water, then “by”. Does she have a voice? When someone forgives, is God praised by the very act of forgiving? For the distinction between the two deaths, hear the promise to the church in Smyrna.',[['frPoetics','Ardissino on cum and per · in Italian','page=46'],['frCantRead','The sun and the word for day · line 7','page=7'],['revTwo','Revelation 2:11 and note','74002011'],['frCanticle','Another translation into English']]]
+    0:['Who is doing the praising?', 'In the first invitation Francis sings with all the creatures. Then the word changes. The Umbrian per can suggest several things. We have used “through”. Try “for” at the first mention of water, then “by”. Does she have a voice? When someone forgives, is God praised by the very act of forgiving? For the distinction between the two deaths, hear the promise to the church in Smyrna.',[['frPoetics','Ardissino on cum and per · in Italian','page=46'],['frCantRead','The sun and the word for day · line 7','page=7'],['revTwo','Revelation 2:11 and note','74002011'+webText('The victor shall not be harmed')],['frCanticle','Another translation into English']]]
+  },
+  carthage:{
+    0:['Whose eyes drop? Whose voice speaks?', 'In this Latin the vigour of Perpetua’s gaze makes everybody else look down. Manuscript B has her lower her own eyes. Compare Wallis in [the first paragraphs of VI](#/read/passion-7). His “assembly” is “heaven” in both texts printed by Robinson. His “that noble-minded woman” remains unnamed in the Latin. The Greek actually names Perpetua. We have followed the Latin even in the odd image of covering up their freedom as one might cover a body with a garment. The man with the net and the hunters are participants in the arena.',[['passLatin','Latin XVIII and the variant in B at the foot of the apparatus on p. 86','page=99'],['passLatin','The Greek on p. 89 names Perpetua','page=102'],['passPrint','Wallis, p. 704, right column','page=717']]]
+  },
+  pass:{
+    1:['Who is named together?', 'The Latin places Felicity next to Revocatus and calls her his fellow slave. We meet Perpetua by a series of names for relationships within a free family. In this printing her name is Vivia. Robinson prints Vibia. Look out for the moment when someone else calls her sister.',[['passLatin','Chapter II of the Latin on p. 62','page=75'],['passPrint','Wallis, I.1 on p. 699','page=712']]],
+    5:['A word missing two letters', 'The odd “no long” is in the 1903 printing too. Read “no longer”. In the Latin the child no longer asks for the breast and his mother is spared physical distress. The woman who tells the story calls this the will of God. For her grief when her father was struck she has a very different image of what it means to be in another’s body.',[['passPrint','End of II.2 in the left column of p. 701','page=714'],['passLatin','End of VI on p. 72','page=85']]],
+    14:['Reading below a heading', 'On p. 703 a later heading promises a delivery without suffering. In the account itself another person hears the pain. The Cataractarii are people guarding the prisoners. This woman’s response to her guard comes through the final narrator. Notice the last word about her daughter.',[['passPrint','Title of chapter V in the right column and the answer overleaf','page=716'],['passLatin','Felicity answers in chapter XV','page=97']]],
+    17:['A different account of the eyes', 'Does Perpetua lower her eyes or does everybody else lower theirs? [Compare the exchange at the gate](#/read/perpetua-gate) in a fresh translation from Robinson’s Latin. The reference to an Egyptian looks back to [a dream Perpetua has already interpreted](#/read/passion-4).', [['passLatin','Look at the very last variant under the Latin text on p. 86','page=99']]]
+  },
+  scilli:{
+    0:['An emperor and two consuls', 'The opening gives the date by naming the consuls. Counting inclusively from the first day of August gives 17 July. Robinson knew the second name as Condianus but printed Claudianus, the reading of his witnesses. The first reply leaves it open for an instant who “our emperor” might be. Does the man who asks for the oath hear the same thing we hear by the end of this page?', [['scilOriginal','Robinson’s discussion, pp. 110–111','page=123'],['scilParallel','The date and the oath, §§1–3']]],
+    1:['In the box or beside it?', 'The grammar allows us to ask whether Paul wrote the books as well as the letters. Hunink explores the alternatives. A different question is whether we can hear any of Paul’s letters in the answers. Try [a few lines of Romans](#/read/scilli-paul) beside the first speech. Compare the claim about the invisible king in the First Letter to Timothy. Neither comparison can establish what was in the box.',[['scilBox','The problem of the books in Hunink’s sample','page=3'],['scilKing','1 Timothy 6:15–16','62006015'+webText('the blessed and only ruler')]]],
+    2:['Six more names', 'We have no speeches here from the additional six. The notice for 17 July adds a night in prison and another appearance. Compare the last line in the two editions of the Acts. One ends in a report of an execution. Here the last verb about these twelve people is in the present tense.',[['scilJuly','The commemoration in Italian',':~:text=Martiri%20Scillitani'],['scilRecent','The short alternative ending at §17'],['scilOriginal','The last words of this version on p. 116','page=129']]]
   },
   marburg:{
     0:['How close to the witnesses?', 'The women were heard in January 1235 in the inquiry into Elizabeth’s holiness. The court companions Guda and Isentrud come first, then Elizabeth and Irmgard from Marburg. The text is already a work of writing. The shorter account here is earlier than the raising of Elizabeth’s relics in May 1236. The longer Libellus adds a prologue, an ending and details along the way. We have no original set of minutes in front of us.',[['dictaVersions','The two versions · Bavarian Academy, in German'],['elizBook','Wolf on the editions, pp. xvii–xviii','page=18'],['dictaLatin','Huyskens introduces his text and manuscripts in German','page=134']]],
     2:['Whose vow?', 'Look at the shift back to Guda as the sentence turns. We take the earlier vow mentioned at the end to be hers. Isentrud, the next witness, has a separate account of Elizabeth’s promise.'],
     5:['Who told her?', 'In the Latin a masculine “who” turns us back to her husband. We understand him to have warned her about the dishes. Where Huyskens prints impiis, making the dishes themselves impious, other copies simply have “his”. The next journey is called a magna dieta. It might also mean a great assembly to which she was following him. The miles are left as the writer compares them.',[['dictaLatin','End of p. 115 and note 23, then p. 116','page=139']]],
-    9:['Why a lamb?', 'The witness sees Mary in a woman coming to church with her child. Luke has the family at the Temple offering a pair of birds, what the law allowed a mother who could not afford a lamb. What does this mother give away when she gets home? At the Rogations the Church goes out in procession to ask God’s blessing on the land and on human labour. The Friars Minor are the brothers of St Francis.',[['dictaTemple','Luke 2:22–24','50002022'],['dictaLamb','Leviticus 12:6–8','03012006'],['dictaRog','What the Church asks at the Rogations, §245',':~:text=the%20rogation%20processions']]],
+    9:['Why a lamb?', 'The witness sees Mary in a woman coming to church with her child. Luke has the family at the Temple offering a pair of birds, what the law allowed a mother who could not afford a lamb. What does this mother give away when she gets home? At the Rogations the Church goes out in procession to ask God’s blessing on the land and on human labour. The Friars Minor are the brothers of St Francis.',[['dictaTemple','Luke 2:22–24','50002022'+webText('When the days were completed for their purification')],['dictaLamb','Leviticus 12:6–8','03012006'+webText('When the days of her purification')],['dictaRog','What the Church asks at the Rogations, §245',':~:text=the%20rogation%20processions']]],
     15:['What are they singing?', 'The Friars Minor are Franciscans, here at the night office, Matins. Te Deum is a hymn of praise. Before you decide how Elizabeth felt about the treatment she received, read the speech she makes on leaving the house. Later in the account she is able to stay with her brother-in-law if she will accept what is put on the table.',[['dictaLatin','Another account of the difficulty over property, p. 129','page=153']]],
     17:['“As mentioned above”', 'Earlier in this passage we were told only that she knelt for a long time looking at the altar. The host is the bread offered at Mass. The backward glance seems to take for granted something we have only now been told. It is worth going back to check. The compilers and the readers do not start with the same knowledge.',[['dictaLatin','The scene at the foot of p. 122, the question on p. 123','page=146']]],
     19:['“From overseas”', 'The words de partibus transmarinis belong to this account. They can mislead us about where Ludwig died. He died in 1227 at Otranto in southern Italy, on his way to the Holy Land.',[['elizBook','The chronology, pp. ix–x and note 5','page=10']]],

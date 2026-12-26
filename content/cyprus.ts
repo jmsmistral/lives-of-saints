@@ -123,7 +123,7 @@ export default {
       ['neoChronology','See 1183 for the painter and 1750 for the later opening of the tomb.'],
       [t,'Chapter 24, pp. 1369–70. Read through the prayer and the note of Basil the scribe, 9 May 1214.',page(1369)],
       ['neoJohn','John 5.25–29. Compare 1 Thessalonians 4.16–17.',hear],
-      ['ketPaul','1 Thessalonians 4.13–18.','60004013'],
+      ['ketPaul','1 Thessalonians 4.13–18.','60004013'+webText('We do not want you to be unaware')],
       [cy,'The feast days and the traditional date of death, 1220.','page=121']
     ],
     books:[b,'making-neophytos'],deeper:[b,'Read all of chapter 4, from the vines to the birds. In chapter 5 notice how many different ways another person can reach him.','neo-coins'],
