@@ -157,7 +157,7 @@ export function passage(id:string){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-const credits: Record<string,string>={gkc:'G. K. Chesterton · Hodder and Stoughton, 1923',aug8:'Translated by J. G. Pilkington · 1887',poss:'Translated by H. T. Weiskotten · 1919',ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
+const credits: Record<string,string>={juan:'David Lewis · 1897 · paragraph breaks added',ascent:'Translated by David Lewis · 1906 · reading paragraphs added',scudder:'Translated by Vida D. Scudder · 1905 · reading paragraphs added',gkc:'G. K. Chesterton · Hodder and Stoughton, 1923',aug8:'Translated by J. G. Pilkington · 1887',poss:'Translated by H. T. Weiskotten · 1919',ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
 function readingCopy(key:string,body:string) {
   const lines=body.split('\n')
   if(key!=='gkc')return paras(lines)
