@@ -68,7 +68,7 @@ export function pathsPage(){
         <div class="long-choice"><div class="kicker">Stay with a book</div>${link('books/'+p.longer[0],esc(books[p.longer[0]].title))}</div>
       </article>`).join('')}
     </section>
-    <div class="closing">${link('books/guides',icon('book')+' Browse all whole-work guides','outline')}</div>
+    <div class="closing">${link('books/guides',icon('book')+' Browse all whole-work guides','outline')}${link('practices','Practices &amp; terms '+icon('arrow'),'under')}</div>
     </div>`
 }
 function scene(step:Step) {

@@ -1,4 +1,4 @@
-import {art, books, extras, lives, nameFor, origin, pairs, reading, sources, sourceHref, terms} from '../content/library.ts'
+import {art, books, extras, lives, nameFor, origin, pairs, reading, sources, sourceHref} from '../content/library.ts'
 import type {Person, Reading, Citation} from '../content/model.ts'
 import {credits, licences, textualNotes} from '../content/local.ts'
 import {flourish, icon} from './icons.ts'
@@ -13,7 +13,7 @@ export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
 // Editorial links to a reading, a path step or a detail in an illustration.
 export function reflection(pp:string[]){
-  return paras(pp).replace(/\[([^\]]+)\]\(#\/((?:read|paths\/[a-z0-9-]+)\/[a-z0-9-]+)\)/g,(_,title,key)=>link(key,title,'passage-link'))
+  return paras(pp).replace(/\[([^\]]+)\]\(#\/((?:read|lives|paths\/[a-z0-9-]+)\/[a-z0-9-]+)\)/g,(_,title,key)=>link(key,title,'passage-link'))
     .replace(/\[([^\]]+)\]\(#\/art\/([a-zA-Z0-9-]+)\)/g,(_,title,key)=>act('art',title,'passage-link',key,'aria-haspopup="dialog"'))
 }
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
@@ -117,10 +117,6 @@ export function passageList(ids:string[],label:string,limit=4) {
     ${rows.slice(0,limit).join('')}
     ${extra>0?`<details><summary>${extra} more ${extra===1?'passage':'passages'}</summary>${rows.slice(limit).join('')}</details>`:''}
   </nav>`
-}
-export function termsFor(p:Person){
-  const used=Object.entries(terms).filter(([,t])=>t.readings.includes(p.id)||p.themes.some(a=>t.term.toLowerCase()===a.toLowerCase()))
-  return used.length?`<div class="marginal terms"><div class="kicker">In the margin</div>${used.map(([id,t])=>act('term',t.term,'under',id)).join('')}</div>`:''
 }
 export function personLink(id:string,copy?:string) {
   return link('lives/'+id,arrowTitle(copy||lives[id].name))

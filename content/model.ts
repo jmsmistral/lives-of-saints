@@ -96,7 +96,17 @@ export type Pair = {
   bridge: string
 }
 export type Special = {person: string, title: string, note: string, reading: Reading}
-export type Term = {term:string, context:string, text:string[], readings:string[], sources?: Citation[]}
+export type Term = {
+  term:string
+  aliases?:string[]
+  context:string
+  definition:string
+  text:string[]
+  readings:string[]
+  sources:Citation[]
+  related:string[]
+  themes?:string[]
+}
 export type Comparison = Pick<Pair,'theme'|'question'|'bridge'> & {
   passages: [[reading:string, scene:string], [reading:string, scene:string]]
 }

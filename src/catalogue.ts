@@ -4,7 +4,8 @@ import {reader} from './store.ts'
 import {act, bookLine, divider, esc, link, mark, passageList, personLink, picture, readLine, refEntry, save, smallAction, titlePage, tools} from './shared.ts'
 import {icon} from './icons.ts'
 
-const normal=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('æ','ae').replaceAll('ø','o').replace(/[‘’']/g,'').replace(/[^\p{L}\d]+/gu,' ').trim()
+import {normal} from './find.ts'
+import {findTerms} from './practices.ts'
 export const period=(n:number)=>n<6?'1st–5th centuries':n<=10?'6th–10th centuries':n<=15?'11th–15th centuries':n<=18?'16th–18th centuries':'19th century onwards'
 const filters: Record<string,(p:Person)=>string[]>={
   Tradition:p=>[...p.recognition.map(a=>a[0]),...(p.setting==='Early'?['Early lives']:[]),...(new Set(p.recognition.map(([church])=>church)).size>1?['Shared veneration']:[])],
@@ -101,12 +102,12 @@ export function filterForm(form:HTMLFormElement){
   }
 }
 export function searchPanel(q:string) {
-  if(!normal(q))return '<p>Search across lives, works and the reading guide. Try “Moses the Black” or “prayer”.</p>'
+  if(!normal(q))return '<p>Search across lives, works and the reading guide. Try “Moses the Black” or “prayer”.</p>'+link('practices','Practices &amp; terms '+icon('arrow'))
   const found=people.filter(p=>matches(p,{...empty(),q})).sort((a,b)=>Number(fits(normal([b.name,...b.aliases].join(' ')),q))-Number(fits(normal([a.name,...a.aliases].join(' ')),q)))
   const show=(title:string,links:string[])=>links.length?`<h3 class="kicker">${title}</h3>${links.slice(0,6).join('')}`:''
   const rows=show('Lives',found.map(p=>personLink(p.id,p.name+' · '+p.place)))+
     show('Books',Object.keys(books).filter(id=>fits(normal(books[id].title+' '+books[id].by),q)).map(id=>link('books/'+id,esc(books[id].title))))+
-    show('Paths & practices',[...Object.keys(paths).filter(id=>fits(normal(paths[id].title+' '+paths[id].question),q)).map(id=>link('paths/'+id,paths[id].title)),...Object.keys(terms).filter(id=>fits(normal(terms[id].term),q)).map(id=>link('practices/'+id,terms[id].term))])
+    show('Paths & practices',[...Object.keys(paths).filter(id=>fits(normal(paths[id].title+' '+paths[id].question),q)).map(id=>link('paths/'+id,paths[id].title)),...findTerms(q).map(id=>link('practices/'+id,terms[id].term))])
   return rows?rows+(found.length?act('all-lives','See matching lives & filters '+icon('arrow'),'under',q):''):'<p>Nothing found. Try a shorter search.</p>'
 }
 export function guideLength(id:string) {

@@ -1,5 +1,6 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
+import {chapters,headwords} from '../content/practices.ts'
 import {imprints} from '../content/imprints.ts'
 import {margins} from '../content/margins.ts'
 import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
@@ -15,6 +16,7 @@ function checkProse(text:string,where:string){
   for(const [,key] of text.matchAll(/\]\(#\/([^)]+)\)/g)){
     const read=/^read\/([a-z0-9-]+)$/.exec(key)
     if(key.startsWith('art/'))pictures.add(key.slice(4))
+    else if(/^lives\/[a-z0-9-]+$/.test(key))expect(lives[key.slice(6)],where+' unknown life '+key)
     else expect(read?reading(read[1]):visitFor(key),where+' unknown internal link '+key)
   }
 }
@@ -137,9 +139,23 @@ uniq(pairs.map(p=>p.id),'pair')
 for(const id of evenings){
   expect(lives[id]?.extended&&lives[id].moment&&sources[reading(id).source]?.access==='Free',id+' incomplete or paid opening')
 }
+const index=chapters.flatMap(c=>c.keys)
+uniq(index,'entry in practice guide')
+for(const c of chapters){
+  expect(art[c.art]&&personFor(c.reading)&&c.title&&c.lead,c.title+' incomplete practice chapter')
+  pictures.add(c.art)
+}
+for(const key of [...index,...Object.keys(headwords)])expect(terms[key],key+' unknown practice')
 for(const [id,t] of Object.entries(terms)){
+  expect(index.includes(id)&&/^[a-z0-9-]+$/.test(id)&&t.term&&t.context&&t.definition&&t.text.length&&t.sources.length,id+' incomplete practice')
+  checkProse(t.text.join(' '),id)
+  for(const theme of t.themes??[])expect(people.some(p=>p.themes.includes(theme)),id+' unused practice theme '+theme)
+  expect(t.readings.length&&t.related.length&&Object.values(terms).some(o=>o.related.includes(id)),id+' isolated entry')
+  uniq(t.readings,id+' reading')
+  uniq(t.related,id+' link')
+  for(const k of t.related)expect(k!==id&&terms[k],id+' broken cross-reference '+k)
   for(const r of t.readings)expect(reading(r),id+' unknown passage '+r)
-  for(const [k] of t.sources??[])source(k,id)
+  for(const [k,where] of t.sources){source(k,id);expect(where,id+' missing source locator for '+k)}
 }
 uniq(Object.values(paths).map(p=>p.title),'path title')
 uniq(Object.values(routes).flatMap(p=>p.steps.map(s=>s.key)),'path step')

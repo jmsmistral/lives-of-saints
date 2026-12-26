@@ -5,11 +5,13 @@ import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '@fontsource-variable/source-sans-3'
 import './style.css'
 import './journeys.css'
+import './practices.css'
 import './print.css'
+import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './practices.ts'
 import {printOrder} from './print.ts'
 import {margins} from '../content/margins.ts'
 import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms, visitFor} from '../content/library.ts'
-import {act, artCredit, esc, evidence, link, paras, readLine, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {act, artCredit, esc, evidence, link, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {move} from './state.ts'
 import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
@@ -41,7 +43,7 @@ function layout(section:string){
       ${act('settings','Aa','settings-button','','aria-label="Reading settings" title="Reading settings"')}
     </div></header>
     <div class="quiet-bar">${act('quiet','Leave quiet reading','under')} ${act('settings','Aa','settings-button','','aria-label="Reading settings"')}</div>`
-  footer.innerHTML=`<span>${flourish} ${brand}</span>${link('paths/first-evenings','The first evenings')}${Object.keys(terms).length?link('practices','Practices &amp; terms'):''}${link('about','About this edition')}${link('shelf','My shelf')}`
+  footer.innerHTML=`<span>${flourish} ${brand}</span>${link('paths/first-evenings','The first evenings')}${link('practices','Practices &amp; terms')}${link('about','About this edition')}${link('shelf','My shelf')}`
 }
 function toast(message:string){
   clearTimeout(alertTimer)
@@ -112,6 +114,8 @@ function about(){
 function page(section:string,id:string) {
   if(!section)return home()
   if(section==='about')return about()
+  if(section==='practices'&&!id)return practiceIndex()
+  if(section==='practices'&&Object.hasOwn(terms,id))return practicePage(id)
   if(section==='shelf')return shelf()
   if(section==='lives'&&!id)return livesPage()
   if(section==='lives'&&id==='companion')return companions()
@@ -194,7 +198,10 @@ function updateEntry(key:string){
     }
   })
 }
+// Keep the previous entry intact, including the filter, disclosures and focus.
+const trail:{content:Node[],focus:HTMLElement,y:number}[]=[]
 modal.addEventListener('close',()=>{
+  trail.length=0
   const input=modal.querySelector<HTMLTextAreaElement>('#edit')
   if(input){
     const key=input.dataset.key!
@@ -276,9 +283,22 @@ document.addEventListener('click',async e=>{
     case 'filters':{
       const grid=document.getElementById('filter-grid')!;grid.hidden=!grid.hidden;btn.setAttribute('aria-expanded',String(!grid.hidden));break
     }
+    case 'lookup':showModal('Practices &amp; terms',lookup(key),'lexicon');break
     case 'term':{
-      const t=terms[key]
-      showModal(esc(t.term),paras(t.text)+t.readings.map(id=>readLine(id,'')).join(''));break
+      const previous=modal.open?modal.querySelector('h2')?.textContent:''
+      if(previous)trail.push({content:[...modal.childNodes],focus:btn,y:modal.scrollTop})
+      const back=previous?act('term-back',icon('back')+' '+esc(previous),'under word-return'):''
+      showModal(esc(terms[key].term),back+marginEntry(key)+back,'lexicon')
+      break
+    }
+    case 'term-back':{
+      const prior=trail.pop()
+      if(prior){
+        modal.replaceChildren(...prior.content)
+        prior.focus.focus({preventScroll:true})
+        modal.scrollTop=prior.y
+      }
+      break
     }
   }
 })
@@ -286,6 +306,13 @@ document.addEventListener('input',e=>{
   const target=e.target as HTMLInputElement
   if(target.form){filterForm(target.form);return}
   switch(target.id){
+    case 'lookup-search':case 'practice-search':{
+      const inside=target.id==='lookup-search'
+      const html=termResults(target.value,inside)
+      document.getElementById(inside?'lookup-results':'practice-results')!.innerHTML=html
+      document.getElementById(inside?'lookup-list':'chapters')!.hidden=!!html
+      break
+    }
     case 'quick':document.querySelector('#matches')!.innerHTML=searchPanel(target.value);break
     case 'file':if(target.files?.[0])void preview(target.files[0]);break
     case 'edit':{

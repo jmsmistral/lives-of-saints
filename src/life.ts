@@ -2,11 +2,12 @@ import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
 import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
-import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, termsFor, titlePage, tools} from './shared.ts'
+import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {printEdition} from './print.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
 import {reader} from './store.ts'
+import {termsFor,lookupButton} from './practices.ts'
 
 function firstLine(p:Person) {
   const n=evenings.indexOf(p.id)
@@ -157,10 +158,10 @@ export function passage(id:string,visit?:Visit){
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
     ${local?`<div class="local-head"><p>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</p>
-      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div></div>
+      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div></div>
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite></div>
       <div class="locator">${locator(r.span)}</div>
-      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
+      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div>
       <p>${esc(r.cue)}</p>
       ${skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>

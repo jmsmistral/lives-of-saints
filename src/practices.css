@@ -1,0 +1,83 @@
+.vocabulary{max-width:1040px}
+.vocabulary .page-title{margin-bottom:1.75rem}
+.vocabulary .search-field,#practice-results{max-width:36rem;margin:0 auto}
+.vocabulary .search-field{margin-bottom:3rem}
+.word-chapter{display:grid;grid-template-columns:14% 31% minmax(0,1fr);gap:4%;padding:2.6rem 0;border-top:1px solid var(--line);align-items:start}
+.vocabulary .mini,.word-page .mini{width:100%;max-width:calc(var(--ratio) * 185px + 16px)}
+.word-chapter .chapter-n{color:var(--gold);font:500 1.55rem/1 var(--display)}
+.word-chapter h2{font-size:calc(2.12rem * var(--factor));margin:.35rem 0}
+.chapter-head p{font-size:var(--small);line-height:1.4;margin:.68rem 0;color:var(--soft)}
+.chapter-head .icon{font-size:.9em}
+.word-chapter ul{padding:0;margin:.25em 0 0;list-style:none;columns:2;column-gap:1.6rem}
+.word-chapter li{break-inside:avoid}
+.word-chapter li a{display:block;font:470 calc(1.26rem * var(--factor))/1.25 var(--serif);padding:.5rem 0;text-wrap:pretty}
+.word-chapter li a:focus-visible{outline-offset:1px}
+.word-chapter li i,.word-hit i{display:block;color:var(--muted);font-size:.91em}
+.word-hit{border-bottom:1px solid var(--line);padding:1.24rem 0}
+.word-hit .text-link{font-size:var(--body);text-align:left;font-weight:520;color:var(--wine);overflow-wrap:anywhere}
+.word-hit p{font-size:var(--small);line-height:1.44;color:var(--soft);margin:.38rem 0}
+.word-hit i{display:inline;margin-left:.4em;font-weight:400}
+.terms button[data-action=lookup]{font-weight:570;margin-top:1.3em}
+.word-page{max-width:964px}
+.word-page .page-title{margin-bottom:2.45rem}
+.word-page .page-title p{font-style:italic;margin-top:.6rem}
+.word-spread{display:grid;grid-template-columns:minmax(0,650px) minmax(0,1fr);gap:7%;align-items:start}
+.word-spread .mini{margin:0 0 1.6rem}
+.definition.prose{color:var(--wine);font-size:calc(1.48rem * var(--factor));line-height:calc(var(--leading) - .18)}
+.jump-words{display:none}
+.word-spread .actions{margin:1rem 0}
+.word-links{border-top:1px solid var(--line);margin-top:.4rem;padding-top:1.5rem}
+.word-links .kicker{margin:0 0 .75rem}
+.word-list{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1.3rem}
+.word-list .under{text-align:left;padding:.18rem 0}
+.word-passages>div{padding:1.15rem 0;border-bottom:1px solid var(--line)}
+.word-passages .text-link{display:block;line-height:1.18;font-size:var(--small);font-style:italic;margin-bottom:.4rem;color:var(--soft)}
+.word-passages .text-link:hover{color:var(--wine)}
+.word-passages .text-link strong{display:block;font-style:normal;font-weight:500;color:var(--ink);margin-bottom:.2rem}
+.word-passages .duration,.word-passages .meta{font-size:.95rem;margin-top:.25rem}
+.lexicon{width:min(92%,676px)}
+.lexicon .modal-heading{margin-bottom:1.25rem}
+.word-return{display:block;text-align:left}
+.word-return+.word-margin{margin-top:1.25rem}
+.word-margin .meta{margin:0 0 .55rem}
+.word-margin .word-refs{margin-top:1.5rem}
+.word-margin+.word-return{margin-top:2rem}
+.word-margin .word-links .kicker{margin-top:0}
+.lookup .word-list{margin:.6rem 0 1.3rem}
+.lookup details:first-child{margin-top:1.7rem}
+@media(min-width:761px) and (max-width:1050px){
+  .word-spread{grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:6%}
+  .word-chapter{grid-template-columns:16% 34% minmax(0,1fr)}
+  .word-chapter ul{columns:1}
+}
+@media(max-width:760px){
+  .word-spread{display:block}
+  .word-spread aside{margin-top:2.3rem}
+  .jump-words{display:inline-block}
+  #word-readings{scroll-margin-top:1.7rem}
+  .word-page .mini{margin:1rem auto 1.8rem}
+  .word-chapter{grid-template-columns:minmax(0,25%) minmax(0,1fr);gap:.68rem 1.2rem;padding:1.8rem 0}
+  .word-chapter ul{grid-column:1 / -1;columns:2;column-gap:1.3rem}
+  .word-chapter h2{font-size:calc(1.8rem * var(--factor))}
+  .word-chapter .chapter-n{display:none}
+  .word-chapter li a{font-size:calc(1.16rem * var(--factor))}
+  .vocabulary .search-field{margin-bottom:1.55rem}
+  .word-page .page-title{margin-bottom:1.6rem}
+  .word-page .actions{justify-content:space-between}
+  .lexicon .modal-heading{padding-top:1rem}
+  .lexicon .modal-heading h2{font-size:1.82rem}
+  .word-list{column-gap:1rem}
+  .terms button{display:inline-block;margin:.25rem 1rem .4rem 0}
+}
+@media(max-width:400px){
+  .word-chapter ul{columns:1}
+  .word-chapter li i{display:inline;margin-left:.2rem}
+}
+@media print{
+  .search-field,.word-return,.word-links,.word-chapter img{display:none}
+  .word-page .page-title{margin-bottom:1rem}
+  .word-spread{display:block}
+  .word-spread .mini{display:none}
+  .word-chapter{grid-template-columns:36% 1fr;break-inside:avoid}
+  .word-passages>div{break-inside:avoid}
+}

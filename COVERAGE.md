@@ -19,10 +19,10 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1459
-Credited works of art · 177
+Source records · 1511
+Credited works of art · 178
 Section notes · 466
-Terms and practices · 0
+Terms and practices · 40
 Complete-book sittings · 940
 Year · 11 whole works, 194 main sittings and 24 short readings
 
