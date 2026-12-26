@@ -26,7 +26,7 @@ export default {
     jpnO:s('Saint Nicholas, Enlightener of Japan',oca,'3 February. A short Life and account of the 1970 decision of the Moscow Patriarchate.','https://www.oca.org/saints/lives/2026/02/03/100455-saint-nicholas-enlightener-of-japan'),
     jpnFeb:s('亜使徒聖ニコライ記憶の日曜 · A Sunday in memory of Saint Nicholas',local,'The vigil and Divine Liturgy in Japan on the fiftieth anniversary of his canonisation, February 2020.','https://www.orthodoxjapan.jp/article/20200216.html','Free',language),
     jpnLocal:s('東方正教会の歴史 · History of the Eastern Orthodox Church',local,'For the present experience of reading the translations, find 中井木菟麿, Nakai’s name.','https://www.orthodoxjapan.jp/history.html','Free',language),
-    jpnJ1:s(jLife,local,'First of six pages, beginning with the Russian consulate in Hakodate. Use the six links below the menu to continue.','https://www.orthodoxjapan.jp/hakodate.html','Free',language),
+    jpnJ1:s('ロシア領事館と箱館聖堂 · The Russian consulate and the church at Hakodate',local,'First of six pages on Nicholas, Equal to the Apostles. Use the six links below the menu to continue.','https://www.orthodoxjapan.jp/hakodate.html','Free',language),
     jpnJ2:s('聖ニコライの渡来 · The arrival of Nicholas',local,'Part two. The icon from his father and the journey to Hakodate.','https://www.orthodoxjapan.jp/raikou.html','Free',language),
     jpnJ3:s('宣教と初穂 · First fruits',local,'Part three. In the last account look for the date 1868年4月.','https://www.orthodoxjapan.jp/hatsuho.html','Free',language),
     jpnJ4:s('上京と教勢拡張 · The move to Tokyo',local,'Part four. The first paragraph places him in Tokyo in 1872.','https://www.orthodoxjapan.jp/joukyou.html','Free',language),

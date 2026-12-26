@@ -1,0 +1,39 @@
+.colophon .narrow{width:100%;max-width:648px}
+.edition-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,41%);gap:8%;max-width:1030px;align-items:center;margin:clamp(3rem,6.4vw,6rem) auto 0}
+.edition-opening h1{margin:.28em 0 .44em;line-height:1.05}
+.edition-opening .text-link,.registers .text-link{font-size:var(--small);color:var(--red)}
+.registers{margin:2.4em 0 1.45em;display:flex;flex-wrap:wrap;align-items:center;gap:.8em 2em}
+.edition-details{font-size:var(--small);line-height:var(--leading)}
+.edition-details .text-link{color:var(--wine)}
+.credit-index{overflow-wrap:anywhere}
+.credit-index .prose{max-width:640px;margin:auto}
+.credit-index .search-field{margin:2.35em auto 1.5em}
+.credit{padding:1.6rem 0 1.9rem;border-bottom:1px solid var(--line)}
+.credit h2{font-size:1.85rem;margin:0 0 .24em}
+.credit h2 button{text-align:left;font-weight:inherit}
+.credit p{font-size:var(--small);line-height:var(--leading);margin:.54em 0}
+.credit .meta{font-size:.97rem}
+.credit-context{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;margin-top:1rem}
+.plate-credit{display:flex;gap:clamp(1rem,3vw,2rem)}
+.plate-credit .mini{width:145px}
+.plate-credit .mini .frame{width:min(100%,calc(var(--ratio) * 225px + 8px))}
+@media(max-width:820px){
+  .edition-opening{display:block;max-width:648px}
+  .edition-opening .plate{margin:2.2rem auto 0;max-width:335px}
+}
+@media(max-width:600px){
+  .edition-opening{margin-top:2.6rem}
+  .edition-opening h1{font-size:clamp(2.65rem,10.3vw,3.6rem)}
+  .registers{display:grid;gap:1em}
+  .credit h2{font-size:1.68rem}
+  .plate-credit{display:grid;grid-template-columns:minmax(0,1fr) 28%;align-items:center;gap:.46rem 1rem}
+  .plate-credit .mini{width:100%;grid-area:1 / 2}
+  .plate-credit>div{display:contents}
+  .plate-credit h2{grid-area:1 / 1;margin:0}
+  .plate-credit :is(p,.meta,.credit-context){grid-column:1 / -1;margin:.22em 0 0}
+  .plate-credit h2 button{text-wrap:pretty}
+}
+@media print{
+  .edition-opening{display:block}
+  .credit{break-inside:avoid}
+}

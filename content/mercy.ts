@@ -13,7 +13,7 @@ export const mercy: Record<string,Term>={
       'The personal question of how to keep a fast belongs with your priest, with due care for health, treatment, disability and the people you feed. Even within the Catholic communion the Latin rules in the United States cannot tell you what an Eastern Catholic Church asks of its people. Leave the severe regimes of the desert on the page.'
     ],
     readings:['moses-smoke','poemen-table','syncletica-illness'],
-    sources:[['prLent','At Monday Vespers, the first week of Lent. Notice the other sense of liturgical fasting further down the page.'],['prFastPastoral','Final paragraphs on illness, particular circumstances and love.'],['prHospitality','p. 4, on the different ways a monk may honour a guest.','page=4'],['prCathFast','Read the distinction between Churches at the outset.'],['synHealth','§2288, on the care of health.']],
+    sources:[['prLent','At Monday Vespers, the first week of Lent. Notice the other sense of liturgical fasting further down the page.'],['synFast','Final paragraphs on illness, particular circumstances and love.'],['prHospitality','p. 4, on the different ways a monk may honour a guest.','page=4'],['prCathFast','Read the distinction between Churches at the outset.'],['synHealth','§2288, on the care of health.']],
     related:['hospitality','mercy','asceticism'],themes:['Fasting']
   },
   mercy:{

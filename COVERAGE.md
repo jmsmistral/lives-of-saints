@@ -19,7 +19,7 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1511
+Source records · 1509
 Credited works of art · 178
 Section notes · 466
 Terms and practices · 40

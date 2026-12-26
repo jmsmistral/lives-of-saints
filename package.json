@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && node scripts/check.ts && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test scripts/*.test.ts",
-    "check": "node scripts/check.ts"
+    "check": "node scripts/check.ts",
+    "check:links": "node scripts/links.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

@@ -6,6 +6,8 @@ import '@fontsource-variable/source-sans-3'
 import './style.css'
 import './journeys.css'
 import './practices.css'
+import './about.css'
+import {about, register, creditList} from './about.ts'
 import './print.css'
 import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './practices.ts'
 import {printOrder} from './print.ts'
@@ -32,7 +34,7 @@ window.addEventListener('beforeprint',()=>{
 })
 window.addEventListener('afterprint',()=>paper.replaceChildren())
 const brand='In the Company of Saints'
-let current='', rendering=false, ticket=0, timer=0, alertTimer=0
+let current='', displayed='', rendering=false, ticket=0, timer=0, alertTimer=0
 const routes:Record<string,string>={'':'Read',paths:'Paths',lives:'Lives',books:'Books',shelf:'My shelf'}
 function layout(section:string){
   const tab=section==='read'?'':section==='together'?'paths':section
@@ -87,7 +89,13 @@ function reopen(){
   main.querySelectorAll('details').forEach((el,i)=>{el.open=history.state.open.includes(i)})
 }
 function remember(){
-  if(rendering||!current||!nameFor(current)) return
+  if(rendering)return
+  if(!current||!nameFor(current)){
+    // Keep index scroll with its filters, without adding the search to a
+    // shared link or replacing the reader’s last place in a book.
+    if(displayed===location.hash)history.replaceState({...history.state,indexY:Math.max(0,scrollY)},'')
+    return
+  }
   const sections=Array.from(main.querySelectorAll('section[id],article[id]'))
   const target=sections.findLast(el=>el.getBoundingClientRect().top<=50)
   reader.positions[current]={y:Math.max(0,scrollY),...(target?{at:target.id,offset:target.getBoundingClientRect().top}:{})}
@@ -103,17 +111,11 @@ function after(){
   el?.focus({preventScroll:true})
   el?.scrollIntoView()
 }
-function about(){
-  return `<div class="narrow">${titlePage('The reader’s guide','About this edition')}
-    <p class="prose">What did this person believe to be true of God and the world that made a life like this possible? Begin with what somebody did. Look again with the person who tells the story.</p>
-    <h2>Type and illustrations</h2>
-    <p>Cormorant Garamond, EB Garamond and Source Sans 3 are stored with this edition. ${['cormorant-garamond','eb-garamond','source-sans-3'].map(k=>`<a class="under" href="./licences/${k}.txt">${k} licence</a>`).join(' · ')}</p>
-    <p>The bee, cross and ornaments were drawn for this guide. Select any illustration for its source and credit.</p>${Object.keys(art).map(id=>`<details><summary>${esc(art[id].title)}</summary>${artCredit(id)}</details>`).join('')}
-    <h2>Your shelf</h2><p>${privacy}</p></div>`
-}
+
 function page(section:string,id:string) {
   if(!section)return home()
-  if(section==='about')return about()
+  if(section==='about'&&!id)return about()
+  if(section==='about'&&(id==='texts'||id==='plates'))return register(id,history.state?.credit??'')
   if(section==='practices'&&!id)return practiceIndex()
   if(section==='practices'&&Object.hasOwn(terms,id))return practicePage(id)
   if(section==='shelf')return shelf()
@@ -136,6 +138,7 @@ async function draw(refresh=false){
   clearTimeout(timer)
   if(modal.open)modal.close()
   if(!refresh) remember()
+  displayed=location.hash
   const y=scrollY
   const turn=++ticket
   rendering=true
@@ -174,7 +177,8 @@ async function draw(refresh=false){
     after()
     history.replaceState({...history.state,placed:current},'')
   }
-  else if(current)resume(current)
+  else if(current&&nameFor(current))resume(current)
+  else if(history.state?.indexY)window.scrollTo(0,history.state.indexY)
   rendering=false
 }
 function updateEntry(key:string){
@@ -220,6 +224,7 @@ document.addEventListener('click',async e=>{
       return
     }
     if(modal.open)modal.close()
+    if(anchor.hash&&anchor.hash!==location.hash)remember()
     if(anchor.hash===location.hash){e.preventDefault();window.scrollTo(0,0)}
     return
   }
@@ -311,6 +316,11 @@ document.addEventListener('input',e=>{
       const html=termResults(target.value,inside)
       document.getElementById(inside?'lookup-results':'practice-results')!.innerHTML=html
       document.getElementById(inside?'lookup-list':'chapters')!.hidden=!!html
+      break
+    }
+    case 'credit-query':{
+      history.replaceState({...history.state,credit:target.value},'')
+      document.getElementById('credit-list')!.innerHTML=creditList(target.dataset.kind==='texts'?'texts':'plates',target.value)
       break
     }
     case 'quick':document.querySelector('#matches')!.innerHTML=searchPanel(target.value);break
