@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,parseBackup,mergeBackups} from '../src/state.ts'
-import {comparison, nameFor, pairs, paths, routes, visitFor} from '../content/library.ts'
+import {comparison, nameFor, pairs, paths, routes, stops, visitFor, year} from '../content/library.ts'
 import {passage, together} from '../src/life.ts'
-import {pathPage} from '../src/journeys.ts'
+import {pathPage, yearPage, monthPage} from '../src/journeys.ts'
 
 test('a return shares the original note but has an independent reading position',()=>{
   const r=initial(), entry='paths/desert/poemen-knees', again='paths/desert/again'
@@ -73,5 +73,37 @@ test('each comparison leads to the two source passages and keeps their own notes
     assert.ok(pathPage(id).includes(toPair))
     assert.ok(passage(second,v).includes(toPair))
     assert.ok(html.includes('href="#/'+v.route.steps[v.i+1].key+'"'))
+  }
+})
+
+test('a month can be read whole, in part, or as just the short pair',()=>{
+  const overview=yearPage()
+  for(let month=1;month<=year.length;month++){
+    const id='month-'+month, plan=monthPage(id), {steps}=routes[id]
+    assert.ok(overview.includes('href="#/paths/'+id+'"'))
+    const light='href="#/'+steps.at(-2)!.key+'"'
+    assert.ok(overview.includes(light)&&plan.includes(light))
+    let at=plan.indexOf('id="order"')
+    for(const [i,step] of steps.entries()){
+      const index=plan.indexOf('href="#/'+step.key+'"',at+1)
+      assert.ok(index>at,step.key)
+      const v=visitFor(step.key)!
+      assert.equal(v.i,i)
+      assert.equal(v.route.month,month)
+      const view=passage(v.step.read,v)
+      const skip=stops[step.read]?.part.skip
+      if(skip)assert.ok(view.includes('href="#/paths/'+id+'/'+skip[0]+'"'))
+      for(const adjacent of [steps[i-1],steps[i+1]]){
+        if(adjacent)assert.ok(view.includes('href="#/'+adjacent.key+'"'),step.key)
+      }
+      assert.ok(view.includes('href="#/paths/'+id+'"'))
+      assert.ok(!view.includes('aria-pressed="true"'))
+      if(step.kind==='return'){
+        const target=month<year.length?'month-'+(month+1):'year'
+        assert.ok(view.includes('href="#/paths/'+target+'"'))
+        assert.ok(view.includes('data-action="note" data-key="paths/'+id+'"'))
+      }
+      at=index
+    }
   }
 })

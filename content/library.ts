@@ -1,3 +1,4 @@
+import {months, yearIcon} from './months.ts'
 import confessions from './confessions.ts'
 import gemma from './gemma.ts'
 import holymountains from './holy-mountains.ts'
@@ -117,13 +118,13 @@ function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
 export const people: Person[] = [...first.people,...batches.flatMap(b=>b.people??[])]
 export const sources: Sources = {...first.sources,...group(b=>b.sources)}
 export const books: Record<string,Book> = {...first.books,...group(b=>b.books)}
-export const art: Record<string,Art> = {...first.art,...group(b=>b.art)}
+export const art: Record<string,Art> = {...first.art,yearIcon,...group(b=>b.art)}
 export const pairs: Pair[] = [...first.pairs,...batches.flatMap(b=>b.pairs??[])]
 export const guides: Record<string,GuidePart[]> = {'life-of-antony':antonyGuide,...group(b=>b.guides)}
 export const extras: Record<string,Special> = {return:closing,...group(b=>b.extras)}
 export const paths: Record<string,Path> = questions
 export const terms: Record<string,Term> = {}
-export const year: Month[] = []
+export const year: Month[] = months
 export const lives: Record<string,Person> = Object.fromEntries(people.map(p=>[p.id,p]))
 export const evenings = pairs.flatMap(p=>p.people)
 export const stops: Record<string, {book:string, index:number, part:GuidePart}> = {}

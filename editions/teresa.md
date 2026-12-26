@@ -26,3 +26,9 @@ The [transcription by Elizabeth T. Knuth](https://www.gutenberg.org/files/8120/8
 | 382 | XXXIX.32 | what | who |
 
 On p. 12 the printing has “Psalm” and its own list of errata requires “Passion”. On p. 365 we have kept “run” for the printed “ran”. On p. 382 we have kept the transcriber’s “how” for “now” in the sentence about the arrangement of the throne.
+
+## The leaves at the turn from XIX to XX
+
+The [El Escorial record](https://rbme.patrimonionacional.es/s/rbme/item/13257) gives the shelfmark Vitrinas 26 and the range 1565–1575. Its account distinguishes this manuscript from an earlier redaction now lost. See also [the exhibition entry](https://rbme.patrimonionacional.es/s/rbme-expo/page/cod05), which uses 1565.
+
+The local plate is [Laci3’s photograph](https://commons.wikimedia.org/wiki/File:Santa_Teresa_de_Jes%C3%BAs_-_manuscrito_original_del_Libro_de_la_Vida_%281%29.jpg), CC0. The facing leaves have been identified by comparing the lines of script, cancellations and page numbers with the catalogue’s [IIIF manifest](https://rbdigital.realbiblioteca.es/files/manifests/esc_Vitrinas26.json) and the individual library images [80v](https://imagenes.patrimonionacional.es/iiif/2/Vitrinas26%2FFOL-0080V.jpg/full/full/0/default.jpg) and [81r](https://imagenes.patrimonionacional.es/iiif/2/Vitrinas26%2FFOL-0081R.jpg/full/full/0/default.jpg). The bottom of 80v corresponds to XIX.24 in Lewis, the top of 81r to the heading of XX. The digital library images are linked for comparison.

@@ -168,11 +168,33 @@ for(const [id,p] of Object.entries(paths)){
     }
   }
 }
-for(const m of year){
+const annualWorks=new Set<string>()
+pictures.add('yearIcon')
+expect(year.length===12,'Expected twelve months')
+uniq(year.map(m=>m.question),'monthly question')
+for(const [i,m] of year.entries()){
+  const id='month-'+(i+1), route=routes[id]
   expect(guides[m.main],'Missing year guide '+m.main)
-  expect(reading(m.companion[0])&&reading(m.revisit[0]),'Missing year passage '+m.question)
-  if(reading(m.companion[0]))expect(sources[reading(m.companion[0]).source].access==='Free','Paid companion '+m.question)
-  for(const [start,end] of m.plan)expect(start>0&&start<=end&&guides[m.main]?.[end-1],'Bad month range '+m.question)
+  checkProse(m.opening,id)
+  pictures.add(m.art??books[m.main].art!)
+  expect(m.companion.every(Boolean)&&m.revisit.every(Boolean)&&m.edition&&m.opening&&m.forward&&m.plan.length===4,id+' incomplete plan')
+  expect(!annualWorks.has(m.main)||year[i-1].main===m.main,id+' repeated book')
+  annualWorks.add(m.main)
+  let expected=year[i-1]?.main===m.main?year[i-1].plan.at(-1)![1]+1:1
+  for(const [start,end,aim,span] of m.plan){
+    expect(start===expected&&start<=end&&guides[m.main]?.[end-1]&&aim&&span,id+' incomplete reading break '+start)
+    expected=end+1
+  }
+  if(year[i+1]?.main!==m.main)expect(expected===guides[m.main]?.length+1,id+' unfinished book')
+  let short=0
+  for(const {read,kind} of route.steps){
+    const r=reading(read)
+    expect(r&&(r.local||sources[r.source]?.access==='Free'&&sources[r.source]?.language==='English'),id+' unavailable in English '+read)
+    if(kind!=='main')short+=r?.minutes
+    const skip=stops[read]?.part.skip
+    if(skip)expect(route.steps.some(s=>s.read===skip[0]),id+' alternative leaves reading order')
+  }
+  expect(short>0&&short<10,id+' long short route')
 }
 for(const id of pictures)expect(art[id],'Unknown art '+id)
 for(const [id,a] of Object.entries(art)){
@@ -210,7 +232,8 @@ const report=[
   'Credited works of art · '+Object.keys(art).length+'  ',
   'Section notes · '+Object.values(margins).flat().filter(a=>a.length).length+'  ',
   'Terms and practices · '+Object.keys(terms).length+'  ',
-  'Complete-book sittings · '+Object.keys(stops).length,'',
+  'Complete-book sittings · '+Object.keys(stops).length,
+  'Year · '+annualWorks.size+' whole works, '+year.reduce((n,_,i)=>n+routes['month-'+(i+1)].steps.length-2,0)+' main sittings and '+2*year.length+' short readings','',
   '## Reading guides','',
   ...Object.keys(guides).map(k=>'- '+books[k].title+' · '+guides[k].length+' sittings'),
   '','## Extended studies','',core.filter(p=>p.extended).map(p=>p.name).join(' · '),''

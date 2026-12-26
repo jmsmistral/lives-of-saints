@@ -113,8 +113,11 @@ export type Path = {
 }
 export type Month = {
   question: string
+  opening: string
   main: string
-  plan: [start: number, end: number, aim: string][]
+  art?: string
+  edition: string
+  plan: [start: number, end: number, aim: string, span: string][]
   companion: [passage: string, reason: string]
   revisit: [passage: string, reason: string]
   forward: string

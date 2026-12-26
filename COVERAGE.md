@@ -15,15 +15,16 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Whole-work guides | 57 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
-| Months | 0 | 12 |
+| Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1456
-Credited works of art · 175
+Source records · 1459
+Credited works of art · 177
 Section notes · 466
 Terms and practices · 0
 Complete-book sittings · 940
+Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
 

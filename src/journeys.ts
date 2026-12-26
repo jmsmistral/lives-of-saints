@@ -1,4 +1,5 @@
 import {books, evenings, extras, guides, lives, nameFor, paths, reading, routes, sources, stops, visitFor, year, type Itinerary, type Visit} from '../content/library.ts'
+import {seasons} from '../content/months.ts'
 import {reader} from './store.ts'
 import {act, arrowTitle, divider, esc, link, locator, note, passageAccess, picture, reflection, roman, titlePage, tools} from './shared.ts'
 import {guideLength} from './catalogue.ts'
@@ -25,7 +26,7 @@ function waymark(visit:Visit){
   const {i,route,step}=visit
   if(step.kind==='return')return 'Final reading'
   if(step.kind==='companion')return 'Companion'
-  return (i+1)+' of '+route.steps.length
+  return (i+1)+' of '+(route.steps.length-(route.month?2:0))
 }
 export function resumeLine(id:string){
   const key=reader.cursors['paths/'+id]
@@ -43,7 +44,7 @@ function detailsFor(id:string){
   return `<div class="path-choices"><span>${minutes(route)} min · ${access(route)}</span><span>${icon('book')} ${sustained}</span>${resumeLine(id)}</div>`
 }
 export function pathsPage(){
-  const lead=year.length?'First evenings, a year of reading or a single question.':'Begin with a pair of lives, a question or a whole book.'
+  const lead='First evenings, a year of reading or a single question.'
   return `<div class="wrap itineraries">
     ${titlePage('The reading order','Paths',lead)}
     <div class="thresholds">
@@ -52,11 +53,11 @@ export function pathsPage(){
         <p>Fourteen encounters in seven pairs. Begin with the people Antony goes out to see and return to the people who come looking for him.</p>
         <div class="path-choices"><span>${Math.min(...evenings.map(k=>reading(k).minutes))}–${Math.max(...evenings.map(k=>reading(k).minutes))} min each · Free</span>${resumeLine('first-evenings')}</div>
       </div></section>
-      ${year.length?`<section>${picture(yearArt(),true)}<div><div class="kicker">A year of reading</div>
+      <section>${picture('yearIcon',true)}<div><div class="kicker">A year of reading</div>
         <h2>${link('paths/year',arrowTitle('A year in the company of saints'))}</h2>
         <p>Twelve questions and a place at the table for a second voice each month. Take a whole book slowly, or come for a single page.</p>
         <div class="path-choices"><span>Monthly reading order · Free</span>${resumeLine('year')}</div>
-      </div></section>`:''}
+      </div></section>
     </div>
     ${divider}
     <section class="questions"><h2>Questions worth living with</h2>
@@ -69,9 +70,6 @@ export function pathsPage(){
     </section>
     <div class="closing">${link('books/guides',icon('book')+' Browse all whole-work guides','outline')}</div>
     </div>`
-}
-function yearArt(){
-  return books[year.at(-1)!.main].art||lives.macrina.art!
 }
 function scene(step:Step) {
   return extras[step.read]?.title||lives[step.read]?.title||stops[step.read]?.part.title
@@ -90,7 +88,7 @@ export function readingRow(route:Itinerary, step:Step) {
   const active=reader.cursors['paths/'+route.id]===step.key
   const access=r.local?'Free here':passageAccess(r)
   return `<article class="path-reading" id="step-${i+1}" tabindex="-1"${active?' aria-current="step"':''}>
-    <div class="path-number">${step.kind==='return'?icon('back'):roman(i+1)}</div>
+    <div class="path-number">${step.kind==='return'?icon('back'):step.kind==='companion'?icon('book'):roman(i+1)}</div>
     <div><div class="kicker">${step.kind==='return'?'Return to ':''}${esc(rubric(step))}
     ${active?'<span class="private">Your place</span>':''}</div>
     <h3>${link(step.key,arrowTitle(scene(step)))}</h3>
@@ -181,5 +179,123 @@ export function pathEnd(visit:Visit){
   }
   const m=year[route.month!-1]
   return `<section class="path-end">${!next?`<p class="question">${esc(m.forward)}</p>`:''}
-    <div class="closing">${nextStep||link('paths/'+(route.month!<year.length?'month-'+(route.month!+1):'year'),route.month!<year.length?'Next month':'The year','outline')}${linkToPath}</div></section>`
+    <div class="closing">${nextStep||nextMonth(route.month!)}${linkToPath}${note('paths/'+slug)}</div></section>`
+}
+
+function nextMonth(n:number){
+  return n<year.length?link('paths/month-'+(n+1),'Month '+(n+1)+' '+icon('arrow'),'outline'):
+    link('paths/year',icon('back')+' Return to the year','outline')
+}
+function shortTime(route:Itinerary){
+  return readTime(route.steps.slice(-2).map(s=>s.read))+' min'
+}
+function mainTime(route:Itinerary){
+  const count=route.steps.length-2
+  const mins=readTime(route.steps.slice(0,count).map(s=>s.read))
+  const duration=mins<90?mins+' min':Math.floor(mins/60)+' hr'+(mins%60?' '+mins%60+' min':'')
+  return count+' sittings · '+duration
+}
+function mainAccess(route:Itinerary){
+  return route.steps.slice(0,-2).every(s=>reading(s.read).local)?'Free here':'Free online'
+}
+function calendarEntry(n:number){
+  const m=year[n-1], id='month-'+n, book=books[m.main], route=routes[id], light=route.steps.at(-2)!
+  return `<article id="month-${n}" class="calendar-entry">
+    <div class="path-number">${roman(n)}</div>
+    <div>
+      <h3>${link('paths/'+id,arrowTitle(m.question))}</h3>
+      <p><cite>${esc(book.title)}${year[n]?.main===m.main?' · I':year[n-2]?.main===m.main?' · II':''}</cite></p>
+      <div class="path-choices"><span>${mainTime(route)}</span><span>${mainAccess(route)}</span>${resumeLine(id)}</div>
+    </div>
+    <div class="long-choice">
+      <div class="kicker">Short reading · ${shortTime(route)}</div>
+      ${link(light.key,arrowTitle(rubric(light)))}
+    </div>
+  </article>`
+}
+export function yearPage(){
+  const v=resumeVisit('year')
+  return `<div class="wrap path">
+    <header class="path-head">
+      <div><div class="kicker">${link('paths','Paths')} <i></i> Twelve months</div>
+        <h1>A year in the company of saints</h1>
+        <div class="prose">
+          <p>Begin in any month. Read as far as one of the four breaks, or go on for as long as you like. At the end, meet a second witness and take that person back with you to one passage.</p>
+          <p>For a short evening, take just the two closing readings. All the texts are free.</p>
+        </div>
+        <div class="actions">${link(v?v.step.key:'paths/month-1',(v?'Resume · '+pathName(v)+' · '+waymark(v):'The first month')+' '+icon('arrow'),'button')}
+          ${act('print','Print the year','under')}</div>
+      </div>${picture('yearIcon')}
+    </header>
+    ${divider}
+    <div class="questions calendar">
+      ${seasons.map((name,i)=>`<section><h2>${esc(name)}</h2>
+        ${[1,2,3].map(n=>calendarEntry(i*3+n)).join('')}</section>`).join('')}
+    </div>
+    <div class="closing">${tools('paths/year')} ${link('paths',icon('back')+' Other paths','under')}</div>
+    </div>`
+}
+function monthPart(route:Itinerary,i:number){
+  const m=year[route.month!-1], [a,b,aim,span]=m.plan[i], offset=m.plan[0][0]
+  const section=route.steps.slice(a-offset,b-offset+1)
+  return `<section id="part-${i+1}" class="month-part" tabindex="-1">
+    <div class="kicker">Part ${roman(i+1)}</div><h3>${locator(span)}</h3>
+    <p>${esc(aim)}</p>
+    <ol start="${a}" aria-label="Sittings in part ${i+1}">
+      ${section.map(s=>{
+        const r=reading(s.read), active=reader.cursors['paths/'+route.id]===s.key
+        return `<li><a href="#/${s.key}"${active?' aria-current="step"':''}>
+          <span class="path-number" aria-hidden="true">${stops[s.read].index+1}</span>
+          <span>${esc(scene(s))}<span class="meta">${active?'<b class="private">Your place · </b>':''}${locator(r.span)}</span></span>
+          <span class="meta">${r.minutes} min</span></a></li>`
+      }).join('')}
+    </ol>
+    </section>`
+}
+export function monthPage(id:string){
+  const route=routes[id], n=route.month!, m=year[n-1], v=resumeVisit(id), book=books[m.main]
+  const light=route.steps.at(-2)!, start=route.steps[0]
+  const begin=m.plan[0][0]===1?'Begin the book':'Begin at '+esc(reading(start.read).span)
+  return `<div class="wrap path month">
+    <header class="path-head"><div>
+      <div class="kicker">${link('paths/year','The year')} <i></i> Month ${roman(n)}</div>
+      <h1>${esc(m.question)}</h1>
+      <div class="prose">${reflection([m.opening])}</div>
+      <div class="meta"><cite>${esc(book.title)}</cite><br>${mainTime(route)} · ${mainAccess(route)}</div>
+      <div class="actions">
+        ${link(v?.step.key??start.key,(v?'Resume · '+waymark(v):begin)+' '+icon('arrow'),'button')}
+        ${link(light.key,'Short reading · '+shortTime(route),'under')}
+        ${act('jump','Reading order','under','order')}
+      </div>
+    </div>${picture(m.art??book.art!)}</header>
+    ${divider}
+    <div class="path-body">
+      <section id="order" tabindex="-1">
+        <div class="kicker">${esc(seasons[Math.floor((n-1)/3)])}</div>
+        <h2>${link('books/'+m.main,arrowTitle(book.title))}</h2>
+        <p class="byline">${esc(book.by)}</p><p class="meta">${esc(m.edition)}</p>
+        <div class="path-choices">
+          ${m.plan.map((_,i)=>act('jump','Part '+roman(i+1),'under','part-'+(i+1))).join('')}
+          ${act('jump','Short reading','under','short')}
+        </div>
+        ${m.plan.map((_,i)=>monthPart(route,i)).join('')}
+      </section>
+      <section id="short" tabindex="-1">
+        <h2>The short reading</h2>
+        <p class="meta">${shortTime(route)} · ${access({...route,steps:route.steps.slice(-2)})}</p>
+        ${readingRow(route,light)}
+        ${readingRow(route,route.steps.at(-1)!)}
+        <div class="path-tools">${tools('paths/'+id)}${act('print','Print this month','under')}</div>
+      </section>
+    </div>
+    ${divider}
+    <section class="carry" id="forward"><h2 class="kicker">A question to carry with you</h2>
+      <p class="question">${esc(m.forward)}</p>
+      <nav class="closing" aria-label="Months">
+        ${n>1?link('paths/month-'+(n-1),icon('back')+' Month '+(n-1),'under'):''}
+        ${n<year.length?link('paths/year','The year','under'):''}
+        ${nextMonth(n)}
+      </nav>
+    </section>
+    </div>`
 }

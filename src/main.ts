@@ -6,13 +6,13 @@ import '@fontsource-variable/source-sans-3'
 import './style.css'
 import './journeys.css'
 import {margins} from '../content/margins.ts'
-import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, terms, visitFor} from '../content/library.ts'
+import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms, visitFor} from '../content/library.ts'
 import {act, artCredit, esc, evidence, link, paras, readLine, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {move} from './state.ts'
 import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
-import {pathsPage, pathPage} from './journeys.ts'
+import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
 import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel} from './catalogue.ts'
 import {exportShelf, importPanel, preview, restore, shelf} from './shelf.ts'
 
@@ -114,6 +114,8 @@ function page(section:string,id:string) {
   if(section==='books'&&Object.hasOwn(books,id))return bookPage(id)
   if(section==='paths'&&!id)return pathsPage()
   if(section==='paths'&&id==='first-evenings')return firstEvenings()
+  if(section==='paths'&&id==='year')return yearPage()
+  if(section==='paths'&&itineraries[id]?.month)return monthPage(id)
   if(section==='paths'&&Object.hasOwn(paths,id))return pathPage(id)
   if(section==='together'&&comparison(id))return together(id)
   return `<div class="narrow">${titlePage('This edition','Page not found')}${link('','Return to the first reading')}</div>`

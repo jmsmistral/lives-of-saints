@@ -145,6 +145,7 @@ function nextPart(id:string) {
 }
 export function passage(id:string,visit?:Visit){
   const r=reading(id), p=personFor(id), rec=stops[id], s=sources[r.source], key='read/'+id
+  const skip=rec?.part.skip, skipKey=skip&&(visit?.route.steps.find(x=>x.read===skip[0])?.key??'read/'+skip[0])
   const title=rec?.part.title??extras[id]?.title??p?.title
   const book=passageBooks[id]
   const whole=guides[book]?.some(x=>x.reading.source===r.source)
@@ -160,17 +161,17 @@ export function passage(id:string,visit?:Visit){
       <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
       <p>${esc(r.cue)}</p>
-      ${rec?.part.skip?`<p>${link('read/'+rec.part.skip[0],esc(rec.part.skip[1]),'under')}</p>`:''}
+      ${skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
-    ${local&&rec?.part.skip?`<p>${link('read/'+rec.part.skip[0],esc(rec.part.skip[1]),'under')}</p>`:''}
+    ${local&&skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p>Opening the text…</p></article>`:''}
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${goSource(r.second,'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}
-    ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div><p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`:''}
+    ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div>${visit?'':`<p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`}`:''}
     <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(whole?'The whole work':guides[book]?'Related guide':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${visit?pathEnd(visit):''}
     ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
@@ -178,7 +179,7 @@ export function passage(id:string,visit?:Visit){
   </div>`
 }
 function readingCopy(key:string,body:string) {
-  if(key==='canticle'||key==='assisi'||key==='confessions')return body.split(/\n\n/).map(stanza=>{
+  if(['canticle','assisi','confessions','mac'].includes(key))return body.split(/\n\n/).map(stanza=>{
     if(!stanza.includes('\n'))return '<p>'+esc(stanza)+'</p>'
     const lines=stanza.split('\n').map(line=>`<span>${esc(line)}</span>`)
     return `<p class="stanza">${lines.join('\n')}</p>`

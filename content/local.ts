@@ -65,6 +65,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  ter:{347:'mtOpen'},
   confessions:{13:'ben285',54:'ben287',115:'ben288',122:'ben290',128:'ben301',208:'ben302',222:'ben303',240:'benDeath',411:'ben304'},
   kyamtha:{2:'twoNames'},
   tovma:{2:'tatevTwo'},
@@ -403,6 +404,10 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  ter:{
+    347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
+      [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
+  },
   confessions:{
     0:['More than an admission','One act of speaking can acknowledge a sin, profess faith and give praise. Try to hear all three senses of confession in the title. There will be a remarkable test of them in Book X when Augustine turns to the man he is as he writes.',
       [['augNotes1','O’Donnell on the title']]],

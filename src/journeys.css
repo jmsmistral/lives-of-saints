@@ -6,7 +6,8 @@
 .thresholds h2,.questions h3,.path-reading h3,.difficulty h3,.longer h2{margin:.24em 0;font-size:clamp(1.8rem,2.4vw,2.06rem)}
 .thresholds p,.questions p,.path-reading p,.difficulty p,.path-end>p:not(.question),.longer p{font-size:var(--small);line-height:var(--leading);color:var(--soft);margin:.5em auto}
 .path-choices{display:flex;flex-wrap:wrap;align-items:center;gap:.45em 1.5em;margin-top:.75em;font:450 .97rem/1.4 var(--sans);color:var(--muted)}
-.path-choices span,.path-choices a{white-space:nowrap}
+.path-choices span{white-space:nowrap}
+.path-choices a{text-wrap:balance}
 .path-choices svg{font-size:.94em;margin-right:.12em;vertical-align:-.16em}
 .questions{max-width:925px;margin:auto}
 .questions>h2{font-size:clamp(2.3rem,3.2vw,3rem);text-align:center;margin-bottom:.6em}
@@ -94,7 +95,7 @@
   .thresholds .mini{float:right;margin:0 0 .7em 1em;width:22%}
   .thresholds h2{font-size:1.83rem}
   .path-head .button{flex:1 0 100%}
-  .questions article{gap:.5em .7em;grid-template-columns:1.5em 1fr}
+  .questions article{gap:.5em .7em;grid-template-columns:2em minmax(0,1fr)}
   .questions .path-number{font-size:1.06rem;margin-top:.85em}
   .questions h3{font-size:1.77rem}
   .route-nav{margin-top:.7rem}
@@ -119,3 +120,54 @@
   .path-head,.path .divider{margin:.3cm auto}
   .questions article{break-inside:avoid}
 }
+
+.calendar section{margin:4.15rem 0}
+.calendar h2{text-align:center;font-size:clamp(2.2rem,3.5vw,3rem);margin:0 auto .3em;color:var(--wine)}
+.calendar .path-number{margin-top:.4em!important}
+.calendar .long-choice{align-self:center}
+.calendar .long-choice .with-arrow svg{vertical-align:-.1em}
+.calendar article p{margin:.36em 0}
+.calendar article .path-choices{margin-top:.45em}
+.month #order>h2{margin:.36em 0 .27em}
+.month .byline{font-size:var(--small);margin:.45em 0}
+.month #order>.meta{max-width:32rem;text-wrap:pretty}
+.month #order .path-choices{gap:.35rem 1.4rem}
+.month #order .path-choices .under{padding:.5em 0}
+.month-part{margin-top:2.75rem}
+.month-part h3{margin:.25em 0;font-size:clamp(1.72rem,2.1vw,2.04rem)}
+.month-part p{font-size:var(--small);line-height:var(--leading);margin:.55em 0}
+.month-part ol{list-style:none;padding:0}
+.month-part li a{display:grid;align-items:baseline;grid-template-columns:2rem minmax(0,1fr) auto;gap:1rem;padding:.86rem .38em .86rem 0;border-bottom:1px solid var(--line);font-size:calc(1.27rem * var(--factor));line-height:1.18}
+.month-part li .path-number{margin:0;font-size:1.12rem}
+.month-part li .meta{display:block;margin-top:.26em}
+.month-part li .meta:last-child{font-size:.96rem}
+.month-part li b{color:var(--wine);font-weight:550}
+.month-part a[aria-current]{border-color:var(--gold)}
+.month #short>.meta{margin:.75em 0 .2em}
+.month #short .path-reading{display:block}
+.month #short .path-number{display:none}
+.month .path-tools .under{margin-top:1rem}
+.carry{margin:0 auto;max-width:640px;text-align:center}
+.carry .kicker{justify-content:center}
+.carry .question{font-size:calc(1.72rem * var(--factor));text-wrap:balance;line-height:1.3;margin:1rem 0}
+.carry .closing{margin-top:2rem}
+@media(max-width:770px){
+  .calendar section{margin:2.75rem 0}
+  .month #short{margin-top:3rem}
+  .month #order .path-choices{gap:0 1em}
+  .month-part li a{gap:.75rem;grid-template-columns:1.35rem minmax(0,1fr) auto}
+}
+@media(max-width:540px){
+  .month-part li a{grid-template-columns:1.45rem minmax(0,1fr);gap:0 .75rem;padding-right:0}
+  .month-part li span.meta:last-child{grid-column:2;margin-top:.16em}
+  .calendar article .path-choices{gap:.4rem .92rem}
+  .calendar .path-choices span{white-space:normal}
+  .carry .question{font-size:calc(1.45rem * var(--factor))}
+  .month .path-head .actions{gap:.75em}
+  .calendar .long-choice .kicker{display:block;font-style:normal;margin-bottom:.38em}
+  .calendar .long-choice .kicker+a{font-style:normal}
+}
+.month .path-head cite{font:italic 400 calc(1.26rem * var(--factor))/1.21 var(--serif);color:var(--soft);display:inline-block;margin-bottom:.35rem}
+.month .path-head .actions{column-gap:1.17em}
+.calendar-entry .path-number{font-variant-numeric:lining-nums}
+@media(min-width:771px) and (max-width:1000px){.path-head .actions{justify-content:center}}
