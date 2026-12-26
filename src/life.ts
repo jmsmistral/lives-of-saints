@@ -143,7 +143,20 @@ export function passage(id:string){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-const credits: Record<string,string>={aug8:'Translated by J. G. Pilkington · 1887',poss:'Translated by H. T. Weiskotten · 1919',ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
+const credits: Record<string,string>={gkc:'G. K. Chesterton · Hodder and Stoughton, 1923',aug8:'Translated by J. G. Pilkington · 1887',poss:'Translated by H. T. Weiskotten · 1919',ben:'Translated by P. W. · 1911 edition',ell:'Translated by H. Ellershaw · 1892',mart:'Translated by Alexander Roberts · 1894',ter:'Translated by David Lewis · 1904 edition',mac:'Translated by W. K. Lowther Clarke · 1916',pass:'Translated by R. E. Wallis · Ante-Nicene Fathers III'}
+function readingCopy(key:string,body:string) {
+  const lines=body.split('\n')
+  if(key!=='gkc')return paras(lines)
+  // Preserve emphasis and the one four-line stanza. All transcription text is escaped first.
+  const html=[]
+  for(let i=0;i<lines.length;){
+    const n=lines[i].startsWith("'Of Courtesy,")?4:1
+    const text=lines.slice(i,i+n).map(esc).join('<br>')
+    html.push('<p>'+text.replace(/‹([^‹›]+)›/g,'<i>$1</i>')+'</p>')
+    i+=n
+  }
+  return html.join('')
+}
 export async function loadText(r:Reading) {
   const node=document.querySelector<HTMLElement>('.original')
   if(!node||!r.local)return
@@ -154,7 +167,7 @@ export async function loadText(r:Reading) {
     const text:[string,string][]=await response.json()
     const src=sources[key+'Original']??sources[r.source]
     node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small>${esc(credits[key]||src.edition)}</small></header>`+
-      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${paras(body.split('\n'))}</section>`).join('')+
+      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}</section>`).join('')+
       `<div class="source-end">${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
   }catch{node.innerHTML=`<p>The reading copy could not be opened. ${goSource(r,'Open the source','under')}</p>`}
   node.setAttribute('aria-busy','false')

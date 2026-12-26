@@ -1,3 +1,5 @@
+import assisi from './assisi.ts'
+import chesterton from './chesterton.ts'
 import ireland from './ireland.ts'
 import frontiers from './frontiers.ts'
 import constantinople from './constantinople.ts'
@@ -18,7 +20,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special, Term} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,]
+const batches: Batch[] = [household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){

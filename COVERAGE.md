@@ -4,25 +4,25 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 | Measure | Actual | Aim |
 | --- | ---: | ---: |
-| Individual lives in the core | 39 | 120 |
+| Individual lives in the core | 41 | 120 |
 | Early settings | 30 | 30 |
-| Catholic settings | 5 | 45 |
+| Catholic settings | 7 | 45 |
 | Eastern Orthodox settings | 4 | 45 |
 | Less familiar lives | 17 | 60 |
-| Extended studies | 27 | 36 |
+| Extended studies | 29 | 36 |
 | Less familiar extended studies | 10 | 18 |
-| Distinct substantial works | 66 | 60 |
-| Whole-work guides | 11 | 8 |
+| Distinct substantial works | 73 | 60 |
+| Whole-work guides | 12 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
 | Months | 0 | 12 |
 
 Additional Oriental Orthodox lives · 0
 
-Source records · 201
-Credited works of art · 39
+Source records · 221
+Credited works of art · 41
 Terms and practices · 0
-Complete-book sittings · 155
+Complete-book sittings · 174
 
 ## Reading guides
 
@@ -37,7 +37,8 @@ Complete-book sittings · 155
 - Dialogues II · Of the Life and Miracles of St. Benedict · 16 sittings
 - Life of Saint Augustine · 15 sittings
 - Confession · Confessio · 12 sittings
+- St. Francis of Assisi · 19 sittings
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi
