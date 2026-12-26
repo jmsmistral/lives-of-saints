@@ -231,9 +231,9 @@ textarea{font-size:1.2rem;line-height:1.55;margin-top:.6em;resize:vertical}
 input[type=checkbox]{width:1.05em;height:1.05em;margin:0 .3em 0 0;vertical-align:-.17em}
 input::placeholder,textarea::placeholder{color:var(--muted)}
 form[role=search]{max-width:900px;margin:0 auto 2.4rem}
-.search-field{position:relative;font-size:1.15rem}
-.search-field .icon{position:absolute;left:.94em;top:.9em;color:var(--muted)}
-.search-field input[type=search]{font:400 1.27rem var(--serif);padding:.65em .75em .65em 2.5em}
+.search-field{display:block;position:relative;font-size:1.15rem}
+.search-field .icon{position:absolute;left:.85em;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-field input[type=search]{display:block;font:400 1.27rem var(--serif);padding:.65em .75em .65em 2.5em}
 .filter-row{margin-top:1rem;gap:.6em 1.7em}
 .filter-row>label{cursor:pointer}
 .filter-row .under{margin-left:auto}
@@ -431,7 +431,6 @@ dialog .kicker{margin-top:1.6rem}
   .filter-row{gap:.9em}
   .filter-row .under{margin-left:0}
   .search-field input[type=search]{font-size:1.1rem}
-  .search-field .icon{top:.68em}
   .evening{gap:.6rem}
   .evening .number{min-width:1.5rem;font-size:1rem}
   .evening .meta{font-size:.89rem}
@@ -540,4 +539,20 @@ dialog .kicker{margin-top:1.6rem}
 @media(max-width:350px){
   .opening .kicker{letter-spacing:.075em;gap:.45em}
   .opening .kicker i{width:.72rem}
+}
+
+/* A companion shelf, ordered by the communities who keep these lives */
+.companions section{margin-top:3rem}
+.companions section>h2{border-bottom:1px solid var(--gold);padding-bottom:1em}
+.companions article{display:flex;align-items:flex-start;gap:clamp(1.1rem,3vw,2rem);padding:2rem 0;border-bottom:1px solid var(--line)}
+.companions h3{font:600 clamp(1.85rem,3.3vw,2.35rem)/1.09 var(--display);letter-spacing:-.02em;margin-bottom:.4rem}
+.companions article p{font-size:var(--small);line-height:var(--leading);margin:.5em 0}
+.companions h3 .text-link:hover,.companions h3 .text-link:focus-visible{color:var(--wine);text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+.companions .band{border-top:0;padding-top:0}
+.companions aside h2{margin:0 0 .5em}
+.companions aside p{margin:.6em 0}
+.index-row .label{margin-bottom:.5em;color:var(--wine)}
+@media(max-width:580px){
+  .companions article{display:block}
+  .companions article .mini{width:76px;margin:0 0 .8rem 1em;float:right}
 }

@@ -47,6 +47,7 @@ export type Person = {
   dates: string
   place: string
   setting: Setting
+  community?: string
   century: number
   region: string
   states: string[]

@@ -34,9 +34,12 @@ export const books: Record<string, Book> = {
   },
   sayings: {
     title: 'The Sayings of the Desert Fathers', by: 'The alphabetical collection', genre:'Testimony',
-    scope: 'Collected sayings · 269 pages · read in small groups',
+    scope: 'Collected sayings · alphabetical by Greek name',
     note:'A book for a reader who wants to hear questions as well as answers. The austerity of a reply can be disconcerting. Try reading several encounters under one name before deciding what an elder meant for one particular visitor. Keep the longer narratives in Palladius to hand.',
-    editions:[['ward','Choose Ward for its compact alphabetical arrangement. The bookshop describes the volume. It does not offer the full text.']]
+    editions:[['ward','Choose Ward for its compact alphabetical arrangement. The bookshop describes the volume. It does not offer the full text.'],
+      ['apophVivian','Tim Vivian in two volumes for the Greek setting, other readings of the text and an extensive glossary.'],
+      ['apophSecond','If you already have the first, this is the volume from theta to omega. Look here for Moses, Poemen, Sarah and Syncletica.'],
+      ['sayingsOriginal','Greek and facing Latin. The file is large. Use the printed columns, two per page.']]
   }
 }
 export const art: Record<string, Art> = {

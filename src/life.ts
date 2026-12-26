@@ -8,6 +8,7 @@ import {reader} from './store.ts'
 
 function firstLine(p:Person) {
   const n=evenings.indexOf(p.id)
+  if(p.community)return `<div class="kicker">${link('lives/companion','Companion shelf')} <i></i><span>${esc(p.community)}</span></div>`
   if(n<0)return `<div class="kicker">${link('lives','Lives')} <i></i><span>${esc(p.place).replaceAll(' ·','&nbsp;·')}&nbsp;· ${esc(p.dates).replaceAll(' ·','&nbsp;·').replace(/\b([cd])\. /g,'$1.&nbsp;')}</span></div>`
   return `<div class="kicker">${link('paths/first-evenings','The first evenings')} <i></i> ${roman(n+1)} of ${roman(evenings.length)}</div>`
 }

@@ -54,6 +54,9 @@ for(const p of people){
   expect(margins[id],id+' missing study notes in content/margins.ts')
   expect(/^[a-z0-9-]+$/.test(id),id+' unstable ID')
   expect(p.recognition.length&&p.sections.length&&p.scene&&p.evidence.length&&p.question&&p.response,id+' incomplete life')
+  if(p.setting==='Oriental Orthodox'){
+    expect(p.community&&p.recognition.some(([name])=>name==='Oriental Orthodox'),id+' companion shelf needs a named Church and witness')
+  }
   if(p.extended)expect(p.sections.length>=3,id+' lacks developed sections')
   for(const [,k] of p.recognition)source(k,id)
   for(const [k] of p.evidence)source(k,id)

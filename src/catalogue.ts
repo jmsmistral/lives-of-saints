@@ -18,7 +18,7 @@ const filters: Record<string,(p:Person)=>string[]>={
 type SearchState={q:string, filters:Record<string,string>,discovery:boolean,extended:boolean}
 const empty=():SearchState=>({q:'',filters:{},discovery:false,extended:false})
 let state=empty(), bookSearch='', genre='', full=false
-const haystack=new Map(people.map(p=>[p.id,normal([p.name,...p.aliases,p.title,p.scene,p.question,p.place,p.region,p.setting,...p.themes,...p.states,p.discovery,...p.sections.flat(),p.response,p.themes.some(x=>x==='Manual labour')?'work':null,p.states.includes('Parent')?'care at home family':null].join(' '))]))
+const haystack=new Map(people.map(p=>[p.id,normal([p.name,...p.aliases,p.title,p.scene,p.question,p.place,p.region,p.setting,p.community,...p.themes,...p.states,p.discovery,...p.sections.flat(),p.response,p.themes.some(x=>x==='Manual labour')?'work':null,p.states.includes('Parent')?'care at home family':null].join(' '))]))
 const fits=(str:string,q:string)=>normal(q).split(' ').every(word=>word.length<3||str.includes(word))
 export function matches(p:Person,filter:SearchState){
   const {q,discovery,extended}=filter
@@ -28,19 +28,37 @@ const options=(items:string[],value:string)=>items.map(v=>`<option ${v===value?'
 function resultLives(){
   const arr=people.filter(p=>matches(p,state)).sort((a,b)=>a.name.localeCompare(b.name,'en'))
   return `<div class="count" role="status">${arr.length} ${arr.length===1?'life':'lives'}</div>${arr.length?arr.map(p=>`<article class="index-row">
-    <div><h2>${personLink(p.id)}</h2><div class="meta">${esc(p.place)} · ${p.dates}</div>
+    <div>${p.community?`<div class="label">${link('lives/companion','Companion shelf')} · ${esc(p.community)}</div>`:''}<h2>${personLink(p.id)}</h2><div class="meta">${esc(p.place)} · ${p.dates}</div>
     ${p.extended?'<small>Extended study</small>':''}</div>
     <div><p>${esc(state.discovery?p.discovery:p.scene)}</p>${link('read/'+p.id,esc(p.title)+' · '+p.reading.minutes+' min','under')}</div>${save('lives/'+p.id)}</article>`).join(''):'<p>No lives match this combination. Try a name, place or practice, or clear the filters.</p>'}`
 }
 export function livesPage(q?:string){
   if(q!==undefined) state={...empty(),q}
-  return `<div class="wrap index">${titlePage('An index of lives','Lives','Try a place, a question or a name. Follow a less familiar voice into the collection.')}
+  return `<div class="wrap index">${titlePage('An index of lives','Lives','Try a place, a question or a name. Follow a less familiar voice into the collection.',link('lives/companion','Companion shelf · Oriental Orthodox lives '+icon('arrow'),'under'))}
     <form id="lives-filter" role="search"><label class="search-field">${icon('search')}<input type="search" aria-label="Search lives" name="q" value="${esc(state.q)}" placeholder="Search lives, places, work, prayer…"></label>
     <div class="filter-row"><label><input type="checkbox" name="discovery" ${state.discovery?'checked':''}> Less familiar lives</label>
     <label><input type="checkbox" name="extended" ${state.extended?'checked':''}> Extended studies</label>
     ${act('filters','Filters '+icon('down'),'text-link','',`aria-expanded="${!!Object.values(state.filters).some(Boolean)}" aria-controls="filter-grid"`)}${act('clear','Clear all','under')}</div>
     <div id="filter-grid" ${Object.values(state.filters).some(Boolean)?'':'hidden'}>${Object.entries(filters).map(([name,fn])=>`<label>${name}<select name="${name}"><option value="">Any</option>${options([...new Set(people.flatMap(fn))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),state.filters[name])}</select></label>`).join('')}</div></form>
     <div id="results">${resultLives()}</div></div>`
+}
+export function companions(){
+  const other=people.filter(p=>p.community)
+  const churches=[...new Set(other.map(p=>p.community!))]
+  return `<div class="narrow companions">
+    ${titlePage(link('lives','Lives')+' <i></i> Companion shelf','Oriental Orthodox lives','As a girl in Egypt, Sarah reads the lives of monks. Centuries later, her own story is read aloud in church. What happens between one reading and the next?')}
+    ${churches.map(church=>`<section>
+      <h2 class="kicker">${esc(church)}</h2>
+      ${other.filter(p=>p.community===church).map(p=>`<article>
+        ${p.art?picture(p.art,true):''}
+        <div><h3>${link('lives/'+p.id,esc(p.name))}</h3><div class="meta">${esc(p.place)} · ${esc(p.dates)}</div>
+        <p>${esc(p.scene)}</p>${link('read/'+p.id,esc(p.title)+' · '+p.reading.minutes+' min '+icon('arrow'),'under')}</div>
+      </article>`).join('')}
+      </section>`).join('')}
+    <aside class="band"><h2>About this shelf</h2>
+      <p>These pages follow particular Oriental Orthodox Churches through their own books of remembrance, hymns and witnesses. We name the Church whose commemoration we have traced. In the earliest lives this is a way of identifying the reader of a story today. It need not tell us how the person in the story would have named their community.</p>
+      <p>These Churches form a communion distinct from the Eastern Orthodox Churches. All the lives on this shelf can also be found by name in the ${link('lives','main index','under')}.</p>
+    </aside></div>`
 }
 function firstListing(id:string) {
   const editions=books[id].editions

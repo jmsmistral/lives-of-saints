@@ -11,7 +11,7 @@ import {flourish, icon} from './icons.ts'
 import {move} from './state.ts'
 import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
-import {booksPage, bookPage, livesPage, filterForm, pathsPage, searchPanel} from './catalogue.ts'
+import {booksPage, bookPage, livesPage, companions, filterForm, pathsPage, searchPanel} from './catalogue.ts'
 import {exportShelf, importPanel, preview, restore, shelf} from './shelf.ts'
 
 const main=document.querySelector('main')!
@@ -93,6 +93,7 @@ function page(section:string,id:string) {
   if(section==='about')return about()
   if(section==='shelf')return shelf()
   if(section==='lives'&&!id)return livesPage()
+  if(section==='lives'&&id==='companion')return companions()
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
   if(section==='read'&&reading(id))return passage(id)
   if(section==='books'&&!id)return booksPage()

@@ -4,6 +4,7 @@ import type {Reading} from './model.ts'
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
 export const credits: Record<string,string>={
+  sayings:'Sayings of the elders · translated here from the Greek alphabetical collection in Patrologia Graeca 65. The titles of individual sayings are supplied.',
   polotsk:'Life and Praise of Euphrosyne · translated here from the Slavonic in A. Sapunov’s 1888 printing. Titles and reading breaks supplied.',
   lviv:'Short Life · Lviv Historical Museum, MS 108, ff. 133v–135v. Translated here from Yulia Zhurina’s edition, Slavistica Vilnensis 65.2 (2020), pp. 133–134, CC BY 4.0. Headings and paragraph breaks supplied.',
   enclosure:'Neophytos the Recluse · translated here from the Greek printed by F. E. Warren in 1882. The list of places follows Stephanis’s punctuation. Headings and paragraph breaks supplied.',
@@ -141,6 +142,11 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string]>>={
+  sayings:{
+    1:['Upstairs or outside?', 'The Greek has dōmation, a room, after the verb for going up. I have followed the facing Latin and the Coptic account in placing the prayer on the roof. The whole scene is told about Sarah. There is no account in her own hand here.'],
+    3:['One word twice', 'Logismos is the word behind both the warning and the reply. It can mean a thought or a way of thinking. Hear the echo before deciding how much of the elders’ judgement of women Sarah shares.'],
+    7:['Inside the basket', 'The Greek has a little basket and leaves us to supply what is good or spoilt. The Latin opposite gives fruit. This is the last saying under Sarah in this printing. The English collection translated by Benedicta Ward includes a ninth.']
+  },
   lviv:{
     3:['Seven or seven hundred?', 'The short text on p. 134 looks like seven, with the next two words run together. The longer account on p. 14 has seven hundred. The unusual spelling of the day in the short version is read here in the light of the unambiguous Tuesday in the longer one.'],
     4:['Which sister?', 'Euphemia is named twice in this copy, first as the younger woman given the tonsure and then as the abbess’s sister. The longer telling gives the monasteries to Eudokia, the girl who came to learn her letters.'],
