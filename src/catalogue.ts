@@ -13,7 +13,7 @@ const filters: Record<string,(p:Person)=>string[]>={
   'State of life':p=>p.states,
   Practice:p=>p.themes,
   Length:p=>p.reading.minutes<=5?['5 min or less','10 min or less']:p.reading.minutes<=10?['10 min or less']:['Over 10 min'],
-  Access:p=>[sources[p.reading.source].access,...(p.reading.local?['In this edition']:[])]
+  Access:p=>[...(sources[p.reading.source].access==='Preview'?['Free','Free excerpt']:[sources[p.reading.source].access]),...(p.reading.local?['In this edition']:[])]
 }
 type SearchState={q:string, filters:Record<string,string>,discovery:boolean,extended:boolean}
 const empty=():SearchState=>({q:'',filters:{},discovery:false,extended:false})

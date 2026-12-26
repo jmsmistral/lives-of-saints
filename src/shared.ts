@@ -62,11 +62,12 @@ export function bookLine(id:string,reason?:string) {
   const b=books[id]
   return `<article class="book-line"><h3>${link('books/'+id,esc(b.title)+' '+icon('arrow'))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
 }
-export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(sources[r.source].access==='Free'?'Open passage':'View edition'),cl)
+export const passageAccess=(r:Pick<Reading,'source'>)=>sources[r.source].access==='Preview'?'Free excerpt':sources[r.source].access
+export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(['Free','Preview'].includes(sources[r.source].access)?'Open passage':'View edition'),cl)
 export function pairFor(id:string){return pairs.find(x=>x.people.includes(id))}
 export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)
-  return `<div class="line-item"><div class="meta">${r.minutes} min · ${sources[r.source].access} · ${esc(r.span)}</div><h3>${link('read/'+id,esc(label||nameFor('read/'+id))+' '+icon('arrow'))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
+  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${esc(r.span)}</div><h3>${link('read/'+id,esc(label||nameFor('read/'+id))+' '+icon('arrow'))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
 }
 export function termsFor(p:Person){
   const used=Object.entries(terms).filter(([,t])=>t.readings.includes(p.id)||p.themes.some(a=>t.term.toLowerCase()===a.toLowerCase()))
@@ -81,5 +82,5 @@ export function pairLink(id:string){
 }
 export function readingMeta(r:Reading) {
   const s=sources[r.source]
-  return `<span>${r.minutes} min</span><span>${s.access}${r.local?' in this edition':''}</span>${s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}`
+  return `<span>${r.minutes} min</span><span>${passageAccess(r)}${r.local?' in this edition':''}</span>${s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}`
 }

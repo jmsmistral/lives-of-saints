@@ -1,0 +1,103 @@
+import {s,webText,type Batch} from './batch.ts'
+
+const francis='Francis de Sales'
+const jane='Jane Frances de Chantal'
+const devout='Introduction to the Devout Life'
+const letters='Selected Letters of Saint Jane Frances de Chantal'
+const life='Francis de Sales, Sage and Saint'
+const stopp='Madame de Chantal: Portrait of a Saint'
+const zeal='The Reform of Zeal'
+const both='Letters of Spiritual Direction'
+const treatise='Treatise on the Love of God'
+const met={licence:'CC0',licenceUrl:'https://creativecommons.org/publicdomain/zero/1.0/',checked:'2026-12-26'}
+export default {
+  sources:{
+    devoutSFS:s(devout,francis,'Tr. and ed. Antony Mookenthottam, Armind Nazareth and Antony Kolencherry. S.F.S. Publications, Bangalore, second revised edition, 1995. ISBN 81-85376-46-8. Complete text at Philothea. A few quotation marks display as numbers.','https://philothea.de/devout-english.html'),
+    devoutRoss:s(devout,francis,'Tr. and ed. Allan Ross. Baronius Press, 332 pp., reset from the 1943 Burns Oates and Washbourne edition. ISBN 9780343434120.','https://www.baronius.com/introduction-to-the-devout-life.html','Purchase'),
+    devoutAlt:s(devout,francis,'Global Grey. Older English version with linked contents. Translator uncredited here. Chapter titles differ slightly from the Bangalore edition.','https://www.globalgreyebooks.com/online-books-2/saint-francis-de-sales_introduction-to-the-devout-life_complete-text.html'),
+    salesLove:s(treatise,francis,'Tr. Henry B. Mackey. DeSales Resources and Ministries, Classics, catalogue no. 011. Look for the separate volume. Check stock directly.','https://www.desalesresource.org/classics.html','Purchase'),
+    salesBen:s('St Francis de Sales','Benedict XVI','General audience, 2 March 2011. Includes the prayer in Paris and the letter of 14 October 1604 to Jane.','https://www.vatican.va/content/benedict-xvi/en/audiences/2011/documents/hf_ben-xvi_aud_20110302.html'),
+    salesPope:s('Totum amoris est','Pope Francis','Apostolic letter for the fourth centenary of the death of Francis de Sales, 28 December 2022.','https://www.vatican.va/content/francesco/en/apost_letters/documents/20221228-totum-amoris-est.html'),
+    salesDonlan:s(zeal+': François de Sales and Militant French Catholicism','Thomas A. Donlan','University of St Andrews, Centre for French History and Culture, 2018. Free monograph, PDF. E-book ISBN 978-1-907548-17-8.','https://cfhc.wp.st-andrews.ac.uk/files/2018/12/Donlan_Reform-of-Zeal-St-Andrews-2018.pdf'),
+    salesEng:s(life,'André Ravier','Tr. Joseph D. Bowler. Ignatius Press, San Francisco, 1988. Bibliographical notice by Joseph Kunjaparambil, Missionaries of St Francis de Sales. Look for a library copy.','https://salesianliterature.wixsite.com/spirituality/copy-of-muller-1','Uncertain'),
+    salesFr:s('François de Sales, un sage et un saint','André Ravier','Illustrated biography. Éditions Nouvelle Cité. Publisher’s record. Check availability before ordering.','https://www.nouvellecite.fr/product/41228/francois-de-sales/','Uncertain','French'),
+    salesChantal:s('Francis de Sales, Jane de Chantal: '+both,francis+' and '+jane,'Tr. Péronne Marie Thibert. Selection and introduction by Wendy M. Wright and Joseph F. Power. Classics of Western Spirituality, Paulist Press, 1988. ISBN 9780809129904.','https://www.paulistpress.com/bookproduct/2990-6-francis-de-sales-jane-de-chantal/','Purchase'),
+    chantalLife:s(stopp,'Elisabeth Stopp','DeSales Resource Center, second edition, 290 pp. Foreword by Marie Patricia Burns. Catalogue no. 220. Enquire about stock.','https://www.desalesresource.org/productsdetails_ISBN-220.html','Purchase'),
+    chantalLetters:s(letters,jane,'Tr. Sisters of the Visitation, Harrow. Preface by Cardinal Bourne. London, R. & T. Washbourne, 1918. Project Gutenberg 50592.','https://www.gutenberg.org/cache/epub/50592/pg50592-images.html'),
+    chantalBio:s('St Jane de Chantal','Oblates of St Francis de Sales','Account of her family, foundation and canonisation, with bibliography.','https://www.oblates.org/st-jane-de-chantal'),
+    chantalIEP:s('Jeanne-Françoise Frémyot, Baronne de Chantal','John J. Conley','Internet Encyclopedia of Philosophy. See especially sections 1 and 2. The chronology of her children in §1 conflicts with the letters.','https://iep.utm.edu/jeanne-francoice-fremyot-de-chantal/')
+  },
+  art:{
+    sales:{...met,file:'salesArt.jpg',size:[1095,1600],title:'Saint François de Sales, évêque de Genève',maker:'Jean Morin',date:'17th century',collection:'The Metropolitan Museum of Art · etching, first state · 41.56.16 · via Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Saint_Francois_de_Sales%2C_eveque_de_Geneve_MET_DP819836.jpg',alt:'Fine etched lines describe a man in a bishop’s dress within an octagonal frame. A shadow falls on half his face.'},
+    jane:{...met,file:'janeArt.jpg',size:[980,1600],title:'Sainte Jeanne Frémiot de Chantal',maker:'Claude Mellan',date:'after 1641',collection:'The Metropolitan Museum of Art · 53.601.270 · via Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Sainte_Jeanne_Fr%C3%A9miot_de_Chantal_MET_DP822427.jpg',alt:'Jane kneels, her hands crossed on her chest. Her habit falls in long folds on a bank of cloud.'}
+  },
+  books:{
+    'devout-life':{title:devout,by:francis,genre:'Own words',art:'sales',scope:'Five parts · a rule of life addressed to a lay reader',
+      note:'Notice how often the problem is one of proportion. What would be absurd in a workshop? What should you do in the minutes after a quarrel? Begin with I.3 and III.8–10.',
+      editions:[['devoutSFS','My choice for a first reading in English. The three translators explain their decisions. Try III.9, printed p. 192.',webText('One of the excellent practices')],['devoutAlt','For a different ear. This opens at III.9 in an older register. There is a linked table of contents above.','_Toc246389391'],['devoutRoss','A typeset alternative in print. Compare a page of Ross in the publisher’s sample before buying.']]},
+    'treatise-love':{title:treatise,by:francis,genre:'Own words',scope:'Longer theological work',
+      note:'How can God draw anyone to him while leaving them free? Begin with the passage on the cords of human kindness discussed by Pope Francis. Follow his references back into the Treatise.',
+      editions:[['salesLove','For a complete reading, look for the Mackey translation under 011.'],['salesPope','A way into the argument with quotations and numbered references. Search the letter for “cords”.']]},
+    'sales-life':{title:life,by:'André Ravier',genre:'Life',scope:'Full biography · from the French',note:'Ravier edited texts by Francis as well as writing about him. Set his sympathetic account of the Chablais beside Donlan on the duke’s decree.',
+      editions:[['salesEng','For interlibrary loan, ask for the 1988 Bowler translation. This is a book description.'],['salesFr','The French publisher’s entry for the illustrated biography.']]},
+    'zeal':{title:zeal,by:'Thomas A. Donlan',genre:'Commentary',scope:'Historical study · full PDF',
+      note:'How far could a Catholic critic of religious violence imagine freedom for Protestants? Read printed pp. 67–69 with their footnotes, then go back to the opening question of the book.',
+      editions:[['salesDonlan','Start at The Duke’s Silence on p. 67. Note the earlier biographers with whom Donlan disagrees.','page=78']]},
+    'two-directors':{title:both,by:francis+' and '+jane,genre:'Own words',scope:'Selected correspondence with several recipients',
+      note:'A good volume to keep if reading both writers. Attend to how each addresses a real person whose obstacles to prayer could differ considerably from yours.',
+      editions:[['salesChantal','For the editors’ introductions and Thibert’s English. Look up the volume by both names.']]},
+    'chantal-letters':{title:letters,by:jane,genre:'Own words',art:'jane',scope:'The Harrow selection · full 1918 volume',
+      note:'The chapter headings are the names of the people she wrote to. Follow one family through XXIII, XXIV and LXXIV. Then read LXXV for an unexpected liberty in conversation between two superiors.',
+      editions:[['chantalLetters','Keep the footnotes. The translators explain their omissions in the second preface. Check their running dates against the letters.']]},
+    'madame-chantal':{title:stopp,by:'Elisabeth Stopp',genre:'Life',scope:'Biography · 290 pages',
+      note:'For the years of widowhood, the foundation and the making of a writer. Choose the second edition to hear Stopp return to her portrait a quarter of a century later.',
+      editions:[['chantalLife','Includes Stopp’s retrospective essay of 1986. Ask a library for the title under Madame de Chantal.']]}
+  },
+  extras:{
+    'anger':{person:'sales',title:'The person I was angry with',note:'Two interiors appear in Francis’s last paragraph, the inside of a mouth and the inside of a house. How far does a reputation for sweetness travel?',
+      reading:{source:'devoutSFS',span:'Part III, chapter 8 · final three paragraphs',minutes:3,anchor:webText('when we see ourselves agitated by anger'),cue:'Find the prayer compared to a cry from a boat in a storm. Read from the beginning of that paragraph to the end of chapter 8, just before Gentleness Towards Ourselves.'}},
+    'duke':{person:'sales',title:'Who was allowed to worship?',note:'What would you need to know from the people who changed their allegiance, and from those who did not?',
+      reading:{source:'salesDonlan',span:'The Duke’s Silence · pp. 67–69',minutes:6,anchor:'page=78',cue:'On file page 78 begin at the heading near the foot. Read on for two pages, including note 125. Stop on printed p. 69 after the sentence about encounters over Scripture, theology and devotion.'}},
+    'son':{person:'jane',title:'The news ten years later',note:'The letter and its long footnote are different acts of remembrance. What did the mother fear more than the sorrow she is experiencing now?',
+      reading:{source:'chantalLetters',span:'LXXIV · pp. 175–176',anchor:webText('Thank you, my dear daughter, for praying for my'),minutes:3,cue:'Look for LXXIV, to a Visitation superior, Annecy, 1627, just after the notes on p. 175. Read the letter and note A. Stop before the letter to Embrun.'}},
+    'office':{person:'jane',title:'The superior who knew better',note:'One woman tells the other she thinks she sees further than she does. Stay with the reply, especially when the term of office comes up.',
+      reading:{source:'chantalLetters',span:'LXXV · pp. 176–179',anchor:webText('To Mother Jeanne Hélène de Gérard, Superior at Embrun'),minutes:5,cue:'Read the letter of 14 September 1627 to Embrun, with the note explaining when the sisters received their orders. Stop before LXXVI.'}},
+    'little-bird':{person:'jane',title:'A place under a wing',note:'The bird in Jane’s letter is safe enough to stay where it is. What might be as frightening about the absence of spiritual feeling as a kite is to a fledgeling?',
+      reading:{source:'chantalLetters',span:'XCIII · pp. 210–211',anchor:'Page_210',minutes:2,cue:'Begin at the top of p. 210, as Jane turns back to the sister at Nancy. Stop at the affectionate assurance just before the signature.'}}
+  },
+  people:[
+    {id:'sales',name:francis,aliases:['François de Sales','Francis of Sales','Francis of Geneva','Franz von Sales'],dates:'1567–1622',century:17,region:'Western Europe',place:'Savoy, Paris and Annecy',setting:'Catholic',states:['Priest','Bishop','Writer','Founder','Spiritual guide'],themes:['Repentance','Anger','Gentleness','Discernment','Prayer','Work'],recognition:[['Catholic','us26','Latin Church in the US · 24 January, PDF p. 18']],art:'sales',extended:true,
+      title:'What to say the second time',
+      scene:'A man has let everyone see how vain he is, after resolving to do better. The Bishop of Geneva writes out two speeches the man could address to his own heart. For the purposes of the argument he makes the man himself.',
+      question:'What if my horror at having fallen is a further exercise of the very fault I deplore?',
+      reading:{source:'devoutSFS',span:'Part III, chapter 9 · Gentleness Towards Ourselves',minutes:6,anchor:webText('One of the excellent practices'),cue:'Find the chapter on gentleness towards ourselves, printed p. 192. Read all six paragraphs, stopping before chapter 10 on managing our affairs. The two speeches occur in the fourth.'},
+      sections:[
+        ['The judge has a favourite virtue','Francis imagines somebody who takes such pride in purity that the smallest lapse will keep him in torment. He smiles at his own injury to another’s good name. There is an almost legal exactitude in the question the bishop puts to us. Would you let a judge like that try your case?',
+          'Before Francis trained in both civil and Church law at Padua he had been a student in Paris, desperately afraid that God might have destined him to be lost. Benedict XVI recounts a prayer from that time. The young man, unable to settle the question of his future, could still offer to love God here, today. There is already a change of tense in the second speech to the vain man. What will God help us to do now?'],
+        ['In the Chablais','His father resisted his choice of the priesthood. Ordained in 1593, Francis was sent the following year to a largely Reformed territory now under the Duke of Savoy. He put his case for Catholic faith on sheets of paper that could find their way under doors. He also appealed for the backing of the duke.',
+          'Thomas Donlan argues from the letters that Francis rejected some of the most violent methods of his contemporaries and also supported the duke’s eventual prohibition of Protestant worship. He disputes both an idealised picture of religious liberty and the idea that intimidation explains all the conversions. What might gentleness have asked of a man whose side now had the power to close a church?'],
+        ['With a heart still capable of anger','From 1602 the Bishop of Geneva had to live outside the city, at Annecy. There, with Jane de Chantal, he founded the Visitation. A different piece of work for a woman wanting advice had begun as notes she could keep and consult again. In the preface to the Introduction he tells how these papers grew into a book. He gave the reader a name, Philothea, a woman who loves God.',
+          'Go back one chapter. A person angry with somebody else may well pray for relief with the very violence from which they need release. The disciples in their boat could call to Christ in a storm. Could my agitated heart be addressed by him too? Francis will allow even a sharp rebuke of oneself, provided it ends in trust. The measure lies outside my feelings. There is still someone to whom I owe an act of gentleness.']
+      ],
+      response:'If the quarrel is over, ask whether you have put right what you said about the other person. The audience for the correction might be the people who heard it.',
+      evidence:[['devoutSFS','Author’s preface and III.8–9. The example of vanity is hypothetical.',webText('One of the excellent practices')],['salesBen','Paris, Padua, ordination, the see of Geneva and the Visitation.'],['salesPope','Mission in the Chablais, the sheets of paper, the second journey to Paris and his death at Lyon.'],['salesDonlan','The Duke’s Silence and the discussion that follows. Printed pp. 67–69, especially n. 125.','page=78']],
+      books:['devout-life','sales-life','zeal','two-directors','treatise-love'],deeper:['devout-life','Turn back one chapter for a quite definite way of repairing an injury. Then read forward to the risks of attempting to attend to everything at once.','anger'],next:['dorotheos','A teacher in Gaza lets a man who thinks he can judge a neighbour discover his own liability to fall. Listen for the objection from the audience.']},
+    {id:'jane',name:jane,aliases:['Jeanne-Françoise Frémyot','Baronne de Chantal','Jane de Chantal','Jeanne de Chantal','Jane Francis de Chantal'],dates:'1572–1641',century:17,region:'Western Europe',place:'Dijon, Bourbilly and Annecy',setting:'Catholic',states:['Married','Parent','Widowed','Founder','Monastic','Writer','Spiritual guide'],themes:['Grief','Family','Intercession','Gentleness','Dryness','Discernment','Providence'],art:'jane',extended:true,discovery:'Often met on the receiving end of Francis de Sales’s letters. Turn the page and hear the director of communities writing as an aunt who needs help.',
+      recognition:[['Catholic','us26','Latin Church in the US · 12 August, PDF p. 37']],
+      title:'Her nephew must find a way',
+      scene:'November 1617. Fever keeps Jane at Annecy. She writes to her nephew about the death of her daughter. Halfway down the letter another child enters the story. Now there is a journey to arrange.',
+      question:'When Jane puts her son into the hands of Providence, whose hands does she have in mind?',
+      reading:{source:'chantalLetters',span:'Letter XXIV · pp. 60–61',minutes:3,anchor:'Page_60',cue:'At p. 60 read the letter of 6 November to M. de Neuchèze right through the three short notes. Stop before XXV. The archbishop is Jane’s brother.'},
+      sections:[
+        ['Two children','Her daughter Marie Aimée was a young widow. According to the note to the previous letter, she gave birth at the monastery. Her infant died and two days later she died too, having made her vows there. In September Jane had written of their delight in each other’s company. The surviving text of that letter breaks off.',
+          'In November she can bear the absence of that daughter better than the thought of the spiritual danger in which she believes her living son to be. She asks for prayer. She also wants the archbishop to find some excuse for a visit, and to stay with the young man. The letter does not let us see what her son thought he needed.'],
+        ['Whose decision?','Born into a family of lawyers in Dijon, Jane had learnt to manage a large estate at Bourbilly and to provide food in a famine. Christophe de Chantal died after a hunting accident in 1601. His widow had property and children to protect. Three years later she heard Francis de Sales preach in Dijon. His early direction took her back to the duties of her household.',
+          'In 1610 she left for Annecy to found the Visitation with him. The Oblates’ account stresses the arrangements she had made. John Conley draws attention to the resentment of the son who experienced her leaving as abandonment. Both perspectives matter. Nothing in a vocation makes the child’s account of its cost dispensable.'],
+        ['An exacting freedom','The first design made room for women unable to bear a harsher rule and for going out to nurse the sick. The move to enclosure changed what the sisters could do. As the houses multiplied Jane travelled and wrote. Read LXXV, where a superior has been pressing her sisters too hard. Jane takes the fault seriously, welcomes a remarkably candid criticism of herself and asks the woman to finish her term.',
+          'In that November letter there is no interval of calm between entrusting a child to God and searching for somebody who can get to him. If the creatures God sustains can actually take part in his care for another person, the visit she hopes her nephew can arrange could be an answer to prayer. There is a danger here too. How easily might a family mistake its plan for an adult child for God’s will?']
+      ],
+      response:'Read what she asks of her nephew once more. Where would you want him to ask his cousin a question before going any further?',
+      evidence:[['chantalLetters','Translators’ preface, XXIII–XXIV and their notes, LXXIV–LXXV, XCIII. The Harrow sisters acknowledge omissions and some freedom in rendering the French.','Page_60'],['chantalBio','The move to Monthelon, meeting with Francis in 1604 and the foundation in 1610.'],['chantalIEP','Biography and works. Conley’s entry gives 1633 for the son’s death. The Harrow edition dates Jane’s letter after it to 1627 and provides an account of his death that year. I follow the letter.']],
+      books:['chantal-letters','madame-chantal','two-directors'],deeper:['chantal-letters','Find the short letter to another superior after the death of her son. Then, still in 1627, listen as she tries to teach a superior when to ease the pressure on her sisters.','son'],next:['juliana','A son writes about his mother’s desire to enter a monastery while there are still children at home. The witness stands on the other side of the decision.']}
+  ]
+} satisfies Batch
