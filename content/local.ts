@@ -1,6 +1,7 @@
 import type {Reading} from './model.ts'
 
 export const credits: Record<string,string>={
+  ketevan:'Teimuraz I · The Martyrdom of Queen Ketevan. Prose rendering here from the Georgian verse. The headings are supplied. On the first line of 25 see the variant at the foot of p. 28 of Kartvelishvili.',
   tamar:'From the second history of Tamar, attributed to Basili. Translated here from the Georgian of Javakhishvili, 1944, p. 35, lines 19–25. Heading and paragraph break supplied.',
   thomais:'Translated here from the Greek of Delehaye, 1925 · short selections from an anonymous Life. Headings and reading breaks supplied.',
   arta:'Attributed to Job the monk · translated here from the Greek of Moustoxydes, 1843. Headings supplied.',
@@ -43,6 +44,11 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  ketevan:[
+    [0,'The queen’s grandsons have been taken from her. She longs for news of the children. Her son, the poet, is far away.'],
+    [1,'The king’s poem now gives his mother a prayer to say in the face of a demand that she abandon her faith.'],
+    [2,'This is the end of the prayer her son imagines, just before she receives Communion in the poem.']
+  ],
   thomais:[
     [0,'Her parents have pressed her into a marriage. Her husband Stephen tries to stop her giving alms. Listen to the way she sings a psalm.'],
     [1,'Stephen beats his wife. At the turn to the last paragraph follow the change in whom the writer means by “him”.'],
