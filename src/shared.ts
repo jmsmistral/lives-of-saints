@@ -42,7 +42,7 @@ export function date(d:string){
 }
 export function refEntry([id,where,loc]:Citation,anchor?:string){
   const s=sources[id]
-  return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title))}</h3>
+  return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title).replaceAll(' ·','&nbsp;·'))}</h3>
     <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
     ${where?`<p class="why">${esc(where)}</p>`:''}
     <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small></div>`
@@ -60,7 +60,7 @@ export function evidence(p:Person){
 }
 export function bookLine(id:string,reason?:string) {
   const b=books[id]
-  return `<article class="book-line"><h3>${link('books/'+id,esc(b.title)+' '+icon('arrow'))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
+  return `<article class="book-line"><h3>${link('books/'+id,esc(b.title).replaceAll(' ·','&nbsp;·')+' '+icon('arrow'))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
 }
 export const passageAccess=(r:Pick<Reading,'source'>)=>sources[r.source].access==='Preview'?'Free excerpt':sources[r.source].access
 export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(['Free','Preview'].includes(sources[r.source].access)?'Open passage':'View edition'),cl)

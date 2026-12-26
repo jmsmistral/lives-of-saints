@@ -42,6 +42,12 @@ export function livesPage(q?:string){
     <div id="filter-grid" ${Object.values(state.filters).some(Boolean)?'':'hidden'}>${Object.entries(filters).map(([name,fn])=>`<label>${name}<select name="${name}"><option value="">Any</option>${options([...new Set(people.flatMap(fn))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),state.filters[name])}</select></label>`).join('')}</div></form>
     <div id="results">${resultLives()}</div></div>`
 }
+function firstListing(id:string) {
+  const editions=books[id].editions
+  const first=sources[editions[0][0]]
+  const access=first.access==='Uncertain'?'Access uncertain':first.access
+  return (editions.length>1?'First reference · ':'')+first.language+' · '+access
+}
 function resultBooks(){
   const keys=Object.keys(books).filter(k=>{
     const b=books[k]
@@ -49,7 +55,7 @@ function resultBooks(){
   }).sort((a,b)=>books[a].title.localeCompare(books[b].title))
   return `<div class="count" role="status">${keys.length} ${keys.length===1?'work':'works'}</div>${keys.map(k=>{
     const b=books[k]
-    return `<div class="index-row"><div><div class="kicker">${b.genre}</div><p>${esc(b.scope)}</p><small>${[...new Set(b.editions.map(([id])=>sources[id].access))].join(' / ')}${guides[k]?' · Whole-work guide':''}</small></div>${bookLine(k)}${save('books/'+k)}</div>`
+    return `<div class="index-row"><div><div class="kicker">${b.genre}</div><p>${esc(b.scope)}</p><small>${esc(guides[k]?'Whole-work guide · '+guideLength(k):firstListing(k))}</small></div>${bookLine(k)}${save('books/'+k)}</div>`
   }).join('')}`
 }
 export function booksPage(){
@@ -83,25 +89,69 @@ export function searchPanel(q:string) {
     show('Paths & practices',[...Object.keys(paths).filter(id=>fits(normal(paths[id].title+' '+paths[id].question),q)).map(id=>link('paths/'+id,paths[id].title)),...Object.keys(terms).filter(id=>fits(normal(terms[id].term),q)).map(id=>link('practices/'+id,terms[id].term))])
   return rows?rows+(found.length?act('all-lives','See matching lives & filters '+icon('arrow'),'under',q):''):'<p>Nothing found. Try a shorter search.</p>'
 }
+export function guideLength(id:string) {
+  const parts=guides[id]
+  if(!parts)return ''
+  const minutes=parts.reduce((total,part)=>total+part.reading.minutes,0)
+  const hours=minutes<240?Math.round(minutes/30)/2:Math.round(minutes/60)
+  const total=minutes<90?minutes+' min':hours+' hours'
+  const access=[...new Set(parts.map(({reading:r})=>r.local?'Free':sources[r.source].access))].join(' / ')
+  return parts.length+' sittings · '+access+' · About '+total+' of reading'
+}
+function bookHeading(title:string) {
+  const [main,...subtitle]=title.split(' · ')
+  return esc(main)+(subtitle.length?`<span class="sr"> · </span><i>${esc(subtitle.join(' · '))}</i>`:'')
+}
+function readingOrder(id:string,last:string) {
+  const parts=guides[id]
+  if(!parts)return ''
+  const groups=parts.flatMap(({movement},i)=>movement!==parts[i-1]?.movement?[{movement,i}]:[])
+  return `<section class="contents" id="contents" tabindex="-1">
+    <h2>Reading order</h2>
+    ${groups.length>1?`<details class="movements"><summary>Find a section</summary>${groups.map(({movement,i})=>
+        act('jump',esc(movement),'under','sitting-'+(i+1))).join('')}</details>`:''}
+    ${parts.map((part,i)=>{
+      const partId=stopId(id,i),active=last==='read/'+partId
+      return `${part.movement!==parts[i-1]?.movement?`<h3 class="kicker">${esc(part.movement)}</h3>`:''}
+        <section class="toc-row" id="sitting-${i+1}" tabindex="-1"${active?' aria-current="step"':''}>
+          <span class="toc-number">${i+1}</span>${readLine(partId,part.pause,part.title)}
+          ${active?'<small>Your place</small>':reader.items['read/'+partId]?.read?'<small>Read</small>':''}
+        </section>`
+    }).join('')}
+    <div class="actions">${mark('books/'+id)}${act('jump','Reading order '+icon('up'),'under','contents')}</div>
+  </section>`
+}
 export function bookPage(id:string){
   const b=books[id], parts=guides[id], key='books/'+id
-  const last=reader.cursors[key]
+  const cursor=reader.cursors[key]
+  const current=cursor?parts?.findIndex((_,i)=>cursor==='read/'+stopId(id,i))??-1:-1
+  const last=current<0?'':cursor
   const marker=reader.items[key]?.marker
   const related=people.filter(p=>p.books.includes(id))
-  return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,esc(b.title),esc(b.by))}
-    ${b.art?picture(b.art,true):''}
-    <div class="meta">${esc(b.scope)}</div><p class="prose">${esc(b.note)}</p>
-    <div class="actions">${parts?link(last||'read/'+stopId(id,0),(last?'Resume':'Begin reading')+' '+icon('arrow'),'button'):''}${save(key)}${act('marker','Paper bookmark','tool',key)}${act('note','Book note','tool',key)}</div>
+  const editions=b.editions.length>1?'Choosing an edition':'The edition'
+  const access=parts?guideLength(id):firstListing(id)
+  const nav=`<nav aria-label="In this book" class="book-jumps">
+    ${parts?act('jump','Contents','under','contents'):''}
+    ${last?act('jump','Your place','under','sitting-'+(current+1)):''}
+    ${act('jump',b.editions.length>1?'Editions':'Edition','under','editions')}
+    ${act('jump','Lives','under','with-this-book')}
+  </nav>`
+  return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,bookHeading(b.title),esc(b.by),nav)}
+    <div class="book-info">${b.art?picture(b.art,true):''}<div><div class="meta">${esc(b.scope)}</div>
+    <div class="locator">${esc(access)}</div></div></div>
+    <div class="actions">
+      ${parts?link(last||'read/'+stopId(id,0),(last?'Resume · '+(current+1)+' of '+parts.length:'Begin reading')+' '+icon('arrow'),'button'):''}
+      ${save(key)}${act('marker','Paper bookmark','tool',key)}${act('note',reader.items[key]?.note?'My book note':'Book note','tool',key)}
+      ${smallAction('copy','Copy book link','copy',key)}
+    </div>
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
-    ${parts?`<div class="contents" id="contents"><h2>Reading order</h2><p class="meta">${parts.length} sittings · ${sources[parts[0].reading.source].access} · Times are for the text</p>${parts.map((part,i)=>{
-      const partId=stopId(id,i)
-      return `${part.movement!==parts[i-1]?.movement?`<h3 class="kicker">${esc(part.movement)}</h3>`:''}
-      <div class="toc-row">${readLine(partId,part.pause,part.title)}${reader.items['read/'+partId]?.read?'<small>Read</small>':last==='read/'+partId?'<small>Your place</small>':''}</div>`
-    }).join('')}</div>`:''}
-    <div class="actions">${mark(key)}${smallAction('copy','Copy book link','copy',key)}</div>
-    ${divider}<h2>${b.editions.length>1?'Choosing an edition':'The edition'}</h2>
+    <p class="prose">${esc(b.note)}</p>
+    ${readingOrder(id,last)}
+    ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>
+    ${b.borrow?`<p class="prose">${esc(b.borrow)}</p>`:''}
     ${b.editions.map(entry=>refEntry(entry)).join('')}
-    <h2>In these lives</h2><div class="actions">${related.map(p=>personLink(p.id)).join('')}</div></div>`
+    <div class="actions">${parts?act('jump','Return to reading order '+icon('up'),'under','contents'):mark(key)}</div>
+    <h2 id="with-this-book" tabindex="-1">In these lives</h2><div class="actions">${related.map(p=>personLink(p.id)).join('')}</div></div>`
 }
 export function pathsPage(){
   return `<div class="narrow">${titlePage('Choose a reading','Paths','Begin with an evening, follow a question or give a whole book your attention.')}

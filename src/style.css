@@ -242,8 +242,35 @@ form[role=search]{max-width:900px;margin:0 auto 2.4rem}
 .index-row .meta{margin-top:.42rem}
 .index-row .under{display:inline-block;margin-top:.3em}
 .borrow{max-width:900px;margin:0 auto 1.9rem;border-bottom:1px solid var(--line)}
-.book .mini{float:left;margin:0 1.3rem 1rem 0}
-.book>.actions,.book .contents{clear:both}
+.book .page-title{margin-block:clamp(2.4rem,5vw,4rem) 1rem}
+.book .page-title h1{font-size:clamp(2.55rem,5vw,4.15rem)}
+.book h1 i{display:block;font-family:var(--serif);font-size:.55em;line-height:1.15;margin-top:.28em;letter-spacing:-.018em;color:var(--wine);font-weight:400;text-wrap:balance}
+.book-jumps{display:flex;justify-content:center;align-items:center;gap:.14rem 1.5rem;flex-wrap:wrap;border-block:1px solid var(--line);margin-top:1.5rem;padding:.18rem 0}
+.book-jumps button{min-height:40px}
+.book-info{display:flex;align-items:center;gap:1.4rem;margin:1.7rem 0 1rem}
+.book-info .mini{width:84px}
+.book-info .locator{font-weight:530}
+.book>.actions{gap:.55rem 1.4rem;margin:1rem 0 1.6rem}
+.book :is(h2,section)[tabindex]{scroll-margin-top:2rem}
+.toc-number{font-size:1.25em;color:var(--gold);min-width:1.2em;font-variant-numeric:lining-nums}
+.toc-row[aria-current]{position:relative}
+.toc-row[aria-current]::before{content:"";position:absolute;inset:1.28em auto 1.28em -.72rem;border-left:2px solid var(--red)}
+.movements .under{text-align:left;min-height:40px;display:block}
+@media(max-width:535px){
+  .book-jumps{gap:0 1.1rem}
+  .book-jumps .under{font-size:.91rem}
+  .book-info{gap:.95rem}
+  .book-info .mini{width:74px}
+  .book>.actions{gap:.35rem .9rem;justify-content:space-between}
+  .book>.actions .button{width:100%}
+  .book .toc-row{gap:.55rem;flex-wrap:wrap}
+  .toc-row small{flex-basis:100%;margin-left:2rem}
+}
+@media(max-width:370px){
+  .book>.actions{gap:.3rem}
+  .book>.actions .tool{font-size:.9rem;gap:.25em}
+  .book>.actions .icon-button{min-width:34px}
+}
 .contents{margin:3rem 0}
 .contents .kicker{margin:2em 0 .45em}
 .toc-row{display:flex;gap:.9rem;align-items:baseline;padding:1.1em 0;break-inside:avoid}

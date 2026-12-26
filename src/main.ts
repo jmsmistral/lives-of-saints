@@ -147,6 +147,8 @@ function updateEntry(key:string){
     } else if(action==='note'&&el.querySelector('svg')){
       el.innerHTML=icon('note')+(it?.note?'My note':'Note')
       el.setAttribute('aria-label',(it?.note?'Edit':'Add')+' note · '+nameFor(key))
+    } else if(action==='note'&&key.startsWith('books/')){
+      el.textContent=it?.note?'My book note':'Book note'
     } else if(action==='mark'){
       el.setAttribute('aria-pressed',String(!!it?.read))
       el.innerHTML=(it?.read?icon('check'):'')+(key.startsWith('books/')?(it?.read?'Whole book read':'Mark whole book read'):(it?.read?'Read':'Mark passage read'))
@@ -185,6 +187,14 @@ document.addEventListener('click',async e=>{
   switch(action){
     case 'close':modal.close();break
     case 'after':after();break
+    case 'jump':{
+      const focus=document.getElementById(key)
+      if(focus){
+        focus.focus({preventScroll:true})
+        focus.scrollIntoView({block:'start'})
+      }
+      break
+    }
     case 'art':showModal('The illustration',`<img src="./art/${art[key].file}" alt="${esc(art[key].alt)}">${artCredit(key)}`,'lightbox');break
     case 'evidence':showModal(esc(lives[key].name),evidence(lives[key]));break
     case 'reading-source':showModal('Edition &amp; directions',sourceLinks(reading(key)));break
