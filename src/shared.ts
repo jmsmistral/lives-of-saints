@@ -82,5 +82,5 @@ export function pairLink(id:string){
 }
 export function readingMeta(r:Reading) {
   const s=sources[r.source]
-  return `<span><span>${r.minutes} min</span><span>${passageAccess(r)}${r.local?' in this edition':''}</span>${s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}</span>`
+  return `<span><span>${r.minutes} min</span><span>${r.local?(s.language==='English'?'Free in this edition':'Free English translation'):passageAccess(r)}</span>${r.local||s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}</span>`
 }
