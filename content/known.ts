@@ -35,7 +35,7 @@ export default {
   },
   people:[
     {id:'teresa',name:'Teresa of Ávila',aliases:['Teresa of Jesus','Teresa de Jesús','Teresa de Cepeda y Ahumada','Theresa of Avila'],dates:'1515–1582',place:'Ávila, Castile',century:16,region:'Iberia',setting:'Catholic',states:['Religious sister','Founder','Writer','Teacher'],themes:['Prayer','Spiritual dryness','Friendship','Contemplation','Discernment','Union with God','Illness'],extended:true,art:'teresa',
-      recognition:[['Catholic','us26','Latin Church in the US · 15 October, PDF p. 43']],
+      recognition:[['Catholic','us26','Latin Church in the US · 15 October, PDF p. 43','page=43']],
       title:'Watching the hourglass',scene:'Teresa gives us one of the most generous accounts of prayer ever written. Three paragraphs later we learn what occupied her attention for years when she sat down to pray. She wanted to know how much time was left.',
       question:'Can you be a friend to someone whose company you are waiting to leave?',
       reading:{source:'terOriginal',span:'Chapter VIII · §§6–10',minutes:7,local:['ter',124,128],anchor:'l8.6',cue:'Read the five paragraphs from §6. End with the peace she sometimes found after forcing herself to enter the oratory. Stop before §11.'},

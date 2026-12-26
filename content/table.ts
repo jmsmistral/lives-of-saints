@@ -28,7 +28,7 @@ export default {
   },
   people:[
     {id:'elizabeth',name:'Elizabeth of Hungary',aliases:['Elisabeth of Thuringia','Erzsébet','Elisabeth von Thüringen','Elizabeth of Marburg'],dates:'1207–1231',place:'Thuringia and Marburg',century:13,region:'Central Europe',setting:'Catholic',states:['Married','Parent','Widowed','Founder'],themes:['Hospitality','Almsgiving','Care','Poverty','Justice','Care for the dying'],extended:true,art:'elizabeth',
-      recognition:[['Catholic','us26','Latin Church in the US · 17 November, PDF p. 46']],
+      recognition:[['Catholic','us26','Latin Church in the US · 17 November, PDF p. 46','page=46']],
       title:'Who sat at her table?',scene:'Conrad had advised Elizabeth to keep her property for the sake of the poor. Then, he tells the pope, he reproved her when she served people in great need at her own table.',
       question:'What could happen at a table that could never happen at a distance?',
       reading:{source:'eliz',span:'Widowhood and Conrad’s letter',minutes:3,anchor:webText('However, fever decimated the troops'),cue:'Begin with the fever that struck Ludwig’s troops. Read through the quotation from Conrad ending at the reference to his letter, 14–17. Stop before Benedict compares Francis.'},

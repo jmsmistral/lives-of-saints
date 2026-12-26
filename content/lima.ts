@@ -49,7 +49,7 @@ export default {
   },
   people:[
     {id:'porres',name,aliases:['Martin de Porres','Martín de Porras','Fray Escoba','Martin of Lima'],dates:'1579–1639',century:17,place:'Lima, Viceroyalty of Peru',region:'South America',setting:'Catholic',states:['Barber','Carer','Dominican','Religious brother','Teacher'],themes:['Racism','Care of the sick','Slavery','Authority','Obedience','Work','Poverty','Prayer','Animals','Healing','Relics'],art:'porresG2',extended:true,
-      recognition:[['Catholic','porresJohn','Canonised by John XXIII, 6 May 1962'],['Catholic','us26','Latin Church in the US · 3 November, file page 44']],
+      recognition:[['Catholic','porresJohn','Canonised by John XXIII, 6 May 1962'],['Catholic','us26','Latin Church in the US · 3 November, file page 44','page=44']],
       title:'What he took to the provincial',
       scene:'Martín has been punished for bringing a wounded man into the convent. He goes to the kitchen. A little later he takes a dish of roasted roots to the superior who punished him. The man who tells us this thinks they may have been cassava.',
       question:'Is Martín going to apologise?',

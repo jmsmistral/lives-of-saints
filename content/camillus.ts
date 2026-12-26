@@ -42,7 +42,7 @@ export default {
   },
   people:[
     {id:'camillus',name,aliases:['Camillo de Lellis','Camillus of Lellis','Camillo di Lellis'],dates:'1550–1614',century:16,place:'Abruzzo, Rome and Milan, Italy',region:'Italy',setting:'Catholic',states:['Soldier','Carer','Founder','Priest'],themes:['Care of the sick','Conversion','Work','Authority','Illness','Prayer','Care for the dying','Obedience','Poverty','The body'],art:'camillus',extended:true,
-      recognition:[['Catholic','us26','Latin Church in the US · 18 July in the proper calendar, file pages 11 and 34']],
+      recognition:[['Catholic','us26','Latin Church in the US · 18 July in the proper calendar, file pages 11 and 34','page=34']],
       title:'A complaint about the broth',
       scene:'In Milan the men responsible for the hospital had a difficult visitor. He told them about the meat. He had opinions about the wine. Camillus had recently given up the government of his order. Apparently no one had relieved him of the duty of making a nuisance of himself.',
       question:'Why did a man who could clean the floor himself keep going back to the men in charge?',

@@ -64,7 +64,7 @@ export default {
   },
   people:[
     {id:'patrick',name:'Patrick of Ireland',aliases:['Patricius','Pádraig','Patrick of Armagh','Saint Patrick'],dates:'5th century',century:5,region:'Britain and Ireland',place:'Roman Britain and Ireland',setting:'Early',states:['Formerly enslaved','Shepherd','Bishop','Missionary','Writer'],themes:['Slavery','Freedom','Prayer at work','Dreams','Discernment','Baptism','Intercession','Grace'],art:'patrick',extended:true,
-      recognition:[['Catholic','ireland','National Proper for Ireland · 17 March, p. 17'],['Eastern Orthodox','patO','OCA · 17 March']],
+      recognition:[['Catholic','ireland','National Proper for Ireland · 17 March, p. 17','page=18'],['Eastern Orthodox','patO','OCA · 17 March']],
       title:'He could read no further',
       scene:'At home again with his parents in Britain, Patrick sees a man carrying more letters than he can count. One is for him. As he begins to read it, he hears voices from the far side of Ireland.',
       question:'How can he tell whose voice he is hearing when he prays?',
@@ -81,7 +81,7 @@ export default {
       evidence:[['patConf','§§1–2, 16–18, 23–32 and 48–53','C16_eng'],['patEp','The failed delegation and the final demand, §§3 and 21','E03_eng'],['patKelly','The setting in Britain and the retrospective character of Patrick’s account']],
       books:['confessio','coroticus','pilgrim-patrick'],deeper:['confessio','Go back to the boy at the beginning. Read through to the moment when Patrick imagines somebody finding this writing after he is gone.'],next:['nino','Compare the voices heard by an escaped prisoner with the king who comes to call on the God of a captive.']},
     {id:'brigid',name:'Brigid of Kildare',aliases:['Brigit of Kildare','Bridget of Ireland','Bríd','Bride','Mary of the Gael','Brighid'],dates:'traditionally 5th–6th centuries',century:6,region:'Britain and Ireland',place:'Kildare, Ireland',setting:'Early',states:['Abbess','Monastic','Founder'],themes:['Almsgiving','Hospitality','Prayer at work','Manual labour','Care at home','Slavery','Freedom','Food','Providence'],art:'brigid',
-      recognition:[['Catholic','ireland','National Proper for Ireland · 1 February, p. 11'],['Eastern Orthodox','briO','OCA · 1 February']],
+      recognition:[['Catholic','ireland','National Proper for Ireland · 1 February, p. 11','page=12'],['Eastern Orthodox','briO','OCA · 1 February']],
       title:'The thirteenth share',
       scene:'Brigid ignores her father’s refusal and goes to visit her mother, worn out by work and still enslaved. She takes the dairy in hand. The herdsman watches her dividing the butter.',
       question:'Where does the portion set aside for Christ actually go?',

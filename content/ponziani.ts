@@ -59,7 +59,7 @@ export default {
   },
   people:[
     {id:'frances',name:'Frances of Rome',aliases:['Francesca Romana','Francesca Bussa','Francesca Ponziani','Francesca Ponziano','Ceccolella'],dates:'1384–1440',century:15,place:'Trastevere and Tor de’ Specchi, Rome',region:'Italy',setting:'Catholic',states:['Wife','Mother','Widow','Carer','Founder','Benedictine oblate'],themes:['Household','Interruption','Prayer','Hours','Work','Hunger','Hospitality','Authority','Discernment','Bereavement','Angels'],art:'romanHabit',extended:true,
-      recognition:[['Catholic','us26','Latin Church in the US · 9 March, file page 22']],
+      recognition:[['Catholic','us26','Latin Church in the US · 9 March, file page 22','page=22']],
       discovery:'A Roman householder whose confessor left a record of her visions, and whose sisters still tell of her impatience with the weight of daily work.',
       title:'The line she could not finish',
       scene:'Lorenzo sends for his wife. Frances gets up from her prayers, sees to what he wants and goes back to her book. By the time she has answered the fourth summons she has begun the same line four times. Her sister-in-law Vannozza is there.',

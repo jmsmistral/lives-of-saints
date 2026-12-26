@@ -46,7 +46,7 @@ export default {
   },
   people:[
     {id:'nimatullah',name:'Nimatullah al-Hardini',aliases:['Nehmetallah Kassab','Nimatullah Kassab Al-Hardini','Youssef Kassab','Neematallah Hardini','Hardini Nehemtallah','نعمة الله الحرديني'],dates:'1808–1858',century:19,region:'Lebanon',place:'Hardin, Qozhaya and Kfifan, Lebanon · Maronite Church',setting:'Catholic',states:['Monk','Priest','Teacher','Bookbinder','Tailor','Artisan'],themes:['Manual labour','Community','The Eucharist','Prayer','Authority','Teaching','Silence','Mercy','Work','Discernment'],art:'nimA',extended:true,
-      recognition:[['Catholic','giaCanon',order+' · canonised on 16 May 2004, §5'],['Catholic','relMar','Venerated in the Maronite Eparchy of Australia · pp. 28–33']],
+      recognition:[['Catholic','giaCanon',order+' · canonised on 16 May 2004, §5'],['Catholic','relMar','Venerated in the Maronite Eparchy of Australia · pp. 28–33','page=28']],
       discovery:'The man who taught Charbel also bound books. His monastery prays for the grace to do a job accurately.',
       title:'The breviary he bound himself',
       scene:'When Nimatullah was helping to govern his order, he still went back to Kfifan to work on the books. Some were manuscripts for use in worship. The Vatican’s French account singles out one example of his craft, the Syriac book from which he himself prayed the hours.',

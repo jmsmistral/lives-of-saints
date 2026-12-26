@@ -1,6 +1,7 @@
 // One list per section of the essay, in reading order. The first citation in
 // the person's evidence list is 1. A section with no separate note gets [].
 export const margins:Record<string,number[][]>={
+  gemma:[[1,2],[3,4,5],[6,1,7,8],[9,10,11,12],[13,11,14,15],[16,17,18,19,20]],
   ioannikios:[[1,2,3,4,5],[6,7,4,3],[8,9,5],[10,7,11,12,13]],
   antony:[[1],[1],[1],[3,2]],
   moses:[[2,1],[1,2],[2,1],[3,1,4,5]],

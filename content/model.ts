@@ -53,7 +53,7 @@ export type Person = {
   region: string
   states: string[]
   themes: string[]
-  recognition: [church: Church, evidence: string, detail: string][]
+  recognition: [church: Church, evidence: string, detail: string, anchor?: string][]
   discovery?: string
   art?: string
   title: string

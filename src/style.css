@@ -40,7 +40,8 @@ a:hover,button:hover,summary:hover{color:var(--wine)}
 .i-external{width:.85em;height:.85em;vertical-align:-.08em}
 .text-link .i-arrow{font-size:.8em;color:var(--wine);vertical-align:-.06em;margin-left:.1em}
 .with-arrow{display:inline-block;max-width:100%;overflow-wrap:anywhere;text-wrap:pretty}
-.text-link:has(.i-arrow){text-wrap:balance}
+.text-link:has(.i-arrow),.entry-meta a{text-wrap:balance}
+.entry-meta .with-arrow{text-decoration:inherit}
 .under,.meta,.label,small,.count,.tool,.outline,.button,summary,.caption span,.entry-meta,.filter-row,.search-field,.duration,.below-actions,.page-turn,footer{
   font:450 1rem/1.4 var(--sans);letter-spacing:.005em
 }
@@ -153,7 +154,7 @@ figcaption{max-width:365px;text-align:center;margin:.95rem auto 0;text-wrap:bala
 .marginal cite{font-style:italic}
 .marginal .tool{margin:.65em 1em 0 0}
 .entry-meta{margin-top:1.1em;display:flex;flex-direction:column;gap:.3em;font-size:.93rem}
-.entry-meta span,.label{font-weight:600}
+.entry-meta>span,.label{font-weight:600}
 .entry-meta a+a{margin-top:.3em}
 .terms button{display:block;margin:.8em 0;text-align:left}
 .right-margin{position:sticky;top:2.5rem}
@@ -483,6 +484,7 @@ dialog .kicker{margin-top:1.6rem}
   :root,:root.dark{--ink:#181818;--soft:#222;--muted:#333;--wine:#441c17;--red:#441c17;--paper:#fff;--line:#bbb;--factor:1!important;--leading:1.4!important;--body:12pt;--small:11pt;color-scheme:light}
   .private,#header,footer,dialog,.actions,.below-actions,.page-turn,button,.skip,.closing,.marginal,.reorder,#notice,form,.resume{display:none!important}
   .print-only{display:block;font-size:10pt;overflow-wrap:anywhere}
+  button.passage-link{display:inline!important;color:inherit;text-decoration:none}
   .wrap,.narrow,.essay,.shelf-row,.spread{display:block;width:100%;max-width:none}
   h1,.page-title h1{font-size:30pt}
   h2,.shelf-row h2{font-size:17pt}

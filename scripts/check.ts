@@ -13,7 +13,8 @@ function uniq(ids:string[],type:string) {
 function checkProse(text:string,where:string){
   for(const [,key] of text.matchAll(/\]\(#\/([^)]+)\)/g)){
     const read=/^read\/([a-z0-9-]+)$/.exec(key)
-    expect(read?reading(read[1]):visitFor(key),where+' unknown internal link '+key)
+    if(key.startsWith('art/'))pictures.add(key.slice(4))
+    else expect(read?reading(read[1]):visitFor(key),where+' unknown internal link '+key)
   }
 }
 function source(id:string,where:string){

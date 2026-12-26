@@ -70,7 +70,7 @@ export default {
   },
   people:[
     {id:'joseph-damascus',name,aliases:['Joseph the Damascene','Joseph Muhanna al-Haddad','Yūsif al-Dimashqī','Yousef ibn Jirjis Mousa ibn Mouhana al-Haddad','يوسف مهنا الحداد','يوسف الدمشقي'],dates:'1793–1860',century:19,region:'Syria',place:'Damascus, Ottoman Syria · Church of Antioch',setting:'Eastern Orthodox',states:['Weaver','Artisan','Husband','Father','Teacher','Translator','Priest','Martyr'],themes:['Work','Learning','Teaching','Poverty','Family','Providence','Scripture','Intercession','The Eucharist','Persecution','Martyrdom'],art:'damM',extended:true,
-      recognition:[['Eastern Orthodox','josephAntioch','Glorified with his companions by the Holy Synod of Antioch in 1993'],['Eastern Orthodox','josephAwad','Decision of 8 October at Balamand · commemoration on 10 July']],
+      recognition:[['Eastern Orthodox','josephAntioch','Glorified with his companions by the Holy Synod of Antioch in 1993'],['Eastern Orthodox','josephAwad','Decision of 8 October at Balamand · commemoration on 10 July','page=13']],
       discovery:'A silk weaver learns Hebrew from one of his own pupils. Years later a Russian visitor describes the household economy behind a remarkable school.',
       title:'Who paid the teacher?',
       scene:'On 10 November 1843 a Russian churchman recorded a conversation in Damascus. The priest who was forever asking parents to send their children to school taught there himself. Porphyrius was struck by what Joseph earned for his trouble. He also took the time to tell us who kept him.',

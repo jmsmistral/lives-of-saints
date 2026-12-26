@@ -41,7 +41,7 @@ export default {
   },
   people:[
     {id:person,name,aliases:['Kuriakose Elias of the Holy Family','Cyriac Elias Chavara','Chavara Achan','Kuriakose Chavara','കുര്യാക്കോസ് ഏലിയാസ് ചാവറ'],dates:'1805–1871',place:'Kainakary, Mannanam and Koonammavu, Kerala · Syro-Malabar Church',region:'South Asia',setting:'Catholic',century:19,states:['Priest','Founder','Teacher','Poet','Letter writer'],themes:['Education','Charity','Work','Community','Family','Prayer','Illness','Letters','Money','Justice'],art:'kchAr',extended:true,
-      recognition:[['Catholic','chv14','Syro-Malabar priest · canonised 23 November 2014 · formula on pp. 58–59']],
+      recognition:[['Catholic','chv14','Syro-Malabar priest · canonised 23 November 2014 · formula on pp. 58–59','page=30']],
       discovery:'A teacher in Kerala has a boy write in rice. See what use the boy finds for it when his own religious house has to feed children a long way from home.',
       title:'What becomes of a handful of rice',
       scene:'In March 1868 a parish priest in Kerala was relieved of his duties and given the job of collecting rice. The scheme had been running for some time and was going badly enough to need his full attention. The instructions survive in the handwriting of Kuriakose Chavara, with someone else’s signature.',

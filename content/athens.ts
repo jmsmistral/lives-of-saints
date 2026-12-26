@@ -57,7 +57,7 @@ export default {
   },
   people:[
     {id:'philothei',name,aliases:['Philothea','Revoula Benizelou','Regoula','Rusula','Φιλοθέη'],dates:'16th century · died 1589',century:16,place:'Athens and Patissia, Ottoman Empire',region:'Greece',setting:'Eastern Orthodox',states:['Widow','Founder','Nun','Martyr'],themes:['Hospitality','Slavery','Freedom','Debt','Money','Prayer','Intercession','Persecution'],art:'philAghia',extended:true,
-      recognition:[['Eastern Orthodox','philO','Orthodox Church in America · 19 February, monastic martyr'],['Eastern Orthodox',text,'Patriarchate of Constantinople · the synodal decision for her annual commemoration, §4']],
+      recognition:[['Eastern Orthodox','philO','Orthodox Church in America · 19 February, monastic martyr'],['Eastern Orthodox',text,'Patriarchate of Constantinople · the synodal decision for her annual commemoration, §4','page=14']],
       discovery:'An Athenian nun whose case for the freedom of people in hiding can be read against an order for the search of her house.',
       title:'The holy vessels as security',
       scene:'After the raid on her monastery Philothei needed to borrow another eighty thousand aspers. Her account for the Senate of Venice names some of the property she pledged to raise the money. It included the vessels the community used in worship.',

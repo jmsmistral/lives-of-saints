@@ -60,7 +60,7 @@ export default {
   },
   people:[
     {id:'catherine',name:cat,aliases:['Caterina Benincasa','Caterina da Siena','Catherine Benincasa','Catherine de Sienne'],dates:'1347–1380',century:14,place:'Siena, Avignon and Rome',region:'Italy',setting:'Catholic',states:['Laywoman','Dominican','Writer','Spiritual guide','Doctor of the Church'],themes:['Discernment','Fasting','Prayer','Friendship','Letters','The body','Obedience','Illness','Care','Peace','Politics'],art:'lapa',extended:true,
-      recognition:[['Catholic','us26','Latin Church in the US · 29 April, PDF p. 26'],['Catholic','catPo','Benedict XVI · canonised in 1461 and declared a Doctor of the Church in 1970']],
+      recognition:[['Catholic','us26','Latin Church in the US · 29 April, PDF p. 26','page=26'],['Catholic','catPo','Benedict XVI · canonised in 1461 and declared a Doctor of the Church in 1970']],
       title:'A letter in the heat',
       scene:'Catherine is writing to Agnese, the wife of a tailor in Florence. Having taken her as far as the womb of Mary and the coming of God in the flesh, she has something quite precise to say about what Agnese should drink.',
       question:'What does she want to increase in this woman, and what is she trying to stop?',

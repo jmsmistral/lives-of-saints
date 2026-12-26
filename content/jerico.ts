@@ -36,7 +36,7 @@ export default {
   people:[
     {id,name:'Laura Montoya',aliases:['María Laura de Jesús','Laura Montoya Upegui','Laura de Santa Catalina de Siena','Madre Laura','Mother Laura','Laura Montoya y Upegui'],dates:'1874–1949',place:'Jericó, Medellín and Dabeiba, Colombia',region:'South America',century:20,setting:'Catholic',states:['Teacher','Writer','Missionary','Founder','Religious sister','Editor'],themes:['Creation','The Eucharist','Prayer','Colonialism','Racism','Education','Disability','Contemplation','Women teaching'],art:'laPic',extended:true,
       discovery:'The Colombian schoolteacher who started a printing press had a difficult lesson to put into words. How do you teach someone to find God in a place where you have gone to bring the Gospel?',
-      recognition:[['Catholic','laMisa','Francis named Laura of Saint Catherine of Siena in the formula of canonisation on 12 May 2013. See file p. 20.']],
+      recognition:[['Catholic','laMisa','Francis named Laura of Saint Catherine of Siena in the formula of canonisation on 12 May 2013. See file p. 20.','page=20']],
       title:'As far as the tree and back',
       scene:'A little girl in Antioquia followed a column of ants to the tree they were stripping. She went back with them, watched them pass their loads to one another and began to carry bits of leaf herself. At the entrance to the nest she handed them over to the ants coming out.',
       question:'When Laura writes to sisters who have no tabernacle, why does she pause in the middle of the sentence?',

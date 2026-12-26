@@ -6,18 +6,20 @@ import {reader} from './store.ts'
 
 export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 // Keep the arrow with the last word, even across a short mobile line.
-export const arrowTitle=(text:string)=>esc(text).replaceAll(' ·','&nbsp;·').replace(/[^ ]+$/,last=>`<span class="with-arrow">${last} ${icon('arrow')}</span>`)
+const withArrow=(label:string,dir:'arrow'|'external')=>label.replace(/[^ ]+$/,last=>`<span class="with-arrow">${last} ${icon(dir)}</span>`)
+export const arrowTitle=(text:string)=>withArrow(esc(text).replaceAll(' ·','&nbsp;·'),'arrow')
 // Keep small locators such as “pp. 49–51” intact even at the end of a line.
 export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
-// Editorial links to a particular reading, optionally in its path.
+// Editorial links to a reading, a path step or a detail in an illustration.
 export function reflection(pp:string[]){
   return paras(pp).replace(/\[([^\]]+)\]\(#\/((?:read|paths\/[a-z0-9-]+)\/[a-z0-9-]+)\)/g,(_,title,key)=>link(key,title,'passage-link'))
+    .replace(/\[([^\]]+)\]\(#\/art\/([a-zA-Z0-9-]+)\)/g,(_,title,key)=>act('art',title,'passage-link',key,'aria-haspopup="dialog"'))
 }
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
 export const roman=(n:number)=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][n]??String(n)
 export const link=(href:string,label:string,cl='text-link')=>`<a class="${cl}" href="#/${href}">${label}</a>`
-export const ext=(url:string,label:string,cl='text-link')=>`<a href="${esc(url)}" class="${cl}" target="_blank" rel="noopener noreferrer">${label} ${icon('external')}<span class="sr"> (opens in a new tab)</span></a>`
+export const ext=(url:string,label:string,cl='text-link')=>`<a href="${esc(url)}" class="${cl}" target="_blank" rel="noopener noreferrer">${cl==='button'?label+' '+icon('external'):withArrow(label,'external')}<span class="sr"> (opens in a new tab)</span></a>`
 export const act=(action:string,label:string,cl='text-link',key='',attrs='')=>`<button type="button" class="${cl}" data-action="${action}" data-key="${esc(key)}" ${attrs}>${label}</button>`
 export const smallAction=(action:string,label:string,symbol:string,key='')=>act(action,icon(symbol),'icon-button',key,`aria-label="${esc(label)}" title="${esc(label)}"`)
 export function save(key:string){
@@ -70,15 +72,15 @@ export function sourceLinks(r:Reading) {
 }
 export function recognition(p:Person){
   const groups=new Map<string,string[]>()
-  for(const [church,source,detail] of p.recognition){
+  for(const [church,source,detail,anchor] of p.recognition){
     if(!groups.has(church))groups.set(church,[])
-    groups.get(church)!.push(ext(sourceHref(source),esc(detail)))
+    groups.get(church)!.push(ext(sourceHref(source,anchor),esc(detail).replaceAll(' ·','&nbsp;·').replace(/(pp?\.|§§?) (\d)/g,'$1&nbsp;$2')))
   }
   return Array.from(groups,([church,links])=>`<div class="entry-meta"><span>${esc(church)}</span>${links.join('')}</div>`).join('')
 }
 export function evidence(p:Person){
   const refs=[...p.evidence]
-  for(const [,src,detail] of p.recognition) if(!refs.some(([ref])=>ref===src))refs.push([src,detail])
+  for(const [,src,detail,anchor] of p.recognition) if(!refs.some(([ref,,at])=>ref===src&&(!anchor||anchor===at)))refs.push([src,detail,anchor])
   return `<h3 class="kicker">Evidence for this life</h3>${refs.map(ref=>refEntry(ref)).join('')}<h3 class="kicker">Further reading</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
 }
 export function bookLine(id:string,reason?:string) {

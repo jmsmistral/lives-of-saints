@@ -57,7 +57,7 @@ export default {
   },
   people:[
     {id:'john-cross',name,aliases:['Juan de Yepes','San Juan de la Cruz','John of Saint Matthias','Jean de la Croix','Juan de Santo Matía'],dates:'1542–1591',century:16,place:'Medina del Campo, Toledo and Úbeda, Spain',region:'Iberia',setting:'Catholic',states:['Carmelite','Priest','Carer','Poet','Prisoner','Spiritual guide','Doctor of the Church'],themes:['Detachment','Illness','Care','Discernment','Visions','Spiritual dryness','Contemplation','Poverty','Prayer','Scripture','Union with God'],art:'gijon',extended:true,
-      recognition:[['Catholic','us26','Latin Church in the US · 14 December, PDF p. 48']],
+      recognition:[['Catholic','us26','Latin Church in the US · 14 December, PDF p. 48','page=48']],
       title:'What a little relief was worth',
       scene:'The doctors offer a poor Carmelite house a very expensive remedy for a lay brother. They can promise very little. John, a hard man to persuade when the friars in charge of supplies want to go out begging, has to decide whether to pay for it.',
       question:'Who is entitled to be detached from another man’s pain?',

@@ -75,7 +75,7 @@ export default {
   },
   people:[
     {id:person,name,aliases:['Rose Eluvathingal','Rosa Eluvathingal','Euphrasia of the Sacred Heart of Jesus','Eufrasia Eluvathingal','Euphrasiamma','Evuprasiamma'],dates:'1877–1952',place:'Kattoor and Ollur, Kerala · Syro-Malabar Church',region:'South Asia',setting:'Catholic',century:20,states:['Religious sister','Teacher','Letter writer'],themes:['Discernment','Prayer','Obedience','Community','Mercy','Friendship','Letters','Work','Eucharist','Intercession','Anger'],art:'euphAr',extended:true,
-      recognition:[['Catholic','chv14','Congregation of the Mother of Carmel · canonised 23 November 2014 · pp. 58–59']],
+      recognition:[['Catholic','chv14','Congregation of the Mother of Carmel · canonised 23 November 2014 · pp. 58–59','page=30']],
       discovery:'A woman whose private letters survived against her wishes asks what might happen to a novice if the official record of her failings survives.',
       title:'Time for a second vote',
       scene:'At the Carmelite convent in Ollur a vote had gone against a novice. All the beads but one were black. The result was in the house chronicle. Now there was talk of sending her away to another convent. Euphrasia, who had charge of the novices, wanted an answer from the bishop before the vehicle left in the morning.',

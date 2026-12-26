@@ -54,7 +54,7 @@ export default {
     id,name,setting:'Oriental Orthodox',community:church,dates:'c. 1592 – 1642',century:17,region:'Ethiopia',place:'Lake Tana and the western borderlands · Ethiopia',
     aliases:['Wälättä P̣eṭros','Woletta Petros','Walatta-Petros','Welete Petros','Daughter of Peter','ወለተ ጴጥሮስ','ወለተ፡ጴጥሮስ','Wälättä Ṗeṭros'],
     art:'walattaMS',states:['Married','Parent','Monastic','Teacher'],themes:['Intercession','Friendship','Freedom','Grief','Scripture','Spiritual reading','Discernment'],
-    recognition:[['Oriental Orthodox',f,'Ethiopian Orthodox Tewahedo Church · 17 Hedar in the Ethiopian calendar. Last notice before Hedar 18. Compare the account from Mahibere Kidusan.']],
+    recognition:[['Oriental Orthodox',f,'Ethiopian Orthodox Tewahedo Church · 17 Hedar in the Ethiopian calendar. Last notice before Hedar 18. Compare the account from Mahibere Kidusan.','page=150']],
     discovery:'In a poem for a woman who would not let an emperor tell her how to worship, someone asks for the sound of her voice again. The speaker even knows what he wants her to say.',
     title:'The lamp under the basket',extended:true,
     scene:'The people who loved Walatta Petros once saw her take the lead in a time of danger. A poet remembering her moves very slowly down her arms, past her elbows and out to her fingernails.',

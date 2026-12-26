@@ -51,7 +51,7 @@ export default {
   guides:{passion:guide},
   people:[
     {id:'perpetua',name:'Perpetua of Carthage',aliases:['Vibia Perpetua','Vivia Perpetua','Perpétue'],dates:'died c. 203',century:3,region:'North Africa',place:'Carthage, Roman Africa',setting:'Early',states:['Married','Parent','Convert','Writer','Martyr'],themes:['Baptism','Family','Freedom','Dreams','Intercession','Grief'],extended:true,art:'perpetua',
-      recognition:[['Catholic','us26','Latin Church in the US · 7 March, PDF p. 21'],['Eastern Orthodox','passOca','OCA · 1 February']],
+      recognition:[['Catholic','us26','Latin Church in the US · 7 March, PDF p. 21','page=21'],['Eastern Orthodox','passOca','OCA · 1 February']],
       title:'A jug within reach',scene:'When her father pleads with her to give way, Perpetua points out a vessel lying nearby. It would be difficult, she suggests, to call a jug by any other name. She is about twenty-two and still feeding her son.',
       question:'When did the name Christian become as hard for her to disown as her own name?',
       reading:{source:'passOne',span:'§§1–2',minutes:3,cue:'Read from the list of arrests to the change in the way she sees the prison. Stop before her brother asks about a vision.',local:['pass',1,2]},
@@ -67,7 +67,7 @@ export default {
       evidence:[['passOne','The list, the conversation and the arrangements of the deacons.'],['passOriginal','II.1–2, the hearing and the separation. III.2, the end of her first-person account.'],['passIntro','An editorial opinion on Tertullian.'],['passContext','Spelling of the name, place, date and the disputed attribution. The introduction to Wallis gives about 202.'],['passOca','The OCA calls her widowed. The earliest description here identifies her as married and does not explain the absence of a husband.']],
       books:['passion'],deeper:['passion','Go on to the dreams of her dead brother, then to the point where she asks someone else to finish the account.'],next:['felicity','The first paragraph allots a great deal more space to one mother than the other. Start again with Felicity.']},
     {id:'felicity',name:'Felicity of Carthage',aliases:['Felicitas','Félicité of Carthage'],dates:'died c. 203',century:3,region:'North Africa',place:'Carthage, Roman Africa',setting:'Early',states:['Parent','Enslaved','Convert','Martyr'],themes:['Prayer','Solidarity','Freedom','Family','Grace','Suffering'],extended:true,art:'felicity',
-      recognition:[['Catholic','us26','Latin Church in the US · 7 March, PDF p. 21'],['Eastern Orthodox','passOca','OCA · 1 February']],
+      recognition:[['Catholic','us26','Latin Church in the US · 7 March, PDF p. 21','page=21'],['Eastern Orthodox','passOca','OCA · 1 February']],
       discovery:'Usually named in a pair, she has a theology of the first person singular that deserves a reading of its own.',
       title:'Another will be in me',scene:'Felicity is in labour in prison. Someone on the staff hears her pain and asks how she will bear what awaits her in the arena. Her answer begins by conceding that the suffering now is her own.',
       question:'What could it mean for Christ to suffer in her without displacing her?',

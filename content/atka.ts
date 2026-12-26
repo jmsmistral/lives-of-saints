@@ -35,7 +35,7 @@ export default {
   },
   people:[
     {id:person,name,aliases:['Iakov Egorovich Netsvetov','Yakov Netsvetov','Jacob of Alaska','Jacob of Atka','Iakov Netsvietov','James of Alaska','Иаков Нецветов'],dates:'1802 or 1804–1864',century:19,region:'Alaska',place:'Atka, the Yukon and Sitka · Russian America',setting:'Eastern Orthodox',states:['Priest','Husband','Widower','Teacher','Translator','Naturalist'],themes:['Language','Unity','The Eucharist','Colonialism','Grief','Authority','Community','Mission','Illness'],art:'netVillage',extended:true,
-      recognition:[['Eastern Orthodox','netD','Holy Synod of the Orthodox Church in America, March 1994 · glorification celebrated in Anchorage'],['Eastern Orthodox','netLife','Commemorated on 26 July']],
+      recognition:[['Eastern Orthodox','netD','Holy Synod of the Orthodox Church in America, March 1994 · glorification celebrated in Anchorage','page=2'],['Eastern Orthodox','netLife','Commemorated on 26 July']],
       discovery:'He gives his readers a reason to turn to the bottom of the page. He wants two communities to be able to pray out of the same book.',
       title:'The words below the line',
       scene:'On Atka in November 1837 a young widower signed a preface to a catechism. The version already in print was difficult for his parishioners to follow. Jacob had thought of doing the whole thing over again. Then he learnt that the priest who made the first translation was planning a new edition.',

@@ -79,7 +79,7 @@ export default {
   },
   people:[{
     id:k,name,aliases:['Neophytus of Cyprus','Neophytos Enkleistos','Neophytos of Paphos','Neofytos','Νεόφυτος ο Έγκλειστος'],dates:'1134–after 1214',place:'Lefkara and Paphos, Cyprus',region:'Cyprus',century:12,setting:'Eastern Orthodox',states:['Hermit','Priest','Monk','Writer','Founder'],themes:['Silence','Scripture','Psalms','Prayer','Discernment','Visions','Manual labour','Creation','Almsgiving','Death','Resurrection'],art:k,extended:true,
-    recognition:[['Eastern Orthodox',cy,'The official journal of the Church of Cyprus gives his two commemorations, 28 September and 24 January (PDF p. 121). The monastery records the finding of his tomb and the transfer of his body to its main church in 1750.']],
+    recognition:[['Eastern Orthodox',cy,'The official journal of the Church of Cyprus gives his two commemorations, 28 September and 24 January (PDF p. 121). The monastery records the finding of his tomb and the transfer of his body to its main church in 1750.','page=121']],
     discovery:'A recluse who left instructions for his own disappearance also left a remarkably exact account of the sounds, appetites and disputes of his household.',
     title:'Hunting for bees',
     scene:'He peers into holes in the rock all the way to the Jordan. What he wants is to find a man who has learnt to be still. He is prepared to stay and serve him. He comes back to Cyprus disappointed.',

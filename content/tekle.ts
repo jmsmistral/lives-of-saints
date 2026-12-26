@@ -86,7 +86,7 @@ export default {
     id,name,setting:'Oriental Orthodox',community:church,dates:'13th century – c. 1313',century:13,place:'Shewa, Lake Hayq and Tigray · Ethiopia',region:'Ethiopia',art:artist,
     aliases:['Abune Tekle Haimanot','Täklä Haymanot','Takla Hâymânôt','Takla Haymanot','Tekla Haymanot','ተክለ ሃይማኖት','Feshha Seyon'],
     states:['Priest','Monastic','Teacher','Missionary','Founder'],themes:['Creation','Manual labour','Discernment','Fasting','Fear','Intercession','Death','Hospitality'],
-    recognition:[['Oriental Orthodox',syn,'Ethiopian Orthodox Tewahedo Church · 24 Nehasse for his death. Open at file p. 716. Mahibere Kidusan also gives 24 Tahesas for his birth and a monthly remembrance on the 24th.']],
+    recognition:[['Oriental Orthodox',syn,'Ethiopian Orthodox Tewahedo Church · 24 Nehasse for his death. Open at file p. 716. Mahibere Kidusan also gives 24 Tahesas for his birth and a monthly remembrance on the 24th.','page=716']],
     discovery:'A nun by his deathbed has already asked for forgiveness. Now she thinks of something else that depends on his word. The birds ought to be allowed to eat.',
     title:'Who was here first?',extended:true,
     scene:'The monks have put in beans, onions and leeks. The rats and mice are delighted. The old man asks the monks to consider who has moved in on whom.',

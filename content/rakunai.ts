@@ -84,7 +84,7 @@ export default {
   people:[
     {id,name:'Peter To Rot',aliases:['Pita To Rot','Peter ToRot','Peter To·Rot','Peter Torot','Pietro To Rot','Rakunai'],dates:'c. 1912–1945',century:20,place:'Rakunai, New Britain · Papua New Guinea',region:'Oceania',setting:'Catholic',states:['Married','Parent','Layman','Catechist','Teacher','Martyr'],themes:['Eucharist','Desire','Marriage','Prayer','War'],art:'toboi',extended:true,
       discovery:'Read about a church sustained by people who could remember exactly when to ring a bell. The accounts of the catechist’s work include the voice of his wife, even in matters his admirers might have preferred to leave unasked.',
-      recognition:[['Catholic','rotLiturgy','Named in the formula of canonisation on 19 October 2025, file p. 27. A lay martyr. The Dicastery gives 7 July for his commemoration.']],
+      recognition:[['Catholic','rotLiturgy','Named in the formula of canonisation on 19 October 2025, file p. 27. A lay martyr. The Dicastery gives 7 July for his commemoration.','page=27']],
       title:'When to ring the bells',
       scene:'After the Japanese occupation of New Britain began in 1942, Peter To Rot had to find places where people could pray without gathering in dangerously large numbers. They met in houses and eventually in tunnels. In the morning they could follow the prayers of the Mass. The priest was a prisoner.',
       question:'Why ring a bell for something that cannot happen here?',
