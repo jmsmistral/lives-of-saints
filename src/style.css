@@ -95,7 +95,8 @@ h3{font-size:1.7rem}
 .locator{font:560 .98rem/1.4 var(--sans);color:var(--soft);margin-top:.45em}
 .duration{display:flex;gap:.3em 1.1em;align-items:baseline;flex-wrap:wrap;font-size:.96rem;margin-top:.38rem}
 .duration span+span:before{content:"·";display:inline-block;color:var(--gold);margin:0 .45em}
-.rubric,.reader .band>div:first-child,.scene p,.question,.prose p,.opening .kicker span{text-wrap:pretty}
+.rubric,.reader .band>div:first-child,.scene p,.question,.prose p{text-wrap:pretty}
+.opening .kicker span{text-wrap:balance}
 .band .locator+.duration{margin-top:.1em}
 .duration .under{font-size:inherit}
 .reading-ticket .duration{margin-left:calc(2.3rem * var(--factor))}

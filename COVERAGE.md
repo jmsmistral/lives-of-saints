@@ -4,14 +4,14 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 | Measure | Actual | Aim |
 | --- | ---: | ---: |
-| Individual lives in the core | 96 | 120 |
+| Individual lives in the core | 99 | 120 |
 | Early settings | 30 | 30 |
-| Catholic settings | 35 | 45 |
+| Catholic settings | 38 | 45 |
 | Eastern Orthodox settings | 31 | 45 |
-| Less familiar lives | 51 | 60 |
-| Extended studies | 84 | 36 |
-| Less familiar extended studies | 44 | 18 |
-| Distinct substantial works | 226 | 60 |
+| Less familiar lives | 53 | 60 |
+| Extended studies | 87 | 36 |
+| Less familiar extended studies | 46 | 18 |
+| Distinct substantial works | 231 | 60 |
 | Whole-work guides | 28 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 0 | 10 |
@@ -19,8 +19,8 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 Additional Oriental Orthodox lives · 0
 
-Source records · 703
-Credited works of art · 113
+Source records · 726
+Credited works of art · 117
 Terms and practices · 0
 Complete-book sittings · 371
 
@@ -57,4 +57,4 @@ Complete-book sittings · 371
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres · Giuseppe Moscati · Gianna Beretta Molla · Luke of Simferopol · Theophan the Recluse · Paisios the Athonite · Arsenios of Cappadocia · Iakovos of Evia · Rafqa of Jrabta · Charbel Makhlouf · Nimatullah al-Hardini · Joseph of Damascus · Alphonsa of the Immaculate Conception · Kuriakose Elias Chavara · Euphrasia Eluvathingal · Herman of Alaska · Innocent of Alaska · Jacob Netsvetov · Nicholas of Japan · Andrew Kim Taegon · Teresa Kim Im-i · Joseph Im Ch’i-baek · Kateri Tekakwitha
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Syncletica of Alexandria · Pachomius the Great · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres · Giuseppe Moscati · Gianna Beretta Molla · Luke of Simferopol · Theophan the Recluse · Paisios the Athonite · Arsenios of Cappadocia · Iakovos of Evia · Rafqa of Jrabta · Charbel Makhlouf · Nimatullah al-Hardini · Joseph of Damascus · Alphonsa of the Immaculate Conception · Kuriakose Elias Chavara · Euphrasia Eluvathingal · Herman of Alaska · Innocent of Alaska · Jacob Netsvetov · Nicholas of Japan · Andrew Kim Taegon · Teresa Kim Im-i · Joseph Im Ch’i-baek · Kateri Tekakwitha · Charles Lwanga · Joseph Mukasa Balikuddembe · Kizito
