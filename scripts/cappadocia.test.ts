@@ -70,7 +70,19 @@ test('The letters retain the numbering of both collections including 40, 60 and 
     const [,a,b]=reading(id).local!
     return n+b-a+1
   },0)
-  assert.equal(count,29)
+  assert.equal(count,41)
+  const lent=rows('naz-lent')
+  const numbers=lent.map(([t])=>parseInt(t))
+  numbers.splice(8,0,parseInt(d[27][0]))
+  assert.deepEqual(numbers,Array.from({length:13},(_,i)=>107+i))
+  assert.equal(lent.length,Object.keys(textualNotes['naz-lent']).length)
+  assert.match(lent[4][0],/Eulalius/)
+  assert.match(textualNotes['naz-lent'][4][1],/Eugenius/)
+  assert.match(lent[7][2]!,/κολοιοὶ σιωπήσωσιν/)
+  assert.match(lent[11][2]!,/συνενέκρωσα.*συνήγειρα/)
+  assert.match(lent[11][1],/with Christ.*with him/)
+  assert.deepEqual(all.filter(k=>reading(k).local![0]==='naz-lent').map(k=>reading(k).anchor),
+    ['page=110','page=110','page=111','page=111','page=112','page=113'])
   assert.equal(guides['nazianzen-letters'],undefined)
   assert.equal(reading('basil-solitude').anchor,'page=198')
   assert.match(rows('basil-pontus')[1][1],/tone of mind/)

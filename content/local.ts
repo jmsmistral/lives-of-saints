@@ -1,5 +1,5 @@
 import {npnfCredit} from './gregory-texts.ts'
-import {nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
+import {lentNotes,nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {theologyNotes} from './oration-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
@@ -47,6 +47,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   feast:['la','Latin','column'],
   eudocia:['grc','Greek',['folio','folio','page','column']],
   'naz-letters':['grc','Greek','column',[0,18,22,23,24,27]],
+  'naz-lent':['grc','Greek','column'],
   'naz-night':['grc','Greek','column',[0]],
   'basil-pontus':['grc','Greek','column',[2,3,8]],
   theology:['grc','Greek','page',[4,11,14,25,32,33,55,57,58,59,65,67,75,85,90,94,96,108,110,115]],
@@ -86,6 +87,7 @@ export const bylines:Record<string,string>={
   torrey:'Disputed letters · translated from Syriac by Charles C. Torrey',
   eudocia:'Cyril and two later tellings · working translations from Greek',
   'naz-letters':'Selected letters · translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'naz-lent':'Letters from the fast · working translation from Greek for this collection, with AI assistance',
   'naz-night':'Letter 80 · a new working translation from the Greek',
   'basil-pontus':'To Gregory · John Henry Newman’s translation with the additions in Blomfield Jackson’s edition · 1895',
   theology:'Translated by Charles Gordon Browne and James Edward Swallow · 1894',
@@ -215,6 +217,7 @@ export const credits: Record<string,string>={
   torrey:'Public domain. Charles C. Torrey, The Letters of Simeon the Stylite, Journal of the American Oriental Society 20 (1899), pp. 264–267 and 272. Transcription by Roger Pearse, compared with print. Supplied headings and some paragraph breaks. Diacritics normalised. Notes omitted.',
   eudocia:'New AI-assisted working translations and reading texts from Greek. Cyril of Scythopolis, Life of Euthymius 30, Vatican Library, Ott.gr.373, 87v–88r, compared with Vat.gr.1589, 110r. Later versions in Cotelier II, p. 271 and Patrologia Graeca 147, cols. 40–41. Spelling and accents normalised. See the edition notes.',
   'naz-letters':npnfCredit+' Letters, Division II, pp. 446–456, and five from Division III, pp. 460–461, 467 and 472. Letter 40 transcribed here from the print. Recipient labels supplied. Greek for 1, 25, 49, 60, 76 and 115 transcribed here with AI assistance from Patrologia Graeca 37 (1862), cols. 21, 60–61, 101, 120, 140–141 and 212. Public domain. Some changes to punctuation and accents.',
+  'naz-lent':'Gregory of Nazianzus, Letters 107–114 and 116–119, J. P. Migne, Patrologia Graeca 37 (1862), cols. 207–214. Greek from this public domain printing. Some changes to punctuation and accents. Headings follow the printing. See the differences at 111 and 114. New working English translation with AI assistance. Letter 115 is in the separate group translated by Browne and Swallow.',
   'naz-night':'Letter 80. New AI-assisted working translation for this guide, from the Greek in J. P. Migne, Patrologia Graeca 37 (1862), col. 153. Greek transcribed here from the same public-domain printing. Some changes to punctuation and accents. See note 84 in the scan on the different addressees.',
   'basil-pontus':'Basil, Letters 2, 14 and 71. John Henry Newman, with passages supplied in brackets in Blomfield Jackson’s Nicene and Post-Nicene Fathers, second series, VIII (1895), pp. 110–112, 124–125 and 167. Wikisource transcriptions compared with the Brigham Young University scan. Corrected “tone of mind”. Greek from Patrologia Graeca 32 (1857), cols. 228–229, 437 and 440. Both editions public domain. AI assistance with transcription and comparison. Paragraphs, accents and punctuation adjusted in places.',
   theology:npnfCredit+' Orations XXVII–XXXI, pp. 284–328. Section number 29.18 supplied. The end of 30.6 is given a second time in a new AI-assisted working translation to include lines missing in English. Greek transcribed here with AI assistance from A. J. Mason’s edition (Cambridge, 1899). Public domain. The numbers alongside the Greek refer to Mason’s pages.',
@@ -668,7 +671,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   nouni:nouniNotes,
   torrey:torreyNotes,
   eudocia:eudociaNotes,
-  'naz-letters':nazianzenNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
+  'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
   theology:theologyNotes,'own-life':ownLifeNotes,farewell:farewellNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,

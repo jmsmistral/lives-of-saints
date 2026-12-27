@@ -20,6 +20,17 @@ const sources={
   nzStorin:s('Gregory of Nazianzus’s Letter Collection: The Complete Translation',speaker,'Tr. Bradley K. Storin. University of California Press, 2019, 248 pp. Hardcover ISBN 9780520304109.','https://www.ucpress.edu/books/gregory-of-nazianzuss-letter-collection/hardcover','Purchase','English',day),
   nzPortrait:s('Self-Portrait in Three Colors: Gregory of Nazianzus’s Epistolary Autobiography','Bradley K. Storin','University of California Press, 2019, 276 pp. Digital edition ISBN 9780520972940.','https://www.ucpress.edu/books/self-portrait-in-three-colors/epub-pdf','Purchase','English',day),
   nzReview:s('Gregory of Nazianzus’s Letter Collection · review of Storin','Byron MacDougall','The Medieval Review, 21.04.20. With suggested corrections to several letters. Indiana University.','https://scholarworks.iu.edu/journals/index.php/tmr/article/view/32441','Free','English',day),
+  nzLent:s('Ἐπιστολαί · Letters',speaker,pg+' Letters 107–119, cols. 207–214. Greek with Latin. Toronto copy, PDF, 71 MB. Read the left column on pages with odd numbers, the right on even pages.','https://archive.org/download/patrologiaecursu37mignuoft/patrologiaecursu37mignuoft.pdf','Free','Greek and Latin',day),
+  nzGall2:s('Correspondance II · Lettres',speaker,'Greek and French translation by Paul Gallay. Collection des universités de France, 179. Paris, Les Belles Lettres, 1967. ISBN 9782251003030.','https://www.lesbelleslettres.com/livre/9782251003030/correspondance-tome-ii-lettres-ciii-cxlix','Purchase','Greek and French',day),
+  nzFables:s('La favola in Gregorio di Nazianzo','Marco Settecase','Erga-Logoi 7.1 (2019). DOI 10.7358/erga-2019-001-sett. PDF. §2.3.2 on Letter 114 begins at p. 173.','https://www.ledonline.it/index.php/Erga-Logoi/article/download/1610/1193','Free','Italian and Greek',day),
+  nzBird:s('Metamorphoses · Book VI','Ovid','Tr. Anthony S. Kline. The Ovid Collection, University of Virginia. VI.401–674 includes rape, mutilation and the killing of a child.','https://ovid.lib.virginia.edu/trans/Metamorph6.htm','Free','English',day),
+  nzLName:s('Letters · Greek headings',speaker,'Catholic Library. For the name at the head of Letter 111 see the Greek on the page marked 34. The online edition offers little information about its text.','https://catholiclibrary.org/library/view?chunk.id=00000069&docId=%2FFathers-Synchronized-EN%2FGregory_of_Nazianzus__Epistulae.en.html','Free','Greek and English',day),
+  nzLGuard:chapter('Psalm 39','psalms/39'),nzLLips:chapter('Psalm 40','psalms/40'),nzLCall:chapter('Isaiah 42','isaiah/42'),
+  nzLTime:s('Ecclesiastes 3','Septuagint','LXX2012, British and International English. eBible.org.','https://ebible.org/eng-uk-lxx2012/ECC03.htm','Free','English',day),
+  nzLSay:s('Esias 42','Septuagint','LXX2012, British and International English. eBible.org. See the question in verse 14.','https://ebible.org/eng-uk-lxx2012/ISA42.htm','Free','English',day),
+  nzLIsa:s('Ἠσαΐας 42 · Isaiah','Septuagint','Greek Old Testament, eBible.org.','https://ebible.org/grclxx/ISA42.htm','Free','Greek',day),
+  nzL38:s('Ψαλμοί 38 · Psalm 38','Septuagint','Greek Old Testament, eBible.org. Psalm 39 in the New American Bible.','https://ebible.org/grclxx/PSA038.htm','Free','Greek',day),
+  nzL39:s('Ψαλμοί 39 · Psalm 39','Septuagint','Greek Old Testament, eBible.org. Psalm 40 in the New American Bible.','https://ebible.org/grclxx/PSA039.htm','Free','Greek',day),
   nzGallay:s('Correspondance I · Lettres I–C',speaker,'Text and French translation by Paul Gallay. Collection des universités de France, 165. Paris, Les Belles Lettres, 1964. ISBN 9782251003023.','https://www.lesbelleslettres.com/livre/9782251003023/correspondance-tome-i-lettres-i-c','Purchase','Greek and French',day),
   nzHope:s('Pessimism and Hope in Gregory of Nazianzus’ Theological Heritage','Ihnatia Havrylyk','Verbum Vitae 43.3 (2025), pp. 771–789. DOI 10.31743/vv.18158. PDF in the Theō-Logos repository.','https://theo-logos.pl/server/api/core/bitstreams/a9ab1bbb-f247-459f-b179-6ad1789ce46e/content','Free','English',day),
   nzPhilo:s('The Philocalia of Origen · introduction','Ronald E. Heine','Translation and annotations by Heine, Greek text of J. A. Robinson prepared by John Behr. Oxford Early Christian Texts, Oxford University Press, 2024. Publisher’s sample in PDF.','https://api.pageplace.de/preview/DT0400.9780198893202_A49763097/preview-9780198893202_A49763097.pdf','Preview','English and Greek',day),
@@ -45,13 +56,16 @@ function b(from:number,to:number,span:string,page:number,minutes:number,lead:str
   return {source:'nzBToGreg',work:correspondence,local:['basil-pontus',from,to],span,anchor:'page='+(88+page),minutes,lead,cue,references}
 }
 const gregory=(title:string,reading:Reading,note:string):Special=>({person:'gregory-nazianzus',title,reading,note})
+function lent(a:number,b:number,span:string,page:number,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
+  return {work,source:'nzLent',local:['naz-lent',a,b],span,anchor:'page='+page,minutes,lead,cue,references}
+}
 const fromBasil=(title:string,reading:Reading,note:string):Special=>({person:'basil',title,reading,note})
 
 export default {
   sources,
   books:{
-    [work]:{title:letters,by:speaker,art:'naz',genre:'Own words',scope:'29 letters here · longer editions below',
-      note:'Basil has found a place where a man can hear himself think. Gregory wonders how he can hear anything over the roar of the water. Start with [the river](#/read/basil-river) and let the friends describe it in turn. Or come in much later, when [a guest at a party](#/read/naz-reserve) accuses Basil of betraying the faith. For the longer reading, begin with the promise above and follow the links after each letter.',
+    [work]:{title:letters,by:speaker,art:'naz',genre:'Own words',scope:'41 letters here · longer editions below',
+      note:'Basil has found a place where a man can hear himself think. Gregory wonders how he can hear anything over the roar of the water. Start with [the river](#/read/basil-river) and let the friends describe it in turn. Or come in much later, when [a guest at a party](#/read/naz-reserve) accuses Basil of betraying the faith. For the longer reading, begin with the promise above and follow the links after each letter. In a second sequence [a man who won’t speak is answering his post](#/read/naz-ears).',
       borrow:'Borrow Storin for the company Gregory kept. The arrangement brings together letters which are separated in an older edition. A letter you have just read as the complaint of a hurt friend can also do service in a portrait meant to outlive both men. Keep the short review by MacDougall at hand for questions about the English.',
       editions:[
         ['nzStorin','The whole collection in a modern English translation, with notes and a guide to the people. The English can be very colloquial.'],
@@ -60,6 +74,8 @@ export default {
         ['nzCorrespondence','The letters chiefly concerning Basil, on one page.'],
         ['nzOthers','A wider circle of correspondents. Look for the younger Amphilochius.'],
         ['nzGallay','For Greek with a translation facing it. This first volume includes both the letters about Sasima and Letter 80.'],
+        ['nzGall2','Continue with the letters of the fast in the second volume.'],
+        ['nzLent','Print and numbering used for the exchange on silence. Begin at CVII on PDF page 110.','page=110'],
         ['nzLetterGreek','An older Greek edition. The collection starts with the promise in col. 21.','page=15'],
         ['nzPortrait','A separate study. In chapter 5, pp. 157–165, trace the case Gregory makes for having known Basil as few people could.'],
         ['nzLettersII','Transcription used for the letters in Division II, apart from 40.'],
@@ -166,11 +182,45 @@ export default {
         lead:'Gregory has lost his parents, his brother and his friend. He speaks in anguish of death as the only relief he can imagine. This is a lament to a correspondent. There is no counsel here to seek death or face such distress alone. You may prefer to [turn to the gift of a book](#/read/naz-gift).',
         cue:'A short working translation from the Greek in Migne. Read the question and the last sentence together. The heading above the Greek and the variant in note 84 give different names for the recipient.'},
       'At what point did you realise there was somebody else in the boat? Resist completing the Gospel story on Gregory’s behalf. Read [what else he could send a friend](#/read/naz-gift).'),
+    'naz-ears':gregory('May I still come?',
+      lent(0,2,'Letters 107–109 · col. 208',110,2,
+        'Lent, 382. Gregory has stopped talking. Cledonius would appear to have several questions. We have only the replies. Take all three in the order of the old edition.',
+        'Read from the question about silence through the answer about a visit. Each letter has a reason for keeping quiet. One reason might have made Cledonius smile.'),
+      'Who needs an answer after all? Read the last sentence with a specific conversation of your own in mind. Then [see how this is supposed to work for two people](#/read/naz-exchange).'),
+    'naz-exchange':gregory('A gift to sing together',
+      lent(3,4,'Letters 110–111 · cols. 208–209',110,2,
+        'Two attempts to explain what one person can do for another by keeping quiet. Gregory is quite ready to compare his method of teaching with the way God has chosen to live among us.',
+        'Begin with advice for Palladius. End with what two friends might have to offer God. The name at the head of the second letter varies.',
+        ['anPhil','How far the Son went · Philippians 2.6–8','58002006']),
+      'Where does he expect the gift of each to become audible? [A judge](#/read/naz-judge) is about to find out how much can get through a closed mouth.'),
+    'naz-judge':gregory('A judge on trial',
+      lent(5,6,'Letters 112–113 · col. 209',111,2,
+        'The exchange with Celeusius brings the fast into a court of law. Read as someone in need of an honest hearing there. We know what Gregory accuses the judge of. We have no statement from the judge.',
+        'Read to the threat in the last sentence. Then read the instruction about food in Paul’s letter to Rome. How far would it take you back up the page?',
+        ['syRom14','The one who eats and the one who abstains · Romans 14.1–6','53014003']),
+      'What would give you confidence that the man on the bench would hear your case fairly? What would give you confidence in Gregory? Listen to [the very last argument he sends the judge](#/read/naz-swans).'),
+    'naz-swans':gregory('Why the swans sing so little',
+      lent(7,7,'Letter 114 · cols. 209 and 212',111,4,
+        'His country manners have been called into question. Gregory replies with a fable that includes a brief and cruel allusion to a story of rape and the cutting out of a woman’s tongue. You can [go straight to the little book for Theodore](#/read/naz-gift).',
+        'Read the charge, the two accounts of a singer’s life and the proverb. If using the scan, move from the left column to the right one on the following page.',
+        ['nzFables','The Greek with a reading in Italian · pp. 173–176','page=27']),
+      'Does representing himself as a swan make the countryman modest? If you have just read the letters to the judge, continue with [the festival gift](#/read/naz-gift). Otherwise look back at [the jackdaws at the council](#/read/gregory-poems-31).'),
     'naz-gift':gregory('The little volume',
       g(115,115,'Letter 115 to Theodore','472',2,
         'Theodore of Tyana has written before the feast. Gregory sends something to read. When you have finished the letter, open the note. An important name has gone missing in English.',
         'Begin at CXV at the foot of the left column. End with the Spirit before the next letter of thanks.',
         ['nzPhilo','A separate English version and the occasion · p. 3','page=22']),
-      'There is to be some evidence that the book has done good. What do you think Theodore could send back? Try the same question after opening [the work in which Gregory tells us how he reads Basil](#/read/praise-of-basil-26).')
+      'There is to be some evidence that the book has done good. What do you think Theodore could send back? Try the same question after opening [the work in which Gregory tells us how he reads Basil](#/read/praise-of-basil-26). Or follow the letters on silence into [the first conversation](#/read/naz-voice).'),
+    'naz-voice':gregory('The first fruits of speech',
+      lent(8,9,'Letters 116–117 · cols. 212–213',112,2,
+        'Gregory looks forward to meeting people who have apparently had trouble understanding him. In the few lines that follow he explains whom he would like to speak to first.',
+        'Start with Lamis and end with the people who fear the Lord. Listen for the change of scale between a word or two and the Word.'),
+      'Try reading “first fruits” in the light of a voice you missed while its owner was away. What could you receive from that person that no letter could give you? [The tongue at Easter](#/read/naz-raise).'),
+    'naz-raise':gregory('A resurrection of the tongue',
+      lent(10,11,'Letters 118–119 · col. 213',113,2,
+        'Four pieces of Scripture give Gregory leave to speak. His note to Palladius about why he began again is shorter still. He seems able to imagine an Easter in which one part of the body has yet to take part.',
+        'From the Preacher to the two things Gregory hopes to offer. Try the verbs of the last letter with a part of the body other than the tongue.',
+        ['nzLTime','Ecclesiastes 3.1 and 7 · a time to speak','V1'],['avCol','What to do if you have been raised with Christ · Colossians 3.1–10','59003001']),
+      'An experiment for an ordinary morning. Before the first conversation you can foresee, ask God in a few words for the good of the person you are going to speak to. At evening, remember what they said to you. Compare [what Gregory hoped for when the silence began](#/read/naz-ears).')
   }
 } satisfies Batch
