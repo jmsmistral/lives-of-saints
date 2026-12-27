@@ -171,7 +171,7 @@ export default {
       ['ncChiovaro','A bibliographical caution. Chiovaro rejects the attribution of the four dialogues to this doctor.'],
       ['ncPseudo','Library record for Riedinger’s study of the authorship and transmission of Pseudo-Kaisarios.']
     ],
-    books:[work,'nazianzen-letters','basil-letters','epigrams-for-nonna','death-of-his-father','sister-gorgonia','gregory-will'],
+    books:[work,'nazianzen-letters','basil-letters','epigrams-for-nonna','death-of-his-father','sister-gorgonia','gregory-affairs','gregory-will'],
     deeper:[work,'Read all thirteen sittings. After the story of the earthquake Gregory has to work out how to console his own parents. Two letters to Caesarius and one about him survive in his brother’s collection. The four dialogues sometimes put under his name are unsafe as a way to hear the doctor’s voice.'],
     next:['moscati','In Naples follow another doctor through the difficulty of knowing what he can ask a patient to pay. Two notes from his own hand survive.']
   }]

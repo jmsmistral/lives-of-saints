@@ -163,15 +163,15 @@ test('The Last Farewell preserves the printing with the correction in sight befo
   assert.match(data[26][1],/Amen\.$/)
 })
 
-test('De vita sua keeps each Greek line once and marks its verse numbers independently of the English',()=>{
-  const data=rows('own-life'),work='gregory-poems',parts=guides[work]
+function checkPoem(file:string,work:string,source:string,stops:number,count:number,total:number){
+  const data=rows(file),parts=guides[work]
   const lines:string[]=[],markers:number[]=[],sections:number[]=[]
-  assert.equal(parts.length,36)
-  assert.equal(data.length,89)
+  assert.equal(parts.length,stops)
+  assert.equal(data.length,count)
   for(const {reading:r} of parts){
     const [k,a,b]=r.local!
-    assert.equal(k,'own-life')
-    assert.equal(r.source,'nvLife')
+    assert.equal(k,file)
+    assert.equal(r.source,source)
     const start=lines.length+1
     const col=Number(data[a][0].split(' · ')[1].split('–')[0])
     const last=Number(data[b][0].split(' · ')[1].split('–').at(-1))
@@ -191,8 +191,24 @@ test('De vita sua keeps each Greek line once and marks its verse numbers indepen
     markers.push(...Array.from(html.matchAll(/data-verse="(\d+)"/g),m=>Number(m[1])))
   }
   assert.deepEqual(sections,[...data.keys()])
-  assert.equal(lines.length,1949)
-  assert.deepEqual(markers,Array.from({length:389},(_,i)=>(i+1)*5))
+  assert.equal(lines.length,total)
+  assert.deepEqual(markers,Array.from({length:Math.floor(total/5)},(_,i)=>(i+1)*5))
+  return {data,parts,lines}
+}
+
+test('De rebus suis follows the old printing from Moses to the last appeal for mercy',()=>{
+  const {data,lines}=checkPoem('affairs','gregory-affairs','nrPoem',21,45,634)
+  assert.match(lines[0],/^Χριστὲ ἄναξ/)
+  assert.match(lines[78],/ἐμὸν γένος/)
+  for(const n of [371,373])assert.match(lines[n-1],/νηλέϊ θυμῷ/)
+  for(const n of [403,632])assert.match(lines[n-1],/^Ἵλαθι/)
+  assert.match(lines[545],/ἅπαντας ἐσύστερον; ἄλλοθι κείσθω\.$/)
+  assert.match(data[38][1],/all of us in the end\?/)
+  assert.match(lines[633],/γεραίρειν\.$/)
+})
+
+test('De vita sua keeps each Greek line once and marks its verse numbers independently of the English',()=>{
+  const {data,parts,lines}=checkPoem('own-life','gregory-poems','nvLife',36,89,1949)
   assert.match(lines[0],/^Τὸ τοῦ λόγου βούλημα/)
   for(const i of [505,1883])assert.match(lines[i-1],/^Οὐ χρυσ[όὸ]ν αἰτῶ/)
   assert.match(lines[1735],/^Δέδοικα μὴ/)

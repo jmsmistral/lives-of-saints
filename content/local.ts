@@ -3,6 +3,7 @@ import {npnfCredit} from './gregory-texts.ts'
 import {lentNotes,nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {theologyNotes} from './oration-notes.ts'
 import {silenceNotes} from './silence-notes.ts'
+import {affairsNotes} from './affairs-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {lawNotes} from './nazianzen-law.ts'
@@ -63,7 +64,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'basil-pontus':['grc','Greek','column',[2,3,8]],
   theology:['grc','Greek','page',[4,11,14,25,32,33,55,57,58,59,65,67,75,85,90,94,96,108,110,115]],
   silence:['grc','Greek','column'],
-  'own-life':['grc','Greek','column'],
+  'own-life':['grc','Greek','column'],affairs:['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
   'naz-law':['grc','Greek','column'],
   'naz-siblings':['grc','Greek','page'],
@@ -114,6 +115,7 @@ export const bylines:Record<string,string>={
   'basil-pontus':'To Gregory · John Henry Newman’s translation with the additions in Blomfield Jackson’s edition · 1895',
   theology:'Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   silence:'Poems II.1.34–38 · Working translation from Greek for this collection, with AI assistance',
+  affairs:'Poem II.1.1 · Working translation from Greek for this collection, with AI assistance',
   'own-life':'Poem II.1.11 · Working translation from Greek for this collection, with AI assistance',
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-law':'Oration 37 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
@@ -257,6 +259,7 @@ export const credits: Record<string,string>={
   'basil-pontus':'Basil, Letters 2, 14 and 71. John Henry Newman, with passages supplied in brackets in Blomfield Jackson’s Nicene and Post-Nicene Fathers, second series, VIII (1895), pp. 110–112, 124–125 and 167. Wikisource transcriptions compared with the Brigham Young University scan. Corrected “tone of mind”. Greek from Patrologia Graeca 32 (1857), cols. 228–229, 437 and 440. Both editions public domain. AI assistance with transcription and comparison. Paragraphs, accents and punctuation adjusted in places.',
   theology:npnfCredit+' Orations XXVII–XXXI, pp. 284–328. Section number 29.18 supplied. The end of 30.6 is given a second time in a new AI-assisted working translation to include lines missing in English. Greek transcribed here with AI assistance from A. J. Mason’s edition (Cambridge, 1899). Public domain. The numbers alongside the Greek refer to Mason’s pages.',
   silence:'Gregory of Nazianzus, Poems II.1.34–38. Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1307–1329. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. AI-assisted collation and working translation from Greek. Editorial grouping, headings, English verse breaks and minor changes to punctuation and accents.',
+  affairs:'Gregory of Nazianzus, On His Own Affairs, II.1.1. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 969–1017. Public domain. Working translation and transcription with AI assistance. Line numbers follow the Greek. English line breaks, grouping, titles and minor changes to Greek punctuation and accents are editorial.',
   'own-life':'Gregory of Nazianzus, On His Own Life, II.1.11. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1029–1166. Public domain. Working translation and transcription with AI assistance. Lines refer to this Greek printing. English line breaks, groupings, titles and minor changes to Greek punctuation and accents are editorial.',
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
   'naz-law':npnfCredit+' Oration XXXVII.6–7, pp. 339–340. Greek in Patrologia Graeca 36 (1858), cols. 289 and 292, via Migne Reading Room. Public domain. AI-assisted transcription and working translation of the omitted Greek in the note.',
@@ -717,7 +720,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eudocia:eudociaNotes,
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
-  theology:theologyNotes,'own-life':ownLifeNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
+  theology:theologyNotes,'own-life':ownLifeNotes,affairs:affairsNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,
   'basil-elias':eliasNotes,

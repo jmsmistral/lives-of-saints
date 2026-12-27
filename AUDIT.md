@@ -126,3 +126,9 @@ The guide at 375 px opened all 27 sections and 27 notes across the 12 sittings. 
 The six links into Vat. gr. 463 open three double pages in Chromium. The last opening initially showed a grey rectangle while the manuscript loaded. Allowed the image time to arrive, checked the leaves and added a note on each link indicating the correct side of the opening. The manuscripts remain at the Vatican Library. For the readings beside the printed text, see [the record of the collation](editions/cappadocia.md#a-will-and-two-letters).
 
 Seven stops, 22 sections, 17 notes in the will. Tried the new readings, including the letters, with Greek and notes expanded at 320, 375 and 1280 px. A4, 8 files and 12 pages. An internal link in an edition note failed the check on the printed bibliography. Moved the link to the introduction and added an explicit check for literal markup in that field. 122 tests pass.
+
+### On His Own Affairs
+
+27 December. Chromium traversed 21 readings and checked two directions within the guide. All 45 passages, each with Greek and a marginal note, opened at 320, 375, 768 and 1280 px including 165% type at 320. The rendered order test caught literal link syntax in a cue. Moved the link into the note and gave the cue the Greek line numbers for paper. 21 A4 documents, 44 pages checked for text and page balance. Tested the two complete autobiographical poems for continuity, locators and Greek numbers independent of English line breaks. All 123 tests passed.
+
+Of 11 new web addresses, seven USCCB chapters returned HTTP 403 to the scripted checker. The chapters in question were 1 Samuel 2, Mark 7 and 11, Matthew 23, Genesis 19, Amos 5 and 1 Corinthians 7. All 42 chapters in the comparison round returned 200 and the requested verse targets in Chromium. See [the edition record](editions/cappadocia.md#on-his-own-affairs).
