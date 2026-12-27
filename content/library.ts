@@ -2,6 +2,7 @@ import {terms} from './practices.ts'
 import {practiceSources} from './practice-sources.ts'
 import {months, yearIcon} from './months.ts'
 import confessions from './confessions.ts'
+import antonyLetters from './antony-letters.ts'
 import gemma from './gemma.ts'
 import holymountains from './holy-mountains.ts'
 import scilli from './scilli.ts'
@@ -106,7 +107,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, Comparison, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [{sources:practiceSources},household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,infirmary,marburg,scilli,holymountains,gemma,confessions,]
+const batches: Batch[] = [{sources:practiceSources},household,cloak,table,place,known,lamp,witnesses,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,infirmary,marburg,scilli,holymountains,gemma,confessions,antonyLetters,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){

@@ -274,19 +274,25 @@ function textualNote(key:string,index:number) {
   const copies=note[2]?.map(([id,title,anchor])=>ext(sourceHref(id,anchor),esc(title),'under')).join('')
   return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection([note[1]])}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
+type ReadingSection=[heading:string, copy:string, latin?:string]
+function parallelLatin(latin:string,columns:string){
+  const label=columns.includes('–')?'columns':'column'
+  return `<details class="original-latin"><summary>Latin · ${label} ${locator(columns)}</summary><div lang="la">${paras(latin.split(/\n+/))}</div></details>`
+}
 // One section at a time so the printed locator, notes, illustrations and
 // a returning reader’s position refer to the same numbered text.
-export function readingHtml(r:Reading,text:[string,string][]){
+export function readingHtml(r:Reading,text:ReadingSection[]){
   const [key,from,to]=r.local!
   const src=sources[key+'Original']??sources[r.source]
   const selected=text.slice(from,to+1)
   if(selected.length!==to-from+1||selected.some(([head,body])=>!head||!body))throw new Error('Incomplete reading')
   return `<header class="source-heading"><h2 class="kicker">Source text</h2><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
-    selected.map(([head,body],i)=>{
+    selected.map(([title,body,latin],i)=>{
+      const [head,columns]=latin?title.split(' · '):[title,'']
       const n=i+from
       const fold=r.intervening
       return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
-        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${textualNote(key,n)}${picture(plates[key]?.[n]||'')}</section>
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${latin?parallelLatin(latin,columns):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'')}</section>
         ${fold?.[1]===n?'</details>':''}`
     }).join('')+
     `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
@@ -298,7 +304,7 @@ export async function loadText(r:Reading,request:AbortController) {
   try{
     const response=await fetch('./text/'+r.local[0]+'.json',{signal:request.signal})
     if(!response.ok)throw new Error('Reading unavailable')
-    const text:[string,string][]=await response.json()
+    const text:ReadingSection[]=await response.json()
     if(!node.isConnected)return
     node.innerHTML=readingHtml(r,text)
   }catch{

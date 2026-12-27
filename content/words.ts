@@ -11,7 +11,7 @@ export const words: Record<string,Term>={
       'Now try the Life of Macrina. Her brother Gregory could hardly stand closer to his subject. Towards the end he interprets the movement of her lips by what he knows of their common prayer. Watch for the small shift from what he could see to what he thought she meant. A reader can trust him about the lamp without claiming to have heard her speak.',
       'Some writers stood centuries from their subject. Try putting a date to the telling as well as to the life. When one of the dates escapes you, you have the beginning of a question for the introduction to an edition.'
     ],
-    readings:['antony','macrina','mary-of-egypt'],
+    readings:['antony','macrina','mary-of-egypt','antony-first'],
     sources:[['ell','Prologue. Before §1, find the questions that came with the request for the book.'],['macOriginal','p. 57, the coming of the light.','p57'],['kouli','pp. 65–69, the attribution and possible sources of Mary’s story.','page=93']],
     related:['hagiography','synaxarion','spiritual-reading']
   },

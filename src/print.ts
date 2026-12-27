@@ -76,7 +76,7 @@ function bookDetails(id:string,forGuide:boolean,preferred?:string){
 // Where a number locates the exact reading, the question is more useful
 // beside a paper book than repeated directions for navigating the website.
 const numbered=new Set(['life-of-antony','life-of-martin','life-of-teresa','passion','life-of-macrina',
-  'life-of-benedict','possidius','mary-of-egypt','confessio','zita-lucca','isidore-madrid','confessions'])
+  'life-of-benedict','possidius','mary-of-egypt','confessio','zita-lucca','isidore-madrid','confessions','antony-letters'])
 function paperAlternative(book:string,[id,invitation]:[string,string]){
   const stop=stops[id]
   const destination=stop?.book===book?'Sitting '+(stop.index+1):nameFor('read/'+id)

@@ -72,7 +72,7 @@
   .reader .original .source-end,.reader .source-end .meta{margin-top:.7em}
   .reader .suggestion,.essay .suggestion,.reader .prompt,.reader .source-end,.reader .band,.related,.reader .textual-note,.parallel article{break-inside:avoid}
   .suggestion,.prompt{margin-block:1em;padding:.35em 0 .35em 1em}
-  .kicker,.original .source-heading,.textual-note summary{break-after:avoid}
+  .kicker,.original .source-heading,.textual-note summary,.original-latin summary{break-after:avoid}
   .divider,.together{margin-block:1.25em}
   .compare .parallel{gap:2.4em}
   .compare .parallel h2{margin-block:0 .75em}
@@ -85,12 +85,19 @@
   .reader .before-text{margin:.48em 0 .8em}
   .reader .original.prose{font-size:11.5pt;line-height:1.31;margin-block:.7em .85em}
   .reader .original.prose p{margin-bottom:.61em}
+  .reader .original .original-latin p{font-size:11.5pt;line-height:1.31}
+  .reader .original .original-latin summary{font-size:10pt}
   .reader .original .source-heading{padding-top:.75em;margin-bottom:.7em}
   .reader .original section h3,.reader .original section h3.inset{margin:.8em 0 .5em}
   .reader .original section:last-of-type{break-after:avoid}
   .reader .original .source-end .fleur{display:none}
   .reader .source-end .meta{font-size:9pt}
   .reader .original .source-end{margin-top:.6em;padding-top:0}
+  .reader .original:has(.original-latin),.reader .original:has(.original-latin) .source-end{break-after:avoid}
+  .reader .original:has(.original-latin) .byline{display:none}
+  .reader .original:has(.original-latin) .source-heading{padding-top:0;margin:0 0 .2em}
+  .reader .original:has(.original-latin) .source-end .meta{display:none}
+  .reader .original:has(.original-latin) .source-end .print-only{font-size:9.5pt;line-height:1.23}
   .paper-access{white-space:normal}
   .paper-access a{overflow-wrap:anywhere}
 }

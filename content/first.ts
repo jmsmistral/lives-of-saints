@@ -24,7 +24,8 @@ export const books: Record<string, Book> = {
     borrow: 'For a first encounter with the desert, choose Gregg’s paired volume. Read the letter on the Psalms after you have heard Antony sing in the fort.',
     editions: [['ell','The reference edition for this guide. Search for a numbered section under its heading. New Advent modernises some wording and places Bible references in the text.'],
       ['ellOriginal','Read the original English version here or consult its notes at Wikisource. Our reading copy omits footnotes and divides long paragraphs.'],
-      ['gregg','Another translation for a paper copy. The companion letter explains how to make the words of a psalm one’s own. Our stops follow Ellershaw.']]
+      ['gregg','Another translation for a paper copy. The companion letter explains how to make the words of a psalm one’s own. Our stops follow Ellershaw.'],
+      ['anVivian','To hear the story twice. Vivian and Athanassakis translate the Coptic Life and the Greek Life, with help from Greer. Read the introduction on how the two are related. The volume also brings in the voices of John of Schmun and Serapion of Thmuis.']]
   },
   'lausiac-history': {
     title: 'The Lausiac History', by: 'Palladius of Helenopolis', genre:'Testimony',
@@ -86,11 +87,22 @@ export const people: Person[] = [
        'What if the grace of Christ can pass between people in this almost embarrassingly material way? A man learns to pray in secret. A traveller gets something to eat. Athanasius sees Christ at work even in the long struggle with desire (§5). It is a large claim. No inventory of the garden could prove it. The garden does give us somewhere to look for what that claim would mean.'],
       ['A bishop writes in a hurry',
        'Athanasius, bishop of Alexandria, answers monks abroad who want to imitate Antony. In the prologue the sailing season is closing and the carrier is waiting. The bishop has met Antony, yet he asks his readers to question other travellers too. Even the line about who used to pour water over Antony’s hands differs between manuscripts.',
-       'The bishop wants his readers to trust Christ in the face of the powers they fear. He describes attacks by demons and gives Antony a long address on how to judge them. Read the warning about pride in remarkable gifts alongside the remarkable events. The dangers and deprivations of this desert belong to the story. They would make a perilous rule for somebody else.']
+       'The bishop wants his readers to trust Christ in the face of the powers they fear. He describes attacks by demons and gives Antony a long address on how to judge them. Read the warning about pride in remarkable gifts alongside the remarkable events. The dangers and deprivations of this desert belong to the story. They would make a perilous rule for somebody else.'],
+      ['A man alone with a neighbour',
+       'Now put down the bishop’s book. We have [seven letters](#/books/antony-letters) under Antony’s name, written or dictated if they are his. Jerome knew of seven by the end of the fourth century. He even mentions one addressed to the people of Arsinoe. The second in this Latin collection greets the women and men who live there.',
+       'Halfway through, a man sits alone. [He is judging his neighbour](#/read/antony-thief) with considerable satisfaction. It is all the easier because the neighbour is nowhere near him. Meanwhile somebody has got into his house. Everything he owns is being moved about.',
+       'I know the pleasure of such a trial. I can make a very good case, even imagine the generous terms on which I would settle. Where would I look for the theft? A few lines on, the letter asks us to picture [a head talking to its feet](#/read/antony-heirs). What has been taken from me is the knowledge that I need the person I am trying.',
+       'The reason the letter gives goes very deep. We belong to one another because Christ has come looking for the injured members of his own body. Suppose that were true. When my feet carry me round to see my neighbour, how much of the journey is mine? Try the thought against [the last few lines about hands and feet](#/read/antony-hands) in the first letter. The writer thinks a part of the resurrection can happen here.']
     ],
     response:'Think of a quality in someone that you can describe only by naming a second person. Who becomes a little less afraid in their company?',
-    evidence:[['ell','Prologue, §§1–5, 8, 12–14, 38, 49–50, 54 and 94. The household, conflicts, journeys and teaching.'],['ellPreface','Final note on the variant reading about the attendant.'],['ellIntro','Opening discussion of attribution and date. The introduction belongs to the nineteenth-century edition.']],
-    books:['life-of-antony','sayings'], deeper:['life-of-antony','Return to the prologue and read on through the closed door of the fort. Who wants a pattern to follow, and who carries the food?'],
+    evidence:[['ell','Prologue, §§1–5, 8, 12–14, 38, 49–50, 54 and 94. The household, conflicts, journeys and teaching.'],['ellPreface','Final note on the variant reading about the attendant.'],['ellIntro','Opening discussion of attribution and date. The introduction belongs to the nineteenth-century edition.'],
+      ['anJerome','On Illustrious Men 88. Seven letters and the people of Arsinoe. No autograph is before us.'],
+      ['anPappas','Tikhon Pino, I–II, on the two Lives, the letters and the question of dictation. See IV before attributing a rule to Antony.'],
+      ['anMigne','I.6, cols. 980–981. What the hands and feet may receive already.','page=497'],
+      ['anMigne','II.5, cols. 983–984. The empty room and the thief.','page=499'],
+      ['anMigne','II.9, col. 986. The head, the feet and the origin of love.','page=500'],
+      ['anFirst','Brooks Hedstrom, chapter 3. The different parts Antony plays in the stories of others.']],
+    books:['life-of-antony','sayings','antony-letters','desert-ascetics'], deeper:['life-of-antony','Return to the prologue and read on through the closed door of the fort. Who wants a pattern to follow, and who carries the food?'],
     next:['moses','Another man in the Egyptian desert notices the journey somebody else has to make. This time it is for water.']
   },
   {

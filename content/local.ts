@@ -1,3 +1,4 @@
+import {letterIntroductions,letterNotes} from './antony-letters.ts'
 import {webText} from './batch.ts'
 import type {Reading, Citation} from './model.ts'
 
@@ -7,6 +8,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  'antony-letters':'Working English translation · Latin of PG 40 (1858)',
   confessions:'Translated by J. G. Pilkington · 1886 edition',
   aug8:'Translated by J. G. Pilkington · 1886 edition',
   'holy-mountains':'Translated here from the Russian in Nikodim’s February collection',
@@ -74,6 +76,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  'antony-letters':'Seven letters attributed to Antony. AI-assisted working translation and reading transcription from the photographed Latin in J.-P. Migne, Patrologia Graeca 40 (1858), cols. 977–1000. Public domain. Ligatures expanded, punctuation and paragraphs editorial. Compare a published translation before citing. See the note at I.1 on the date of the Latin.',
   confessions:'Augustine, Confessions, tr. J. G. Pilkington in Nicene and Post-Nicene Fathers, first series, vol. 1, ed. Philip Schaff. Public-domain text via Wikisource, compared with the Buffalo printing of 1886, pp. 45–207. All thirteen books. Editorial headings, summaries and footnotes omitted. Transcription slips corrected, paragraphing and punctuation lightly edited. Reading titles, prompts and notes supplied here.',
   'holy-mountains':'The confessor of the Holy Mountains. New translation of the complete account in the Russian February volume compiled by Nikodim (Kononov), 10 February. Based on the 33 paragraphs of the Azbyka text. Public-domain work. Headings, Roman numbers, punctuation and shorter paragraphs supplied. The source note and discrepancies with the OCA retelling are discussed in the reading notes.',
   canticle:'Francis of Assisi, Canticle of Brother Sun. Translated here from the Umbrian printed by Paul Sabatier in Speculum perfectionis, Paris, 1898, §120, pp. 234–235. Stanza breaks supplied.',
@@ -151,6 +154,7 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  'antony-letters':letterIntroductions,
   confessions:[
     [0,'You will hear Augustine address God even when he seems to be talking to himself. Try reading a few sentences aloud. I.1 means Book I, paragraph 1.'],
     [12,'The small boy’s prayer concerns a punishment which is also shown in the fresco.'],
@@ -408,6 +412,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
       [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
   },
+  'antony-letters':letterNotes,
   confessions:{
     0:['More than an admission','One act of speaking can acknowledge a sin, profess faith and give praise. Try to hear all three senses of confession in the title. There will be a remarkable test of them in Book X when Augustine turns to the man he is as he writes.',
       [['augNotes1','O’Donnell on the title']]],

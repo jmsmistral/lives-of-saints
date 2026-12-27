@@ -3,6 +3,7 @@
 // in the reader. Where a translation was prepared here, name its source.
 const dositheos='Translated here through the Latin of Balthasar Corderius · Acta Sanctorum, February III, 1865'
 export const imprints:Record<string,string>={
+  anMigne:'Working translation from the Latin · J.-P. Migne, Patrologia Graeca 40, 1858, cols. 977–1000',
   ellOriginal:'H. Ellershaw, tr. · Nicene and Post-Nicene Fathers, second series, IV, 1892',
   martOriginal:'Alexander Roberts, tr. · Nicene and Post-Nicene Fathers, second series, XI, 1894',
   terOriginal:'David Lewis, tr. · 3rd edition, enlarged by Benedict Zimmerman, 1904',

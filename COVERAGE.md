@@ -11,19 +11,19 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 70 | 60 |
 | Extended studies | 113 | 36 |
 | Less familiar extended studies | 65 | 18 |
-| Distinct substantial works | 355 | 60 |
-| Whole-work guides | 57 | 8 |
+| Distinct substantial works | 357 | 60 |
+| Whole-work guides | 58 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1514
+Source records · 1554
 Credited works of art · 178
-Section notes · 467
+Section notes · 468
 Terms and practices · 40
-Complete-book sittings · 940
+Complete-book sittings · 961
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -85,6 +85,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - The Autobiography of Saint Gemma Galgani · 26 sittings
 - Letters of St. Gemma Galgani · 7 sittings
 - Confessions · 128 sittings
+- Seven Letters · 21 sittings
 
 ## Extended studies
 

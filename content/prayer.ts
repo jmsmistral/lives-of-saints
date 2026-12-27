@@ -12,7 +12,7 @@ export const prayer: Record<string,Term>={
       'Try finding the psalm a parish is singing. If the number seems wrong, compare the first line. Psalm 112 in many English Bibles is 111 in the Greek Psalter. Look at what happens to the pronoun of its ninth verse in the Life of Thomaïs.',
       'At Macrina’s death her brother recognises the time for thanksgiving by the lamp. He cannot give us her words. A familiar prayer might be a kindness at a bedside where it is welcome and no answer can be expected.'
     ],
-    readings:['neo-wood','thomais-psalm','mac-hands'],
+    readings:['neo-wood','thomais-psalm','mac-hands','antony-hands'],
     sources:[['prHours','The four hours, the place of the Third Hour and the prayers after the evening meal.'],['prRoman','§§1174–1178, especially 1175 on participation.',webText('The Liturgy of the Hours is intended')],['prPsalms','First two paragraphs on numbering and the use of the Psalter.'],['thomPsalter','Verse 9, on giving to the poor.'],['thomGreekPs','Psalm 111 in Greek, verse 9.'],['macOriginal','Earlier in the Life, the place of the Psalms in her childhood.','p22']],
     related:['troparion','intercession','dying'],themes:['Psalms']
   },
@@ -52,7 +52,7 @@ export const prayer: Record<string,Term>={
       'In an essay on Hesychios of Sinai, John Breck pauses over a very small qualification. It takes the help of God to stand guard here. The practice is ordered to a freedom deeper than holding one’s tongue. What would have to change for me to want the good of the person whose name is on the letter?',
       'In a saying attributed to Poemen the brother has actually done something wrong. Even so, the elder distinguishes an honest acknowledgement of it from listening to an endless accusation. Watching the heart can itself become an anxious occupation. It can also become a means of policing somebody else. A modest beginning might be to check the facts before sending a reply, and to leave the judgement of motives alone. A real injustice can still be challenged.'
     ],
-    readings:['poemen-thought','paisios-planes'],
+    readings:['poemen-thought','paisios-planes','antony-thief'],
     sources:[['prNepsis','The opening definition of nepsis and the image of the entrance to the heart.'],['prThoughts','Hesychios on spiritual attentiveness and Breck’s reading of the qualification.']],
     related:['thoughts','conscience','discernment'],themes:['Watchfulness']
   },
