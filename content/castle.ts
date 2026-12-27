@@ -29,7 +29,7 @@ const castleSources={
   avJohn11:bible('John 11','john/11'),
   avJohn12:bible('John 12','john/12'),
   avJohn17:bible('John 17','john/17'),
-  avJohn20:bible('John 20','john/20'),
+  avJohn20:source('John 20','New American Bible, Revised Edition','United States Conference of Catholic Bishops. See the appearances to Mary of Magdala and to the disciples.','https://bible.usccb.org/bible/john/20'),
   avHouse:bible('1 Kings 6','1kings/6'),
   avPsalm:bible('Psalm 119','psalms/119'),
   avPhil:bible('Philippians 1','philippians/1'),

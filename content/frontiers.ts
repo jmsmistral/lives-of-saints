@@ -1,4 +1,5 @@
 import {s,oca,webText,type Batch} from './batch.ts'
+import {nino} from './nino.ts'
 
 export default {
   sources:{
@@ -34,8 +35,12 @@ export default {
       borrow:'For a journey through the Caucasus, from the conversion story to the Passion of Queen Ketevan.',
       editions:[['ninoLife','Use the Routledge contents to choose the chapters. This is a collection, with different sources for the lives.']]},
     'rufinus':{title:'The Church History of Rufinus of Aquileia, Books 10 and 11',by:'Rufinus of Aquileia',genre:'Testimony',scope:'Two books of history · 132 pages',
-      note:'Choose Amidon to get closer to the writer Socrates names at the end of the Iberian story. Read for what can be learnt of the people from whom news of a conversion reached a historian. The identity of the woman in later accounts requires further evidence.',
-      editions:[['ninoAm','Oxford edition for library use. For an open first encounter with the story read Socrates I.20 on Nino’s page.']]},
+      note:'Choose Rufinus for the trouble he takes to name his informants. Read the episode about Frumentius first, then the account of the Iberians. Turn back at the end of each to ask what part the man who told it can have seen. Some of the smallest details belong to the women in the room.',
+      editions:[
+        ['ninoAm','For a sustained reading of both books choose Philip Amidon’s Oxford translation. Look for the Iberians in X.11.'],
+        ['nnGPdf','Read the local working translation alongside Mommsen’s Latin. On p. 973 start at line 24, below the account from Edesius.','page=477'],
+        ['nnG','The volume in the Internet Archive viewer. Search for printed page 973.']
+      ]},
     'stylite':{title:'The Lives of Simeon Stylites',by:'Three early accounts · translated by Robert Doran',genre:'Life',scope:'Three narratives · 248 pages',art:'simeon',
       note:'Choose the three accounts together if you can. Follow the people bringing disputes to Simeon across the different narratives. A reader preoccupied with his physical endurance could miss a whole society seeking a judgement it can trust.',
       editions:[['simeB','Doran’s collection. Use the free OCA narrative as a map of the episodes, without expecting identical details.']]},
@@ -66,22 +71,7 @@ export default {
       response:'When sitting down to eat, consider how many people have made the food available. Would the thought that God once needed to be fed find a place in your grace?',
       evidence:[['ephH','Hymns 5 and 8'],['ephV','On Nisibis, the move to Edessa, his death, poetry and the place of Mary'],['laus','XL, the whole famine story','C40'],['ephO','The closing account of relief for the hungry']],
       books:['nativity','paradise','lausiac-history'],deeper:['nativity','Read the shepherds bringing milk to a child in Hymn 5. See how often those who arrive with gifts are surprised by what they receive.'],next:['olga','In an Alaskan household the memory of food offered is also a memory of the hands that prepared it.']},
-    {id:'nino',name:'Nino of Georgia',aliases:['Nina of Georgia','Ninon','Nino of Cappadocia','Nino of Bodbe','Nino the Enlightener','Saint Chrétienne','წმინდა ნინო'],dates:'4th century',century:4,region:'Caucasus',place:'Mtskheta and Bodbe, Georgia',setting:'Early',states:['Missionary','Teacher'],themes:['Prayer','Healing','Freedom','Captivity','Conversion','Intercession','Dreams'],art:'nino',
-      recognition:[['Catholic','ninoN','Roman Martyrology · 14 January under Ninon'],['Eastern Orthodox','ninoO','OCA · 14 January, Equal of the Apostles']],
-      discovery:'Two accounts of the conversion of Iberia preserve very different memories of how a woman came to be there.',
-      title:'The queen is carried to her',
-      scene:'A nurse has taken a sick child from one woman to the next. She comes at last to a Christian captive, who lays the child on her rough bedding. Soon the queen herself will be brought to the same place.',
-      question:'Whose God can a king call upon when he is alone?',
-      reading:{source:'ninoH',span:'chapter 20 in full',minutes:8,anchor:webText('In what Manner the Iberians were converted'),cue:'Read the chapter on the Iberians, through the reference to Constantine. These are the people of ancient Iberia in the Caucasus, in present-day Georgia. Look for the source of the story near the end.'},
-      sections:[
-        ['The name the reader supplies','The church historian Socrates is writing in the fifth century about events set in the fourth. He names Rufinus, who in turn named a man of the country, Bacurius. He never gives the captive a name. His language about the people to whom she was taken bears the prejudices of a Roman observer.',
-          'The woman remembered as Nino in Georgia has a much fuller story in the Church’s tradition. In the OCA Life she travels with a commission received in a vision, carrying a cross of vine branches bound with her hair. At Mtskheta her first disciples include a gardener and his wife. Her burial place is Bodbe. The journey of a missionary and the taking of a captive are different beginnings. We cannot recover her itinerary by joining them up.'],
-        ['The gift sent back','In Socrates the woman attributes the recoveries of child and queen to Christ. Healing gives her no claim to the king’s reward. She would like him to know the giver. The change comes when he can no longer see his way on a hunt and calls on the God of his prisoner.',
-          'That description of God still carries the mark of an injustice. The king’s power to hold a woman captive gives him no advantage in approaching the one she worships. What would it mean for him to be taught by her? The historian carries the story on into a building project and a request for clergy. A people’s long history of conversion is compressed into a few encounters.']
-      ],
-      response:'Read the last lines about Bacurius once more. How many people had a part in bringing this story to you?',
-      evidence:[['ninoH','I.20, the captive, the building and the chain of report'],['ninoO','Vision, cross, gardener’s family, hunt and Bodbe'],['ninoN','The Roman commemoration of the captive']],
-      books:['georgian','rufinus'],deeper:['georgian','Read the opening Georgian narrative alongside the chapter you have just read. Give special attention to the people who welcome Nino.'],next:['bakhita','Here we can hear something of an enslaved woman’s own account of recovering the freedom to determine where she will live.']},
+    nino,
     {id:'simeon-stylite',name:'Simeon Stylites the Elder',aliases:['Symeon Stylites the Elder','Simeon the Pillar Saint','Simeon the Stylite','Symeon of Syria'],dates:'died 459',century:5,region:'Middle East',place:'Northern Syria, near Antioch',setting:'Early',states:['Hermit','Monastic'],themes:['Discernment','Silence','Prayer','Obedience','Solitude','Asceticism','Intercession'],art:'simeon',
       recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 1 September with his mother'],['Eastern Orthodox','simeO','OCA · 1 September']],
       title:'An instruction to come down',

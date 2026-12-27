@@ -1,3 +1,4 @@
+import {kartliNotes,kartliIntroductions,socratesNotes,rufinusNotes,sozomenNotes,cyrrhusNotes,moktsevaiNotes,nuneNotes,nouniNotes} from './kartli-notes.ts'
 import {brigitNotes,cogNotes,firstNotes} from './kildare-notes.ts'
 import {laudNotes} from './laud-notes.ts'
 import {aldhelmNotes,boddekenNotes,rhymeNotes,sermonNotes} from './scholastica-notes.ts'
@@ -19,6 +20,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A third field on a section is a transcription aligned with the translation.
 export const originals:Record<string,[tag:string,language:string,unit:string,sections?:number[]]>={
   'antony-letters':['la','Latin','column'],
+  rufinus:['la','Latin','page'],
   cogitosus:['la','Latin','page'],
   'vita-prima':['la','Latin','page'],
   brigit:['mga','Middle Irish','page',[7,8,9,10,13,24,31,32,34,35]],
@@ -45,6 +47,14 @@ export const bylines:Record<string,string>={
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
   diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
+  moktsevai:'The Conversion of Georgia · a shorter Georgian account',
+  nune:'History of the Armenians · attributed to Moses of Chorene',
+  nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
+  kartli:'A Georgian Life · translated by Marjory Wardrop and J. O. Wardrop',
+  socrates:'Socrates Scholasticus · English revised by A. C. Zenos',
+  rufinus:'Rufinus of Aquileia · working translation from Latin',
+  sozomen:'Sozomen · English revised by Chester D. Hartranft',
+  cyrrhus:'Theodoret of Cyrrhus · translated by Blomfield Jackson',
   cogitosus:'Cogitosus · working translation from the Latin of the Bollandists',
   'vita-prima':'Anonymous · working translation from the Latin of the Bollandists',
   brigit:'Anonymous preacher · Whitley Stokes’s translation of 1877, with his corrections',
@@ -126,6 +136,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  kartli:{0:'nnPlate'},
   menologion:{0:'theodora'},
   'spiritual-son':{11:'fedCave',21:'fedSkete',46:'akhtyrka',51:'foundersKyiv',58:'fedDoor'},
   sviatohirsk:{4:'fedHerman'},
@@ -141,6 +152,14 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  moktsevai:'Passage relating to Nino in the MS. entitled ‘The Conversion of Georgia’, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 61–64. Public domain. AI-assisted transcription of their whole extract. Brackets, variant names and gaps as in print. Fresh headings and some changes to punctuation and paragraphs. See the scan for notes.',
+  nune:'Passage relating to Nino in the Armenian History of Moses of Chorene, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 65–66. Public domain. AI-assisted transcription of this English extract, with new headings and paragraphing. Read the note on a discrepancy in the promise on p. 65.',
+  nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
+  kartli:'Life of St. Nino, translated from Georgian by Marjory Wardrop and J. O. Wardrop. Oxford, Studia Biblica et Ecclesiastica V, part I, 1900, pp. 7–58. Public domain. The full continuous narrative from the heading The Conversion of King Mirian through the accession of Bakar. AI-assisted transcription from the Cornell and Princeton copies. Fresh headings, paragraphing and occasional changes to punctuation. Square brackets, dots and variant spellings in names follow the translation. See the scans for notes, preface and separate comparative texts.',
+  rufinus:'Historia ecclesiastica X.11. New AI-assisted English working translation. Latin from Theodor Mommsen’s edition in Eusebius Werke II.2, Leipzig, 1908, pp. 973–976. Public domain. Punctuation and capitals regularised. No apparatus. The first-person plural at the close is Rufinus’s own.',
+  socrates:'The Ecclesiastical History of Socrates Scholasticus I.20. Revised with notes by A. C. Zenos, Nicene and Post-Nicene Fathers, second series, vol. 2, New York, 1890, pp. 24–25. Public domain. AI-assisted transcription of the chapter from the print, omitting title and notes, with new divisions and punctuation.',
+  sozomen:'The Ecclesiastical History of Sozomen II.7. Revised by Chester D. Hartranft, Nicene and Post-Nicene Fathers, second series, vol. 2, New York, 1890, pp. 263–264. Public domain. AI-assisted transcription of the chapter from the print, omitting title and notes, with new divisions and punctuation.',
+  cyrrhus:'The Ecclesiastical History of Theodoret I.23. Tr. Blomfield Jackson, Nicene and Post-Nicene Fathers, second series, vol. 3, New York, 1906 printing, pp. 58–59. Public domain. AI-assisted transcription of the chapter from the print, omitting title and notes, with new divisions and punctuation.',
   cogitosus:'Vita II, BHL 1457. New AI-assisted English working translation of all 40 sections of the Life in Acta Sanctorum, February I (1658). Latin from the transcription at the Ökumenisches Heiligenlexikon compared with the Paris printing, pp. 135–141. Spelling and punctuation lightly regularised, abbreviations expanded. Without the editors’ titles, marginal references and note letters. In §37 read paries with Cambrai 865, f. 122r.',
   'vita-prima':'Vita I S. Brigidæ, BHL 1455. Fourteen sections of an anonymous Latin Life in Acta Sanctorum, February I (1658), §§1–5, 13–16, 100, 104, 106, 113–114. AI-assisted working translation with the Latin from the transcription at the Ökumenisches Heiligenlexikon checked against the Paris printing, pp. 119–121 and 133–135. Spelling and punctuation lightly regularised, abbreviations expanded, marginal references and note letters omitted. Follow the page links for variant readings.',
   brigit:'On the Life of Saint Brigit, Three Middle-Irish Homilies on the Lives of Saints Patrick, Brigit and Columba, ed. Whitley Stokes, Calcutta, 1877, pp. 50–87. The whole English sermon with his Corrections and Additions, pp. 138–140. Public domain. AI-assisted transcription from the print with new headings and paragraph breaks, punctuation tidied and footnotes omitted. […] on p. 53 marks what Stokes says he could not translate. Other dots and brackets follow his text. Ten sections include the Irish, with 7 for the sign meaning “and”. See the edition for expanded letters in italics and for all the notes.',
@@ -244,6 +263,14 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  moktsevai:[[0,'These few pages bring us from the deaths of women fleeing a king to the death of Nino.'],[2,'An official uses his sword to frighten the people. Force cannot bring about an act of faith.']],
+  nune:[[0,'A word missing from the English changes the story. Read the promise near the end as a promise to worship the God of Nuné. The text printed in 1900 is left as it stands. Healing here belongs to the narrative. A sick person needs care whatever their faith.']],
+  nouni:[[2,'This passage remembers a life of prayer, without giving us a timetable to follow.']],
+  kartli:kartliIntroductions,
+  socrates:[[0,'A sick child and a woman held in captivity. Socrates interprets the encounter as providential. We need neither approve the taking of captives nor expect a cure in order to receive his story. Keep the fasting in its historical setting.']],
+  rufinus:[[0,'A Roman Christian writes about people he calls barbarians. His story of a captive’s night prayer, fasting and intercession is no rule of life or substitute for care of the sick.']],
+  sozomen:[[0,'The historian imagines the inner delight of a prisoner. Her practice of prayer and fasting gives no instructions about eating or about treating a sick child.']],
+  cyrrhus:[[0,'Let the writer tell us what he admires in her life of prayer. His praise of hunger and hard bedding gives no direction for our tables or beds. The account of healing is no reason to put off medical care.']],
   judgement:[
     [0,'Dorotheos addresses a community of monks. Listen for the point where a person who tells the truth does someone else an injury.'],
     [2,'The elder in this story is forgiven. His misery afterwards is no measure of anyone’s repentance.'],
@@ -557,6 +584,14 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     34:['How large is a cell?','What the English calls a nunnery is her own cell or dwelling, cella propria, in Latin. A great deal has been built around those words. The women of Stanbrook tell the story with some reserve.\\n\\nFor a more certain piece of geography follow the instructions to the brothers. Where exactly was her brother proposing to lie when his time came?',
       [['scDys','The first sentence of 34'],['scStan','A patron of Benedictine women · read through to the prayer'],['scFranchi','Roberta Franchi on the two chapters · abstract and link to the Italian study']]]
   },
+  moktsevai:moktsevaiNotes,
+  nune:nuneNotes,
+  nouni:nouniNotes,
+  kartli:kartliNotes,
+  socrates:socratesNotes,
+  rufinus:rufinusNotes,
+  sozomen:sozomenNotes,
+  cyrrhus:cyrrhusNotes,
   brigit:brigitNotes,
   cogitosus:cogNotes,
   'vita-prima':firstNotes,

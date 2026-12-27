@@ -1,0 +1,34 @@
+# Nino, a name the first histories do not supply
+
+Begin with the queen in `#/read/nino`. In `#/read/nino-rufinus` it is the queen who knows what the captive would regard as a welcome gift. Try the change in the account of the gifts before comparing accounts of the pillar. The claim about a relationship between the Iberians of Spain and of the Caucasus belongs to Socrates. The uncertainty is already there in his editor’s note.
+
+## Four short histories
+
+| Text | Edition behind the reading | One difference |
+| --- | --- | --- |
+| Rufinus X.11 | [Mommsen, 1908, pp. 973.24–976.22](https://archive.org/download/p2eusebiuswerke02euse/p2eusebiuswerke02euse.pdf#page=477) | the king called apostle before initiation |
+| Socrates I.20 | [Zenos, 1890, pp. 24–25](https://archive.org/download/selectlibraryofn02scha/selectlibraryofn02scha.pdf#page=58) | the queen’s own child |
+| Sozomen II.7 | [Hartranft, 1890, pp. 263–264](https://archive.org/download/selectlibraryofn02scha/selectlibraryofn02scha.pdf#page=297) | both women speak |
+| Theodoret I.23 | [Jackson, 1906 printing, pp. 58–59](https://archive.org/download/selectlibraryofn03scha/selectlibraryofn03scha.pdf#page=78) | a journey to Damascus supplies an analogy for the king |
+
+The first is a new English working translation with the Latin, the others public-domain English from the scans. Each has its own chapter numbering and edition record even where two share the same covers. Use X.11 for Mommsen’s Latin and Amidon’s English. There are different references in the Wardrop volume and in critical apparatuses. Compare a fifth account, [Anonymous Church History III.10](https://www.fourthcentury.com/wp-content/uploads/2022/06/Anonymous-Church-History-Book-3-RR-Jun-20-2022-Most-Recent.pdf#page=9), in Robert Read and Philip Balge’s preliminary translation. It is available from the editors. No part of that translation is included in the local texts.
+
+For the chronology and character of the evidence see [Loosley Leeming, p. 63](https://www.medievalworlds.net/0xc1aa5572%200x003b0d6e.pdf#page=3). For the histories read the references to Bacurius in [Andrea Sterk, first article](https://www.cambridge.org/core/journals/church-history/article/abs/mission-from-below-captive-women-and-conversion-on-the-east-roman-frontiers/02A92DD706FC886B1DF6C11690FB8822), notes 65–67, and the discussion of the speakers in [the second](https://www.cambridge.org/core/journals/church-history/article/abs/representing-mission-from-below-historians-as-interpreters-and-agents-of-christianization/975205D08A0BABC445B72129657CA097), notes 69–79. These links give extracts and references. Do not count retellings as independent witnesses or assume that an act of providence ascribed to God excuses an act of violence by a captor.
+
+## The longer Life
+
+`#/books/kartli` · 30 sittings. [1900 printing](https://archive.org/download/cu31924092344732/cu31924092344732.pdf#page=15), Oxford, pp. 7–58, with [another impression in the collected volume](https://archive.org/download/studiabiblicaess05univ/studiabiblicaess05univ.pdf#page=17). Add 8 and 10 respectively to print numbers. The heading and the feast belong with the first paragraph. Stop at the end of Bakar’s accession before the editors’ comparisons. Keep the brackets, gaps and differences of name in the English. The subdivisions and display headings are new. Images of the pages and notes govern the text. [Katholikon](https://katholikon.org/life-of-st-nino) provided a useful second way to spot possible errors. Neither this transcription nor that one should be used as a critical text.
+
+The Wardrops [explain their choice of base text](https://archive.org/download/cu31924092344732/cu31924092344732.pdf#page=11). For Sabinin’s Georgian, [download the collection](https://openlibrary.ge/bitstream/123456789/6558/1/Sakartvelo%20samotkhe%20-1882.pdf#page=130). The plate is at file page 130, followed by pp. 119–155. Use [the library record](https://openlibrary.ge/handle/123456789/6558) for the table of contents. Compare the [1882 image](https://commons.wikimedia.org/wiki/File:Sabinin._St._Nino._1882.jpg) in the reader with the first lines opposite it. A study of the [Shatberdi recension](https://poj.peeters-leuven.be/content.php?id=2011772&url=article) includes a complete English translation. The older English edition used here is a different undertaking.
+
+- The teaching of Riphsime and the account of her baptism on p. 13 take place before the journey to Kartli. Compare pp. 23 and 42 with [Lomidze, pp. 60–62](https://kadmos.iliauni.edu.ge/index.php/kadmos/article/download/349/357#page=52). The essay leaves the difficult phrase about the hand of Nino in view.
+- In the garment story, particularly pp. 24–30, the statements ascribed to Jewish speakers come from a Christian writer. Reject collective blame. For the passages on conversion by force compare pp. 52, 57–58 and 63. Nino’s refusal is followed by an account of violence. [Dignitatis humanae, §10](https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html) addresses the nature of the act of faith.
+- Sidonia in the first person on pp. 40–41, a witness in the third person on pp. 83–84. Compare the accounts of the making of the Life on pp. 7, 54–55 and 87–88. These narrative claims of personal testimony cannot by themselves establish authorship.
+
+## The remaining comparisons in the Oxford volume
+
+The three have separate catalogue records. None is counted as another whole book read here.
+
+1. [A passage on Nino in the Conversion of Georgia](https://archive.org/download/cu31924092344732/cu31924092344732.pdf#page=69), pp. 61–64, entire extract. Check the two notes about a missing leaf and bracketed supplement on p. 62.
+2. [An Armenian history attributed to Moses of Chorene](https://archive.org/download/cu31924092344732/cu31924092344732.pdf#page=73), pp. 65–66, entire extract. In II.86.7 the promise involves **the God of Nuné**. See [the Armenian](https://arak29.org/khorenatsi_new/book/tKhor2_86.htm?wid=1982#7) beside the English [adapted from Thomson](https://arak29.org/khorenatsi_new/book/about.htm). Preserve the 1900 English as printed and flag the difference before and within the passage. There is no need to conjecture how it arose. [Thomson’s translation](https://ndlsearch.ndl.go.jp/en/books/R100000002-I000006279388) includes commentary.
+3. [F. C. Conybeare, The Armenian Version of Djouansher](https://archive.org/download/cu31924092344732/cu31924092344732.pdf#page=75), pp. 67–88. Five excerpts on pp. 71, 73, 75, 83–84 and 87–88. The man of the vision, the woman awake at dawn and the woman to whom the dying Nouni refers her visitors should be compared in the two accounts. For a modern parallel reading look for [Thomson, Rewriting Caucasian History](https://opac.sciencelib.ge/cgi-bin/koha/opac-detail.pl?biblionumber=4338).
