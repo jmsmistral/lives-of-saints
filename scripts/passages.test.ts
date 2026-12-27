@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {passageBooks,selections,reading,sources} from '../content/library.ts'
+import {lives,passageBooks,selections,reading,sources} from '../content/library.ts'
 import {bookPage} from '../src/catalogue.ts'
-import {passage,readingHtml} from '../src/life.ts'
+import {front,passage,readingHtml} from '../src/life.ts'
 import {goSource} from '../src/shared.ts'
 import {printOrder} from '../src/print.ts'
 
@@ -28,6 +28,17 @@ test('a shared reference links a reading to the right book both ways',()=>{
   assert.doesNotMatch(bookPage('miracle-man'),/read\/andre-silent/)
   const ids=Object.values(selections).flatMap(map=>Object.values(map).flat())
   assert.equal(new Set(ids).size,ids.length)
+})
+
+test('visitors in a longer Life introduce the book by its actual subject',()=>{
+  for(const [visitor,subject] of Object.entries({
+    theophil:'ioannikios',scholastica:'benedict','gregory-nyssa':'macrina',
+    'maria-cabeza':'isidore',dimitri:'maria-paris',yuri:'maria-paris'
+  })){
+    const ticket=front(lives[visitor])
+    assert.ok(ticket.includes('The Life of '+lives[subject].name+' · '),visitor)
+  }
+  assert.match(front(lives.antony),/The whole Life/)
 })
 
 test('a shorter retelling offers the related guide without calling it the same work',()=>{

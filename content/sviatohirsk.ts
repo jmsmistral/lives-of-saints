@@ -68,7 +68,7 @@ export default {
         ['ioTobias','Choose this for the sound of a monk remembering the community. In Russian, with headings, photographs and notes. The preface bears the date 22 April 1915. The first endnote identifies the span of the published text. No claim to have read the rest of the manuscript.'],
         ['ioMemoIntro','Merenkova introduces the author and the archive. Read the pencil inscription on the title page at second hand here, then notice whom he had in mind as readers.']
       ]},
-    'sviatohirsk-herman':{title:'The superior of the Holy Mountains · '+herman,subtitleLang:'ru',by:author,genre:'Life',scope:'A serial Life of Archimandrite Herman · selections from 1893',art:'ioRiver',
+    'sviatohirsk-herman':{title:'The superior of the Holy Mountains · '+herman,subtitleLang:'ru',by:author,genre:'Life',scope:'A serial Life of Archimandrite Herman · selections from 1893',art:'fedHerman',
       note:'What if you had lost the one person who could advise you, and your new confessor had very little experience? Kovalevsky tells two stories of this bereavement. Read this one in the company of the young man who inherited a wooden cross. In later years Herman would come to the younger man for confession himself.',
       editions:[
         ['ioHerman','Start with the signed instalment of the Life in Russian or the short passage in English here. Look for the year 1850 on p. 192 and the sentence which runs over the page.','page=224'],
@@ -84,7 +84,7 @@ export default {
         ['ioJohnC','Use the encyclopedia entry for the publishing history of the longer Life and the years when John was a priest. See Ист. immediately before the section on images.']
       ]},
     'sviatohirsk-paterikon':{title:'The fathers of the Holy Mountains · Святогорский патерик. Т. 1. Жизнеописания подвижников Святогорской пустыни XVII — XX веков',subtitleLang:'ru',by:house,genre:'Life',scope:'Volume I of three · 445 pages and one unnumbered page · illustrated',art:'ioRiver',
-      note:'For a sustained Life in Russian, ask for the first volume of the monastery’s collection, a paterikon or book of the fathers. The editors of Tobias’s memoir point to pages 281–334 for Ioannikios. Try the last days beside the final paragraph of the short Life here. Is the story told from inside the sick room or from the place where somebody hears the news? I can identify the volume and the reference. I have not seen these pages.',
+      note:'For a sustained Life in Russian, ask for the first volume of the monastery’s collection, a paterikon or book of the fathers. The editors of Tobias’s memoir point to pages 281–334 for Ioannikios and 387–392 for Theophil. Try the last days beside the final paragraph of the short Life here. Is the story told from inside the sick room or from the place where somebody hears the news? I can identify the volume and the reference. I have not seen these pages.',
       editions:[['ioPatRecord','Donetsk, Holy Dormition Lavra, 2008. Ask for В350771/Т. 1 at the Vernadsky Library. ISBN 978-966-8832-11-6 for this volume, checked against the Book Chamber of Ukraine, 2008, issue 20, entry 13904. The second volume is about John the Recluse.','page=158']]
     }
   },

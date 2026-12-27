@@ -94,7 +94,8 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
-  'spiritual-son':{46:'akhtyrka',51:'foundersKyiv'},
+  'spiritual-son':{11:'fedCave',21:'fedSkete',46:'akhtyrka',51:'foundersKyiv',58:'fedDoor'},
+  sviatohirsk:{4:'fedHerman'},
   erfurt:{0:'erfurt-132v',1:'erfurt-133r',2:'erfurt-133v',3:'erfurt-134r',4:'erfurt-134v',5:'erfurt-135r'},
   lyon:{8:'lyon-confession'},
   castle:{274:'avila-print',450:'avila-kitchen'},
@@ -855,8 +856,8 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
 }
 
 export function beforeText(r:Reading){
-  if(!r.local)return ''
   if(r.lead)return r.lead
+  if(!r.local)return ''
   const [key,from,to]=r.local
   return (introductions[key]??[]).filter(([i])=>i>=from&&i<=to).map(([,s])=>s).join(' ')
 }

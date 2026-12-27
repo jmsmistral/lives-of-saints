@@ -27,7 +27,9 @@ function longer(p:Person){
   const book=guides[short]?short:p.deeper[0]
   const b=books[book]
   if(!guides[book])return link('books/'+book,'A book to follow '+icon('arrow'),'under')
-  const kind=book===short?(b.genre==='Life'?'The whole Life':'The whole work'):'Whole-book guide'
+  const subject=companionForBook[book]
+  let kind=book===short?(b.genre==='Life'?'The whole Life':'The whole work'):'Whole-book guide'
+  if(b.genre==='Life'&&subject&&subject!==p.id)kind='The Life of '+esc(lives[subject].name)
   return link('books/'+book,kind+' · '+guides[book].length+' sittings '+icon('arrow'),'under')
 }
 export function front(p:Person,resuming=false) {
@@ -223,7 +225,8 @@ export function passage(id:string,visit?:Visit){
   const volume=rec&&books[rec.book]
   const parent=rec?link('books/'+rec.book,esc(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
-  const local=r.local, introduction=beforeText(r), firstNote=reader.items['read/antony']?.note
+  const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
+  const introduction=lead?`<p class="before-text">${esc(lead)}</p>`:''
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
@@ -232,12 +235,12 @@ export function passage(id:string,visit?:Visit){
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite></div>
       <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div>
-      <p>${esc(r.cue)}</p>
+      ${introduction}<p>${esc(r.cue)}</p>
       ${skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
     </div>`}
     ${printEdition(r)}
-    ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
+    ${local?introduction:''}
     ${local&&skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p class="opening-text" role="status">Opening the text…</p>${goSource(r,'Open the reference edition','under')}</article>`:''}
     ${r.second&&local?'<div class="second-reading">':''}

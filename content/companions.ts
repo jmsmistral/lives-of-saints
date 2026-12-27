@@ -2,6 +2,7 @@
 // alongside it. These choices do not determine the authorship of the work.
 export const companionForBook:Record<string,string>={
   'life-of-antony':'antony',
+  'spiritual-son':'ioannikios',
   'life-of-macrina':'macrina',
   'passion':'perpetua',
   'life-of-benedict':'benedict',
@@ -35,6 +36,7 @@ export const openWith:Record<string,string>={
 // A book may be available only in a library or through a publisher.
 // These passages come from other works. Keep them distinct from extracts.
 export const beside:Record<string,[passage:string,reason:string]>={
+  'holy-fools':['fed-corinth','Listen for the change from the apostles to Paul alone. Does he seem to expect any of his friends in Corinth to intend to make themselves ridiculous?'],
   'sviatohirsk-paterikon':['io-nikita','A monk asks to be remembered with two people. Start here, then follow the link to the library record if you want to look for the longer Life in the monastery’s collection.'],
   'diveyevo-martha':['martha-stones','One neighbour’s name and a number lead back to a particular notebook. Before reading another Life based on the monastery papers, ask which part of this story you would trust the neighbour to know at first hand.'],
   'diveyevo-sisters':['alexandra-earn','The community has to feed its members. What did the sisters inherit when they lost the woman who had handed their money to the abbot? Read a short account of the arrangement they lived by.'],

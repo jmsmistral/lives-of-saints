@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {books,guides,passageBooks,reading,sources} from '../content/library.ts'
 import {beforeText,credits,textualNotes} from '../content/local.ts'
-import {readingHtml} from '../src/life.ts'
+import {passage,readingHtml} from '../src/life.ts'
 import {sourceLinks} from '../src/shared.ts'
 
 type Section=[string,string,string?]
@@ -116,4 +116,31 @@ test('Journal notes keep reading direction, language, date and two-way navigatio
   const art=readingHtml(reading('io-journey'),rows)
   assert.ok(art.includes('akhtyrka.jpg'))
   assert.ok(art.includes('different example'))
+})
+
+test('Theophil in three books has one identity and a real disagreement about dates',()=>{
+  const rows=text('spiritual-son')
+  assert.deepEqual(reading('theophil').local,reading('spiritual-son-12').local)
+  assert.equal(passageBooks.theophil,'spiritual-son')
+  assert.equal(passageBooks['fed-tea'],'spiritual-son')
+  assert.equal(passageBooks['fed-friday'],'sviatohirsk-john')
+  assert.equal(passageBooks['fed-forge'],'sviatohirsk-tobias')
+  const visit=reading('theophil')
+  assert.match(beforeText(visit),/difficulty with his dates/)
+  assert.match(readingHtml(visit,rows),/href="#\/lives\/theophil"/)
+  assert.match(rows[18][1],/30 January 1868/)
+  assert.match(rows[39][1],/September 1868/)
+  assert.match(beforeText(reading('fed-tea')),/dangerous to imitate/)
+  assert.match(sources.fedMinutes.edition,/38/)
+  assert.match(sources.fedRoll.edition,/121/)
+})
+
+test('A non-local introduction, including any warning, precedes the link to the source',()=>{
+  for(const id of ['fed-january','fed-friday','fed-names','fed-forge']){
+    const page=passage(id)
+    const lead=reading(id).lead!
+    const destination=page.indexOf(sources[reading(id).source].url)
+    assert.ok(lead&&page.indexOf(lead)>0&&page.indexOf(lead)<destination,id)
+    assert.equal(page.indexOf(lead),page.lastIndexOf(lead))
+  }
 })

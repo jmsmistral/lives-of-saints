@@ -16,7 +16,7 @@ export const chapters=[
 export const headwords:Record<string,string>={
   hours:'Psalter',silence:'Hesychia',watchfulness:'Nepsis',thoughts:'Logismoi',
   asceticism:'Askesis',repentance:'Metanoia',compunction:'Penthos',elder:'Старец',
-  fasting:'Abstinence',mercy:'Works of mercy',dying:'Viaticum',remembrance:'Memento mori',
+  'holy-folly':'Юродство',fasting:'Abstinence',mercy:'Works of mercy',dying:'Viaticum',remembrance:'Memento mori',
   life:'Vita',synaxarion:'Synaxarium',troparion:'Kontakion',theotokos:'Mother of God',
   veneration:'Glorification',theosis:'Deification',icons:'Iconostasis'
 }

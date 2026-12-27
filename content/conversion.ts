@@ -109,6 +109,29 @@ export const conversion:Record<string,Term>={
     ],
     readings:['elizabeth-shoes','elizabeth-hearings-20','scholastica'],
     sources:[['prObey','See pp. 7 and 9 on Theodore, the abbot and the response to resistance.','page=9'],['dictaLatin','Irmgard’s testimony, pp. 135–136. Violence.','page=159'],['prSafetyO','Abuse in Family and Society, including the paragraph on leadership in churches.',webText('Positions of authority in family and society')],['thomPastoral','The sections on safety, forgiveness and the use of Scripture.']],
-    related:['elder','discernment','hospitality'],themes:['Obedience','Authority']
+    related:['elder','discernment','hospitality','holy-folly'],themes:['Obedience','Authority']
+  },
+  'holy-folly':{
+    term:'Holy folly',aliases:['Fool for Christ','Fools for Christ','Holy fool','Foolishness for Christ’s sake','Yurodivy','Iurodivyi','Yurodstvo','Юродство','Юродивый'],
+    context:'A calling recognised in particular lives in the Christian East',
+    definition:'To give up the good opinion of others for love of Christ. In some of these stories a person deliberately accepts the appearance of madness. The judgement about intention belongs to the people who tell the story.',
+    text:[
+      'The women and men of Corinth could easily have mistaken a good reputation for a sign of God’s favour. Paul reminds them of what people think of the apostles. The very men on whom this community depends are sometimes treated like rubbish. Look for the moment at which Paul turns from the plural to the singular. He cares what the Corinthians think. They are his children.',
+      'There is a distance between his use of the word fool and a decision to be taken for one. The historian Sergey Ivanov asks how such a figure enters Christian storytelling. Try reading with that question in mind. At Kyiv the chronicler knows that the cooks needed water and fuel. He also knows why Isaac began to behave so oddly. How could he know the second thing?',
+      'In Petersburg a hymn says of the widowed Xenia that she took on the appearance of a fool. Those who sing it are asking for her help. At the Holy Mountains John the Recluse thinks he knows enough about Fedya to predict what he will do when provoked. He is quite mistaken. Fedya reminds him what day it is.',
+      'To withhold care from someone in distress because we see a secret ascetic in them would be to claim an alarming degree of insight. See how the Ukrainian Orthodox Church distinguishes the work of a priest and of a doctor. A person may need both. Leave the feats of the holy fools in their Lives. If I have spoken with great authority about another person’s motives, could I tell the story again with that part left out?'
+    ],
+    readings:['fed-corinth','isaac-tale-3','xenia-hymn','fed-friday'],
+    sources:[
+      ['fedPaul','1 Corinthians 4.9–14 and the note on irony.','54004009'],
+      ['fedChapter','Ivanov, chapter 1. The distinction about Paul appears in the abstract.'],
+      ['fedBook','English translation and library search.'],
+      ['rusChron','The account under 1074, pp. 162–163.','page=172'],
+      ['xeniaSongs','Troparion and kontakion for a widow.'],
+      ['ioJohnLong','V · the meeting on Great Friday.',webText('Затворник, много слышавший о благодатном')],
+      ['ioSocialUkr','XI.5 on care and the image of God.',webText('Церква розглядає психічні захворювання')],
+      ['ioSocialEng','Read XI.5 in English.']
+    ],
+    related:['discernment','obedience','labour','hagiography'],themes:['Holy folly']
   }
 }
