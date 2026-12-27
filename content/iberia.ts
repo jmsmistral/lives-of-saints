@@ -1,4 +1,4 @@
-import {s,webText,type Batch} from './batch.ts'
+import {journalViewer, s,webText,type Batch} from './batch.ts'
 import type {Reading} from './model.ts'
 
 const person='nino'
@@ -37,7 +37,7 @@ const sources={
   nnLoos:s('Creating an »Orthodox« Past · Georgian Hagiography and the Construction of a Denominational Identity',author,'Medieval Worlds 10 (2019), pp. 61–71, doi 10.1553/medievalworlds_no10_2019s61. Map on p. 62. PDF.','https://www.medievalworlds.net/0xc1aa5572%200x003b0d6e.pdf','Free','English','2026-12-27'),
   nnMission:s(captive,ster,'Church History 79.1 (2010), pp. 1–39. Cambridge University Press, extract and references. See notes 65–67 on Bacurius.','https://www.cambridge.org/core/journals/church-history/article/abs/mission-from-below-captive-women-and-conversion-on-the-east-roman-frontiers/02A92DD706FC886B1DF6C11690FB8822','Preview','English','2026-12-27'),
   nnReport:s(writers,ster,'Church History 79.2 (2010), pp. 271–304. Cambridge University Press, extract and references. See notes 69–79 for differences among the histories.','https://www.cambridge.org/core/journals/church-history/article/abs/representing-mission-from-below-historians-as-interpreters-and-agents-of-christianization/975205D08A0BABC445B72129657CA097','Preview','English','2026-12-27'),
-  nnLom:s(lomidze,'Ephrem Lomidze',kad+' PDF, German text from p. 36 and extended English summary on pp. 60–62. Subtract 8 from print numbers.','https://kadmos.iliauni.edu.ge/index.php/kadmos/article/download/349/357','Free','Georgian, German and English','2026-12-27'),
+  nnLom:journalViewer(s(lomidze,'Ephrem Lomidze',kad+' PDF, German text from p. 36 and extended English summary on pp. 60–62. Subtract 8 from print numbers.','https://kadmos.iliauni.edu.ge/index.php/kadmos/article/download/349/357/1098','Free','Georgian, German and English','2026-12-27')),
   nnLPage:s(lomidze,'Ephrem Lomidze',kad+' Journal record, abstract and link to the article. DOI 10.32859/kadmos/13/9-62.','https://kadmos.iliauni.edu.ge/index.php/kadmos/article/view/349','Free','English','2026-12-27'),
   nnPat:s('Keynote address to religious leaders in Finland','Ecumenical Patriarch Bartholomew','11 September 2023. See the section on relations with Jews, in the English text at the Orthodox Church of Finland.','https://ort.fi/juhlavuosi/2023/09/15/keynote-address-of-his-all-holiness-ecumnical-patriarch-bartholomew-interfaith-breakfast-with-religious-leaders-of-finland-september-11th-2023/','Free','English','2026-12-27'),
   nnGenesis:s('Genesis 28','Genesis',nt,'https://bible.usccb.org/bible/genesis/28','Free','English','2026-12-27'),

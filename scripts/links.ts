@@ -17,7 +17,10 @@ function collect(key:string,href:string){
   dest.keys.push(key)
   unique.set(address,dest)
 }
-for(const [id,source] of Object.entries(sources))collect(id,source.url)
+for(const [id,source] of Object.entries(sources)){
+  collect(id,source.url)
+  if(source.pdf&&source.pdf!==source.url)collect('file/'+id,source.pdf)
+}
 for(const [id,a] of Object.entries(art)){
   collect('art/'+id,a.url)
   if(a.licenceUrl)collect('licence/'+id,a.licenceUrl)
@@ -102,7 +105,7 @@ async function worker(){
 }
 await Promise.all(Array.from({length:6},worker))
 // Include earlier attempts when resuming, excluding URLs retired since the first pass.
-const results=work.map(d=>done.get(d.url)!)
+const results=work.map(d=>({...done.get(d.url)!,keys:d.keys}))
 const moved=results.filter(r=>r.final&&r.final!==r.url)
 const review=results.filter(r=>r.review)
 console.log(count,'new results,',work.length,'destinations,',moved.length,'redirects,',review.length,'for review. See',target)

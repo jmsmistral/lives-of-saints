@@ -170,7 +170,9 @@ export function readingTitle(id:string) {
   return ''
 }
 export function sourceHref(id:string,anchor?:string) {
-  return sources[id].url + (anchor ? '#'+anchor : '')
+  // The Vilnius PDF opens its outline over the manuscript on small screens.
+  const suffix=id==='lvivOriginal'?'&pagemode=none':''
+  return sources[id].url + (anchor ? '#'+anchor+suffix : '')
 }
 export function personFor(id:string): Person | undefined {
   if(Object.hasOwn(lives,id))return lives[id]

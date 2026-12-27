@@ -1,4 +1,4 @@
-import {s,oca,webText,type Batch} from './batch.ts'
+import {pdfDownload, s,oca,webText,type Batch} from './batch.ts'
 
 export default {
   sources:{
@@ -18,7 +18,7 @@ export default {
     doroLit:s('Discourses and Sayings','Dorotheos of Gaza','Tr. Eric Wheeler. Introduction credited to Chrysogonus Waddell. Cistercian Studies 33, 1977. 260 pp. ISBN 9780879079338.','https://litpress.org/Products/CS033/Dorotheos-of-Gaza','Purchase'),
     doroIndex:s('Dorotheos of Gaza · Discourses and Sayings','Dorotheos of Gaza','Eastern Christian Supply. Contents of the Wheeler edition, listed here as a 2008 printing.','https://easternchristiansupply.biz/index.php/cse/discourses-and-sayings.html','Purchase'),
     doroCV:s('Dorotheos of Gaza and the Discourse of Healing in Gazan Monasticism','Kyle A. Schenkewitz','Peter Lang, 2016. E-book ISBN 9781453917091. Publisher sample, opening chapter.','https://api.pageplace.de/preview/DT0400.9781453917091_A26658479/preview-9781453917091_A26658479.pdf','Preview'),
-    doroJ:s('Christian Perfection in Basilian Monastic Hospitals from the Fourth to Sixth Centuries','Sung Hyun Nam','Religions 15.7 (2024), 793. Open journal PDF, 16 pages. The references identify the Greek and French Life of Dositheos.','https://mdpi-res.com/d_attachment/religions/religions-15-00793/article_deploy/religions-15-00793.pdf?version=1719639718'),
+    doroJ:pdfDownload(s('Christian Perfection in Basilian Monastic Hospitals from the Fourth to Sixth Centuries','Sung Hyun Nam','Religions 15.7 (2024), 793. Open journal PDF, 16 pages. The references identify the Greek and French Life of Dositheos.','https://mdpi-res.com/d_attachment/religions/religions-15-00793/article_deploy/religions-15-00793.pdf?version=1719639718','Free','English','2026-12-27')),
     doroFrEd:s('Œuvres spirituelles · with the Life of Dositheos','Dorothée de Gaza and the anonymous biographer','L. Regnault and J. de Préville. Sources chrétiennes 92, Cerf. First edition 1963. See the publisher’s résumé for the contents.','https://www.editionsducerf.fr/librairie/sc-92-oeuvre-spirituelles-gaza/','Purchase','Greek and French')
   },
   art:{

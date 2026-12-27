@@ -1,4 +1,4 @@
-import {s,webText,type Batch} from './batch.ts'
+import {journalViewer, s,webText,type Batch} from './batch.ts'
 import type {Reading,GuidePart} from './model.ts'
 
 const a='peter-korisa', b='korisa-life', k='korisaText'
@@ -41,7 +41,7 @@ export default {
     korisaCrna:s(modern,monastery,'Life, miracles and service, undated PDF hosted by the Diocese of Raška and Prizren. Signed introduction, pp. 9–13.','https://eparhija-prizren.com/wp-content/uploads/files/users/4/zitije_sv.petra_koriskog.pdf','Free',sr),
     korisaJune:s('Прослава Светог Петра Коришког у манастиру Црна Река',church,'Feast of Saint Peter at Crna Reka with a hymn, 18 June 2021','https://eparhija-prizren.com/sr/vesti/proslava-svetog-petra-korishkog-u-manastiru-tsrna-reka/','Free',sr),
     korisaOchrid:s('Venerable Peter of Koriša','Nikolaj Velimirović','Prologue from Ochrid, 5 June. English translation by Marcian Sakarya.','https://ochrid.com/saints/venerable-peter-of-kori-a'),
-    korisaStudy:s(study,historian,'Balcanica 28 (1997), pp. 181–212. Institute for Balkan Studies, Serbian Academy of Sciences and Arts.','https://balcanica.rs/index.php/journal/article/download/673/681'),
+    korisaStudy:journalViewer(s(study,historian,'Balcanica 28 (1997), pp. 181–212. Institute for Balkan Studies, Serbian Academy of Sciences and Arts.','https://balcanica.rs/index.php/journal/article/download/673/681/664','Free','English','2026-12-27')),
     korisaRecord:s(study,historian,'Journal record and download, 1 December 1997','https://balcanica.rs/index.php/journal/article/view/673'),
     korisaParallel:s('О једној композиционо-стилској особености Теодосијевог Житија светог Петра Коришког','Zorica Vitić','Prilozi za književnost, jezik, istoriju i folklor 86 (2020), pp. 51–57. DOI 10.2298/PKJIF2086051V.','https://doiserbia.nb.rs/img/doi/0350-6673/2020/0350-66732086051V.pdf','Free','Serbian · summary in English'),
     korisaFull:s(book,irena,'Čigoja, 2014. Biblioteka Ortograf, 413 pp. ISBN 9788653101121. Publisher listing.','https://cigoja.rs/prodavnica/jezik/sveti-petar-koriski-u-staroj-srpskoj-knjizevnosti/','Purchase',sr),

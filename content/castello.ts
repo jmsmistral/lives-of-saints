@@ -1,11 +1,11 @@
-import {s,webText,type Batch} from './batch.ts'
+import {journalViewer, s,webText,type Batch} from './batch.ts'
 const larger='Legenda beate Margarite de Civitate Castelli'
 const life='The Life of Blessed Margaret of Castello · 1287–1320'
 const by='William R. Bonniwell OP'
 const panel={maker:'Attributed to Andrea di Bartolo',date:'1390s',collection:'Gallerie dell’Accademia, Venice · cat. 7 · wood panel, Saint Catherine of Siena with four Dominican women. Photograph by Sailko, 2017, via Wikimedia Commons.',licence:'Photo CC BY 3.0 · resized',licenceUrl:'https://creativecommons.org/licenses/by/3.0/',checked:'2026-12-26'}
 export default {
   sources:{
-    margeLeg:s('La plus ancienne légende de la b. Marguerite de Città di Castello','Marie-Hyacinthe Laurent OP, editor','Archivum Fratrum Praedicatorum 10 (1940), pp. 109–131. Latin text from Bologna with French introduction and notes. Scan at HeyJoe, Fondazione Bruno Kessler.','https://heyjoe.fbk.eu/index.php/afp/article/download/13720/13718/13724','Free','Latin and French'),
+    margeLeg:journalViewer(s('La plus ancienne légende de la b. Marguerite de Città di Castello','Marie-Hyacinthe Laurent OP, editor','Archivum Fratrum Praedicatorum 10 (1940), pp. 109–131. Latin text from Bologna with French introduction and notes. Scan at HeyJoe, Fondazione Bruno Kessler.','https://heyjoe.fbk.eu/index.php/afp/article/download/13720/13718/13724','Free','Latin and French','2026-12-27')),
     margeBio:s('Biografie · Legenda maior','Anonymous, late fourteenth century','Site of Santa Margherita della Metola. Transcription in two parts after Laurent and Redigonda, with Italian translation by Stefano and Alberta Dechiffre and Angelo Baffa. Compare the scan on difficult readings.','https://www.beatamargheritadellametola.it/biografie/','Free','Latin and Italian'),
     margeCritical:s('Le Legendae di Margherita da Città di Castello','Maria Cristiana Lungarotti, editor','Introduction by E. Paoli. Spoleto, CISAM, 1994, Quaderni 34. ISBN 887988543X. Publisher’s catalogue, PDF file page 377, item 34.','https://shop.cisam.org/catalogo_generale-cisam.pdf','Uncertain','Latin and Italian'),
     margeWord:s(life,by,'TAN Books. EPUB, distributor’s record. ISBN 9781505102659. Published under her earlier title.','https://shop.btpubservices.com/Title/9781505102659','Purchase'),

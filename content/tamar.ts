@@ -1,4 +1,4 @@
-import {s, webText, sequence, oca, type Batch} from './batch.ts'
+import {pdfDownload, s, webText, sequence, oca, type Batch} from './batch.ts'
 
 const t='tamar', b='life-tamar', a='tamar-portraits', e='tamarEnglish', c='tamarSpeeches'
 const life='The Life of Tamar, the Queen of Queens', author='Attributed to Basili Ezosmodzghvari'
@@ -11,7 +11,7 @@ export default {
   sources:{
     tamarCalendar:s('14 მაისი · კეთილმორწმუნე ქართველთა მეფისა თამარისა','Georgian Patriarchate','Church calendar, 14 May 2026. Requires scripts.','https://patriarchate.ge/calendar/day/2026-05-14','Free','Georgian'),
     tamarO:s('Right-believing Tamara, Queen of Georgia',oca,'Lives of the Saints · 1 May','https://www.oca.org/saints/lives/2026/05/01/101261-right-believing-tamara-queen-of-georgia'),
-    tamarOriginal:s('ცხორება მეფეთ-მეფისა თამარისი',author,'Ivane Javakhishvili’s edition, prepared for publication by N. Javakhishvili and M. Kakhadze, Tbilisi, 1944. Tbilisi State University, National Science Library. Facsimile, 32 MB.','https://openlibrary.ge/bitstream/123456789/10474/1/Ckhovreba%20Mefet-Mefis%20Tamarisi.pdf','Free','Georgian'),
+    tamarOriginal:pdfDownload(s('ცხორება მეფეთ-მეფისა თამარისი',author,'Ivane Javakhishvili’s edition, prepared for publication by N. Javakhishvili and M. Kakhadze, Tbilisi, 1944. Tbilisi State University, National Science Library. Facsimile, 32 MB.','https://openlibrary.ge/bitstream/123456789/10474/1/Ckhovreba%20Mefet-Mefis%20Tamarisi.pdf','Free','Georgian','2026-12-27')),
     tamarIndex:s('ცხორება მეფეთ-მეფისა თამარისი',author,'National Science Library catalogue and two files, including a small searchable transcription with occasional errors.','https://openlibrary.ge/handle/123456789/10474','Free','Georgian'),
     [c]:s('Tamar and her historian · four speeches',author,speeches+' PDF, use file pages 119, 123, 127 and 133–135.','https://digitallibrary.tsu.ge/book/2023/March/shromebi/klasikuri-da-tanamedrove.pdf','Free','English and Georgian'),
     [e]:s('Kartlis Tskhovreba · A History of Georgia','Georgian chroniclers','The second history of Tamar, translated by Dmitri Gamq’relidze in the English edition edited by Stephen Jones, Artanuji, 2014, pp. 287–305, notes from p. 306. ISBN 9789941445521. Publisher’s record under The Georgian Chronicle. Check availability with a library.','https://artanuji.ge/book.php?id=99','Purchase'),

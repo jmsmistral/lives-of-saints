@@ -1,4 +1,4 @@
-import {s,webText,type Batch} from './batch.ts'
+import {journalViewer, s,webText,type Batch} from './batch.ts'
 const work='skandar'
 const author='Hanna Skandar'
 const title='Saint Sharbel · From His Contemporaries to Our Era'
@@ -18,7 +18,7 @@ export default {
     chaP:s('Canonisation de Charbel Makhlouf','Paul VI','9 October 1977. Listen for the change of scale from the mountain to the whole Church.','https://www.vatican.va/content/paul-vi/fr/homilies/1977/documents/hf_p-vi_hom_19771009.html','Free','French'),
     chaJP:s('To the Maronite Community','John Paul II','10 February 2000. The Maronite celebration of the Jubilee in Rome.','https://www.vatican.va/content/john-paul-ii/en/speeches/2000/jan-mar/documents/hf_jp-ii_spe_20000210_maronite-church.html'),
     chaHist:s(history,historian,'In Middle Eastern and European Christianity, 16th–20th Century, Edinburgh University Press, 2023, ch. 10, pp. 245–63. Cambridge Core, opening summary online.','https://www.cambridge.org/core/books/abs/middle-eastern-and-european-christianity-16th20th-century/saint-charbel-makhlouf-or-the-consecration-of-maronite-identity/6E162ED236542FE44A694A80EB6E74CE','Preview'),
-    chaHistNote:s('Ruptures and Continuities · Lebanon’s Art Galleries in the 1980s','Monique Bellan','Manazir, 2025. For chapter authorship and further context, see notes 35–37 on file page 10.','https://bop.unibe.ch/manazir/article/download/11601/15949')
+    chaHistNote:journalViewer(s('Ruptures and Continuities · Lebanon’s Art Galleries in the 1980s','Monique Bellan','Manazir, 2025. For chapter authorship and further context, see notes 35–37 on file page 10.','https://bop.unibe.ch/manazir/article/download/11601/15949/61762','Free','English','2026-12-27'))
   },
   art:{
     chaW:{...plate,file:'chaW.jpg',size:[1600,611],title:'The church and monastery at Annaya',maker:'Paul Saad',date:'29 January 2012',url:'https://commons.wikimedia.org/wiki/File:Pan_Annaya_in_Winter.JPG',alt:'Stone terraces climb the hill to a pale monastery with a red roof. The church rises on the left under low cloud.'},

@@ -20,7 +20,21 @@ export function editorialLine(line:string){
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
 export const roman=(n:number)=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'][n]??String(n)
 export const link=(href:string,label:string,cl='text-link')=>`<a class="${cl}" href="#/${href}">${label}</a>`
-export const ext=(url:string,label:string,cl='text-link')=>`<a href="${esc(url)}" class="${cl}" target="_blank" rel="noopener noreferrer">${cl==='button'?label+' '+icon('external'):withArrow(label,'external')}<span class="sr"> (opens in a new tab)</span></a>`
+const attachments=new Set(Object.values(sources).flatMap(s=>s.pdf?[s.pdf]:[]))
+export function ext(url:string,label:string,cl='text-link'){
+  const [file,anchor]=url.split('#')
+  let text
+  if(attachments.has(file)){
+    const page=anchor?.match(/^page=(\d+)$/)?.[1]
+    const detail=page?' p. '+page:''
+    text=label==='Download PDF'
+      ? 'Download PDF'+(page&&cl!=='button'?' · file'+detail:'')+' '+icon('download')
+      : label+' <span class="pdf-note">· PDF'+detail+' '+icon('download')+'<span class="sr"> download</span></span>'
+  }else{
+    text=(cl==='button'?label+' '+icon('external'):withArrow(label,'external'))+'<span class="sr"> (opens in a new tab)</span>'
+  }
+  return `<a href="${esc(url)}" class="${cl}" target="_blank" rel="noopener noreferrer">${text}</a>`
+}
 export const act=(action:string,label:string,cl='text-link',key='',attrs='')=>`<button type="button" class="${cl}" data-action="${action}" data-key="${esc(key)}" ${attrs}>${label}</button>`
 export const smallAction=(action:string,label:string,symbol:string,key='')=>act(action,icon(symbol),'icon-button',key,`aria-label="${esc(label)}" title="${esc(label)}"`)
 export function save(key:string){
@@ -69,10 +83,12 @@ export function date(d:string){
 }
 export function refEntry([id,where,loc]:Citation,anchor?:string,also:Citation[]=[],book=''){
   const s=sources[id]
+  const page=(anchor??loc)?.match(/^page=\d+$/)?.[0]
   return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title).replaceAll(' ·','&nbsp;·'))}</h3>
     <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
     ${where?`<p class="why">${esc(where)}</p>`:''}
     ${also.map(([,label,at])=>at?`<p>${ext(sourceHref(id,at),esc(label),'under')}</p>`:`<p class="why">${esc(label)}</p>`).join('')}
+    ${s.pdf&&s.pdf!==s.url?'<p>'+ext(s.pdf+(page?'#'+page:''),'Download PDF','under')+'</p>':''}
     <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small>${book?saveEdition(book,id):''}</div>`
 }
 // Many passages in one edition still give us only one witness.
@@ -116,7 +132,11 @@ export function bookLine(id:string,reason?:string) {
   return `<article class="book-line"><h3>${link('books/'+id,arrowTitle(b.title))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${editorialLine(reason||b.note)}</p></article>`
 }
 export const passageAccess=(r:Pick<Reading,'source'>)=>sources[r.source].access==='Preview'?'Free excerpt':sources[r.source].access
-export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(r.action?esc(r.action):['Free','Preview'].includes(sources[r.source].access)?'Open passage':'View edition'),cl)
+export function goSource(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button'){
+  const s=sources[r.source]
+  const action=r.action?esc(r.action):['Free','Preview'].includes(s.access)?'Open passage':'View edition'
+  return ext(sourceHref(r.source,r.anchor),s.pdf===s.url?'Download PDF':label??action,cl)
+}
 export function pairFor(id:string){return pairs.find(x=>x.people.includes(id))}
 export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)

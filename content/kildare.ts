@@ -1,4 +1,4 @@
-import {s,webText,type Batch} from './batch.ts'
+import {pdfDownload, s,webText,type Batch} from './batch.ts'
 import type {GuidePart,Reading} from './model.ts'
 
 const preacher='Anonymous Middle Irish homilist'
@@ -36,7 +36,7 @@ const sources={
   bgRia:s(making,author,'Proceedings of the Royal Irish Academy 124C (2024), pp. 39–64. DOI 10.1353/ria.2024.a941740. Journal record. Project MUSE may ask for a browser check.','https://doi.org/10.1353/ria.2024.a941740','Uncertain','English','2026-12-27'),
   bgStudies:s(making,author,'Author’s copy at Academia, published online 1 February 2024. Abstract and opening consulted. Notice the very different births in the opening comparison. Verification or account prompts can block the text.','https://www.academia.edu/115916671/Making_St_Brigit_real_in_the_early_middle_ages','Uncertain','English','2026-12-27'),
   bgWidow:s('1 Kings 17','New American Bible, Revised Edition','United States Conference of Catholic Bishops.','https://bible.usccb.org/bible/1kings/17','Free','English','2026-12-27'),
-  bgWoman:s('This Woman Alone · Approaches to the Earliest Vitae of Brigit of Kildare','Thomas Torma','PhD thesis, University of Edinburgh, 2001. See especially pp. 242 and 250 on dairy work and the visits of bishops. Large PDF, about 46 MB.','https://era.ed.ac.uk/bitstream/1842/23227/1/TormaT_2001redux.pdf','Free','English','2026-12-27')
+  bgWoman:pdfDownload(s('This Woman Alone · Approaches to the Earliest Vitae of Brigit of Kildare','Thomas Torma','PhD thesis, University of Edinburgh, 2001. See especially pp. 242 and 250 on dairy work and the visits of bishops. Large PDF, about 46 MB.','https://era.ed.ac.uk/bitstream/1842/23227/1/TormaT_2001redux.pdf','Free','English','2026-12-27'))
 }
 
 const opening='I · The day of the feast'

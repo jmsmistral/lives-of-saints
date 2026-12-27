@@ -1,4 +1,4 @@
-import {s,webText,type Batch} from './batch.ts'
+import {pdfDownload, s,webText,type Batch} from './batch.ts'
 import type {Citation,GuidePart} from './model.ts'
 
 const title='On Saint Symeon the Stylite'
@@ -12,7 +12,7 @@ const trypanis='Paul Maas and C. A. Trypanis, eds.'
 const kuper='Charles Kuper'
 const sources={
   syPna:s(title,by,'Tr. '+kuper+' in '+article+'. '+journal+' English translation on pp. 86–96. Journal’s PDF viewer. Subtract 78 from the printed page.','https://journals.lub.lu.se/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file=https%3A%2F%2Fjournals.lub.lu.se%2Fpna%2Fen%2Farticle%2Fdownload%2F21487%2F19505%2F52885','Free','English',day),
-  syPnaFile:s(title,by,'Tr. '+kuper+' in '+article+'. '+journal+' PDF download, 20 pages. Translation begins on file page 8.','https://journals.lub.lu.se/pna/en/article/download/21487/19505/','Free','English',day),
+  syPnaFile:pdfDownload(s(title,by,'Tr. '+kuper+' in '+article+'. '+journal+' PDF download, 20 pages. Translation begins on file page 8.','https://journals.lub.lu.se/pna/en/article/download/21487/19505/','Free','English',day)),
   syKu:s(article,kuper,journal+' Article page, abstract and link to the PDF.','https://journals.lub.lu.se/pna/en/article/view/21487','Free','English',day),
   syMaasN:s(dubia,trypanis,'Berlin, Walter de Gruyter, 1970. xx + 222 pp. No. 70, pp. 71–78. Greek edition used by Kuper. CiNii library record.','https://ci.nii.ac.jp/ncid/BB28935342?l=en','Borrow','Greek and English',day),
   syMaasPreview:s(dubia,trypanis,'Berlin, Walter de Gruyter, 1970. Publisher’s sample via Pageplace. Contents on file page 7. For the manuscript key turn to pp. xiv–xv. The sample stops well before no. 70.','https://api.pageplace.de/preview/DT0400.9783111519227_A19976644/preview-9783111519227_A19976644.pdf','Preview','Greek and English',day),

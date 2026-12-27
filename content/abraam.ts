@@ -1,4 +1,4 @@
-import {s, sequence, webText as at, type Batch} from './batch.ts'
+import {pdfDownload, s, sequence, webText as at, type Batch} from './batch.ts'
 import type {Reading} from './model.ts'
 
 const id='abraam', name='Abraam of Fayoum', church='Coptic Orthodox Church'
@@ -19,7 +19,7 @@ export default {
     [m]:s(friend,malaty,'St Peter and St Paul Coptic Orthodox, Santa Monica, California, 1995. Typed and revised by Rasha Michael. PDF from the Coptic Orthodox Diocese of the Midlands, UK.','https://ukmidcopts.org/kotob/Fr%20Tadros%20Malaty/Anba%20Abraam.pdf'),
     abraamOther:s(friend,malaty,'Another copy of the English booklet, titled Anba Abraam Friend of the Poor here, at St Mary and St Shenouda’s Coptic Orthodox Church, South London.','https://smass.co.uk/images/pdf/Life_In_Christ/IntercessionOfSaints/Anba_abram.pdf'),
     [e]:s('The Departure of St. Abraam, bishop of El-Fayyoum','Coptic Synaxarium','3 Baouna, fifth commemoration. English version on CopticChurch.net.','https://copticchurch.net/synaxarium/10_3'),
-    abraamGhali:s('Abraam I, Saint, or Aphraam','Mirrit Boutros Ghali','Aziz S. Atiya, ed., The Coptic Encyclopedia, Macmillan, 1991, vol. I, pp. 10a–b. Claremont Coptic Encyclopedia.','https://ccdl.claremont.edu/digital/api/collection/cce/id/22/download'),
+    abraamGhali:pdfDownload(s('Abraam I, Saint, or Aphraam','Mirrit Boutros Ghali','Aziz S. Atiya, ed., The Coptic Encyclopedia, Macmillan, 1991, vol. I, pp. 10a–b. Claremont Coptic Encyclopedia.','https://ccdl.claremont.edu/digital/api/collection/cce/id/22/download','Free','English','2026-12-27')),
     [p]:s('Vespers of the Feast of Saint Abraam in his Monastery in Fayoum',church,'9 June 2024. Includes a summary of the preaching of Pope Tawadros II.','https://copticorthodox.church/en/2024/06/09/h-h-pope-tawadros-ii-prays-the-vepsers-of-the-feast-of-saint-abraam-in-his-monastery-in-fayoum/'),
     abraamFeast:s('A visit to the Diocese of Fayoum on the feast of its intercessor',church,'9 June 2024, on the following day’s commemoration.','https://copticorthodox.church/en/2024/06/09/h-h-pope-tawadros-ii-visits-the-diocese-of-fayoum-and-its-monasteries-on-the-feast-of-its-intercessor/'),
     [h]:s('Doxology for Anba Abraam','Coptic hymn','English text after the Life at CopticChurch.net. No translator named.','https://copticchurch.net/synaxarium/saints/abraam'),

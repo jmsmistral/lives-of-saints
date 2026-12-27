@@ -1,4 +1,4 @@
-import {s, webText as at, type Batch} from './batch.ts'
+import {journalViewer, s, webText as at, type Batch} from './batch.ts'
 import type {Reading, GuidePart} from './model.ts'
 
 const id='tekle-haymanot', name='Tekle Haymanot', church='Ethiopian Orthodox Tewahedo Church'
@@ -44,7 +44,7 @@ export default {
   sources:{
     [feast]:s('The Feast of Abune Tekle Haimanot’s Departure',office,'For the Ethiopian calendar of feasts and the covenant see the last three paragraphs. The chronological claims on this page differ from the ones used here.','https://eotcmk.org/e/the-feast-of-abune-tekle-haimanots-departure/'),
     [brief]:s('Abune Tekle Haymanot',office,'A short account. Later career gives yet another telling of the exchange of the habit.','https://eotcmk.org/e/abune-tekle-haymanot/'),
-    [notes]:s('Mäṣḥafä fǝlsätu lä-abunä Täklä Haymanot · a Short Study','Denis Nosnitsin','Aethiopica 6 (2003), pp. 137–167. On the Book of the Translation and its relation to the Lives. University of Hamburg.','https://journals.sub.uni-hamburg.de/aethiopica/article/download/374/372'),
+    [notes]:journalViewer(s('Mäṣḥafä fǝlsätu lä-abunä Täklä Haymanot · a Short Study','Denis Nosnitsin','Aethiopica 6 (2003), pp. 137–167. On the Book of the Translation and its relation to the Lives. University of Hamburg.','https://journals.sub.uni-hamburg.de/aethiopica/article/download/374/372/1174','Free','English','2026-12-27')),
     [hist]:s('The Life (gädl) of Täklä Haymanot as a Source for the Study of Popular Religious Practices in Ethiopia','István Ormos','The Arabist 9–10 (1994), pp. 305–332. For the historical problem and the issue of monks and nuns living together.','https://arabist.hu/files/4d43605b-ee31-0022-638d-d6797ac33a56/'),
     [first]:s(print+' · Waldebbâ version',by,ed+'Vol. II, pp. 354–388. PDF of the printed volume, Public Resource, Internet Archive. The English begins on file page 329.','https://archive.org/download/india.history.resource.117598/117598.pdf'),
     tekleSecond:s(print+' · volume II',by,'Internet Archive page viewer of the Lady Meux edition. Includes the translation of the body and the collection of miracles as well as the shorter Life.','https://archive.org/details/india.history.resource.117598'),

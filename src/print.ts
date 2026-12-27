@@ -17,7 +17,8 @@ function unit(html:string,cl=''){
 }
 function access(id:string,local=false,anchor?:string){
   const s=sources[id]
-  return `<span class="paper-access">${local?'Free here':s.access} · <a href="${esc(sourceHref(id,anchor))}">${esc(origin(id))}</a>${!local&&s.language!=='English'?' · '+esc(s.language):''}</span>`
+  const page=s.pdf===s.url&&anchor?.match(/^page=(\d+)$/)?.[1]
+  return `<span class="paper-access">${local?'Free here':s.access} · <a href="${esc(sourceHref(id,anchor))}">${esc(origin(id))}</a>${page?' · PDF p. '+page:''}${!local&&s.language!=='English'?' · '+esc(s.language):''}</span>`
 }
 function imprint(id:string,file?:string){
   if(imprints[id])return imprints[id]

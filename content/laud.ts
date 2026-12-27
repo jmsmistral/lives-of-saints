@@ -1,4 +1,4 @@
-import {s,type Batch} from './batch.ts'
+import {pdfDownload, s,type Batch} from './batch.ts'
 
 const english='English and Middle English'
 const title='The South English Legendary'
@@ -15,7 +15,7 @@ export default {
   sources:{
     selLaud:entry(horst,author,'Vol. I, MS Laud 108. Ed. Carl Horstmann, Early English Text Society, N. Trübner, London, 1887. No. 32, Brigid, pp. 192–193. No. 34, Scholastica, pp. 197–199. In this Internet Archive PDF add 60 to the printed page number. About 19 MB.','https://archive.org/download/TheEarlySouthEnglishLegendary/TheEarlySouthEnglishLegendary.pdf'),
     selIA:entry(horst,'Carl Horstmann, ed.','Internet Archive record, contents and Public Domain Mark. The contents give the feast dates. The PDF starts before the printed pagination.','https://archive.org/details/TheEarlySouthEnglishLegendary'),
-    selMets:entry(teams,editors,series+' PDF from the Middle English Texts Series, about 18 MB. Scholastica, part V(b), introduction, text and notes, pp. 199–212, in the PDF 200–213. The text itself begins on PDF p. 208.','https://mets-api-prd.nyc3.digitaloceanspaces.com/store/edition/097eea42-1db6-4c11-aebf-9f989ec2ce41/downloadable_version/bdf878e104469c0c76149a01c0ec5765.pdf'),
+    selMets:pdfDownload(entry(teams,editors,series+' PDF from the Middle English Texts Series, about 18 MB. Scholastica, part V(b), introduction, text and notes, pp. 199–212, in the PDF 200–213. The text itself begins on PDF p. 208.','https://mets-api-prd.nyc3.digitaloceanspaces.com/store/edition/097eea42-1db6-4c11-aebf-9f989ec2ce41/downloadable_version/bdf878e104469c0c76149a01c0ec5765.pdf')),
     selAsh:entry('The Life of St. Scholastica · '+title,editors,teams+'. '+series+' From Oxford, Bodleian Library, Ashmole 43, ff. 23v–24r. Web edition with glosses. Access can depend on the browser, see also the PDF.','https://metseditions.org/read/18AdlL8AuDdvLU9lZDhzPe4I5y4wzqNEY'),
     selLankin:entry('Shaping the World · The Geographies of Oxford, Bodleian Library, MS Laud Misc. 108','Andrea Allison Lankin','University of California, Berkeley, doctoral dissertation, 2011. See the Short Life of Brigid in chapter 5, especially pp. 117–120. PDF at eScholarship. You may see a browser check.','https://escholarship.org/content/qt5ft5w7hw/qt5ft5w7hw_noSplash_5ec017c36377c572694ce3031fb04253.pdf?t=otc2qp','English'),
     selNott:entry('Fragment of the Life of St Bridget (Brigid) · WLC/LM/38','University of Nottingham, Manuscripts and Special Collections','The Religious Life, Document 1. The mother of Brigid in a different telling. See the transcription and the English rendering below the photograph.','https://www.nottingham.ac.uk/manuscriptsandspecialcollections/learning/medievalwomen/theme11/thereligiouslife.aspx'),

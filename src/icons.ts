@@ -9,6 +9,7 @@ const icons: Record<string,string> = {
   prev:'<path d="m15 5-7 7 7 7"/>',
   up:'<path d="m5 15 7-7 7 7"/>',
   down:'<path d="m5 9 7 7 7-7"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
   external:'<path d="M5 19 19 5M7 5h12v12"/>',
   close:'<path d="m5 5 14 14M19 5 5 19"/>',
   check:'<path d="m4 13 5 5L21 6"/>',

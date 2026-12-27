@@ -1,4 +1,4 @@
-import {s,type Batch} from './batch.ts'
+import {pdfDownload, s,type Batch} from './batch.ts'
 import type {Reading} from './model.ts'
 const a='theodora-arta', b='job-arta', c='office-arta', k='artaOld'
 const name='Life of Theodora of Arta', by='Attributed to Job the monk', church='Metropolis of Arta'
@@ -19,7 +19,7 @@ export default {
     artaStone:s('Αγία Θεοδώρα','Ephorate of Antiquities of Arta','The church, dedication, later work on the building and location of the tomb. The English address serves a description in Greek.','https://efaart.gr/en/mnimeia_agtheodora-en/','Free',gr),
     artaBook:s(office,historian,school+', Sources et documents 3. Publisher gives 2025, ISBN 9782869586147. Critical text, French translation, commentary and historical studies.','https://editions.efa.gr/?id=1104&kroute=publication','Purchase','Greek and French'),
     artaTranscript:s('RDV rue Didotou 10 · '+office,historian,school+' · author’s presentation with transcript, production by Marina Leclercq. The transcript has errors in names.','https://rdv-rue-didotou.efa.gr/l-acolouthie-de-sainte-theodora-d-arta-par-job-meles-par-brendan-osswald','Free',fr),
-    artaLeber:s('Review of Brendan Osswald on Theodora of Arta','Taisiya Leber','ByzRev 08.2026.013, pp. 81–83. DOI 10.17879/byzrev-2026-9397. The review gives the book’s year as 2024 and slips in the husband’s name across pp. 81–82.','https://ejournals.uni-muenster.de/byzrev/article/download/9397/9379'),
+    artaLeber:pdfDownload(s('Review of Brendan Osswald on Theodora of Arta','Taisiya Leber','ByzRev 08.2026.013, pp. 81–83. DOI 10.17879/byzrev-2026-9397. The review gives the book’s year as 2024 and slips in the husband’s name across pp. 81–82.','https://ejournals.uni-muenster.de/byzrev/article/download/9397/9379','Free','English','2026-12-27')),
     artaPower:s('Teodora Petralifina di Arta e la propaganda agiografico-politica nel Despotato d’Epiro','Marco Fasolio','Studi medievali 64 (2023), pp. 117–138. English abstract. CISAM requires registration for the article.','https://www.cisamopenaccess.it/articolo/03-teodora-petralifina-di-arta-e-la-propaganda-agiografico-politica-nel-despotato-depiro/','Preview','Italian · English abstract')
   },
   books:{

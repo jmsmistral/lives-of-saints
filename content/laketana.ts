@@ -1,4 +1,4 @@
-import {s, sequence, webText as at, type Batch} from './batch.ts'
+import {journalViewer, s, sequence, webText as at, type Batch} from './batch.ts'
 
 const name='Walatta Petros', id='walatta-petros', church='Ethiopian Orthodox Tewahedo Church'
 const a='walattaOriginal', g='Galawdewos', work='The Life and Struggles of Our Mother Walatta Petros'
@@ -19,7 +19,7 @@ export default {
     [m]:s(title,poet,'Mälkəʾa Wälättä P̣eṭros. From the Princeton edition of 2015. Classroom copy with notes, made available by Wendy Laura Belcher.','https://wendybelcher.com/wp-content/uploads/2018/06/portrait-of-walatta-petros-poem-english-translation.pdf'),
     [dac]:s('Walatta Petros (B)',w,'Dictionary of African Christian Biography. Compare the final note on names and dates with the introduction to her edition.','https://dacb.org/stories/ethiopia/walatta-petros2/'),
     walattaYirga:s('Colonial Rewriting of African History','Yirga Gelaw Woldeyes','Misinterpretations and Distortions in Belcher and Kleiner’s Life and Struggles of Walatta Petros. Journal of Afroasiatic Languages, History and Culture 9.2 (2020), from p. 133. PDF at Adebabay.','https://adebabay.com/wp-content/uploads/2020/09/JAAL9-2Digital-Copy-Sept-02-2020-Yirga1-1.pdf'),
-    walattaKleiner:s('Disputed Translations from The Life and Struggles of Our Mother Walatta Petros (2015) Reconsidered','Michael Kleiner','Some Notes on Gǝʿǝz Philology. Aethiopica 25 (2022), pp. 36–58, via the University of Hamburg.','https://journals.sub.uni-hamburg.de/aethiopica/article/download/1906/1902'),
+    walattaKleiner:journalViewer(s('Disputed Translations from The Life and Struggles of Our Mother Walatta Petros (2015) Reconsidered','Michael Kleiner','Some Notes on Gǝʿǝz Philology. Aethiopica 25 (2022), pp. 36–58, via the University of Hamburg.','https://journals.sub.uni-hamburg.de/aethiopica/article/download/1906/1902/5598','Free','English','2026-12-27')),
     [teach]:s('The Issue Between Monophysitism and Dyophysitism',church,'Part III. See especially points 1, 4, 6–8. English text on EthiopianOrthodox.org.','https://www.ethiopianorthodox.org/english/dogma/monodyo.html')
   },
   books:{

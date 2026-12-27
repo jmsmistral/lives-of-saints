@@ -1,4 +1,4 @@
-import {s,type Batch} from './batch.ts'
+import {pdfDownload, s,type Batch} from './batch.ts'
 import type {Reading,GuidePart} from './model.ts'
 
 const person='nino'
@@ -16,7 +16,7 @@ const sources={
   nnWardPdf:s(title,by,sub+'. Tr. '+wardrops+'. '+vol+', 1900. Cornell copy at Internet Archive. PDF, 14 MB. Add 8 to printed pages. Introduction on pp. 3–6. Main text on pp. 7–58, followed by comparisons in Latin and English.','https://archive.org/download/cu31924092344732/cu31924092344732.pdf','Free','English','2026-12-27'),
   nnWard:s(title,wardrops,'Scan of the Oxford volume at Internet Archive. See the separate title page and the first page of the preface. The record gives a date for the series.','https://archive.org/details/cu31924092344732','Free','English','2026-12-27'),
   nnSecondPdf:s(title,by,'Tr. '+wardrops+'. '+vol+', collected volume dated 1903. Princeton Theological Seminary copy at Internet Archive. PDF, 19 MB. Add 10 to printed pages. Some lines, especially on pp. 53 and 57, are much clearer here.','https://archive.org/download/studiabiblicaess05univ/studiabiblicaess05univ.pdf','Free','English','2026-12-27'),
-  nnSabPdf:s(geo,editor,sab+' PDF download, 39 MB. The collection used by the Wardrops. Item 6. Plate on file page 130. For the Life add 12 to the printed page, 119–155.','https://openlibrary.ge/bitstream/123456789/6558/1/Sakartvelo%20samotkhe%20-1882.pdf','Free','Georgian','2026-12-27'),
+  nnSabPdf:pdfDownload(s(geo,editor,sab+' PDF download, 39 MB. The collection used by the Wardrops. Item 6. Plate on file page 130. For the Life add 12 to the printed page, 119–155.','https://openlibrary.ge/bitstream/123456789/6558/1/Sakartvelo%20samotkhe%20-1882.pdf','Free','Georgian','2026-12-27')),
   nnOpen:s(geo,editor,sab+' Record and link to scan.','https://openlibrary.ge/handle/123456789/6558','Free','Georgian','2026-12-27'),
   nnWBio:s('Wardrop Marjory Scott and John Oliver','Georgian Encyclopedia','Biographical notice on the translators and the collection at Oxford.','https://georgianencyclopedia.ge/en/form_eng/77','Free','English','2026-12-27')
 }

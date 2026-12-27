@@ -1,4 +1,4 @@
-import {s, type Batch} from './batch.ts'
+import {journalViewer, s, type Batch} from './batch.ts'
 import type {Reading} from './model.ts'
 
 const name='Sarah of the Desert', id='sarah', a='sayingsOriginal', m='The Greek alphabetical collection'
@@ -17,7 +17,7 @@ export default {
     copticCommemoration:s('Introduction to the Coptic Church','Iris H. Elmasry','Dar El Alam El Arabi, Cairo, 1977. Part III, E, Commemorations. On the place of the book in the Liturgy.','https://copticchurch.net/books/introduction-to-the-coptic-church/15'),
     sarahMalaty:s('How did Amma Sarah become a spiritual guide?','Tadros Yacoub Malaty','Catechism of the Coptic Orthodox Church, vol. 1, first English edition, 2023, p. 460, question 572. Saint Peter & Saint Andrew Coptic Orthodox Church.','https://spsa.church/questions/fr-tadros-malaty/catechism/572/'),
     [h]:s('Bread in the Desert · The Politics and Practicalities of Food in Early Egyptian Monasticism','Benjamin Hansen','Church History 90.2 (2021), pp. 286–303. Introduction and discussion at note 70.','https://www.cambridge.org/core/journals/church-history/article/bread-in-the-desert-the-politics-and-practicalities-of-food-in-early-egyptian-monasticism/F726D103A3C43A7968BD345A755BAF34'),
-    [w]:s('Spiritual message of the desert mothers · Syncletica, Sarah and Theodora','Paweł Wygralak','Poznań Theological Studies 44 (2023), pp. 123–35. Note the qualifications in the account on p. 125.','https://pressto.amu.edu.pl/index.php/pst/article/download/39387/33352'),
+    [w]:journalViewer(s('Spiritual message of the desert mothers · Syncletica, Sarah and Theodora','Paweł Wygralak','Poznań Theological Studies 44 (2023), pp. 123–35. Note the qualifications in the account on p. 125.','https://pressto.amu.edu.pl/index.php/pst/article/download/39387/33352/87495','Free','English','2026-12-27')),
     mothersVat:s('The Mothers of Egyptian monasticism','Maria Luciana Tartaglia OSB','Vatican News, 26 May 2022. A reading of all three mothers in the alphabetical collection.','https://www.vaticannews.va/en/church/news/2022-05/sisters-project-ancient-desert-mothers-egypt-monasticism.html'),
     sarahGreek:s('Sayings of the elders · Rho to Omega','Luke Dysinger OSB, study texts','Greek from Patrologia Graeca and English from Benedicta Ward. See Sigma 10 for the difference at the end.','https://www.ldysinger.com/%40texts/0400_apophth/greek_alph/05_rho-omegai.htm','Free','Greek and English'),
     [swan]:s(t,l,'Sayings, Lives, and Stories of Early Christian Women. Paulist Press, 2001, p. 39. Google Books preview. Pages can vary.','https://books.google.com/books?id=l2ZT2wJC92UC&pg=PA39','Preview'),

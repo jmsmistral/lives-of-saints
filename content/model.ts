@@ -7,6 +7,7 @@ export type Source = {
   by: string
   edition: string
   url: string
+  pdf?: string // Publisher sends this as a download. A separate viewer, where checked, is the main URL.
   checked: string
   access: Access
   language: string

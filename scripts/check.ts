@@ -255,6 +255,10 @@ for(const [id,a] of Object.entries(art)){
   expect(existsSync('public/art/'+a.file)&&a.alt&&a.collection&&a.licence&&a.url&&a.checked,id+' missing art or credit')
 }
 for(const [id,s] of Object.entries(sources)){
+  if(s.pdf){
+    const page=new URL(s.url)
+    expect(new URL(s.pdf).origin===page.origin && (s.pdf===s.url || page.searchParams.get('file')===s.pdf),id+' PDF and viewer must lead to the same publisher file')
+  }
   expect(/^https?:\/\//.test(s.url)&&s.title&&s.by&&s.edition&&s.language&&/^\d{4}-\d{2}-\d{2}$/.test(s.checked),id+' incomplete citation')
 }
 for(const [key,text] of Object.entries(imprints))expect(sources[key]&&text,'Bad paper imprint '+key)
