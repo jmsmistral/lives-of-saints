@@ -13,7 +13,7 @@ const edited=printed+' Revised by Kevin Knight for New Advent.'
 const sources={
   nzMessages:seventh('Correspondence','Division II, pp. 446–456, and further letters in Division III. The headings and dates in parentheses are editorial.'),
   nzCorrespondence:s('Correspondence with Saint Basil the Great',speaker,edited+' Division II. The group includes letters to other people about him.','https://www.newadvent.org/fathers/3103b.htm','Free','English',day),
-  nzOthers:s('Miscellaneous Letters',speaker,edited+' Division III. Includes letters to Gregory of Nyssa, Amphilochius and Theodore.','https://www.newadvent.org/fathers/3103c.htm','Free','English',day),
+  nzOthers:s('Miscellaneous Letters',speaker,edited+' Division III. Includes letters to Caesarius, Sophronius, Gregory of Nyssa, Amphilochius and Theodore.','https://www.newadvent.org/fathers/3103c.htm','Free','English',day),
   nzLetterGreek:s('Ἐπιστολαί · Letters',speaker,pg+' Cols. 21–388. PDF, about 96 MB. Some pages occur twice in the file. Use the printed column number.','https://archive.org/download/PatrologiaGraeca/Patrologia%20Graeca%20Vol.%20037.pdf','Free','Greek and Latin',day),
   nzLettersII:s('Correspondence with Saint Basil · transcription',speaker,'Wikisource after Browne and Swallow. For Letter 40 use the printed page. The link labelled 40 here opens 60.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VII/Letters_of_Gregory_Nazianzen/Correspondence_with_Saint_Basil','Free','English',day),
   nzLettersIII:s('Miscellaneous Letters · transcription',speaker,'Wikisource after Browne and Swallow. Arranged by recipient.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VII/Letters_of_Gregory_Nazianzen/Miscellaneous_Letters','Free','English',day),
@@ -64,13 +64,13 @@ const fromBasil=(title:string,reading:Reading,note:string):Special=>({person:'ba
 export default {
   sources,
   books:{
-    [work]:{title:letters,by:speaker,art:'naz',genre:'Own words',scope:'41 letters here · longer editions below',
-      note:'Basil has found a place where a man can hear himself think. Gregory wonders how he can hear anything over the roar of the water. Start with [the river](#/read/basil-river) and let the friends describe it in turn. Or come in much later, when [a guest at a party](#/read/naz-reserve) accuses Basil of betraying the faith. For the longer reading, begin with the promise above and follow the links after each letter. In a second sequence [a man who won’t speak is answering his post](#/read/naz-ears).',
+    [work]:{title:letters,by:speaker,art:'naz',genre:'Own words',scope:'44 letters here · longer editions below',
+      note:'Basil has found a place where a man can hear himself think. Gregory wonders how he can hear anything over the roar of the water. Start with [the river](#/read/basil-river) and let the friends describe it in turn. Or come in much later, when [a guest at a party](#/read/naz-reserve) accuses Basil of betraying the faith. For the longer reading, begin with the promise above and follow the links after each letter. For an exchange in the family, try [the news from Julian’s court](#/read/nc-blush). During Lent [a man who won’t speak is answering his post](#/read/naz-ears).',
       borrow:'Borrow Storin for the company Gregory kept. The arrangement brings together letters which are separated in an older edition. A letter you have just read as the complaint of a hurt friend can also do service in a portrait meant to outlive both men. Keep the short review by MacDougall at hand for questions about the English.',
       editions:[
         ['nzStorin','The whole collection in a modern English translation, with notes and a guide to the people. The English can be very colloquial.'],
         ['nzReview','Read on the arrangement of the volume, then look down the page for the two notes on Letter 76.'],
-        ['nzMessages','All 23 letters in Division II are here. In the scan, continue at p. 460 for Letter 76, p. 467 for the vegetables and p. 472 for the gift of a book.','page=520'],
+        ['nzMessages','All 23 letters in Division II are here. In the scan, continue at p. 457 for Caesarius, p. 460 for Letter 76, p. 467 for the vegetables and p. 472 for the gift of a book.','page=520'],
         ['nzCorrespondence','The letters chiefly concerning Basil, on one page.'],
         ['nzOthers','A wider circle of correspondents. Look for the younger Amphilochius.'],
         ['nzGallay','For Greek with a translation facing it. This first volume includes both the letters about Sasima and Letter 80.'],
@@ -79,7 +79,7 @@ export default {
         ['nzLetterGreek','An older Greek edition. The collection starts with the promise in col. 21.','page=15'],
         ['nzPortrait','A separate study. In chapter 5, pp. 157–165, trace the case Gregory makes for having known Basil as few people could.'],
         ['nzLettersII','Transcription used for the letters in Division II, apart from 40.'],
-        ['nzLettersIII','Starting transcriptions of the letters to Gregory of Nyssa, Amphilochius and Theodore.']
+        ['nzLettersIII','Starting transcriptions of the letters to Caesarius, Sophronius, Gregory of Nyssa, Amphilochius and Theodore.']
       ]}
   },
   extras:{

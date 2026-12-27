@@ -70,7 +70,7 @@ test('The letters retain the numbering of both collections including 40, 60 and 
     const [,a,b]=reading(id).local!
     return n+b-a+1
   },0)
-  assert.equal(count,41)
+  assert.equal(count,44)
   const lent=rows('naz-lent')
   const numbers=lent.map(([t])=>parseInt(t))
   numbers.splice(8,0,parseInt(d[27][0]))
@@ -323,4 +323,18 @@ test('Gregory on the unequal law keeps the received English separate from the su
   assert.match(html,/class="textual-note"[^]+Both of us are the same dust/)
   assert.match(html,/href="#\/read\/death-of-his-father-3"/)
   assert.ok(lives.nonna.sections.flat().some(s=>s.includes('#/read/naz-equal')))
+})
+
+test('Six letters keep both voices, the order of the appeals and the reference in the Greek edition',()=>{
+  for(const [file,ids,numbers] of [
+    ['naz-caesarius',['nc-blush','nc-shake','nc-sophronius'],[7,20,29]],
+    ['basil-caesarius',['nc-give-thanks','nc-treasury','nc-aburgius'],[26,32,33]]
+  ] as const){
+    const d=rows(file)
+    assert.deepEqual(d.map(r=>parseInt(r[0])),numbers)
+    ids.forEach((id,i)=>assert.deepEqual(reading(id).local,[file,i,i]))
+  }
+  assert.match(rows('naz-caesarius')[1][2]!,/εἴτε ἰδιωτεύοντες, εἴτε τὰ κοινὰ πράττοντες/)
+  assert.match(rows('basil-caesarius')[0][2]!,/ὀφλήματος ἐκτίσει/)
+  assert.equal(textualNotes['basil-caesarius'][0][2]?.[0][2],'53006013')
 })

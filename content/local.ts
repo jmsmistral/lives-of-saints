@@ -1,3 +1,4 @@
+import {cGregory,cBasil} from './caesarius-letters.ts'
 import {npnfCredit} from './gregory-texts.ts'
 import {lentNotes,nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {theologyNotes} from './oration-notes.ts'
@@ -50,6 +51,8 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
   eudocia:['grc','Greek',['folio','folio','page','column']],
+  'naz-caesarius':['grc','Greek','column',[1]],
+  'basil-caesarius':['grc','Greek','column',[0]],
   'naz-letters':['grc','Greek','column',[0,18,22,23,24,27]],
   'naz-lent':['grc','Greek','column'],
   'naz-night':['grc','Greek','column',[0]],
@@ -94,6 +97,8 @@ export const bylines:Record<string,string>={
   nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
   torrey:'Disputed letters · translated from Syriac by Charles C. Torrey',
   eudocia:'Cyril and two later tellings · working translations from Greek',
+  'naz-caesarius':'Gregory of Nazianzus · translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'basil-caesarius':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'naz-letters':'Selected letters · translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-lent':'Letters from the fast · working translation from Greek for this collection, with AI assistance',
   'naz-night':'Letter 80 · a new working translation from the Greek',
@@ -229,6 +234,8 @@ export const credits: Record<string,string>={
   nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
   torrey:'Public domain. Charles C. Torrey, The Letters of Simeon the Stylite, Journal of the American Oriental Society 20 (1899), pp. 264–267 and 272. Transcription by Roger Pearse, compared with print. Supplied headings and some paragraph breaks. Diacritics normalised. Notes omitted.',
   eudocia:'New AI-assisted working translations and reading texts from Greek. Cyril of Scythopolis, Life of Euthymius 30, Vatican Library, Ott.gr.373, 87v–88r, compared with Vat.gr.1589, 110r. Later versions in Cotelier II, p. 271 and Patrologia Graeca 147, cols. 40–41. Spelling and accents normalised. See the edition notes.',
+  'naz-caesarius':npnfCredit+' Division III, Letters 7, 20 and 29, pp. 457–459 and 465. Headings shortened. Greek at 20 from Patrologia Graeca 37 (1862), cols. 53 and 56. Public domain. Transcribed with AI assistance. Some changes to punctuation and accents.',
+  'basil-caesarius':jackson+' Letters 26, 32 and 33, pp. 131 and 134–135. The opening dash of 32 is given as a hyphen. Greek for 26 from Patrologia Graeca 32 (1857), cols. 301 and 304. Public domain. Transcribed with AI assistance. Headings shortened, some changes to punctuation and accents.',
   'naz-letters':npnfCredit+' Letters, Division II, pp. 446–456, and five from Division III, pp. 460–461, 467 and 472. Letter 40 transcribed here from the print. Recipient labels supplied. Greek for 1, 25, 49, 60, 76 and 115 transcribed here with AI assistance from Patrologia Graeca 37 (1862), cols. 21, 60–61, 101, 120, 140–141 and 212. Public domain. Some changes to punctuation and accents.',
   'naz-lent':'Gregory of Nazianzus, Letters 107–114 and 116–119, J. P. Migne, Patrologia Graeca 37 (1862), cols. 207–214. Greek from this public domain printing. Some changes to punctuation and accents. Headings follow the printing. See the differences at 111 and 114. New working English translation with AI assistance. Letter 115 is in the separate group translated by Browne and Swallow.',
   'naz-night':'Letter 80. New AI-assisted working translation for this guide, from the Greek in J. P. Migne, Patrologia Graeca 37 (1862), col. 153. Greek transcribed here from the same public-domain printing. Some changes to punctuation and accents. See note 84 in the scan on the different addressees.',
@@ -688,6 +695,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   nouni:nouniNotes,
   torrey:torreyNotes,
   eudocia:eudociaNotes,
+  'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
   theology:theologyNotes,'own-life':ownLifeNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-epigrams':nonnaNotes,'naz-law':lawNotes,praise:praiseNotes,
   'basil-light':lightNotes,

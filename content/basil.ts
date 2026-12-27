@@ -44,7 +44,7 @@ export default {
   sources,
   books:{
     [correspondence]:{title:'Letters of Basil of Caesarea',partSources:['nzAwake'],by:basil,genre:'Own words',art:'basil',scope:'Collected letters · begin with 94',
-      note:'A long correspondence about travelling, falling out, getting help, finding silence and keeping churches in communion. Leave room for the different people who will hear the letter. When Basil writes to a governor, what would it be unsafe for a messenger to carry in writing?',
+      note:'A long correspondence about travelling, falling out, getting help, finding silence and keeping churches in communion. Leave room for the different people who will hear the letter. When Basil writes to a governor, what would it be unsafe for a messenger to carry in writing? After [a friend escapes death](#/read/nc-give-thanks), he writes to him about a debt of gratitude. See what becomes of the word “debt” over the next few letters.',
       editions:[
         ['nzLetters','Older translation. The numbers link to individual letters. Some are written to Basil or pass under his name.'],
         ['nzBL1','Way’s first volume includes the letter to Elias. Try it for a second translation of the list of helpers.'],
@@ -55,6 +55,7 @@ export default {
         ['nzEus','Read the self-defence in Letter 223. Compare what Basil says in §2 about education with Gregory’s enthusiasm for Athens.',webText('Much time had I spent in vanity')],
         ['nzElias','Starting transcription for the English of Letter 94.'],
         ['nzGarment','Transcription of Letter 223.'],
+        ['ncLetters','Letter 26. Two more letters follow at the foot of p. 134 and on p. 135.','page=219'],
         ['nzBToGreg','For the correspondence with Gregory, begin in the left column on p. 110.','page=198']
       ]},
     [days]:{title:'Hexaemeron · The six days of creation',by:basil,genre:'Own words',art:'basil',scope:'Nine homilies on Genesis',
