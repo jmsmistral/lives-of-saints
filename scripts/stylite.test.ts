@@ -223,3 +223,39 @@ test('The two Vatican codices and Latin comparison have distinct locators and in
     assert.ok(!r.span.startsWith(sources[r.source].title.split(' · ').at(-1)!+' · '))
   }
 })
+
+test('The instructions and the answer from Panir keep separate authors and point into adjacent pages',()=>{
+  const data=rows('panir'),parts=guides.panir
+  assert.equal(data.length,28)
+  assert.equal(parts.length,9)
+  let next=0
+  for(const [i,part] of parts.entries()){
+    const id='panir-'+(i+1),r=reading(id)
+    const [key,a,b]=r.local!
+    assert.equal(key,'panir')
+    assert.equal(stops[id].book,key)
+    assert.equal(r.work,key)
+    assert.equal(a,next)
+    assert.equal(r.source,i<5?'syPre':'syCos')
+    assert.equal(r.anchor,'page='+(622+parseInt(data[a][0].split(' · ')[1])))
+    assert.ok(r.cue&&part.pause)
+    const html=readingHtml(r,data)
+    assert.equal(html.split('lang="de"').length-1,b-a+1)
+    for(let k=a;k<=b;k++){
+      assert.ok(data[k][0].startsWith((k<16?'I.'+(k+1):'II.'+(k-15))+' · '))
+      assert.ok(data[k][1].trim().length>80&&data[k][2]!.trim().length>80)
+      assert.doesNotMatch(data[k][2]!,/[0-9^|]/)
+    }
+    next=b+1
+  }
+  assert.equal(next,data.length)
+  assert.equal(parts[3].skip?.[0],'panir-6')
+  assert.match(sources.syPre.by,/Attributed/)
+  assert.match(sources.syCos.by,/Cosmas/)
+  assert.match(data[21][2]!,/alte und neue \(Schuld\)/)
+  assert.match(data[21][1],/old and new \[debt\]/)
+  assert.match(data[27][1],/worship for ever\. Amen\.$/)
+  assert.equal(Object.keys(textualNotes.panir).length,22)
+  assert.match(textualNotes.telneshe[46][1],/#\/read\/panir-7/)
+  assert.match(textualNotes.panir[11][1],/#\/read\/telneshe-20/)
+})
