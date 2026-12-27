@@ -100,8 +100,8 @@ const guide:GuidePart[]=[
     reading:set(46,52,'68–74','430–431',3,
       'Everyone has been asked to accompany a woman out of church. The word for sending her on her way is going to come back with a different subject. Give the last line space.',
       'Begin at 68. Stop at the single line of 74. In the printed book turn the leaf once, if you like, and see whose voice comes next.',
-      ['ne335','Follow the last short poems down the page.'],['neLoeb','The prayer the poet gives both parents to say for him, 75 · pp. 432–433','page=444']),
-    pause:'At the beginning he remembered what her hands brought to the table. Here the table itself has something to give. Whose gift is it?'}
+      ['ne335','Follow the last short poems down the page.'],['nsKin','The prayer the poet gives both parents to say for him, 75 · pp. 432–433','page=444']),
+    pause:'At the beginning he remembered what her hands brought to the table. Here the table itself has something to give. Whose gift is it? [The parents’ reply](#/read/kin-parents) follows on the next leaf.'}
 ]
 
 export default {
@@ -112,11 +112,13 @@ export default {
   },
   books:{[work]:{title,by:speaker,genre:'Testimony',art:'epigrams-332',scope:'Greek Anthology VIII.24–74 · all 53 epigrams for Nonna',
     note:'How many times can you write the epitaph of someone you love? If you have only a few minutes, read [the poem in which two sons come home](#/read/epigrams-for-nonna-3) and the two that follow it. For an evening with a friend, start with [what the church remembers](#/read/epigrams-for-nonna-1) and change readers whenever the voice changes.',
-    borrow:'The title is the heading of 24 in Paton. This sequence within Book VIII includes 52b and 67b. The whole sequence is here in Greek and in Paton’s English prose. His “thee” addresses one person. Begin with the prose and look at the Greek for the gradual change in the length of the poems. The headings in the manuscript and the divisions in print do not always agree. For an argument about reading the poems in this order, go on to Prieto Domínguez.',
+    borrow:'The title is the heading of 24 in Paton. This sequence within Book VIII includes 52b and 67b. The whole sequence is here in Greek and in Paton’s English prose. After the ten sittings you can go on to [the parents’ reply](#/read/kin-parents), [a life in ten lines](#/read/kin-count), [the poems for Caesarius](#/read/kin-tomb) and [three for his sister](#/read/kin-couple). His “thee” addresses one person. Begin with the prose and look at the Greek for the gradual change in the length of the poems. The headings in the manuscript and the divisions in print do not always agree. For an argument about reading the poems in this order, go on to Prieto Domínguez.',
     editions:[
       ['neLoeb','Greek on the left, English on the right. Start lower down p. 410.','page=422'],
       ['neLoeb','The end of the sequence and the beginning of the parents’ reply · pp. 430–433','page=442'],
       ['neLoeb','Paton, p. 399. Why the translator would have preferred to leave Book VIII out of his anthology.','page=411'],
+      ['nsKin','Seven further readings from this volume · 75–103, pp. 432–445','page=444'],
+      ['nsWaltz','For the whole of Book VIII in Greek with French facing it and an appendix on metre.'],
       ['neOrder','The three groups proposed on pp. 299–300 have given this guide its shape. For the last line as a seal see p. 297.','page=10'],
       ['nePal','How the manuscript came to be in two libraries.'],
       ['neCodex','The catalogue with the description of the writing, date and physical book.'],
