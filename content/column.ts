@@ -104,7 +104,7 @@ export default {
       reading:{work,source:'syPitPdf',span:'Hymn XXVII · 20–24, pp. 215–216',anchor:'page=316',local:['pitra',0,4],minutes:4,
         lead:'The mother sets out to see her son and dies without seeing him. This older printing of a Byzantine hymn differs at just the moment when she comes near. The dots at each close invite the hearer to finish the prayer.',
         cue:'Read all five stanzas in the version printed by Pitra. Notice what the mother asks her son to look at and what he eventually sees.',
-        references:[['syPna','Kuper · 19–24 in the fuller text, pp. 93–95','page=15'],['syLTPdf','The Greek Life · 14, pp. 36 and 38','page=658']]},
+        references:[['syPna','Kuper · 19–24 in the fuller text, pp. 93–95','page=15'],['syAn','The Greek Life · 14, pp. 36 and 38','page=658']]},
       note:'If someone goes to the trouble of putting her plea into the hymn, they are asking Christians to sing it. What might this do to a person quite sure that it was right to keep her out? [Return to her arrival](#/read/kontakion-6) in Kuper’s version.'}
   }
 } satisfies Batch
@@ -112,8 +112,8 @@ export default {
 export const pitraNotes:Record<number,[string,string,Citation[]]>={
   0:['Who is praying?','Pitra prints πρεσβεύοντι. She comes to the man who is interceding. In the text translated by Kuper the word ποιοῦσα makes the traveller herself the one interceding for us all. Read his note 55. His next stanza gives the prohibition and her grief. Pitra signals a stanza missing at this point. He counts the opening address as 1, so by the time we reach the mother’s speech the two sets of numbers agree again.',
     [['syPitPdf','Pitra · 20 and note below, p. 215','page=316'],['syPna','Kuper · strophes 19–20 and note 55','page=15']]],
-  1:['What a poet may give','The mother of the Greek Life tries to climb the wall. Here we hear her voice. The poet has given her words with which to make a claim on her son. Does she speak of the tomb before or after her son promises that she will see him in the world to come?',
-    [['syPna','Kuper · p. 82, especially note 19','page=4'],['syLTPdf','Antony · §14, p. 38','page=660']]],
+  1:['What a poet may give','In [the Greek Life](#/read/stylite-6) the mother tries to climb the wall. Here we hear her voice. The poet has given her words with which to make a claim on her son. Does she speak of the tomb before or after her son promises that she will see him in the world to come?',
+    [['syPna','Kuper · p. 82, especially note 19','page=4'],['syAn','Antony · §14, p. 38','page=660']]],
   2:['The bearer of the message','Antony is the name under which a Greek Life of the saint has come down. In this telling he has to deliver a painful message. The line naming him is metrically awkward. Kuper marks it with small daggers and reports an alternative that leaves the name out.',
     [['syPna','Strophe 22 and note 59','page=16'],['syPitPdf','Pitra · 22, p. 216','page=317']]],
   3:['The second answer','The promise has changed. Now she is to see him at once. Compare the place in [the church reading](#/read/simeon-stylite) where a single reply is enough. In the Greek here one adjective in the scan is hard to make out and I have put the uncertain reading in brackets. For “beyond words” I follow Pitra’s Latin, ineffabili.',

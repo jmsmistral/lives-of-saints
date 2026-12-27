@@ -152,3 +152,74 @@ test('The hymn follows Kuper’s proem and all 28 strophes, with the gap in the 
   assert.match(html,/class="stanza"/)
   assert.equal(html.split('class="parallel-text"').length-1,5)
 })
+
+test('The Paris Life covers A in order, including the change of witness halfway down page 64',()=>{
+  const data=rows('mandra'),parts=guides.stylite
+  assert.equal(parts.length,15)
+  const sections=data.map(([heading])=>Number(heading.split(' · ')[0].slice(1)))
+  assert.deepEqual(sections,[...Array.from({length:21},(_,i)=>i+1),28,29,30,31,32,33])
+  const traversed:number[]=[]
+  for(const [i,part] of parts.entries()){
+    const r=part.reading,id='stylite-'+(i+1)
+    const [file,a,b]=r.local!
+    assert.equal(file,'mandra')
+    assert.equal(r.source,'syAn')
+    assert.equal(r.work,'stylite')
+    assert.equal(r.anchor,'page='+(622+parseInt(data[a][0].split(' · ')[1])))
+    if(part.skip){
+      const next=stops[part.skip[0]]
+      assert.ok(next && next.part.reading.work==='stylite')
+      assert.match(passage(id),new RegExp('#/read/'+part.skip[0]))
+    }
+    const body=readingHtml(r,data)
+    for(let n=a;n<=b;n++){
+      traversed.push(sections[n])
+      assert.ok(textualNotes.mandra[n][2]?.length)
+    }
+    assert.equal(body.split('lang="grc"').length-1,data.slice(a,b+1).filter(x=>x[2]).length)
+    if(a===21){
+      assert.match(body,/Greek · pages 64, 66/)
+      assert.match(body,/my whole body and in his clothes/)
+      assert.match(body,/in your blessed rest/)
+    }
+    if(a===13){
+      assert.match(body,/After twenty years/)
+      assert.match(body,/read\/symeon-weep/)
+      assert.match(body,/read\/symeon-torch/)
+    }
+  }
+  assert.deepEqual(traversed,sections)
+  assert.match(data.at(-1)![1],/Amen\.$/)
+  assert.equal(reading('stylite-14').local?.[1],24)
+  assert.equal(parts[13].skip?.[0],'stylite-15')
+})
+
+test('The two Vatican codices and Latin comparison have distinct locators and independent passages',()=>{
+  const x=rows('mandra-vatican'),l=rows('mandra-latin')
+  const ids=['symeon-torch','symeon-city','symeon-monday','symeon-scribe']
+  for(const [k,id] of ids.entries()){
+    const r=reading(id)
+    assert.deepEqual(r.local,['mandra-vatican',k,k])
+    assert.equal(r.source,'syAnX')
+    assert.equal(r.anchor,'page='+(622+[37,51,65,77][k]))
+    assert.match(readingHtml(r,x),/lang="grc"/)
+    assert.equal(passageBooks[id],'stylite')
+    assert.ok(r.references?.some(([key])=>sources[key].url.endsWith('/MSS_Ott.gr.1/00'+[13,17,19,21][k])))
+  }
+  assert.match(x[0][1],/twenty-seven years/)
+  assert.match(x[2][1],/Amen, amen\./)
+  assert.match(x[2][1],/His whole body/)
+  assert.match(x[3][1],/reads or copies/)
+  const r=reading('symeon-weep')
+  assert.equal(r.source,'syAnL')
+  assert.deepEqual(r.local,['mandra-latin',0,2])
+  assert.equal(r.anchor,'page=659')
+  assert.equal(readingHtml(r,l).split('lang="la"').length-1,3)
+  assert.match(l[1][2]!,/semet ipsam compescuit\.$/)
+  assert.doesNotMatch(l[1][1],/buried/)
+  assert.match(l[2][1],/straight away/)
+  for(const id of ['stylite-6','stylite-12','symeon-weep',...ids]){
+    const r=reading(id)
+    assert.ok(!r.span.startsWith(sources[r.source].title.split(' · ').at(-1)!+' · '))
+  }
+})

@@ -318,7 +318,7 @@ type ReadingSection=[heading:string, copy:string, parallel?:string]
 function parallelText(key:string,copy:string,location:string,index:number){
   const [lang,language,label]=originals[key]
   const verse=key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
-  const unit=location.includes('–')?label+'s':label
+  const unit=/[–,]/.test(location)?label+'s':label
   return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy):paras(copy.split(/\n+/))}</div></details>`
 }
 // One section at a time so the printed locator, notes, illustrations and

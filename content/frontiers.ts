@@ -41,9 +41,6 @@ export default {
         ['nnGPdf','Read the local working translation alongside Mommsen’s Latin. On p. 973 start at line 24, below the account from Edesius.','page=477'],
         ['nnG','The volume in the Internet Archive viewer. Search for printed page 973.']
       ]},
-    'stylite':{title:'The Lives of Simeon Stylites',by:'Three early accounts · translated by Robert Doran',genre:'Life',scope:'Three narratives · 248 pages',art:'simeon',
-      note:'Choose the three accounts together if you can. Follow the people bringing disputes to Simeon across the different narratives. A reader preoccupied with his physical endurance could miss a whole society seeking a judgement it can trust.',
-      editions:[['simeB','Doran’s collection. Use the free OCA narrative as a map of the episodes, without expecting identical details.']]}
   },
   extras:{
     edessa:{person:'ephrem',title:'Someone the donors can trust',note:'Palladius gets almost to the last word of this short chapter before he mentions anything the poet wrote.',
