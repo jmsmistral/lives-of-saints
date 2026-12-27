@@ -67,13 +67,24 @@ export function currentPlace(main:HTMLElement,previous?:Position):Position{
   }
   const candidates=main.querySelectorAll('section[id],article[id],p[data-place]')
   const line=16
+  let following:Element|undefined
   for(let n=candidates.length-1;n>=0;n--){
     const node=candidates[n]
     const rect=node.getBoundingClientRect()
-    if(!rect.height||rect.top>line)continue
-    if(node.hasAttribute('data-place')&&rect.bottom>line){
-      const part=lineAt(node,line)
+    if(!rect.height)continue
+    if(rect.top>line){
+      following=node
+      continue
+    }
+    if(node.hasAttribute('data-place')){
+      const part=rect.bottom>line&&lineAt(node,line)
       if(part)return {y,at:node.id,...part}
+      // In the gap between paragraphs, the preceding stanza may reflow by
+      // several lines. Keep the first visible words of its neighbour still.
+      if(following&&following.parentElement===node.parentElement&&following.hasAttribute('data-place')){
+        const first=lineAt(following,line)
+        if(first&&first.offset<80)return {y,at:following.id,...first}
+      }
     }
     return {y,at:node.id,offset:rect.top}
   }
