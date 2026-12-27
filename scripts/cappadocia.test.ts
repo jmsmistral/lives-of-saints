@@ -309,3 +309,18 @@ test('The poems for Nonna preserve Paton’s two extra numbers, speakers and fin
   assert.match(html,/lang="grc"><p class="stanza">/)
   assert.match(html,/epigrams-335\.jpg/)
 })
+
+test('Gregory on the unequal law keeps the received English separate from the supplied translation',()=>{
+  const r=reading('naz-equal'),data=rows('naz-law')
+  assert.equal(passageBooks['naz-equal'],'when-jesus-had-finished')
+  assert.deepEqual(r.local,['naz-law',0,1])
+  assert.equal(r.anchor,'page=413')
+  assert.match(data[0][1],/Maker of man and woman; one debt/)
+  assert.doesNotMatch(data[0][1],/resurrection|dust/i)
+  assert.match(data[0][2]!,/χοῦς ἀμφότεροι.+ἀνάστασις μία/)
+  assert.match(data[1][2]!,/ὁμότιμον[^]+ὁμότιμον/)
+  const html=readingHtml(r,data)
+  assert.match(html,/class="textual-note"[^]+Both of us are the same dust/)
+  assert.match(html,/href="#\/read\/death-of-his-father-3"/)
+  assert.ok(lives.nonna.sections.flat().some(s=>s.includes('#/read/naz-equal')))
+})
