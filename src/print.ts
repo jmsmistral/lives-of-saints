@@ -35,7 +35,7 @@ function citation(r:Reading):string{
   const id=edition(r), s=sources[id]
   return `<div class="paper-work">${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
     <div class="paper-edition">${esc(imprint(id,r.local?.[0]))}</div>
-    <div class="paper-locator">${locator(r.span)} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>
+    <div class="paper-locator">${r.local?.[0]==='confessions'&&r.source==='conf9'?'Book IX · ':''}${locator(r.span)} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>
     ${r.second?citation({...r.second,minutes:0}):''}`
 }
 function label(text:string){

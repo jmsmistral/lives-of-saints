@@ -112,7 +112,7 @@ function explanation(id:string){
     <div class="prose">${reflection(t.text)}</div>`
 }
 const related=(id:string,inDialog=false)=>`<nav class="word-links" aria-label="Related entries">
-  <h3 class="kicker">Read alongside</h3>
+  ${inDialog?'<h3 class="kicker">Read alongside</h3>':'<h2 class="kicker">Read alongside</h2>'}
   <div class="word-list">${terms[id].related.map(k=>inDialog?button(k):link('practices/'+k,esc(terms[k].term),'under')).join('')}</div>
 </nav>`
 export function marginEntry(id:string){

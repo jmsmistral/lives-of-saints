@@ -757,6 +757,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
 
 export function beforeText(r:Reading){
   if(!r.local)return ''
+  if(r.lead)return r.lead
   const [key,from,to]=r.local
   return (introductions[key]??[]).filter(([i])=>i>=from&&i<=to).map(([,s])=>s).join(' ')
 }

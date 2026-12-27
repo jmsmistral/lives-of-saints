@@ -98,12 +98,12 @@ export function readingRow(route:Itinerary, step:Step) {
 }
 function difficulty(id:string){
   const [head,body]=paths[id].difficulty
-  return `<aside class="difficulty"><div class="kicker">A difficulty</div><h3>${esc(head)}</h3>${reflection([body])}</aside>`
+  return `<aside class="difficulty" aria-label="A difficulty"><div class="kicker">A difficulty</div><h3>${esc(head)}</h3>${reflection([body])}</aside>`
 }
 function longerBook(id:string){
   const [long,reason]=paths[id].longer, b=books[long]
   const cost=guides[long]?guideLength(long):b.scope+' · '+sources[b.editions[0][0]].access
-  return `<aside class="longer" id="longer" tabindex="-1">
+  return `<aside class="longer" aria-label="For a longer reading" id="longer" tabindex="-1">
     <div class="kicker">For a longer reading</div>
     ${b.art&&b.art!==paths[id].art?picture(b.art,true):''}
     <h2>${link('books/'+long,arrowTitle(b.title))}</h2>

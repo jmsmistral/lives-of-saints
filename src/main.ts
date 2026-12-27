@@ -8,6 +8,7 @@ import './journeys.css'
 import './practices.css'
 import './about.css'
 import './catalogue.css'
+import './reading.css'
 import './shelf.css'
 import {about, register, creditList} from './about.ts'
 import './print.css'
@@ -15,10 +16,11 @@ import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './pract
 import {printOrder} from './print.ts'
 import {margins} from '../content/margins.ts'
 import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms} from '../content/library.ts'
-import {act, artCredit, esc, evidence, link, refEntry, saveEdition, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {act, artCredit, esc, evidence, link, mark, note, refEntry, save, saveEdition, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {route} from './route.ts'
-import {maxText,move} from './state.ts'
+import {currentPlace,identifyParagraphs,returnToPlace} from './place.ts'
+import {maxText,move,type Position} from './state.ts'
 import {item, listenToShelf, prefs, privacy, reader, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
 import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
@@ -40,6 +42,8 @@ window.addEventListener('beforeprint',()=>{
 })
 window.addEventListener('afterprint',()=>paper.replaceChildren())
 const brand='In the Company of Saints'
+let textRequest:AbortController|undefined
+let settingsPlace:Position|undefined
 let current='', displayed='', rendering=false, ticket=0, timer=0, alertTimer=0
 const routes:Record<string,string>={'':'Read',paths:'Paths',lives:'Lives',books:'Books',shelf:'My shelf'}
 function layout(section:string){
@@ -99,22 +103,20 @@ function reopen(){
   main.querySelectorAll('details').forEach((el,i)=>{el.open=history.state.open.includes(el.id||i)})
 }
 function remember(){
-  if(rendering)return
+  if(rendering||main.querySelector('.original.unavailable'))return
   if(!current||!nameFor(current)){
     // Keep index scroll with its filters, without adding the search to a
     // shared link or replacing the reader’s last place in a book.
     if(displayed===location.hash)history.replaceState({...history.state,indexY:Math.max(0,scrollY)},'')
     return
   }
-  const sections=Array.from(main.querySelectorAll('section[id],article[id]'))
-  const target=sections.findLast(el=>el.getBoundingClientRect().top<=50)
-  reader.positions[current]={y:Math.max(0,scrollY),...(target?{at:target.id,offset:target.getBoundingClientRect().top}:{})}
+  reader.positions[current]=currentPlace(main,reader.positions[current])
   write()
 }
-function resume(key:string){
-  const pos=reader.positions[key]
-  const node=pos?.at?document.getElementById(pos.at):null
-  window.scrollTo(0,node?scrollY+node.getBoundingClientRect().top-(pos.offset??0):pos?.y??0)
+function applyPreferences(place=settingsPlace){
+  prefs()
+  if(place)returnToPlace(main,place)
+  write()
 }
 function after(target='after'){
   const el=document.getElementById(target)
@@ -145,6 +147,7 @@ function page(section:string,id:string) {
 }
 async function draw(refresh=false){
   clearTimeout(timer)
+  settingsPlace=undefined
   if(modal.open)modal.close()
   if(!refresh&&current&&nameFor(current))remember()
   displayed=location.hash
@@ -152,6 +155,7 @@ async function draw(refresh=false){
   const prior=refresh&&document.activeElement instanceof HTMLElement?document.activeElement:null
   const selection=prior instanceof HTMLInputElement?prior.selectionStart:null
   const turn=++ticket
+  textRequest?.abort()
   rendering=true
   const path=location.hash.replace(/^#\/?/,'')
   const destination=route(path)
@@ -175,8 +179,12 @@ async function draw(refresh=false){
     main.focus({preventScroll:true})
     window.scrollTo(0,0)
   }
-  if(read&&reading(read))await loadText(reading(read))
+  if(read&&reading(read)?.local){
+    textRequest=new AbortController()
+    await loadText(reading(read),textRequest)
+  }
   if(turn!==ticket)return
+  if(current&&nameFor(current))identifyParagraphs(main)
   reopen()
   await document.fonts.ready
   if(turn!==ticket)return
@@ -196,7 +204,7 @@ async function draw(refresh=false){
     after(target)
     history.replaceState({...history.state,placed:current},'')
   }
-  else if(current&&nameFor(current))resume(current)
+  else if(current&&nameFor(current)&&!main.querySelector('.original.unavailable'))returnToPlace(main,reader.positions[current])
   else{
     if(history.state?.indexY)window.scrollTo(0,history.state.indexY)
     if(history.state?.from){
@@ -214,28 +222,24 @@ function updateEntry(key:string){
   if(location.hash==='#/shelf'){void draw(true);return}
   document.querySelectorAll<HTMLButtonElement>('button[data-key]').forEach(el=>{
     if(el.dataset.key!==key)return
-    const saved=reader.order.includes(key),it=reader.items[key]
+    // Retain the focused button. Read its label and state from the same
+    // rendering functions used on first arrival and after a shelf import.
     const action=el.dataset.action
-    if(action==='save'){
-      el.setAttribute('aria-pressed',String(saved))
-      el.setAttribute('aria-label',(saved?'Remove from shelf':'Save to shelf')+' · '+nameFor(key))
-      el.innerHTML=icon(saved?'saved':'save')+(saved?'Saved':'Save')
-    } else if(action==='edition'){
-      const fragment=document.createElement('template')
-      fragment.innerHTML=saveEdition(key.split('/')[1],el.dataset.edition!)
-      const next=fragment.content.firstElementChild!
-      el.setAttribute('aria-pressed',next.getAttribute('aria-pressed')!)
-      el.setAttribute('aria-label',next.getAttribute('aria-label')!)
-      el.innerHTML=next.innerHTML
-    } else if(action==='note'&&el.querySelector('svg')){
-      el.innerHTML=icon('note')+(key.startsWith('paths/')?(it?.note?'My path note':'Path note'):(it?.note?'My note':'Note'))
-      el.setAttribute('aria-label',(it?.note?'Edit':'Add')+' note · '+nameFor(key))
-    } else if(action==='note'&&key.startsWith('books/')){
-      el.textContent=it?.note?'My book note':'Book note'
-    } else if(action==='mark'){
-      el.setAttribute('aria-pressed',String(!!it?.read))
-      el.innerHTML=(it?.read?icon('check'):'')+(key.startsWith('books/')?(it?.read?'Whole book read':'Mark whole book read'):(it?.read?'Read':'Mark passage read'))
+    if(action==='note'&&!el.querySelector('svg')){
+      if(key.startsWith('books/'))el.textContent=reader.items[key]?.note?'My book note':'Book note'
+      return
     }
+    const html=action==='save'?save(key):action==='edition'?saveEdition(key.split('/')[1],el.dataset.edition!):
+      action==='note'?note(key):action==='mark'?mark(key):''
+    if(!html)return
+    const template=document.createElement('template')
+    template.innerHTML=html
+    const next=template.content.firstElementChild!
+    for(const attr of ['aria-pressed','aria-label','title']){
+      if(next.hasAttribute(attr))el.setAttribute(attr,next.getAttribute(attr)!)
+      else el.removeAttribute(attr)
+    }
+    el.replaceChildren(...next.childNodes)
   })
 }
 // Keep the previous entry intact, including the filter, disclosures and focus.
@@ -243,6 +247,11 @@ let erased='',shelfChanged=false
 const trail:{content:Node[],focus:HTMLElement,y:number}[]=[]
 modal.addEventListener('close',()=>{
   trail.length=0
+  if(settingsPlace){
+    returnToPlace(main,settingsPlace)
+    settingsPlace=undefined
+    remember()
+  }
   erased=''
   if(modal.querySelector('#preview')){
     forgetPreview()
@@ -274,7 +283,7 @@ document.addEventListener('click',async e=>{
   if(anchor){
     if(anchor.classList.contains('skip')){e.preventDefault();main.focus();return}
     if(anchor.target==='_blank'){
-      if(anchor.closest('.opening')){reader.last='read/'+(document.querySelector('.opening [data-action=reading-source]')?.getAttribute('data-key')||'antony');write()}
+      if(anchor.closest('.opening:not(.returning)')){reader.last='read/'+(document.querySelector('.opening [data-action=reading-source]')?.getAttribute('data-key')||'antony');write()}
       return
     }
     if(modal.open)modal.close()
@@ -296,6 +305,7 @@ document.addEventListener('click',async e=>{
   const {action,key=''}=btn.dataset
   switch(action){
     case 'close':modal.close();break
+    case 'retry':await draw();break
     case 'after':after();break
     case 'jump':{
       const focus=document.getElementById(key)
@@ -329,8 +339,12 @@ document.addEventListener('click',async e=>{
       input.value=erased
       input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();break
     }
-    case 'settings':showModal('Reading settings',settings(),'settings');break
-    case 'quiet':reader.prefs.quiet=false;prefs();write();break
+    case 'settings':{
+      settingsPlace=current&&nameFor(current)&&!rendering?currentPlace(main,reader.positions[current]):undefined
+      showModal('Reading settings',settings(),'settings')
+      break
+    }
+    case 'quiet':reader.prefs.quiet=false;applyPreferences(currentPlace(main,reader.positions[current]));break
     case 'save':case 'edition':{
       const i=reader.order.indexOf(key)
       const adding=i<0||action==='edition'&&btn.getAttribute('aria-pressed')==='false'
@@ -461,8 +475,8 @@ document.addEventListener('input',e=>{
       break
     }
     case 'size':case 'leading':
-      reader.prefs[target.id]=Number(target.value);document.getElementById(target.id+'-out')!.textContent=target.value+'%';prefs();write();break
-    case 'quiet':case 'dark':reader.prefs[target.id]=target.checked;prefs();write();break
+      reader.prefs[target.id]=Number(target.value);document.getElementById(target.id+'-out')!.textContent=target.value+'%';applyPreferences();break
+    case 'quiet':case 'dark':reader.prefs[target.id]=target.checked;applyPreferences();break
   }
 })
 document.addEventListener('submit',e=>{
@@ -485,6 +499,13 @@ history.scrollRestoration='manual'
 window.addEventListener('popstate',()=>void draw())
 window.addEventListener('hashchange',()=>{if(location.hash!==displayed)void draw()})
 window.addEventListener('pagehide',remember)
+let readingWidth=window.innerWidth
+window.addEventListener('resize',()=>{
+  if(window.innerWidth===readingWidth)return
+  readingWidth=window.innerWidth
+  if(rendering||!current||!reader.positions[current]||main.querySelector('.original.unavailable'))return
+  returnToPlace(main,settingsPlace??reader.positions[current])
+})
 window.addEventListener('scroll',()=>{
   if(rendering)return
   clearTimeout(timer)

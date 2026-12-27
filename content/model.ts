@@ -34,9 +34,11 @@ export type Reading = {
   work?: string // Explicit choice if several books cite this source.
   span: string
   cue: string
+  lead?: string // Brief context before a selected passage, beyond the locator
   minutes: number
   anchor?: string
   local?: [string, number, number]
+  intervening?: [first:number, last:number, invitation:string] // Available in place, outside the proposed reading.
   references?: Citation[] // Parallel texts and witnesses for this reading
   second?: {source: string, span: string, cue: string, anchor?: string}
 }

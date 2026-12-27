@@ -1,7 +1,8 @@
+import {companionForBook} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
-import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
+import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, people, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
 import {icon, flourish} from './icons.ts'
 import {printEdition} from './print.ts'
@@ -21,14 +22,22 @@ export function nextEvening(id:string){
   if(ix===evenings.length-1)return extras.return?link('read/return','Return to Antony '+icon('arrow'),'under'):''
   return personLink(evenings[ix+1],'Next · '+lives[evenings[ix+1]].name)
 }
-export function front(p:Person) {
+function longer(p:Person){
+  const short=passageBooks[p.id]
+  const book=guides[short]?short:p.deeper[0]
+  const b=books[book]
+  if(!guides[book])return link('books/'+book,'A book to follow '+icon('arrow'),'under')
+  const kind=book===short?(b.genre==='Life'?'The whole Life':'The whole work'):'Whole-book guide'
+  return link('books/'+book,kind+' · '+guides[book].length+' sittings '+icon('arrow'),'under')
+}
+export function front(p:Person,resuming=false) {
   const {id,reading:r}=p, s=sources[r.source], key='read/'+id
   const idx=evenings.indexOf(id)
   const altName=id==='antony'?'Athanasius':s.by
   const next=evenings[idx+1]
   return `<section class="spread ${p.art?'':'unillustrated'}">
     <div class="opening">
-      ${firstLine(p)}
+      ${resuming?`<div class="kicker">Your place <i></i> ${link('lives/'+id,'The life')}</div>`:firstLine(p)}
       <h1 class="${p.name.length>20?'long-name':''}">${esc(p.name)}</h1>
       <p class="subtitle">${esc(p.title)}</p>
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
@@ -37,11 +46,15 @@ export function front(p:Person) {
         <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
         <div class="actions">
-          ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
+          ${resuming?link(key,'Resume reading '+icon('arrow'),'button'):r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
           ${save(key)}${note(key)}
         </div>
         ${!r.local?`<p class="directions">${esc(r.cue)}</p>`:''}
-        ${!r.local?`<div class="more">${link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under')}${r.second?goSource(r.second,'Second text','under'):''}</div>`:''}
+        <div class="more">
+          ${!r.local?(resuming?goSource(r,'Open passage','under'):link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under')):''}
+          ${r.second?goSource(r.second,'Second text','under'):''}
+          ${longer(p)}
+        </div>
       </div>
     </div>
     ${p.art?picture(p.art):''}
@@ -63,16 +76,72 @@ function furtherPassages(p:Person){
   refs.sort(([a],[b])=>Number(b===focus)-Number(a===focus))
   return passageList(refs.map(([id])=>id),'Read a little further')
 }
+function lifeForBook(id:string){
+  return lives[companionForBook[id]]??people.find(p=>p.books.includes(id))
+}
+const firstOrder=()=>`<div class="closing">${link('paths/first-evenings','All the first evenings '+icon('arrow'),'under')}</div>`
+
+// A return to a book or a path should carry the particular sitting, including
+// its own question and illustration. The text keeps the passage note, while
+// the destination remembers which visit to it we were reading.
+function reopenReading(last:string,id:string,visit?:Visit){
+  const stop=stops[id]
+  const b=stop?books[stop.book]:undefined
+  const p=personFor(id)??lifeForBook(stop.book)!
+  const alternative=lives[p.next[0]]
+  const r=reading(id),s=sources[r.source]
+  const illustration=b?.art??p.art
+  const title=b?b.title.split(' · ')[0]:p.name
+  const subtitle=stop?.part.title??extras[id]?.title??p.title
+  const prompt=visit?.step.why??stop?.part.pause??extras[id]?.note??p.question
+  const back=visit?link('paths/'+visit.route.id,esc(visit.route.title),'under'):stop?link('books/'+stop.book,'Reading order','under'):link('lives/'+p.id,'The life','under')
+  const index=stop?'Sitting '+(stop.index+1)+' of '+guides[stop.book].length:
+    visit?(visit.step.kind==='return'?'A return':'Reading '+(visit.i+1)+' of '+visit.route.steps.length):'A passage'
+  const locatorLine=stop?esc(stop.part.movement):'<cite>'+esc(s.title)+'</cite>'
+  const next=visit?visit.route.steps[visit.i+1]?.key:stop&&guides[stop.book][stop.index+1]?'read/'+stopId(stop.book,stop.index+1):undefined
+  return `<div class="wrap">
+    <section class="spread return-spread ${illustration?'':'unillustrated'}">
+      <div class="opening returning">
+        <div class="kicker">Your place <i></i> ${index}</div>
+        <h1 class="${title.length>20?'long-name':''}">${esc(title)}</h1>
+        <p class="subtitle">${esc(subtitle)}</p>
+        <div class="return-prompt">${reflection([prompt])}</div>
+        <div class="reading-ticket">${printEdition(r)}
+          <div class="rubric">${icon('book')}<span>${esc(b?.by??s.by)} · ${locatorLine} · ${locator(r.span)}</span></div>
+          <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
+          <div class="actions">${link(last,'Resume reading '+icon('arrow'),'button')}${save('read/'+id)}${note('read/'+id)}</div>
+          <div class="more">${back}${!r.local?goSource(r,'Open passage','under'):''}</div>
+        </div>
+      </div>
+      ${illustration?picture(illustration):''}
+    </section>
+    <div class="below-actions">
+      ${stop?link('lives/'+p.id,'Explore the life · '+esc(p.name),'under'):link('lives/'+p.id+'/after','After reading '+icon('arrow'),'under')}
+      ${next?link(next,'Next · '+arrowTitle(nameFor(next)!.split(' · ').at(-1)!),'under'):''}
+    </div>
+    ${divider}
+    <div class="related">
+      <article>${p.art&&p.art!==illustration?picture(p.art,true):''}<div><div class="kicker">Inside the life</div>
+        <h2>${personLink(p.id)}</h2><p>${esc(p.scene)}</p></div></article>
+      <article>${alternative.art?picture(alternative.art,true):''}<div><div class="kicker">${alternative.discovery?'A life to discover':'Another life'}</div>
+        <h2>${personLink(alternative.id)}</h2><p>${esc(p.next[1])}</p></div></article>
+    </div>
+    ${firstOrder()}</div>`
+}
 export function home(){
   const last=reader.last
   const v=visitFor(last)
-  const p=personFor(v?.step.read||last.split('/')[1])||lives.antony
+  const [type,id]=last.split('/')
+  const read=v?.step.read??(type==='read'?id:'')
+  if(read&&reading(read)&&(v||Object.hasOwn(stops,read)||Object.hasOwn(extras,read)))return reopenReading(last,read,v)
+  const p=(type==='books'?lifeForBook(id):personFor(id))??lives.antony
   const title=nameFor(last)
-  return `<div class="wrap">${last&&title?`<div class="resume"><div><span class="kicker">${v?esc(v.route.title):'Your place'}</span>${link(last,esc(title))}</div>${link(last,'Resume '+icon('arrow'),'outline')}</div>`:''}
-    ${front(p)}
-    <div class="below-actions">${link('lives/'+p.id,icon('book')+' Explore the life','text-link')}${pairLink(p.id)}</div>
+  const resuming=last==='read/'+p.id
+  return `<div class="wrap">${!resuming&&last&&title?`<div class="resume"><div><span class="kicker">Your place</span>${link(last,esc(title))}</div>${link(last,'Resume '+icon('arrow'),'outline')}</div>`:''}
+    ${front(p,resuming)}
+    <div class="below-actions">${link('lives/'+p.id+'/after','Explore the life '+icon('arrow'),'text-link')}${pairLink(p.id)}</div>
     ${divider}${related(p.id)}
-    <div class="closing">${link('paths/first-evenings','All the first evenings '+icon('arrow'),'under')}</div></div>`
+    ${firstOrder()}</div>`
 }
 function reference(p:Person,i:number,heading:string) {
   const sections=margins[p.id]
@@ -86,7 +155,7 @@ export function life(p:Person){
     <div class="below-actions">${act('after','After reading '+icon('down'))}${pairLink(p.id)}${nextEvening(p.id)}</div>
     ${divider}
     <div id="after" tabindex="-1" class="essay">
-      <aside>
+      <aside aria-label="The life">
         <div class="marginal"><div class="kicker">The life</div><strong>${esc(p.name)}</strong><div>${p.dates} · ${esc(p.place)}</div>${recognition(p)}${save(key)}${note(key)}</div>
         ${termsFor(p)}
       </aside>
@@ -99,7 +168,7 @@ export function life(p:Person){
         <details id="evidence"><summary>Sources and further reading</summary>${evidence(p)}</details>
         ${tools(r,true)}
       </article>
-      <aside class="right-margin"><div class="marginal"><div class="kicker">The witness</div><cite>${esc(sources[p.reading.source].title)}</cite><p>${esc(sources[p.reading.source].by)}</p>${act('evidence','Sources &amp; editions','under',p.id)}<p>${link(r,'Return to the text','under')}</p></div></aside>
+      <aside class="right-margin" aria-label="The witness"><div class="marginal"><div class="kicker">The witness</div><cite>${esc(sources[p.reading.source].title)}</cite><p>${esc(sources[p.reading.source].by)}</p>${act('evidence','Sources &amp; editions','under',p.id)}<p>${link(r,'Return to the text','under')}</p></div></aside>
     </div>
     ${divider}${related(p.id)}
     <div class="closing">${pairLink(p.id)}${nextEvening(p.id)}</div>
@@ -169,7 +238,7 @@ export function passage(id:string,visit?:Visit){
     ${printEdition(r)}
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
     ${local&&skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
-    ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p>Opening the text…</p></article>`:''}
+    ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p class="opening-text" role="status">Opening the text…</p>${goSource(r,'Open the reference edition','under')}</article>`:''}
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
@@ -205,18 +274,41 @@ function textualNote(key:string,index:number) {
   const copies=note[2]?.map(([id,title,anchor])=>ext(sourceHref(id,anchor),esc(title),'under')).join('')
   return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection([note[1]])}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
-export async function loadText(r:Reading) {
+// One section at a time so the printed locator, notes, illustrations and
+// a returning reader’s position refer to the same numbered text.
+export function readingHtml(r:Reading,text:[string,string][]){
+  const [key,from,to]=r.local!
+  const src=sources[key+'Original']??sources[r.source]
+  const selected=text.slice(from,to+1)
+  if(selected.length!==to-from+1||selected.some(([head,body])=>!head||!body))throw new Error('Incomplete reading')
+  return `<header class="source-heading"><h2 class="kicker">Source text</h2><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
+    selected.map(([head,body],i)=>{
+      const n=i+from
+      const fold=r.intervening
+      return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${textualNote(key,n)}${picture(plates[key]?.[n]||'')}</section>
+        ${fold?.[1]===n?'</details>':''}`
+    }).join('')+
+    `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
+}
+export async function loadText(r:Reading,request:AbortController) {
   const node=document.querySelector<HTMLElement>('.original')
   if(!node||!r.local)return
-  const [key,from,to]=r.local
+  const timeout=window.setTimeout(()=>request.abort(),15_000)
   try{
-    const response=await fetch('./text/'+key+'.json')
-    if(!response.ok) throw new Error()
+    const response=await fetch('./text/'+r.local[0]+'.json',{signal:request.signal})
+    if(!response.ok)throw new Error('Reading unavailable')
     const text:[string,string][]=await response.json()
-    const src=sources[key+'Original']??sources[r.source]
-    node.innerHTML=`<header class="source-heading"><div class="kicker">Source text</div><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
-      text.slice(from,to+1).map(([head,body],i)=>`<section id="text-${i+from}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${textualNote(key,from+i)}${picture(plates[key]?.[from+i]||'')}</section>`).join('')+
-      `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`
-  }catch{node.innerHTML=`<p>The reading copy could not be opened. ${goSource(r,'Open the source','under')}</p>`}
-  node.setAttribute('aria-busy','false')
+    if(!node.isConnected)return
+    node.innerHTML=readingHtml(r,text)
+  }catch{
+    if(!node.isConnected)return
+    node.classList.add('unavailable')
+    node.innerHTML=`<p role="alert">The reading copy could not be opened. Your place is still kept.</p>
+      <p class="directions">${esc(r.cue)}</p>
+      <div class="actions">${act('retry','Try again','outline')}${goSource(r,'Open the reference edition','under')}</div>`
+  }finally{
+    clearTimeout(timeout)
+    node.setAttribute('aria-busy','false')
+  }
 }

@@ -24,7 +24,7 @@ export const act=(action:string,label:string,cl='text-link',key='',attrs='')=>`<
 export const smallAction=(action:string,label:string,symbol:string,key='')=>act(action,icon(symbol),'icon-button',key,`aria-label="${esc(label)}" title="${esc(label)}"`)
 export function save(key:string){
   const saved=reader.order.includes(key)
-  return act('save',icon(saved?'saved':'save')+(saved?'Saved':'Save'),'tool',key,`aria-pressed="${saved}" aria-label="${saved?'Remove from shelf':'Save to shelf'} · ${esc(nameFor(key)||key)}"`)
+  return act('save',icon(saved?'saved':'save')+(saved?'Saved':'Save'),'tool',key,`aria-pressed="${saved}" aria-label="${saved?'Saved · Remove from shelf':'Save to shelf'} · ${esc(nameFor(key)||key)}"${saved?' title="Remove from shelf"':''}`)
 }
 // The shelf retains the reference selected in the bibliography. Never
 // interpret an imported identifier as an address or as a different work.
@@ -35,13 +35,13 @@ export function selectedReference(id:string,preferred?:string){
 export function saveEdition(book:string,source:string){
   const key='books/'+book
   const saved=reader.order.includes(key)&&selectedReference(book,reader.items[key]?.edition)[0]===source
-  const label=saved?'Remove book from shelf':'Save book with this reference'
+  const label=saved?'On my shelf · Remove book from shelf':'Save with this reference'
   return act('edition',icon(saved?'saved':'save')+(saved?'On my shelf':'Save with this reference'),'tool',key,
-    `data-edition="${esc(source)}" aria-pressed="${saved}" aria-label="${label} · ${esc(sources[source].title)} · ${esc(sources[source].by)}"`)
+    `data-edition="${esc(source)}" aria-pressed="${saved}" aria-label="${label} · ${esc(sources[source].title)} · ${esc(sources[source].by)}"${saved?' title="Remove book from shelf"':''}`)
 }
 export function note(key:string){
   const label=key.startsWith('paths/')?(reader.items[key]?.note?'My path note':'Path note'):(reader.items[key]?.note?'My note':'Note')
-  return act('note',icon('note')+label,'tool',key,`aria-label="${reader.items[key]?.note?'Edit':'Add'} note · ${esc(nameFor(key)||key)}"`)
+  return act('note',icon('note')+label,'tool',key,`aria-label="${label} · ${esc(nameFor(key)||key)}"`)
 }
 export function mark(key:string){
   const done=!!reader.items[key]?.read

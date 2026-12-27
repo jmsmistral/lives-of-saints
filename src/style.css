@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{
   --paper:#faf8f0;--sheet:#fffdf7;--ink:#28231f;--soft:#554c41;--muted:#6c6051;
-  --wine:#85352e;--red:#79332a;--solid:#803329;--gold:#997338;--line:#d5c9b0;--tint:#f3efe3;
+  --wine:#85352e;--red:#79332a;--solid:#803329;--gold:#896328;--line:#d5c9b0;--tint:#f3efe3;
   --serif:"EB Garamond Variable",Georgia,"Times New Roman",serif;
   --display:"Cormorant Garamond Variable",var(--serif);
   --sans:"Source Sans 3 Variable",system-ui,sans-serif;

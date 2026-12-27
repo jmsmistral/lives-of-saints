@@ -1,7 +1,7 @@
 export const maxText={note:60_000,marker:500}
 export const maxState=5_000_000
 export type Item = {note?: string, marker?: string, edition?:string, read?: boolean}
-export type Position = {y:number, at?:string, offset?:number}
+export type Position = {y:number, at?:string, offset?:number, letter?:number}
 export type Reader = {
   version: 1
   order: string[]
@@ -71,13 +71,17 @@ export function parseBackup(json:string): Reader {
   dict(v.positions)
   for(const [id,pos] of Object.entries(v.positions)){
     place(id)
-    dict(pos,['y','at','offset'])
+    dict(pos,['y','at','offset','letter'])
     range(pos.y,0,5_000_000)
     if(pos.at!==undefined) {
       str(pos.at,100)
       valid(/^[A-Za-z0-9-]+$/.test(pos.at))
     }
-    if(pos.offset!==undefined) range(pos.offset,-5_000_000,5_000_000)
+    if(pos.offset!==undefined)range(pos.offset,-5_000_000,5_000_000)
+    if(pos.letter!==undefined){
+      valid(pos.at&&Number.isInteger(pos.letter),'Missing paragraph or invalid character position')
+      range(pos.letter,0,1_000_000)
+    }
   }
   dict(v.cursors)
   for(const [id,val] of Object.entries(v.cursors)){

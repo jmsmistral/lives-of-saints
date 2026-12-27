@@ -33,6 +33,10 @@ function checkRead(r:Reading,where:string){
   if(r.local){
     const [key,a,b]=r.local
     expect(credits[key],where+' missing translation credit for '+key)
+    if(r.intervening){
+      const [first,last,title]=r.intervening
+      expect(a<first&&first<=last&&last<b&&title,where+' optional reading must lie within the excerpt')
+    }
     if(!ranges.has(key))ranges.set(key,new Set())
     for(let n=a;n<=b;n++)ranges.get(key)?.add(n)
     const path='public/text/'+key+'.json'

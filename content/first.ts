@@ -71,7 +71,7 @@ export const people: Person[] = [
     art:'wilderness', extended:true, title:'Learning from his neighbours',
     scene:'Before Antony went into the desert, he went visiting. In one neighbour he noticed a freedom from anger. In another, a gift for prayer. Athanasius compares him to a bee, gathering a little from each.',
     question:'Which gift could none of his teachers have shown him alone?',
-    reading:{source:'ell',span:'§§3–4',cue:'Begin at “His early ascetic life”. Stop when the villagers welcome Antony as a son or a brother, just before §5.',minutes:4,anchor:':~:text=His%20early%20ascetic%20life',local:['ell',3,4]},
+    reading:{source:'ell',span:'§§3–4',lead:'Antony and his sister have lost both parents. In §2 he kept back a little money for her. Notice where each of them goes.',cue:'Begin at “His early ascetic life”. Stop when the villagers welcome Antony as a son or a brother, just before §5.',minutes:4,anchor:':~:text=His%20early%20ascetic%20life',local:['ell',3,4]},
     moment:'Antony goes out looking for an example. He discovers that the people he admires love one another. By the end of the paragraph they have made a place in that affection for him.',
     sections:[
       ['A son or a brother',
