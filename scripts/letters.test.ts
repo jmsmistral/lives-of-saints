@@ -49,9 +49,9 @@ test('Seven letters retain the printed divisions, column ranges and photographic
 test('Latin stays optional, escaped and identified by language within its own passage',()=>{
   const r=parts[4].reading
   const html=readingHtml(r,rows)
-  assert.equal(html.match(/class="original-latin"/g)?.length,2)
+  assert.equal(html.match(/class="parallel-text"/g)?.length,2)
   assert.match(html,/>I\.6<\/h3>/)
-  assert.match(html,/<details class="original-latin"><summary>Latin · columns <span class="range">980–981<\/span><\/summary><div lang="la">/)
+  assert.match(html,/<details class="parallel-text"><summary>Latin · columns <span class="range">980–981<\/span><\/summary><div lang="la">/)
   assert.match(html,/<summary>Latin · column 981<\/summary>/)
   assert.match(html,/<section id="text-6">/)
   assert.doesNotMatch(html,/id="text-[47]"/)

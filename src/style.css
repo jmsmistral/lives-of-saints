@@ -226,16 +226,17 @@ details .kicker{margin:2em 0 1em}
 .original section h3{position:absolute;right:calc(100% + 1.4rem);top:.21rem;font:500 1.15rem/1.25 var(--serif);color:var(--wine);width:112px;text-align:right;text-wrap:balance}
 .original section h3.inset{position:static;width:auto;color:var(--red);text-align:left;font:italic 500 calc(1.48rem * var(--factor))/1.2 var(--serif);margin:1.75em 0 .67em}
 .original section:first-of-type h3.inset{margin-top:0}
-.original :is(.textual-note,.original-latin){border:0;padding:0 0 .2rem;margin:-.35rem 0 1.2rem}
-.original :is(.textual-note,.original-latin) summary{width:fit-content;font-size:calc(1rem * var(--factor));padding:.2rem 0}
-.original .original-latin:has(+.textual-note){margin-bottom:.1rem}
-.original .original-latin summary{color:var(--soft)}
-.original .original-latin summary:hover{color:var(--wine)}
-.original .original-latin[open] summary{margin-bottom:.65rem}
-.original .original-latin div{padding-left:1.05em;border-left:1px solid var(--gold);hyphens:auto}
+.original :is(.textual-note,.parallel-text){border:0;padding:0 0 .2rem;margin:-.35rem 0 1.2rem}
+.original :is(.textual-note,.parallel-text) summary{width:fit-content;font-size:calc(1rem * var(--factor));padding:.2rem 0}
+.original .parallel-text:has(+.textual-note){margin-bottom:.1rem}
+.original .parallel-text summary{color:var(--soft)}
+.original .parallel-text summary:hover{color:var(--wine)}
+.original .parallel-text[open] summary{margin-bottom:.65rem}
+.original .parallel-text div{padding-left:1.05em;border-left:1px solid var(--gold);hyphens:auto}
+.original .parallel-text p{font-size:calc(1.25rem * var(--factor))}
 /* The font's Latin localisation changes every u to v. Keep each Latin witness’s spelling. */
-.original .original-latin p{font-size:calc(1.25rem * var(--factor));font-feature-settings:"locl" 0}
-.original .original-latin summary{text-wrap:balance}
+.original .parallel-text [lang=la] p{font-feature-settings:"locl" 0}
+.original .parallel-text summary{text-wrap:balance}
 .original .textual-note[open] summary{margin-bottom:.35rem}
 .original .textual-note p{font-size:var(--small);line-height:1.48;color:var(--soft);margin:.3rem 0 .4rem .23rem;padding-left:1em;border-left:1px solid var(--gold)}
 .collation{display:flex;flex-wrap:wrap;gap:.3rem 1.15em;margin-left:1.15em}
@@ -282,7 +283,7 @@ form[role=search]{max-width:900px;margin:0 auto 2.4rem}
 .index-row .under{display:inline-block;margin-top:.3em}
 .borrow{max-width:900px;margin:0 auto 1.9rem;border-bottom:1px solid var(--line)}
 .book .page-title{margin-block:clamp(2.4rem,5vw,4rem) 1rem}
-.book .page-title h1{font-size:clamp(2.55rem,5vw,4.15rem)}
+.book .page-title h1{font-size:clamp(2.55rem,5vw,4.15rem);overflow-wrap:anywhere;hyphens:auto}
 .book h1 i{display:block;font-family:var(--serif);font-size:.55em;line-height:1.15;margin-top:.28em;letter-spacing:-.018em;color:var(--wine);font-weight:400;text-wrap:balance}
 .book-jumps{display:flex;justify-content:center;align-items:center;gap:.14rem 1.5rem;flex-wrap:wrap;border-block:1px solid var(--line);margin-top:1.5rem;padding:.18rem 0}
 .book-jumps button{min-height:40px}

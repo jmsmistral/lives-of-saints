@@ -18,6 +18,7 @@ export const companionForBook:Record<string,string>={
 // These invitations follow the advice about where to begin in the book note.
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
+  diveyevo:'alexandra-price',
   sayings:'antony-rope',
   'wounded-by-love':'lamps',
   'soul-and-resurrection':'teacher',
@@ -33,6 +34,8 @@ export const openWith:Record<string,string>={
 // A book may be available only in a library or through a publisher.
 // These passages come from other works. Keep them distinct from extracts.
 export const beside:Record<string,[passage:string,reason:string]>={
+  'diveyevo-martha':['martha-stones','One neighbour’s name and a number lead back to a particular notebook. Before reading another Life based on the monastery papers, ask which part of this story you would trust the neighbour to know at first hand.'],
+  'diveyevo-sisters':['alexandra-earn','The community has to feed its members. What did the sisters inherit when they lost the woman who had handed their money to the abbot? Read a short account of the arrangement they lived by.'],
   'perpetua-salisbury':['hearing','Perpetua’s father comes with the baby. What can we learn about obligations between generations from one hearing? Take the question along to Salisbury.'],
   'acts-of-the-martyrs':['lyon-biblis','Begin with Biblis. A woman the letter almost lost to view remembers a very precise detail about what her community can eat.'],
   'lyon-colloquium':['lyon-advocate','Take one public intervention into the history of the city. What can you find out about the position of this man from the few lines we have?'],

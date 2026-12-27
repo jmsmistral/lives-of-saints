@@ -4,6 +4,7 @@
 const lisieux='Translated here from the edited French text · Cent vingt-cinquième mille, 1912'
 const dositheos='Translated here through the Latin of Balthasar Corderius · Acta Sanctorum, February III, 1865'
 export const imprints:Record<string,string>={
+  diveScan:'Working translation from L. M. Chichagov, compiler · Chronicle of Diveyevo, Moscow, 1896',
   lis5:lisieux,lis9:lisieux,lis10:lisieux,lis11:lisieux,
   passLatin:'Translated here from the Latin · J. Armitage Robinson, ed. · Cambridge University Press, 1891',
   perPlPdf:'New working translation from J.-P. Migne, Patrologia Latina 38, 1845 · Sermons 280–282',

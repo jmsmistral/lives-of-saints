@@ -4,7 +4,7 @@ import {chapters,headwords} from '../content/practices.ts'
 import {imprints} from '../content/imprints.ts'
 import {beside,openWith} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
-import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
+import {credits,bylines,plates,introductions,licences,originals,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
 const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
@@ -46,6 +46,9 @@ function checkRead(r:Reading,where:string){
     expect(existsSync(path),where+' missing text')
     const data=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[]
     expect(a>=0&&a<=b&&b<data.length&&data.slice(a,b+1).every((x:string[])=>x[0]&&x[1]),where+' invalid reading range')
+    for(const [head,,parallel] of data.slice(a,b+1)){
+      if(parallel||originals[key])expect(originals[key]&&parallel?.trim()&&/^[^·]+ · [^·]+$/.test(head),where+' incomplete parallel text or locator in '+key)
+    }
     if(sources[key+'Original'])used.add(key+'Original')
   }
 }
@@ -133,6 +136,7 @@ for(const [key,parts] of Object.entries(guides)){
     }
   }
 }
+for(const [key,[tag,language,unit]] of Object.entries(originals))expect(ranges.has(key)&&tag&&language&&unit,key+' unused or incomplete original language')
 for(const key in bylines)expect(credits[key],key+' missing full credit')
 for(const [key,images] of Object.entries(plates)){
   for(const [n,id] of Object.entries(images)){

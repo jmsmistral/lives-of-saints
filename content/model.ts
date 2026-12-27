@@ -75,6 +75,7 @@ export type Person = {
 }
 export type Book = {
   title: string
+  subtitleLang?: string
   by: string
   genre: Genre
   editions: Citation[]

@@ -1,6 +1,6 @@
 import {companionForBook} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
-import {credits, bylines, plates, beforeText, licences, textualNotes} from '../content/local.ts'
+import {credits, bylines, plates, beforeText, licences, originals, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
 import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, people, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
@@ -239,10 +239,12 @@ export function passage(id:string,visit?:Visit){
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
     ${local&&skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p class="opening-text" role="status">Opening the text…</p>${goSource(r,'Open the reference edition','under')}</article>`:''}
+    ${r.second&&local?'<div class="second-reading">':''}
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,r.second.action?undefined:'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}
+    ${r.second&&local?'</div>':''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div>${visit?'':`<p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`}`:''}
     <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(whole?'The whole work':guides[book]?'Related guide':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${visit?pathEnd(visit):''}
@@ -278,11 +280,11 @@ function textualNote(key:string,index:number) {
   const copies=note[2]?.map(([id,title,anchor])=>ext(sourceHref(id,anchor),esc(title),'under')).join('')
   return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection(note[1].split(/\n\n+/))}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
-type ReadingSection=[heading:string, copy:string, latin?:string]
-function parallelLatin(latin:string,location:string){
-  const label=/\d[rv]$/.test(location)?'folio':'column'
+type ReadingSection=[heading:string, copy:string, parallel?:string]
+function parallelText(key:string,copy:string,location:string){
+  const [lang,language,label]=originals[key]
   const unit=location.includes('–')?label+'s':label
-  return `<details class="original-latin"><summary>Latin · ${unit} ${locator(location)}</summary><div lang="la">${paras(latin.split(/\n+/))}</div></details>`
+  return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${paras(copy.split(/\n+/))}</div></details>`
 }
 // One section at a time so the printed locator, notes, illustrations and
 // a returning reader’s position refer to the same numbered text.
@@ -292,12 +294,12 @@ export function readingHtml(r:Reading,text:ReadingSection[]){
   const selected=text.slice(from,to+1)
   if(selected.length!==to-from+1||selected.some(([head,body])=>!head||!body))throw new Error('Incomplete reading')
   return `<header class="source-heading"><h2 class="kicker">Source text</h2><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
-    selected.map(([title,body,latin],i)=>{
-      const [head,location]=latin?title.split(' · '):[title,'']
+    selected.map(([title,body,parallel],i)=>{
+      const [head,location]=parallel?title.split(' · '):[title,'']
       const n=i+from
       const fold=r.intervening
       return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
-        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head)}${latin?parallelLatin(latin,location):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head)}${parallel?parallelText(key,parallel,location):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
         ${fold?.[1]===n?'</details>':''}`
     }).join('')+
     `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`

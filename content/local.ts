@@ -1,3 +1,4 @@
+import {diveyevoNotes} from './diveyevo-notes.ts'
 import {feastNotes,erfurtNotes} from './carthage-notes.ts'
 import {lyonNotes} from './lyon-notes.ts'
 import {avilaNotes} from './avila-notes.ts'
@@ -9,9 +10,18 @@ import type {Reading, Citation} from './model.ts'
 // Licensing of specific modern editions used as the basis for a translation.
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
+// A third field on a section is a transcription aligned with the translation.
+export const originals:Record<string,[tag:string,language:string,unit:string]>={
+  'antony-letters':['la','Latin','column'],
+  feast:['la','Latin','column'],
+  erfurt:['la','Latin','folio'],
+  diveyevo:['ru','Russian','page']
+}
+
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
   feast:'Augustine · working translation from the Latin in PL 38',
   erfurt:'Augustine · working translation from the Latin manuscript in Erfurt',
   lyon:'Translated by Kirsopp Lake · Eusebius I, 1926',
@@ -91,6 +101,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  diveyevo:'L. M. Chichagov (later Metropolitan Seraphim), compiler. Летопись Серафимо-Дивеевского монастыря. Moscow, 1896, selections from II, III, XI, XII and XVII. Public Domain Mark on the scan at Wikimedia Commons. Russian in modern spelling, punctuation and paragraphs supplied. New AI-assisted English working translation. For the whole Chronicle in English look for Ann Shukman’s translation.',
   feast:'Augustine of Hippo. Sermons 280, 281 and the short form of 282 on the feast of Perpetua and Felicity. Latin from J.-P. Migne, Patrologia Latina 38 (1845), cols. 1281–1286. Public domain. Running titles, summaries, references and notes omitted. Paragraphs supplied. New AI-assisted working translation. Compare Hill for a published English translation.',
   erfurt:'Augustine of Hippo. Erfurt 1, longer form of Sermon 282, from UB Erfurt, Dep. Erf., CA 12° 11, ff. 132v–135r. Public domain. Abbreviations expanded, spelling lightly regularised, punctuation and paragraph breaks supplied. Section numbers and comparison with Clemens Weidmann’s edition of 2008. AI-assisted reading text and working translation. A published English version is available in Cobb, ch. 5.',
   lyon:'The letter from Gaul and its setting in Eusebius, The Ecclesiastical History, Book V, Preface to the end of chapter IV. Tr. Kirsopp Lake, Loeb Classical Library, I, 1926, pp. 405–445. Public domain. Punctuation and paragraphing lightly adjusted, section numbers grouped, notes and running heads omitted. The historian himself made the selections. The letters do not survive here in full.',
@@ -459,6 +470,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
       [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
   },
+  diveyevo:diveyevoNotes,
   feast:feastNotes,
   erfurt:erfurtNotes,
   lyon:lyonNotes,

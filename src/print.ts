@@ -68,7 +68,7 @@ function bookDetails(id:string,forGuide:boolean,preferred?:string){
   const [listing,,anchor]=selectedReference(id,preferred)
   const key=r?edition(r):listing,s=sources[key]
   const other=!forGuide&&guide&&guide.source!==key&&b.editions.some(([k])=>k===guide.source)&&!guide.local
-  return `<div class="paper-work">${esc(b.by)}${s.title!==b.title?' · <cite>'+esc(s.title)+'</cite>':''}</div>
+  return `<div class="paper-work">${esc(b.by)}${!b.title.split(' · ').includes(s.title)&&s.title!==b.title?' · <cite>'+esc(s.title)+'</cite>':''}</div>
     <div class="paper-edition">${esc(r?imprint(key,r.local?.[0]):s.edition)}</div>
     <div class="paper-locator">${forGuide?esc(b.scope)+' · ':''}${access(key,!!r?.local,r?undefined:anchor)}</div>
     ${other?`<p>Reading guide · ${esc(sources[guide.source].edition)} ${access(guide.source)}</p>`:''}`

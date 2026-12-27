@@ -223,9 +223,10 @@ export function guideLength(id:string) {
   const access=[...new Set(parts.map(({reading:r})=>r.local?'Free':sources[r.source].access))].join(' / ')
   return parts.length+' sittings · '+access+' · About '+total
 }
-function bookHeading(title:string) {
+function bookHeading(title:string,subtitleLang?:string) {
   const [main,...subtitle]=title.split(' · ')
-  return esc(main)+(subtitle.length?`<span class="sr"> · </span><i>${esc(subtitle.join(' · '))}</i>`:'')
+  const other=subtitle.join(' · ')
+  return esc(main)+(other?`<span class="sr"> · </span><i${subtitleLang?' lang="'+esc(subtitleLang)+'"':''}>${esc(other)}</i>`:'')
 }
 function readingOrder(id:string,last:string) {
   const parts=guides[id]
@@ -276,7 +277,7 @@ export function bookPage(id:string){
     ${act('jump',b.editions.length>1?'Editions':'Edition','under','editions')}
     ${act('jump','Lives','under','with-this-book')}
   </nav>`
-  return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,bookHeading(b.title),esc(b.by),nav)}
+  return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,bookHeading(b.title,b.subtitleLang),esc(b.by),nav)}
     <div class="book-info">${b.art?picture(b.art,true):''}<div><div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
     ${parts?`<div class="locator">${esc(guideLength(id))}</div>`:`<div class="book-choice">${openingChoice(id)}</div>`}</div></div>
     <div class="actions">
