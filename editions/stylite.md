@@ -9,3 +9,49 @@ The visitor Meletius in Theodoret, the desert messengers in Evagrius, and the wo
 - Compare the other numbering before quoting. The 1908 §§1–13 agree in division with R. M. Price, *A History of the Monks of Syria*, chapter 26. The 1908 §14 corresponds to 14 and 15 there, §15 to 16 and 17, §§16–26 to 18–28. For the two meetings start at §10 and §23 here, 10 and 25 there. Use Price to read the surrounding portraits, Canivet and Leroy-Molinghen for a newer Greek text.
 - The note on §12 points to the Greek biblical tradition. Compare the numbers of days and the division of the hair in [Iezekiel 4–5](https://ccat.sas.upenn.edu/nets/edition/38-iezekiel-nets.pdf#page=5). The difference matters to the apparent freedom with which Theodoret quotes.
 - The working copy is in `public/text/teleda.json`, the eleven readings and notes in `content/teleda.ts`. The section test reads each label against the PDF offset. All eleven readings were opened with notes, including the four Greek comparisons, in Chromium at 320, 375 and 1280 pixels and printed to A4.
+
+## The Syriac Life
+
+For the continuous reading I chose the translation by [Frederick Lent](https://archive.org/download/jstor-592644/592644.pdf#page=10), *Journal of the American Oriental Society* 35 (1915). The entire translated narrative is here, from the title partway down p. 111 to the subscription on p. 198. The introduction and footnotes are available through the scan. Lent’s pages are the numbers beside the text. The printed title precedes the greeting. This is a long work. Two short ways into it are the field and the litter, the brothers at harvest and the passage in which the governor tries to offer gold.
+
+### Copy and collation
+
+The public-domain [2007 transcription by Roger Pearse](https://www.tertullian.org/fathers/simeon_stylites_vita_01_trans.htm) was compared against the full print scan in JSTOR Early Journal Content. The reader uses no photographic pages from this PDF. Collated separate word and punctuation passes against the printed lines. Checked the page transitions, including the few words divided over the leaf, and the title and last lines. The spelling of some names in Pearse has fewer diacritics. Retained a light transliteration, restoring in particular Telneshē, ḥnāna, Āmēs, Marʿash and Shīḥ. Retained Lent’s English, including the shifts from one pronoun to another. Supplied reading paragraphs and regularised punctuation, hyphenation and quotation levels. The Syriac page numbers in round brackets are useful in the reference scan. In this text they move out of the sentences into the reading apparatus. The explanatory parentheses, the passage in Greek at the end and the closing subscription remain.
+
+Some consequential corrections to the online text, checked in print, follow.
+
+| JAOS page | Reading in the online copy | Reading in print |
+| --- | --- | --- |
+| 112 | shaft | shalt |
+| 114 | can not he found | can not be found |
+| 116 | cruiet | quiet |
+| 129 | heating his head | beating his head |
+| 130 | coolness of the day | coolness of the clay |
+| 139 | by the month | by the mouth |
+| 140 | turn away from civil | turn away from evil |
+| 147 | Alt Ukkama | Mt. Ukkama |
+| 151 | his wash | his wish |
+| 156 | from the loot | from the foot |
+| 162 | the floor of his cell | the door of his cell |
+| 165 | fountain fall | fountain full |
+| 177 | no relics | no relief |
+| 189 | month Ah | month Ab |
+| 192 | their nocks | their flocks |
+
+Obvious misprints in the journal itself include *lead* for the past tense on pp. 113, 115 and 176, *subsistance* on p. 136, *competely* on p. 145 and *whirwinds* on p. 174. The reading copy gives *led*, *subsistence*, *completely* and *whirlwinds*. Corrections are editorial and open to review. In particular consult the scan before quoting.
+
+### The two English versions
+
+Lent used the fourth volume of Paul Bedjan’s *Acta Martyrum et Sanctorum*. The [title leaf](https://archive.org/download/ActaMartyrumEtSanctorumvolume4Ed.PaulBedjan_807/BedjanActaMartyrumEtSanctorumV4.pdf#page=689) of this volume is dated 1894, despite the 1890 series date sometimes cited. Read pp. XI–XIII. Bedjan describes moving from Assemani and London Additional 12174 to Additional 14484. He mentions the use of the other London manuscript for the vocalisation. The scan goes backwards. Printed pp. 507–644 are file pages 164–27. The rule for these leaves is 671 less the page number. I checked all 138 printed numbers. The translator does not signal the beginning of Bedjan p. 609 with a parenthesis as he does for 608 and 610.
+
+Doran translated the version in [Vat.sir.160](https://digi.vatlib.it/view/MSS_Vat.sir.160/0006). The [closing inscription](https://digi.vatlib.it/view/MSS_Vat.sir.160/0163) names men associated with making the book and asks for prayer. Consult Dina Boero, [pp. 324–327](https://hugoye.bethmardutho.org/pdf/vol18/HV18N2Boero.pdf#page=6), for the Syriac, English, erasure and a proposed correction of one name to Simeon bar-Eupolemos. On p. 320 note 2 she identifies the translations. The relationship between surviving copies and the priority of a version are questions to be argued. The dated colophon on one book cannot establish the age of every passage. No manuscript images from the Vatican are redistributed here.
+
+The small earthenware pilgrim token is [Walters 48.1939](https://art.thewalters.org/object/48.1939/). The museum assigns it to the Elder’s shrine. The object is public domain. The [Walters photograph](https://commons.wikimedia.org/wiki/File:Syrian_-_Pilgrim_Token_from_the_Shrine_of_St_Symeon_-_Walters_481939.jpg) is used at reduced dimensions under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The date and material matter. The token is later than the story of the daughter from Yathlaha, in which the narrator takes pains to say what could not yet be given.
+
+### Following a copy
+
+There are 61 sittings in `content/telneshe-guide.ts`. The 128 consecutive sections in `public/text/telneshe.json` are editorial reading units. They differ from the divisions in Doran. The incident of the watercourses by Ganadris starts a fresh paragraph on p. 165, within one paragraph in the transcription. Four passages containing distressing material can be unfolded in place. There are also routes past groups of incidents. They leave the reader free to return. The reader who has saved the passage on the keys on its own can still keep an independent place in the book.
+
+In the margin on pp. 193–194 the issue is the seizure of synagogues by Christians. Compare the law of [15 February 423, no. 27](https://www.ccjr.us/dialogika-resources/primary-texts-from-the-history-of-the-relationship/roman-laws#:~:text=27.%20Policy%20on%20Synagogues) with the claims made for Simeon. [Torrey, pp. 254–257](https://archive.org/download/jstor-592334/592334.pdf#page=3), argues for a protest but expresses reservations about the text. Lent’s note leads also to [Nöldeke, pp. 217–218](https://archive.org/download/cu31924027985088/cu31924027985088.pdf#page=231). For the identification of the prefect and his continuing tenure of office see Francesco Massa, [Asclépiodotus et Théodose II](https://doi.org/10.24894/978-3-7965-5311-0), pp. 265–273, especially 271–272. The DOI leads to the whole volume at Schwabe. Use its PDF download. The reader also links to the words of the Ecumenical Patriarch and the Second Vatican Council.
+
+The text for p. 198 retains the year 770 and the two ways of counting days given in the main text. See note 1 for 771 and the copyist’s prayer in Add. 12174. Neither of these should be confused with the dating of the copy in the Vatican. The date of the feast in the two calendars used on the page is a different question again.

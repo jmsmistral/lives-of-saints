@@ -118,6 +118,8 @@ for(const [key,[id,reason]] of Object.entries(beside)){
 uniq(Object.values(beside).map(([,reason])=>reason),'companion invitation')
 for(const [id,b] of Object.entries(books)){
   expect(b.title&&b.note&&b.editions.length&&b.scope&&b.by,id+' incomplete book')
+  checkProse(b.note,id)
+  if(b.borrow)checkProse(b.borrow,id)
   if(b.abridges)expect(books[b.abridges]&&!books[b.abridges].abridges&&guides[b.abridges]&&guides[id],id+' abridgement needs its own guide and the full work')
   for(const [k,why] of b.editions){source(k,id);expect(why,id+' missing edition note')}
   if(b.editions.every(([k])=>!['Free','Preview'].includes(sources[k]?.access))&&!selections[id]&&!guides[id]){
@@ -131,6 +133,7 @@ for(const [key,parts] of Object.entries(guides)){
   let end=-1
   for(const part of parts){
     checkRead(part.reading,key)
+    checkProse(part.pause,key)
     if(part.skip)expect(reading(part.skip[0]) && part.skip[1] && reading(part.skip[0])!==part.reading,key+' invalid alternative stop')
     expect(part.title&&part.pause&&part.movement,key+' missing stop details')
     if(part.reading.local){

@@ -4,6 +4,10 @@
 const lisieux='Translated here from the edited French text · Cent vingt-cinquième mille, 1912'
 const dositheos='Translated here through the Latin of Balthasar Corderius · Acta Sanctorum, February III, 1865'
 export const imprints:Record<string,string>={
+  syLentPdf:'Frederick Lent, tr. · Journal of the American Oriental Society 35 (1915), pp. 111–198 · PDF pages 10–97',
+  syHV:'Dina Boero · Hugoye, Journal of Syriac Studies 18.2 (2015), pp. 319–359',
+  syLTPdf:'Translated here from the Greek · H. Lietzmann and colleagues, eds., Leipzig, 1908, pp. 1–18',
+  nnWardPdf:'Marjory Wardrop and J. O. Wardrop, tr. · Studia Biblica et Ecclesiastica V, part I, Oxford, 1900, pp. 7–58',
   taGh:'Translated here from the early Greek Life · Wessely, 1889, as printed in Van Pelt, 2019',
   ta115A:'Translated here from PG 115, 1899 · Greek text with a Latin version',
   taVatP:'Translated here from the Greek · Vat. gr. 1613, p. 29',

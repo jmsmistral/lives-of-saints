@@ -4,7 +4,7 @@ import {credits,bylines} from '../content/local.ts'
 import {seasons} from '../content/months.ts'
 import {beside} from '../content/companions.ts'
 import {imprints} from '../content/imprints.ts'
-import {esc,locator,roman,selectedReference} from './shared.ts'
+import {editorialLine,esc,locator,roman,selectedReference} from './shared.ts'
 
 // A paper programme has no reader data. Only the shortlist takes an ordered
 // array of public identifiers and, optionally, their source identifiers. Even a note visible on screen stays off paper.
@@ -85,7 +85,7 @@ function paperAlternative(book:string,[id,invitation]:[string,string]){
 function paperReadings(id:string){
   const b=books[id]
   const visits=Object.values(selections[id]??{}).flat()
-  return unit(`<p>${esc(b.note)}</p>${b.borrow?'<p>'+esc(b.borrow)+'</p>':''}`)+
+  return unit(`<p>${editorialLine(b.note)}</p>${b.borrow?'<p>'+editorialLine(b.borrow)+'</p>':''}`)+
     (beside[id]?paperPassage(beside[id][0],'To read alongside',beside[id][1]):'')+
     visits.map((key,i)=>{
       const r=reading(key)
@@ -114,7 +114,7 @@ function bookOrder(id:string){
         ${imprintChanged?`<div class="paper-edition">${esc(imprint(edition(r),r.local?.[0]))}</div>`:''}
         <h3><i>${i+1}</i> ${esc(p.title)} <span>· ${r.minutes} min</span></h3>
         <div class="paper-locator"><a href="${esc(sourceHref(r.source,r.anchor))}">${locator(span)}</a></div>
-        <p>${esc(numbered.has(id)?p.pause:r.cue)}</p>${p.skip?paperAlternative(id,p.skip):''}`,'paper-stop')
+        <p>${numbered.has(id)?editorialLine(p.pause):esc(r.cue)}</p>${p.skip?paperAlternative(id,p.skip):''}`,'paper-stop')
     }).join(''):paperReadings(id))
 }
 function firstOrder(){

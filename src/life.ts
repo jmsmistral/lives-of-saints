@@ -224,16 +224,18 @@ export function passage(id:string,visit?:Visit){
   const book=passageBooks[id]
   const whole=guides[book]?.some(x=>x.reading.source===r.source)
   const volume=rec&&books[rec.book]
-  const parent=rec?link('books/'+rec.book,esc(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title).replaceAll(' ·','&nbsp;·'))+
+  const bookTitle=volume&&(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title)
+  const parent=rec?link('books/'+rec.book,esc(bookTitle).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
   const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
+  const citation=rec&&bookTitle===s.title?esc(rec.part.movement):`<cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>`
   const introduction=lead?`<p class="before-text">${editorialLine(lead)}</p>`:''
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
-    ${local?`<div class="local-head"><p>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</p>
+    ${local?`<div class="local-head"><p>${esc(s.by)}&nbsp;· ${citation}&nbsp;· ${locator(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div></div>
-      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite></div>
+      <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· ${citation}</div>
       <div class="locator">${locator(r.span)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div>
       ${introduction}<p>${esc(r.cue)}</p>
@@ -247,7 +249,7 @@ export function passage(id:string,visit?:Visit){
     ${r.second&&local?'<div class="second-reading">':''}
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,r.second.action?undefined:'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
-    ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
+    ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${editorialLine(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}
     ${r.second&&local?'</div>':''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div>${visit?'':`<p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`}`:''}

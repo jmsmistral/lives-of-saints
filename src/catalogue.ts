@@ -2,7 +2,7 @@ import {books,distinctWorks,extras,guides,lives,people,personFor,reading,selecti
 import {beside} from '../content/companions.ts'
 import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
-import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
+import {act,arrowTitle,divider,editorialLine,esc,ext,link,mark,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
@@ -115,7 +115,7 @@ export function oneBook(i:number) {
   return `<article class="one">
     ${b.art?picture(b.art,true):''}<div><h2>${link('books/'+key,arrowTitle(b.title))}</h2>
     <div class="meta">${esc(b.by)}</div>
-    <p>${esc(b.borrow)}</p>
+    <p>${editorialLine(b.borrow??'')}</p>
     <div class="meta">${esc(s.title)} · ${esc(s.edition)}</div>
     <div class="actions">${ext(url,s.access==='Free'?'Open the text':'View this edition','under')}
       <small>${s.access==='Uncertain'?'Access uncertain':s.access} · ${esc(s.language)}</small>
@@ -136,7 +136,7 @@ function resultBooks(state:BookState){
         <h2>${link('books/'+id,arrowTitle(b.title))}</h2>
         <div class="meta">${esc(b.by)}</div>
       </div>
-      <div><p>${esc(state.borrow?b.borrow:b.note)}</p>
+      <div><p>${editorialLine(state.borrow?b.borrow??'':b.note)}</p>
         <div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
         <div class="choice">${parts?
           link(resume?last:'read/'+stopId(id,0),resume?'Resume':'First sitting','under')+'<small>'+esc(guideLength(id))+'</small>':
@@ -288,13 +288,13 @@ export function bookPage(id:string){
       ${smallAction('copy','Copy book link','copy',key)}
     </div>
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
-    <p class="prose">${esc(b.note)}</p>
+    <p class="prose">${editorialLine(b.note)}</p>
     ${versions.map(k=>`<p class="meta">${b.abridges?'For the full text':'For the abridgement'} · ${link('books/'+k,arrowTitle(books[k].title.split(' · ')[0]),'under')} · ${esc(guideLength(k))}</p>`).join('')}
     ${companion(id)}
     ${readingOrder(id,last)}
     ${passages?`<section id="passages" tabindex="-1"><h2>Related passages</h2>${passages}</section>`:''}
     ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>
-    ${b.borrow?`<p class="prose">${esc(b.borrow)}</p>`:''}
+    ${b.borrow?`<p class="prose">${editorialLine(b.borrow??'')}</p>`:''}
     ${b.editions.map(entry=>refEntry(entry,undefined,[],b.editions.length>1?id:'')).join('')}
     <div class="actions">${parts?act('jump','Return to reading order '+icon('up'),'under','contents'):mark(key)}</div>
     <h2 id="with-this-book" tabindex="-1">In these lives</h2><div class="actions">${related.map(p=>personLink(p.id)).join('')}</div></div>`

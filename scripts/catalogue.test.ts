@@ -6,6 +6,7 @@ import {emptyBooks, emptyLives, facets, findBooks, findLives, findPassages, find
 import {beside} from '../content/companions.ts'
 import {printOrder} from '../src/print.ts'
 import {esc} from '../src/shared.ts'
+import {passage} from '../src/life.ts'
 import {bookPage, booksPage, invitation, searchPanel} from '../src/catalogue.ts'
 import {normal} from '../src/find.ts'
 
@@ -155,4 +156,28 @@ test('A printed reading order names a new instalment without repeating the impri
   assert.match(journal,/1882 III[\s\S]*1883 I/)
   const life=printOrder('books/hadjiephentis')
   assert.match(life,/instalment 1 of 3[\s\S]*instalment 2 of 3[\s\S]*instalment 3 of 3/)
+})
+
+test('Reading orders and pauses render editorial links and give each sitting its place in the work',()=>{
+  const plain=(s:string)=>s.replace(/<[^>]+>/g,'').replaceAll('&nbsp;',' ')
+  const linked=/\]\(#\//
+  assert.doesNotMatch(booksPage(),linked)
+  assert.doesNotMatch(booksPage({...emptyBooks(),borrow:true}),linked)
+  for(const id of Object.keys(guides)){
+    const order=bookPage(id)
+    assert.doesNotMatch(order,linked,id)
+    assert.doesNotMatch(printOrder('books/'+id),linked,id)
+    for(const [i,p] of guides[id].entries()){
+      const html=passage(id+'-'+(i+1))
+      assert.doesNotMatch(html,linked,p.title)
+      for(const [,key] of p.pause.matchAll(/\]\(#\/(read\/[-a-z0-9]+)\)/g)){
+        assert.ok(order.includes('href="#/'+key+'"'),key)
+        assert.ok(html.includes('href="#/'+key+'"'),key)
+      }
+      if(sources[p.reading.source].title===books[id].title&&!books[id].subtitleLang){
+        assert.ok(plain(html).includes(esc(p.movement)),p.title)
+      }
+    }
+  }
+  assert.match(bookPage('kartli'),/href="#\/read\/kartli-8"[^>]*>the two hosts/)
 })

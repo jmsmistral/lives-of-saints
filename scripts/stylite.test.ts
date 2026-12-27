@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {books,passageBooks,reading,sources} from '../content/library.ts'
-import {beforeText,originals,textualNotes} from '../content/local.ts'
-import {readingHtml} from '../src/life.ts'
+import {books,guides,passageBooks,reading,sources,stops} from '../content/library.ts'
+import {beforeText,originals,plates,textualNotes} from '../content/local.ts'
+import {passage,readingHtml} from '../src/life.ts'
 
 type Section = [string,string,string?]
 const rows=(file:string):Section[]=>JSON.parse(readFileSync('public/text/'+file+'.json','utf8'))
@@ -34,4 +34,71 @@ test('Theodoret XXVI follows the Greek edition through the prayer, with four par
   assert.match(beforeText(reading('symeon-bassus')),/read\/symeon-smith/)
   assert.match(textualNotes.teleda[24][1],/Jews/)
   assert.match(textualNotes.teleda[25][1],/variant/)
+})
+
+test('The Syriac Life runs through the subscription with both page systems intact',()=>{
+  const data=rows('telneshe'), parts=guides.telneshe
+  assert.equal(parts.length,61)
+  assert.equal(data.length,128)
+  assert.match(data[0][1],/^The Heroic Deeds of Mar Simeon/)
+  assert.deepEqual(data.at(-1),['198','Here endeth the glorious life of the blessed Mar Simeon.'])
+  const seen=new Set<number>(), pages=new Set<number>(), folds=[]
+  for(const [i,part] of parts.entries()){
+    const r=part.reading, [k,first,last]=r.local!
+    assert.equal(k,'telneshe')
+    assert.equal(r.source,'syLentPdf')
+    assert.equal(first,seen.size)
+    assert.equal(r.anchor,'page='+(parseInt(data[first][0])-101))
+    if(r.intervening)folds.push(i+1)
+    if(part.skip){
+      const stop=stops[part.skip[0]]
+      assert.equal(stop.book,k)
+      assert.ok(stop.index>i)
+    }
+    for(let j=first;j<=last;j++){
+      seen.add(j)
+      const [a,b=a]=data[j][0].split('–').map(Number)
+      for(let p=a;p<=b;p++)pages.add(p)
+    }
+  }
+  assert.equal(seen.size,data.length)
+  assert.deepEqual([...pages],Array.from({length:88},(_,i)=>i+111))
+  assert.deepEqual(folds,[6,33,35,43])
+  assert.match(parts[0].reading.span,/111–112 · Bedjan 507–509/)
+  assert.match(parts.at(-1)!.reading.span,/198 · Bedjan 643–644/)
+  for(const [, ,refs] of Object.values(textualNotes.telneshe)){
+    for(const [id,where,anchor] of refs??[]){
+      const n=Number(where.match(/p\. (\d+)$/)?.[1])
+      if(id==='syLentPdf')assert.equal(anchor,'page='+(n-101),where)
+      if(id==='syBedjanPdf'&&n>=507)assert.equal(anchor,'page='+(671-n),where)
+    }
+  }
+})
+
+test('The short visits return to the same text without taking over a place in the whole Life',()=>{
+  const data=rows('telneshe')
+  for(const [id,pattern] of Object.entries({
+    keys:/take away from thee those keys/,litter:/free thy slaves/,harvest:/the gleaners/,rain:/these children pleading/,
+    why:/For on the ground/,shoulder:/on the shoulder/
+  })){
+    const key='symeon-'+id, r=reading(key)
+    assert.equal(passageBooks[key],'telneshe')
+    assert.equal(stops[key],undefined)
+    assert.match(readingHtml(r,data),pattern)
+  }
+  assert.deepEqual(reading('symeon-keys').local,reading('telneshe-36').local)
+  assert.equal(plates.telneshe[24],'syToken')
+  assert.match(readingHtml(reading('telneshe-11'),data),/symeon-token.jpg/)
+  assert.match(readingHtml(reading('telneshe-9'),data),/#\/read\/ephrem-ember/)
+  const last=passage('telneshe-61')
+  assert.match(last,/href="#\/read\/symeon-colophon"/)
+  assert.equal(reading('symeon-colophon').anchor,'page=7')
+  assert.equal(reading('symeon-colophon').source,'syHV')
+  const problem=passage('telneshe-58')
+  assert.ok(problem.indexOf('antisemitism')>=0&&problem.indexOf('antisemitism')<problem.indexOf('<article'))
+  assert.match(problem,/#\/read\/telneshe-59/)
+  const sources=readingHtml(reading('telneshe-58'),data)
+  assert.match(sources,/Massa/)
+  assert.match(sources,/Bartholomew/)
+  assert.match(sources,/Nostra aetate/)
 })

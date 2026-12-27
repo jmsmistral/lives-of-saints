@@ -113,14 +113,14 @@ export function evidence(p:Person){
 }
 export function bookLine(id:string,reason?:string) {
   const b=books[id]
-  return `<article class="book-line"><h3>${link('books/'+id,arrowTitle(b.title))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${esc(reason||b.note)}</p></article>`
+  return `<article class="book-line"><h3>${link('books/'+id,arrowTitle(b.title))}</h3><div class="meta">${esc(b.by)} · ${b.genre}</div><p>${editorialLine(reason||b.note)}</p></article>`
 }
 export const passageAccess=(r:Pick<Reading,'source'>)=>sources[r.source].access==='Preview'?'Free excerpt':sources[r.source].access
 export const goSource=(r:Reading|NonNullable<Reading['second']>,label?:string,cl='button')=>ext(sourceHref(r.source,r.anchor),label??(r.action?esc(r.action):['Free','Preview'].includes(sources[r.source].access)?'Open passage':'View edition'),cl)
 export function pairFor(id:string){return pairs.find(x=>x.people.includes(id))}
 export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)
-  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,arrowTitle(label||nameFor('read/'+id)||id))}</h3>${reason?`<p>${esc(reason)}</p>`:''}</div>`
+  return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,arrowTitle(label||nameFor('read/'+id)||id))}</h3>${reason?`<p>${editorialLine(reason)}</p>`:''}</div>`
 }
 export function passageList(ids:string[],label:string,limit=4) {
   if(!ids.length)return ''

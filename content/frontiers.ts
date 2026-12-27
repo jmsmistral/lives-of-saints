@@ -67,7 +67,7 @@ export default {
       ],
       response:'When sitting down to eat, consider how many people have made the food available. Would the thought that God once needed to be fed find a place in your grace?',
       evidence:[['ephH','Hymns 5 and 8'],['ephV','On Nisibis, the move to Edessa, his death, poetry and the place of Mary'],['laus','XL, the whole famine story','C40'],['ephO','The closing account of relief for the hungry']],
-      books:['nativity','paradise','lausiac-history'],deeper:['nativity','Read the shepherds bringing milk to a child in Hymn 5. See how often those who arrive with gifts are surprised by what they receive.'],next:['olga','In an Alaskan household the memory of food offered is also a memory of the hands that prepared it.']},
+      books:['nativity','paradise','hymns-faith','lausiac-history'],deeper:['nativity','Read the shepherds bringing milk to a child in Hymn 5. See how often those who arrive with gifts are surprised by what they receive.'],next:['olga','In an Alaskan household the memory of food offered is also a memory of the hands that prepared it.']},
     nino,
     {id:'simeon-stylite',name:'Simeon Stylites the Elder',aliases:['Symeon Stylites the Elder','Simeon the Pillar Saint','Simeon the Stylite','Symeon of Syria'],dates:'died 459',century:5,region:'Middle East',place:'Northern Syria, near Antioch',setting:'Early',states:['Hermit','Monastic'],themes:['Discernment','Silence','Prayer','Obedience','Solitude','Asceticism','Intercession'],art:'simeon',
       recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 1 September with his mother'],['Eastern Orthodox','simeO','OCA · 1 September']],
@@ -83,6 +83,6 @@ export default {
       ],
       response:'What is the difference between being free to reconsider a practice and being forced to abandon it? Leave the question with the two visits.',
       evidence:[['simeO','Beatitudes, messengers, Communion and Martha'],['simePrice','Symeon, §§10, 12, 25–26, in Price’s translation. Chain, prophetic signs and the time given to petitioners.']],
-      books:['stylite','syrian-monks'],deeper:['stylite','Read the three accounts asking who could still get close enough to be heard.'],next:['porphyrios','A monk leaves a mountain because he is ill. In a hospital people will be able to come very close indeed.']}
+      books:['telneshe','stylite','syrian-monks'],deeper:['telneshe','For three months the hearing of petitions stops. Read about the people who suffer, the two sorts of visitor and the man prepared to answer for Simeon.','symeon-keys'],next:['porphyrios','A monk leaves a mountain because he is ill. In a hospital people will be able to come very close indeed.']}
   ]
 } satisfies Batch
