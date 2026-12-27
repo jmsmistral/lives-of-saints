@@ -51,7 +51,7 @@ export function about(){
         </details>
         <details><summary>Type and ornament</summary>
           <p>${type.map(([file,name])=>`<a href="./licences/${file}.txt" class="under" target="_blank" rel="noopener">${name}<span class="sr"> licence (opens in a new tab)</span></a>`).join(' · ')}</p>
-          <p>The typefaces are stored with the edition under the SIL Open Font Licence. The cross, the bee and the other ornaments were drawn for this guide. Choose any illustration to see its credit.</p>
+          <p>The typefaces are stored with the edition under the SIL Open Font Licence. The cross, the bee, the other ornaments and the diagram in the note to ${link('read/gaza-circle','Dorotheos’s circle','under')} were drawn for this guide. Choose any illustration to see its credit.</p>
         </details>
         <details><summary>A private copy</summary>
           <p>${privacy}</p><p>The guide has no accounts or tracking. A copied reading link contains the public location only. External libraries have their own privacy policies. A backup includes your notes in plain text. Keep it somewhere private.</p>

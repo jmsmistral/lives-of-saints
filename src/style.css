@@ -161,6 +161,7 @@ figcaption{max-width:365px;text-align:center;margin:.95rem auto 0;text-wrap:bala
 .entry-meta a+a{margin-top:.3em}
 .terms button{display:block;margin:.8em 0;text-align:left}
 .right-margin{position:sticky;top:2.5rem}
+.reader,.prose{overflow-wrap:anywhere}
 .prose{font-size:var(--body);line-height:var(--leading);font-variant-numeric:oldstyle-nums}
 .prose h2,.narrow>h2{font-size:calc(2.18rem * var(--factor));margin:1.4em 0 .6em}
 .prose section:first-of-type h2{margin-top:.55em}
@@ -248,6 +249,10 @@ details .kicker{margin:2em 0 1em}
 .printed-head .under{font-size:1em;padding:.36em 0}
 .reader .original .printed-note p{font-size:var(--small);line-height:calc(var(--leading) * .96)}
 .original .textual-note[open] summary{margin-bottom:.35rem}
+.textual-note .compass{margin:1.25rem auto;text-align:center;break-inside:avoid}
+.compass svg{width:min(14rem,80%);height:auto;margin:auto}
+.compass figcaption{max-width:26em;margin:.8em auto 0;color:var(--soft);font:italic var(--small)/1.35 var(--serif)}
+@media print{.compass svg{width:36mm}.compass figcaption{font-size:10.5pt}}
 .original .textual-note p{font-size:var(--small);line-height:1.48;color:var(--soft);margin:.3rem 0 .4rem .23rem;padding-left:1em;border-left:1px solid var(--gold)}
 .collation{display:flex;flex-wrap:wrap;gap:.3rem 1.15em;margin-left:1.15em}
 .collation .under{padding:.3em .1em;text-wrap:balance}

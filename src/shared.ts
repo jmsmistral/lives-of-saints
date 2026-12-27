@@ -12,8 +12,9 @@ export const arrowTitle=(text:string)=>withArrow(esc(text).replaceAll(' ·','&nb
 export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
 // Editorial links to a reading, a book, a path step or a detail in an illustration.
-export function reflection(pp:string[]){
-  return paras(pp).replace(/\[([^\]]+)\]\(#\/((?:read|lives|books|practices|paths\/[a-z0-9-]+)\/[a-z0-9-]+)\)/g,(_,title,key)=>link(key,title,'passage-link'))
+export const reflection=(pp:string[])=>pp.map(p=>'<p>'+editorialLine(p)+'</p>').join('')
+export function editorialLine(line:string){
+  return esc(line).replace(/\[([^\]]+)\]\(#\/((?:read|lives|books|practices|paths\/[a-z0-9-]+)\/[a-z0-9-]+)\)/g,(_,title,key)=>link(key,title,'passage-link'))
     .replace(/\[([^\]]+)\]\(#\/art\/([a-zA-Z0-9-]+)\)/g,(_,title,key)=>act('art',title,'passage-link',key,'aria-haspopup="dialog"'))
 }
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`

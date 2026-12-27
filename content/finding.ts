@@ -13,7 +13,8 @@ export const questions: Record<string,[passage:string, invitation:string][]> = {
     ['zelie','Louis has managed to get some orders for the lace. In her reply Zélie names the person she thinks he has to thank.'],
     ['brigid','At the dairy Brigid has given away so much that she is going to have trouble accounting for it. Read the prayer she makes in the kitchen.'],
     ['gianna','Before the letter to Brazil, look at the order in which a young doctor lists her obligations. What does it mean to ask God for help at work?'],
-    ['valamo-work','As he writes to Elena, John considers how familiar her work has become. How much attention can she spare for the Jesus Prayer?']
+    ['valamo-work','As he writes to Elena, John considers how familiar her work has become. How much attention can she spare for the Jesus Prayer?'],
+    ['gaza-city','By the end of the day in the infirmary Dorotheos has forgotten God. Or so he thinks. An old man tells him about a city.']
   ],
   'Care at home':[
     ['nonna','A woman who could hardly eat tells her son how he fed her in the night. Why are the women attending her so anxious to catch his eye?'],

@@ -1,3 +1,4 @@
+import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
 import {diveyevoNotes} from './diveyevo-notes.ts'
 import {feastNotes,erfurtNotes} from './carthage-notes.ts'
@@ -15,6 +16,9 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 export const originals:Record<string,[tag:string,language:string,unit:string]>={
   'antony-letters':['la','Latin','column'],
   feast:['la','Latin','column'],
+  judgement:['grc','Greek','column'],
+  'gaza-sayings':['grc','Greek','column'],
+  'gaza-letters':['cu','Church Slavonic','page'],
   erfurt:['la','Latin','folio'],
   'spiritual-son':['ru','Russian','page'],
   sviatohirsk:['ru','Russian','page'],
@@ -27,6 +31,9 @@ export const bylines:Record<string,string>={
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
   diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
+  judgement:'Dorotheos of Gaza · working translation from the Greek in PG 88',
+  'gaza-sayings':'The Greek alphabetical collection · translated here from PG 65',
+  'gaza-letters':'Dorotheos, John and Barsanuphius · translated here through Church Slavonic, 1852',
   feast:'Augustine · working translation from the Latin in PL 38',
   erfurt:'Augustine · working translation from the Latin manuscript in Erfurt',
   lyon:'Translated by Kirsopp Lake · Eusebius I, 1926',
@@ -108,6 +115,9 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  judgement:'Dorotheos of Gaza, Instructions. VI in full and four recollections from V, IX, X and XI. Greek from the 1864 copy of Migne, Patrologia Graeca 88. AI-assisted working English and transcription for this guide. The numbering follows the printing. Punctuation, word division and some spellings regularised. Section headings supplied. The Latin and some uncertain readings are discussed in the notes.',
+  'gaza-letters':'Ten questions of Dorotheos and the replies of John and Barsanuphius. New AI-assisted working English through the Optina Church Slavonic version, Moscow, 1852, pp. 240–243, 247–249, 251–252. Spellings and punctuation lightly regularised. Editorial headings and paragraphs. The printed footnotes are omitted. For a translation directly from Greek see John Chryssavgis, Letters, volume 1.',
+  'gaza-sayings':'Isaac of Thebes 1 and Ammonas 10, Greek alphabetical collection. AI-assisted English and transcription from the Greek of PG 65, Paris, 1864, cols. 240 and 121–124. Word divisions, punctuation and accents normalised. Printed note numbers omitted.',
   'spiritual-son':'Andrei Kovalevsky (1840–1901), Духовник Святогорской Успенской пустыни иеромонах Иоанникий. Душеполезное чтение, 1882 III, pp. 452–483 and 1883 I, pp. 37–68. Both instalments, including the printed notes. Russian transcribed from the public-domain printings. Spacing, paragraph breaks and some punctuation adjusted. Section titles supplied here. New AI-assisted English working translation. Check a difficult reading against the scan.',
   sviatohirsk:'Andrei Kovalevsky, two biographical sketches in Душеполезное чтение. John the Recluse, 1874 I, pp. 310, 331, 400–402. Archimandrite Herman, 1893 I, pp. 192–193. Selected passages from the public-domain printings. Transcribed here, with line breaks, spacing and some punctuation adjusted. New AI-assisted working translation for this reader. The headings give the subject of the sketch.',
   diveyevo:'L. M. Chichagov (later Metropolitan Seraphim), compiler. Летопись Серафимо-Дивеевского монастыря. Moscow, 1896, selections from II, III, XI, XII and XVII. Public Domain Mark on the scan at Wikimedia Commons. Russian in modern spelling, punctuation and paragraphs supplied. New AI-assisted English working translation. For the whole Chronicle in English look for Ann Shukman’s translation.',
@@ -197,6 +207,26 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  judgement:[
+    [0,'Dorotheos addresses a community of monks. Listen for the point where a person who tells the truth does someone else an injury.'],
+    [2,'The elder in this story is forgiven. His misery afterwards is no measure of anyone’s repentance.'],
+    [3,'A story about slavery. Two children are sold. The speaker imagines what might become of them. He takes the right to buy another human being for granted.'],
+    [4,'A talk to monks about the difference between recognising a wrong and claiming to know the state of a soul. It must be possible to name harm and protect people.'],
+    [6,'A bishop hides a woman from a crowd. The story presumes to know what the man feels. We hear nothing of her safety. No one owes silence to an abuser.'],
+    [7,'An image from the care of wounds. The Apostle is Paul. Read “members” first as the parts of a body, then as the people who belong to a community.'],
+    [8,'In the final minutes of his talk Dorotheos asks his hearers to picture a drawing. Where is your neighbour when you begin?'],
+    [9,'Dorotheos is speaking to monks about seeking advice. He interprets the thoughts he meets in himself very severely. No one has to abandon their judgement to a spiritual director.'],
+    [10,'A lecture about lying begins with an accusation Dorotheos once made in his own mind about a stranger.'],
+    [11,'A memory of student days in a talk about how people acquire habits. The teacher is speaking now to a community of monks.'],
+    [12,'A recovering man trying to stay awake. His exhaustion belongs to the story. The old man’s account of how to review a day need not keep an ill or anxious person from rest.']
+  ],
+  'gaza-letters':[
+    [1,'A young infirmarian, Dorotheos, is writing to John the Prophet at the monastery of Seridos. In stillness he hopes to give his undivided attention to God.'],
+    [3,'John has told Dorotheos to steer a middle course between seclusion and the demands of caring for people. The austere words about friends are addressed to one monk.'],
+    [6,'Dorotheos works in a monastic infirmary. His correspondent Barsanuphius lives in seclusion. Notice just how much authority the older man gives to the experienced practitioner.'],
+    [8,'Dorotheos writes to John about the people he cares for. The answer can be hard to hear. Someone harmed by a carer is entitled to be heard and to seek help.'],
+    [9,'John has already discouraged Dorotheos from handing over his work just to avoid meeting people. Now his colleagues know the patients.']
+  ],
   'spiritual-son':sonIntroductions,
   sviatohirsk:[
     [0,'The footnote under the title of the Life runs right across the bottom of the first page. It tells us how a story could get out of a solitary’s cell.'],
@@ -483,6 +513,9 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  judgement:gazaNotes,
+  'gaza-letters':correspondenceNotes,
+  'gaza-sayings':twoEldersNotes,
   ter:{
     347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
       [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
@@ -625,14 +658,14 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     3:['The year and the age','The Mirror gives forty years and the year 1227, on the Roman date corresponding to 4 October. Sabatier questions the age and explains the year by a different way of reckoning when a year begins, the Pisan style. We have left the text as it stands. See Benedict XVI for the evening of 3 October 1226.',[['frSpec','The final lines and note 1','page=477'],['frAudience','The account of the transitus, or passing',':~:text=on%20the%20evening%20of%203%20October%201226']]]
   },
   infirmary:{
-    0:['Who is the great elder?','The narrative begins with Dorotheos, still a pupil. Correspondence with Barsanuphius and John about caring for the sick also survives. The history of hospitals by Sung Hyun Nam puts the two kinds of evidence side by side.',[['dos388','Continue the Latin at the top of p. 388'],['doroJ','Read the discussion and notes, pp. 8–10','page=8']]],
+    0:['Who is the great elder?','The narrative begins with Dorotheos, still a pupil. Read [his own questions to the elders](#/read/gaza-books) about the care of the sick. The history of hospitals by Sung Hyun Nam puts the two kinds of evidence side by side.',[['dos388','Continue the Latin at the top of p. 388'],['doroJ','Read the discussion and notes, pp. 8–10','page=8']]],
     2:['Who brought him up?','The Latin calls him the officer’s favourite. Note d on the last page suggests a son and compares another rendering. The Orthodox Church in America calls the officer his grandfather. The boy’s account of himself is exceptionally short.',[['dos390','See note d on p. 390'],['doroO','Read the first paragraph of the calendar Life']]],
     3:['The woman has no name here','The Latin leaves her description at a woman in purple. The identification with the Mother of God comes explicitly in the calendar account.',[['doroO','Compare the account of Gethsemane']]],
     7:['A pledge at the turn of the page','The Latin gives two verbs in the plural. Let us begin. Let us take care. Then comes the word arrha, a pledge or first instalment. What might be the rest of the gift? Read the first few lines on the next page of the Latin.',[['dos389','The continuation on p. 389']]],
     8:['Who begins again?','Here the teacher speaks to one person. The second command to begin is singular. We have heard him include himself the first time. These differences belong to the telling of the story. We have no way of hearing the original conversations.'],
     11:['An excellent knife','I take the difficult sentence about beauty to mean that fitness for purpose set the limit on the elegance of the equipment. Note i on the last page compares two ways of describing the job the knife does.',[['dos390','Last note on p. 390']]],
-    13:['One prayer or two?','The Latin has two appeals in succession. At first Dorotheos calls the whole practice prayer. When Dositheos is too ill for it, his teacher can still distinguish the words he had been saying from the remembrance of God.'],
-    15:['Late at the vigil','Two offices renders duas sequentias, two successive parts of the worship of the night. Notice who is waking whom. Someone has decided to let him sleep.'],
+    13:['One prayer or two?','The Latin has two appeals in succession. At first Dorotheos calls the whole practice prayer. When Dositheos is too ill for it, his teacher can still distinguish the words he had been saying from the remembrance of God. [Dorotheos himself once asked](#/read/gaza-city) how anyone could remember God while so busy at work.'],
+    15:['Late at the vigil','Two offices renders duas sequentias, two successive parts of the worship of the night. Notice who is waking whom. Someone has decided to let him sleep. Compare the [two brothers his teacher needed](#/read/gaza-guest) at the same service.'],
     16:['The sense of a joke','The story counts on its hearers sharing a caricature of the Goths. It also depends on the fact that the person addressed cannot tell that he is being mocked. The incident begins at the foot of one page and runs on to the next.',[['dos390','Continue on p. 390']]],
     18:['Where was the visitor?','The Latin reports a sight granted in answer to prayer. The short calendar account calls it a dream. In both, another man’s recognition of the young monk helps answer the brothers’ objection.',[['doroO','Compare the ending of the short Life']]]
   },

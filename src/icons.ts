@@ -22,3 +22,22 @@ const icons: Record<string,string> = {
 }
 export const icon=(id:string)=>`<svg aria-hidden="true" class="icon i-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[id]}</svg>`
 export const flourish=`<svg aria-hidden="true" class="fleur" viewBox="0 0 82 24" fill="currentColor"><path d="M41 0c-9 11-1 10 0 19 1-9 9-8 0-19ZM39 17C32 0 20 5 16 11c12-9 12 6 23 6Zm4 0c7-17 19-12 23-6-12-9-12 6-23 6Z"/><path d="M41 19Q24 9 3 15q13-1 20 2c-6-4-10-3-10-3q11-2 28 5Zm0 0q17-10 38-4-13-1-20 2 6-4 10-3-11-2-28 5Zm-4 1 4 4 4-4Z"/><circle cx="2" cy="15" r="1.5"/><circle cx="80" cy="15" r="1.5"/></svg>`
+
+// Instruction VI.9. Each chord joins two people at the same distance
+// from the centre. The length of the inner chord is a third of the outer.
+export const compass=`<figure class="compass">
+  <svg viewBox="-112 -112 224 224" role="img" aria-label="Two paths converge at the centre of a circle. At the second pair of dots the gap between the walkers is a third of what it was at the first.">
+    <g fill="none" stroke="var(--gold)" stroke-width="1.2">
+      <circle r="100"/><circle r="103" stroke-width=".5"/>
+      <path d="M-100 0H100M-60 80L60 -80M60 80L-60 -80" stroke-dasharray="1 4"/>
+    </g>
+    <path d="M-60 -80L0 0L60 -80" stroke="var(--ink)" stroke-width="1.65" fill="none"/>
+    <g fill="var(--wine)" stroke="var(--wine)">
+      <path d="M-54 -72H54 M-18 -24H18" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+      <circle cx="-54" cy="-72" r="3.6"/><circle cx="54" cy="-72" r="3.6"/>
+      <circle cx="-18" cy="-24" r="3.6"/><circle cx="18" cy="-24" r="3.6"/>
+      <circle r="3.2"/><circle r="7" stroke-width="1" fill="none"/>
+    </g>
+  </svg>
+  <figcaption>Two neighbours, each on a different path. See how short the distance between them has become.<br>Drawn for this edition.</figcaption>
+</figure>`

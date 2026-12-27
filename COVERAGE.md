@@ -9,22 +9,22 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Catholic settings | 46 | 45 |
 | Eastern Orthodox settings | 47 | 45 |
 | Less familiar lives | 71 | 60 |
-| Extended studies | 115 | 36 |
-| Less familiar extended studies | 67 | 18 |
-| Distinct substantial works | 383 | 60 |
+| Extended studies | 116 | 36 |
+| Less familiar extended studies | 68 | 18 |
+| Distinct substantial works | 385 | 60 |
 | Whole works with guides | 60 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
-All lives · 134 including 125 extended studies
-Books · 384 entries and 61 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 665
+All lives · 134 including 126 extended studies
+Books · 386 entries and 61 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 687
 
-Source records · 1784
+Source records · 1819
 Credited works of art · 193
-Section notes · 493
+Section notes · 497
 Terms and practices · 41
 Sittings in the reading guides · 1070
 Year · 11 whole works, 194 main sittings and 24 short readings
@@ -95,4 +95,4 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Extended studies
 
-Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Blandina of Lyon · Syncletica of Alexandria · Poemen of Scetis · Pachomius the Great · Dositheos of Palestine · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres · Giuseppe Moscati · Gianna Beretta Molla · Luke of Simferopol · Theophan the Recluse · Paisios the Athonite · Arsenios of Cappadocia · Iakovos of Evia · Rafqa of Jrabta · Charbel Makhlouf · Nimatullah al-Hardini · Joseph of Damascus · Alphonsa of the Immaculate Conception · Kuriakose Elias Chavara · Euphrasia Eluvathingal · Herman of Alaska · Innocent of Alaska · Jacob Netsvetov · Nicholas of Japan · Andrew Kim Taegon · Teresa Kim Im-i · Joseph Im Ch’i-baek · Kateri Tekakwitha · Charles Lwanga · Joseph Mukasa Balikuddembe · Kizito · Peter To Rot · Laura Montoya · Óscar Romero · Maximilian Kolbe · Mary MacKillop · André Bessette · Anê Lê Thị Thành · Sava of Serbia · Simeon the Myrrh-gusher · Peter of Koriša · Theodora of Arta · Thomaïs of Lesbos · Tamar of Georgia · Ketevan of Kakheti · John of Rila · Blandina of Iași · Mitrofan of Beijing · Marina Xu of Beijing · Neophytos the Recluse · Euphrosyne of Polotsk · John of Valamo · Speratus of Scilli · Ioannikios of Sviatohirsk · Theophil of Sviatohirsk · Gemma Galgani
+Antony of Egypt · Moses of Scetis · Thérèse of Lisieux · Juliana of Lazarevo · Martin of Tours · Olga of Kwethluk · Elizabeth of Hungary · Josephine Bakhita · Mariam Thresia · Porphyrios of Kavsokalivia · Teresa of Ávila · Gregory Palamas · Macrina the Younger · Monica · Perpetua of Carthage · Felicity of Carthage · Blandina of Lyon · Syncletica of Alexandria · Poemen of Scetis · Pachomius the Great · Dorotheos of Gaza · Dositheos of Palestine · Mary of Egypt · Benedict of Nursia · Nonna of Nazianzus · Basil of Caesarea · Athanasius of Alexandria · Augustine of Hippo · Olympias the Deaconess · Ephrem the Syrian · Patrick of Ireland · Francis of Assisi · Clare of Assisi · Zélie Martin · Louis Martin · Zita of Lucca · Isidore the Farmer · María de la Cabeza · Maria Skobtsova · Dimitri Klepinin · Yuri Skobtsov · Ilya Fondaminsky · Alexis of Ugine · Silouan the Athonite · Sophrony of Essex · Francis de Sales · Jane Frances de Chantal · Symeon the New Theologian · Nicholas Cabasilas · Isaac of the Caves · Theodosius of the Caves · Seraphim of Sarov · Alexandra of Diveyevo · Martha of Diveyevo · Elena Manturova · Catherine of Siena · John of the Cross · Elizabeth of the Trinity · Teresa Benedicta of the Cross · Margaret of Castello · Frances of Rome · Philothei of Athens · Xenia of St Petersburg · Camillus de Lellis · Josephine Vannini · Martín de Porres · Giuseppe Moscati · Gianna Beretta Molla · Luke of Simferopol · Theophan the Recluse · Paisios the Athonite · Arsenios of Cappadocia · Iakovos of Evia · Rafqa of Jrabta · Charbel Makhlouf · Nimatullah al-Hardini · Joseph of Damascus · Alphonsa of the Immaculate Conception · Kuriakose Elias Chavara · Euphrasia Eluvathingal · Herman of Alaska · Innocent of Alaska · Jacob Netsvetov · Nicholas of Japan · Andrew Kim Taegon · Teresa Kim Im-i · Joseph Im Ch’i-baek · Kateri Tekakwitha · Charles Lwanga · Joseph Mukasa Balikuddembe · Kizito · Peter To Rot · Laura Montoya · Óscar Romero · Maximilian Kolbe · Mary MacKillop · André Bessette · Anê Lê Thị Thành · Sava of Serbia · Simeon the Myrrh-gusher · Peter of Koriša · Theodora of Arta · Thomaïs of Lesbos · Tamar of Georgia · Ketevan of Kakheti · John of Rila · Blandina of Iași · Mitrofan of Beijing · Marina Xu of Beijing · Neophytos the Recluse · Euphrosyne of Polotsk · John of Valamo · Speratus of Scilli · Ioannikios of Sviatohirsk · Theophil of Sviatohirsk · Gemma Galgani

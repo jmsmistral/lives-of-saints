@@ -35,8 +35,8 @@ export const books: Record<string, Book> = {
   },
   sayings: {
     title: 'The Sayings of the Desert Fathers', by: 'The alphabetical collection', genre:'Testimony',
-    scope: 'Alphabetical by Greek name · 121 pieces in English here',
-    note:'A book for a reader who wants to hear questions as well as answers. The austerity of a reply can be disconcerting. Try reading several encounters under one name before deciding what an elder meant for one particular visitor. Keep the longer narratives in Palladius to hand. For a first evening, try Antony 1–3, Moses 2 and Poemen 91–93. Our free English selection gives every saying under Antony, Moses, Sarah and Syncletica in the 1864 printing, with a single stretch under Poemen.',
+    scope: 'Alphabetical by Greek name · 123 pieces in English here',
+    note:'A book for a reader who wants to hear questions as well as answers. The austerity of a reply can be disconcerting. Try reading several encounters under one name before deciding what an elder meant for one particular visitor. Keep the longer narratives in Palladius to hand. For a first evening, try Antony 1–3, Moses 2 and Poemen 91–93. Our free English selection gives every saying under Antony, Moses, Sarah and Syncletica in the 1864 printing, with a stretch under Poemen. Read Isaac of Thebes and Ammonas beside the two stories in Dorotheos.',
     borrow:'Choose Benedicta Ward for a single volume to carry. If you want to follow the questions about the text, ask for Tim Vivian’s two volumes. The numbering and the number of pieces for each name can vary.',
     editions:[['ward','Choose Ward for its compact alphabetical arrangement. The bookshop describes the volume. It does not offer the full text.'],
       ['apophVivian','Tim Vivian in two volumes for the Greek setting, other readings of the text and an extensive glossary.'],

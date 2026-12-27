@@ -4,7 +4,7 @@ import {chapters,headwords} from '../content/practices.ts'
 import {imprints} from '../content/imprints.ts'
 import {beside,openWith} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
-import {credits,bylines,plates,introductions,licences,originals,textualNotes} from '../content/local.ts'
+import {beforeText,credits,bylines,plates,introductions,licences,originals,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
 const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
@@ -30,6 +30,7 @@ function source(id:string,where:string){
 const ranges = new Map<string,Set<number>>()
 function checkRead(r:Reading,where:string){
   source(r.source,where)
+  checkProse(beforeText(r),where)
   if(r.second)source(r.second.source,where)
   for(const [ref,label] of r.references??[]){source(ref,where);expect(label,where+' missing parallel reference label')}
   expect(r.minutes>0&&r.span&&r.cue,where+' missing directions')

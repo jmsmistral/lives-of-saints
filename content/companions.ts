@@ -22,6 +22,8 @@ export const openWith:Record<string,string>={
   'spiritual-son':'io-honey',
   diveyevo:'alexandra-price',
   sayings:'antony-rope',
+  dorotheos:'gaza-whole',
+  'gaza-letters':'gaza-books',
   'wounded-by-love':'lamps',
   'soul-and-resurrection':'teacher',
   'deeper-love':'errands',

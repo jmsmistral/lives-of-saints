@@ -3,8 +3,8 @@ import {margins} from '../content/margins.ts'
 import {credits, bylines, plates, beforeText, licences, originals, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
 import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, people, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
-import {act, arrowTitle, divider, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
-import {icon, flourish} from './icons.ts'
+import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
+import {icon, flourish, compass} from './icons.ts'
 import {printEdition} from './print.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
 import {reader} from './store.ts'
@@ -226,7 +226,7 @@ export function passage(id:string,visit?:Visit){
   const parent=rec?link('books/'+rec.book,esc(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
   const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
-  const introduction=lead?`<p class="before-text">${esc(lead)}</p>`:''
+  const introduction=lead?`<p class="before-text">${editorialLine(lead)}</p>`:''
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
@@ -306,7 +306,7 @@ function textualNote(key:string,index:number) {
   const note=textualNotes[key]?.[index]
   if(!note)return ''
   const copies=note[2]?.map(([id,title,anchor])=>ext(sourceHref(id,anchor),esc(title),'under')).join('')
-  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection(note[1].split(/\n\n+/))}${copies?`<div class="collation">${copies}</div>`:''}</details>`
+  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection(note[1].split(/\n\n+/))}${key==='judgement'&&index===8?compass:''}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
 type ReadingSection=[heading:string, copy:string, parallel?:string]
 function parallelText(key:string,copy:string,location:string,index:number){
