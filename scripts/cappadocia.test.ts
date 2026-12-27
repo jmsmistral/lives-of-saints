@@ -433,3 +433,17 @@ test('The three theological letters run in Greek order, with independent page re
   assert.equal(parts.at(-1)?.reading.anchor,'page=512')
   assert.match(parts[7].reading.lead??'',/anti-Jewish/)
 })
+
+test('Six readings from the Defence keep the gaps, the reasons for coming home and the shift to the singular',()=>{
+  const d=rows('naz-flight')
+  const list=['flight-priest','flight-cure','flight-parents','flight-jonah','flight-fears','flight-return']
+  const n=list.map(id=>extras[id].reading.local!.slice(1))
+  assert.deepEqual(n,[[0,2],[3,8],[9,10],[11,16],[17,21],[22,24]])
+  assert.ok(list.every(id=>passageBooks[id]==='flight-to-pontus'))
+  assert.equal(guides['flight-to-pontus'],undefined)
+  assert.deepEqual(d.map(([s])=>s.split(' ')[0]),[6,7,8,29,30,31,32,33,34,...Array.from({length:16},(_,i)=>102+i)].map(i=>'§'+i))
+  assert.match(d[10][1],/that that blessing/)
+  assert.match(d[10][2]!,/βακτηρία/)
+  assert.match(d[23][2]!,/Ἔχετε.*ἔχετε.*ἔχεις.*πάτερ/)
+  assert.match(d[24][1],/Amen\.$/)
+})

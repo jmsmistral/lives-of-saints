@@ -136,3 +136,7 @@ Of 11 new web addresses, seven USCCB chapters returned HTTP 403 to the scripted 
 ### Cledonius and Nectarius
 
 27 December. [Three letters](editions/cappadocia.md#theological-letters) in 14 sittings and 37 sections. Compared 6,193 English words with the print. Of 13 new addresses only Numbers 12 returned 403 in the scripted audit. The check in Chromium reached verse 7 and the other targets across 38 Bible chapters. Checked the links between poem and letter at 390 px. Back and reload preserved the line in the open note. Forward returned to the open Greek, with neither reading marked complete. Checked the readings at 320, 390, 768 and 1280 px, then repeated Letter 101, seventh sitting, and On His Own Life, twelfth sitting, after adding a note and a link. Fourteen A4 documents, 28 pages. Build and 124 tests passed.
+
+### In Defence of His Flight
+
+27 December. Eight new addresses, five returned 200 and three returned 403 to the script. Checked all the verse targets in the browser, including Jeremiah 1, Exodus 4 and Proverbs 4. The six [extracts](editions/cappadocia.md#in-defence-of-his-flight-to-pontus) and related passages in On His Own Life opened with notes and Greek at widths of 320, 390, 768 and 1280 px. A4, six readings and 13 pages. Checked the titles, the breaks in section numbering and the change to a singular verb at §116. Build and 125 tests passed.
