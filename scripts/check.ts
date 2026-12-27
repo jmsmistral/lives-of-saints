@@ -51,6 +51,7 @@ function checkRead(r:Reading,where:string){
     for(let i=a;i<=b&&i<data.length;i++){
       const [head,,parallel]=data[i]
       const expected=language&&(language[3]?.includes(i)??true)
+      if(expected&&Array.isArray(language[2]))expect(language[2][i]?.trim(),where+' missing location unit in '+key+' at '+i)
       if(expected||parallel)expect(expected&&parallel?.trim()&&/^[^·]+ · [^·]+$/.test(head),where+' incomplete parallel text or locator in '+key+' at '+i)
     }
     if(sources[key+'Original'])used.add(key+'Original')

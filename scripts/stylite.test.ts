@@ -259,3 +259,50 @@ test('The instructions and the answer from Panir keep separate authors and point
   assert.match(textualNotes.telneshe[46][1],/#\/read\/panir-7/)
   assert.match(textualNotes.panir[11][1],/#\/read\/telneshe-20/)
 })
+
+test('Disputed letters keep their own headings and the testimony of an opponent separate',()=>{
+  const data=rows('torrey')
+  assert.equal(data.length,9)
+  const at=[13,14,15,21],ids=['leo','stone','ephesus','voucher']
+  let next=0
+  for(const [i,id] of ids.entries()){
+    const key='symeon-'+id,r=reading(key),[file,from,to]=r.local!
+    assert.equal(passageBooks[key],'letters-on-the-pillar')
+    assert.equal(file,'torrey')
+    assert.equal(from,next)
+    assert.equal(r.source,'syTorPdf')
+    assert.equal(r.anchor,'page='+at[i])
+    assert.equal(readingHtml(r,data).split('class="textual-note"').length-1,to-from+1)
+    next=to+1
+  }
+  assert.equal(next,data.length)
+  assert.match(data[0][1],/Council of Chalcedon/)
+  assert.match(data[2][0],/heading · 267/)
+  assert.match(data[2][1],/Theodoret/)
+  assert.match(data[3][1],/on this stone/)
+  assert.match(data[7][1],/Ephesus/)
+  assert.doesNotMatch(data[7][1],/Chalcedon/)
+  assert.match(data[8][1],/Alexander of Mabbōg and Andreas/)
+  assert.doesNotMatch(data.map(x=>x[1]).join(' '),/Chalceclon|\||that 1 |[0-9]|one; assert/)
+  assert.equal(sources.syWrt12154.url,'https://bl.syriac.uk/ms/29')
+  assert.equal(sources.syWrt12155.url,'https://bl.syriac.uk/ms/30')
+})
+
+test('The meeting by the spring distinguishes leaves, pages and columns',()=>{
+  const r=reading('symeon-spring'),data=rows('eudocia')
+  assert.deepEqual(r.local,['eudocia',0,3])
+  assert.equal(r.source,'syOtt87')
+  assert.equal(passageBooks['symeon-spring'],'monks-of-palestine')
+  assert.ok(sources.syOtt87.url.endsWith('/MSS_Ott.gr.373/0182'))
+  assert.ok(sources.syVat110.url.endsWith('/MSS_Vat.gr.1589/0221'))
+  assert.ok(books['monks-of-palestine'].editions.some(([id,,at])=>id==='syKat'&&at==='83'))
+  const html=readingHtml(r,data)
+  assert.equal(html.split('lang="grc"').length-1,4)
+  for(const label of ['folios 87v–88r','folio 88r','page 271','columns 40–41'])
+    assert.ok(html.replace(/<[^>]*>/g,'').includes('Greek · '+label))
+  assert.match(data[0][2]!,/τοῦ αὐτοῦ ὕδατος/)
+  assert.match(data[1][2]!,/πύργον/)
+  assert.match(data[2][2]!,/παρορᾷς/)
+  assert.doesNotMatch(data[3][2]!,/τοῦ αὐτοῦ ὕδατος/)
+  assert.match(data[3][2]!,/τέκνον/)
+})

@@ -1,3 +1,4 @@
+import {torreyNotes,eudociaNotes} from './stone.ts'
 import {panirNotes} from './panir-notes.ts'
 import {mandraNotes,mandraLatin,mandraVatican} from './mandra-notes.ts'
 import {pitraNotes} from './column.ts'
@@ -24,7 +25,7 @@ import type {Reading, Citation} from './model.ts'
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
 // A third field on a section is a transcription aligned with the translation.
-export const originals:Record<string,[tag:string,language:string,unit:string,sections?:number[]]>={
+export const originals:Record<string,[tag:string,language:string,unit:string|string[],sections?:number[]]>={
   'antony-letters':['la','Latin','column'],
   rufinus:['la','Latin','page'],
   cogitosus:['la','Latin','page'],
@@ -36,6 +37,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string,sec
   aldhelm:['la','Latin','page'],
   bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
+  eudocia:['grc','Greek',['folio','folio','page','column']],
   panir:['de','German','page'],
   mandra:['grc','Greek','page',[0,1,12,13,14,20,21,26]],
   'mandra-latin':['la','Latin','page'],
@@ -63,6 +65,8 @@ export const bylines:Record<string,string>={
   moktsevai:'The Conversion of Georgia · a shorter Georgian account',
   nune:'History of the Armenians · attributed to Moses of Chorene',
   nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
+  torrey:'Disputed letters · translated from Syriac by Charles C. Torrey',
+  eudocia:'Cyril and two later tellings · working translations from Greek',
   panir:'The instructions and the answer · working translation through German',
   mandra:'Antony · the Paris text A · working translation from Greek',
   'mandra-latin':'The Latin Life · working translation from L',
@@ -177,6 +181,8 @@ export const credits: Record<string,string>={
   moktsevai:'Passage relating to Nino in the MS. entitled ‘The Conversion of Georgia’, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 61–64. Public domain. AI-assisted transcription of their whole extract. Brackets, variant names and gaps as in print. Fresh headings and some changes to punctuation and paragraphs. See the scan for notes.',
   nune:'Passage relating to Nino in the Armenian History of Moses of Chorene, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 65–66. Public domain. AI-assisted transcription of this English extract, with new headings and paragraphing. Read the note on a discrepancy in the promise on p. 65.',
   nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
+  torrey:'Public domain. Charles C. Torrey, The Letters of Simeon the Stylite, Journal of the American Oriental Society 20 (1899), pp. 264–267 and 272. Transcription by Roger Pearse, compared with print. Supplied headings and some paragraph breaks. Diacritics normalised. Notes omitted.',
+  eudocia:'New AI-assisted working translations and reading texts from Greek. Cyril of Scythopolis, Life of Euthymius 30, Vatican Library, Ott.gr.373, 87v–88r, compared with Vat.gr.1589, 110r. Later versions in Cotelier II, p. 271 and Patrologia Graeca 147, cols. 40–41. Spelling and accents normalised. See the edition notes.',
   panir:'New AI-assisted working translation through Heinrich Hilgenfeld’s German version from Syriac, in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908, texts 4–5, pp. 180–187. Parallel German from the public-domain edition. Roman and paragraph numbers supplied here. The book’s closing inscription is a separate reading.',
   mandra:'New AI-assisted working translation from the Greek text marked A in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908. Public domain. Complete in the form printed from Paris, BnF grec 1468, §§1–21 and 28–33. Follow the even pages 20–54 and 64–78. Selected paragraphs have the Greek alongside. Letter forms, capitals, breaks and punctuation adjusted. Angle brackets indicate a supplied letter.',
   'mandra-latin':'New AI-assisted working translation from the Latin text marked L in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908. Public domain. Three consecutive sections from the text printed from Paris, BnF lat. 2289. New punctuation, capitals and paragraph breaks.',
@@ -617,6 +623,8 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   moktsevai:moktsevaiNotes,
   nune:nuneNotes,
   nouni:nouniNotes,
+  torrey:torreyNotes,
+  eudocia:eudociaNotes,
   panir:panirNotes,
   mandra:mandraNotes,
   'mandra-latin':mandraLatin,

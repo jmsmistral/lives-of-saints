@@ -11,7 +11,7 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 71 | 60 |
 | Extended studies | 120 | 36 |
 | Less familiar extended studies | 71 | 18 |
-| Distinct substantial works | 412 | 60 |
+| Distinct substantial works | 414 | 60 |
 | Whole works with guides | 70 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
@@ -19,10 +19,10 @@ Calculated from the library with npm run check. Settings are editorial groupings
 
 Additional Oriental Orthodox lives · 10
 All lives · 134 including 130 extended studies
-Books · 413 entries and 71 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 776
+Books · 415 entries and 71 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 781
 
-Source records · 2162
+Source records · 2182
 Credited works of art · 195
 Section notes · 515
 Terms and practices · 41
