@@ -1,3 +1,4 @@
+import {septemberNotes} from './pillar.ts'
 import {torreyNotes,eudociaNotes} from './stone.ts'
 import {panirNotes} from './panir-notes.ts'
 import {mandraNotes,mandraLatin,mandraVatican} from './mandra-notes.ts'
@@ -45,6 +46,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   pitra:['grc','Greek','page'],
   evagrius:['grc','Greek','page'],
   teleda:['grc','Greek','page',[9,22,23,25]],
+  september:['grc','Greek','page'],
   menologion:['grc','Greek','page'],
   metaphrastes:['grc','Greek','column'],
   judgement:['grc','Greek','column'],
@@ -89,7 +91,8 @@ export const bylines:Record<string,string>={
   aldhelm:'Aldhelm of Sherborne · working translation from Ehwald’s Latin, 1919',
   bertarius:'Attributed to Bertarius · working translation from the Basel Latin, 1563',
   alexandrian:'Anonymous · working translation from the Greek of Wessely’s first text, 1889',
-  menologion:'Menologion of Basil II · translated here from the Greek on p. 29',
+  september:'Translated here from the Greek on p. 2',
+  menologion:'Translated here from the Greek on p. 29',
   metaphrastes:'Attributed to Symeon Metaphrastes · working translation from the Greek of PG 115',
   judgement:'Dorotheos of Gaza · working translation from the Greek in PG 88',
   'gaza-sayings':'The Greek alphabetical collection · translated here from PG 65',
@@ -163,6 +166,7 @@ export const bylines:Record<string,string>={
 export const plates:Record<string,Record<number,string>>={
   telneshe:{24:'syToken'},
   kartli:{0:'nnPlate'},
+  september:{0:'simeon'},
   menologion:{0:'theodora'},
   'spiritual-son':{11:'fedCave',21:'fedSkete',46:'akhtyrka',51:'foundersKyiv',58:'fedDoor'},
   sviatohirsk:{4:'fedHerman'},
@@ -205,6 +209,7 @@ export const credits: Record<string,string>={
   aldhelm:'De virginitate. Both passages on Scholastica. New AI-assisted English working translation in prose. Latin from Rudolf Ehwald, Aldhelmi Opera, Monumenta Germaniae Historica, 1919, p. 300 and pp. 436–437. Angle brackets mark the letters the editor supplies. The breaks between groups of verses are ours. See Consolino in the notes for the readings of the heart and the fleeces.',
   bertarius:'In natale sanctae Scolasticae virginis. Complete sermon, here in 24 divisions. New AI-assisted English working translation. Latin transcribed from Opera Bedae Venerabilis VII, Basel, 1563, cols. 477–488, e-rara, University Library Basel, UBH Aleph D II 3. Abbreviations expanded, spelling, capitals and punctuation lightly regularised. The attribution to Bede belongs to this printing. The alternative attribution to Bertarius has been challenged. See the first note. The words from Scripture and Gregory follow the sermon, with occasional corrections explained in the notes. For older and later readings see the links to Vat. lat. 1202 and the 1668 printing.',
   alexandrian:'The Life of Theodora of Alexandria. New AI-assisted English working translation of the ancient Greek text, Paris, grec 1454, as printed by K. Wessely in 1889. Consulted through Julie Van Pelt’s reproduction of his first text, Ghent, 2019, pp. 414–438. The numbers are hers. Titles are ours. The appendix, punctuation and apparatus are not reproduced.',
+  september:'Menologion of Basil II · Vat. gr. 1613, p. 2. AI-assisted working translation and reading of the manuscript, with help from the Greek printed at Urbino in 1727, p. 4, especially in the faded last lines. Abbreviations expanded, spelling, punctuation and accents regularised. See the Vatican viewer for the leaf. The separate reproduction of the painting comes from Wikimedia Commons.',
   menologion:'Menologion of Basil II · Vat. gr. 1613, p. 29. AI-assisted transcription and working translation of the Greek of the notice. Accents and punctuation supplied, abbreviations expanded. See the Vatican Library for the whole leaf.',
   metaphrastes:'Selections from the Life ascribed to Symeon Metaphrastes, PG 115, Paris, 1899. AI-assisted transcription and English. §1 opening, §17 and §21 complete. In the English two readings follow Vatican Library, Pal. gr. 1, ff. 87r and 101r. See the notes on nobility and pay. Punctuation and paragraphing adjusted.',
   judgement:'Dorotheos of Gaza, Instructions. VI in full and four recollections from V, IX, X and XI. Greek from the 1864 copy of Migne, Patrologia Graeca 88. AI-assisted working English and transcription for this guide. The numbering follows the printing. Punctuation, word division and some spellings regularised. Section headings supplied. The Latin and some uncertain readings are discussed in the notes.',
@@ -647,6 +652,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   aldhelm:aldhelmNotes,
   bertarius:sermonNotes,
   alexandrian:alexandrianNotes,
+  september:septemberNotes,
   menologion:menologionNotes,
   metaphrastes:metaphrastesNotes,
   judgement:gazaNotes,

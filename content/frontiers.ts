@@ -1,8 +1,10 @@
 import {s,oca,webText,type Batch} from './batch.ts'
+import {calendarSources,september,simeon} from './pillar.ts'
 import {nino} from './nino.ts'
 
 export default {
   sources:{
+    ...calendarSources,
     ephO:s('Venerable Ephraim the Syrian',oca,'Lives of the Saints, 28 January. Includes the famine at Edessa.','https://www.oca.org/saints/lives/2026/01/28/100328-venerable-ephraim-the-syrian'),
     ephV:s('Saint Ephrem','Benedict XVI','General audience, 28 November 2007. Syriac Christianity, the deacon’s service and examples of his theology in verse.','https://www.vatican.va/content/benedict-xvi/en/audiences/2007/documents/hf_ben-xvi_aud_20071128.html'),
     ephMc:s('Ephrem the Syrian · Hymns','Ephrem the Syrian','Tr. and introduced by Kathleen E. McVey, preface by John Meyendorff. Paulist Press, 1989. xiii + 474 pp. Paperback ISBN 9780809130931. Indiana University Libraries record.','https://iucat.iu.edu/iub/7164','Borrow'),
@@ -20,7 +22,7 @@ export default {
   art:{
     ephrem:{file:'ephA.jpg',size:[1263,1600],title:'Saint Ephrem the Syrian',maker:'Giannis Diamantakis (Krisellin), acrylic on wood',date:'2000',collection:'Artist’s photograph via Wikimedia Commons · resized',licence:'CC BY-SA 4.0',licenceUrl:'https://creativecommons.org/licenses/by-sa/4.0/',url:'https://commons.wikimedia.org/wiki/File:%CE%86%CE%B3%CE%B9%CE%BF%CF%82_%CE%95%CF%86%CF%81%CE%B1%CE%AF%CE%BC_%CE%BF_%CE%A3%CF%8D%CF%81%CE%BF%CF%82_Saint_Ephrem_the_Syrian.jpg',checked:'2026-12-26',alt:'A contemporary Greek folk painting. Deep folds of brown cloth frame the upturned eyes of the poet.'},
     nino:{file:'ninoArt.jpg',size:[600,1109],title:'Saint Nino, Shiomgvime, Kartli',maker:'Georgian artist, tempera on wood according to the description',date:'seventeenth or eighteenth century',collection:'National Museum of Georgia via Wikimedia Commons',licence:'Public domain',url:'https://commons.wikimedia.org/wiki/File:St._Nino._Georgian_fresco%2C_17th-18th_centuries.jpg',checked:'2026-12-26',alt:'Nino in a brilliant red robe holds a slender cross upright in her right hand.'},
-    simeon:{file:'simeA.jpg',size:[920,625],title:'Simeon Stylites, Menologion of Basil II',maker:'Attributed to Pantoleon',date:'around 1000',collection:'Vatican Library, Vat. gr. 1613 · via Wikimedia Commons',licence:'Public domain',url:'https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_005.jpg',checked:'2026-12-26',alt:'People approach from either side. One person is bent low at the foot of the pillar with the saint high above.'}
+    simeon:{file:'simeA.jpg',size:[920,625],title:'Simeon Stylites, Menologion of Basil II',maker:'Attributed to Pantoleon',date:'around 1000',collection:'Vatican Library, Vat. gr. 1613, p. 2 · via Wikimedia Commons',licence:'Public domain',url:'https://commons.wikimedia.org/wiki/File:Menologion_of_Basil_005.jpg',checked:'2026-12-26',alt:'Three figures stand to the left, an older man with a staff to the right. A kneeling man raises his hands to the stone below Symeon’s two open palms.'}
   },
   books:{
     'nativity':{title:'Hymns on the Nativity',by:'Ephrem the Syrian',genre:'Own words',art:'ephrem',scope:'Nineteen hymns in the older online collection',
@@ -43,6 +45,7 @@ export default {
       ]},
   },
   extras:{
+    'symeon-page':september,
     edessa:{person:'ephrem',title:'Someone the donors can trust',note:'Palladius gets almost to the last word of this short chapter before he mentions anything the poet wrote.',
       reading:{source:'laus',span:'The Lausiac History · XL, §§1–4',minutes:3,anchor:'C40',cue:'Read the whole chapter headed Ephraim. Stop before Holy Women. Where does shelter for the sick come from?'}}
   },
@@ -66,20 +69,6 @@ export default {
       evidence:[['ephH','Hymns 5 and 8'],['ephV','On Nisibis, the move to Edessa, his death, poetry and the place of Mary'],['laus','XL, the whole famine story','C40'],['ephO','The closing account of relief for the hungry']],
       books:['nativity','paradise','hymns-faith','lausiac-history'],deeper:['nativity','Read the shepherds bringing milk to a child in Hymn 5. See how often those who arrive with gifts are surprised by what they receive.'],next:['olga','In an Alaskan household the memory of food offered is also a memory of the hands that prepared it.']},
     nino,
-    {id:'simeon-stylite',name:'Simeon Stylites the Elder',aliases:['Symeon Stylites the Elder','Simeon the Pillar Saint','Simeon the Stylite','Symeon of Syria'],dates:'died 459',century:5,region:'Middle East',place:'Northern Syria, near Antioch',setting:'Early',states:['Hermit','Monastic'],themes:['Discernment','Silence','Prayer','Obedience','Solitude','Asceticism','Intercession'],art:'simeon',
-      recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 1 September with his mother'],['Eastern Orthodox','simeO','OCA · 1 September']],
-      title:'An instruction to come down',
-      scene:'Men carrying a message from the desert have a second set of instructions. What they do next will depend on how the monk on the pillar answers them.',
-      question:'Could the freedom to leave a place be the best reason for staying there?',
-      reading:{source:'simeO',span:'From the arrival of the crowds through the elders’ test',minutes:2,anchor:webText('A whole crowd of people'),cue:'Start when the crowd comes for healing. Read four paragraphs, including the visit of the patriarch. Stop when the messengers ask God to help Simeon.'},
-      sections:[
-        ['A piece of iron','The young shepherd of the Life hears the blessings Jesus pronounces in the Gospel and asks an elder what they mean. Years of radical experiments in solitude follow. Theodoret, a bishop writing while Simeon was alive, describes him fastening himself to a rock by a chain. A visitor, Meletius, argues that the will can do the work of the iron. A smith is summoned to cut it.',
-          'The later church reading draws out a similar question about the pillar. A stylite is someone who lives on a column. If this unprecedented discipline has become indispensable to Simeon’s sense of himself, the elders have reason to fear for him. Their proposed use of force is troubling even if the story never has to enact it.'],
-        ['Within earshot','A distance from the people trying to touch him gives the ascetic room for prayer. It still allows him to hear an artisan or a beggar and to settle disputes. Theodoret defends the spectacle by comparing it with the startling acts of biblical prophets. People turn up to look. They go home having heard a word about God.',
-          'The OCA Life places his mother outside the wall, refused a meeting with her son. Her loss deserves as much attention as the crowds’ gain. No reader is asked to reproduce the physical dangers of these stories or to give anyone coercive power over a vocation.']
-      ],
-      response:'What is the difference between being free to reconsider a practice and being forced to abandon it? Leave the question with the two visits.',
-      evidence:[['simeO','Beatitudes, messengers, Communion and Martha'],['simePrice','Symeon, §§10, 12, 25–26, in Price’s translation. Chain, prophetic signs and the time given to petitioners.']],
-      books:['telneshe','panir','stylite','syrian-monks','evagrius','monks-of-palestine','letters-on-the-pillar','kontakion'],deeper:['telneshe','For three months the hearing of petitions stops. Read about the people who suffer, the two sorts of visitor and the man prepared to answer for Simeon.','symeon-keys'],next:['porphyrios','A monk leaves a mountain because he is ill. In a hospital people will be able to come very close indeed.']}
+    simeon
   ]
 } satisfies Batch

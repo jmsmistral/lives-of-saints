@@ -48,7 +48,7 @@ export const alexandrianNotes:Notes={
 }
 
 export const menologionNotes:Notes={
-  0:['Whose sin?','Look again at the little word “his”. Of the many things a writer with so little room might have kept, one is the fault of the rich man. Another is the husband’s grief. There is no child in these lines.\n\nOn the page itself, the painted figure stands with open hands immediately beneath the words. Where, in relation to the long story, would you put her?',
+  0:['Whose sin?','Look again at the little word “his”. Of the many things a writer with so little room might have kept, one is the fault of the rich man. Another is the husband’s grief. There is no child in these lines.\n\nOn the page itself, the painted figure stands with open hands immediately beneath the words. Where, in relation to the long story, would you put her? Compare [another pair of open hands](#/read/symeon-page) ten days earlier in the same book.',
     [['taVatP','Vatican Library · page 29, image 51'],['taActs','A Latin rendering and a comparison · no. 4',':~:text=Menologium%20Basilii%20imperatoris%20jussu%20editum']]]
 }
 

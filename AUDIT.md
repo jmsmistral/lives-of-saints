@@ -84,3 +84,9 @@ Checked 27 sections of A, Latin §§13–15 and four extracts in X against the p
 The incremental check reached 2,309 distinct destinations, including four manuscript views and five additional biblical chapters. Four of those chapters returned 403 to the automated check. Opened all 14 biblical chapters used by the new notes and checked 31 targets in Chromium. All passed there. The chapter numbers on the direct links refer to the edition actually opened.
 
 Tested 20 local readings at 320, 390 and 1280 px with notes and original languages expanded, plus 21 views of the book and selected sittings. Checked the 15-step reading order and nine ways past difficult material at 375 px. Corrected a repeated letter in three witness headings and the label for non-consecutive page numbers. Printed all 20 passages to A4 (31 pages before those small changes). Rechecked the book order and the Latin on A4 and §28 on US Letter. Production build and 102 tests passed.
+
+### Symeon · 27 December
+
+Alongside the readings above, checked the two Panir texts, the four disputed documents in Torrey and the reply to Eudocia. See [how the witnesses differ](editions/stylite.md). For the calendar, inspected Vat. gr. 1613, p. 2 and the 1727 print, p. 4. The first chronology I tried opened through a direct request but returned a challenge in Chromium. The link used here opens the right row in the table preceding Evagrius.
+
+The three commemorations opened in Chromium. Checked the selected paragraphs in the OCA, the lines in the two calendars, the painting, Greek and notes. Reviewed 24 views across 320, 375, 768 and 1240 CSS pixels, another 15 with the original text and notes open, and A4 and Letter output. In a clean profile, notes on four sittings remained in place after saving and finishing seven other readings and reloading. The four books stayed unfinished with independent places. At 2,186 records there were 2,350 destinations in the link ledger.

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {books,guides,passageBooks,reading,sources,stops} from '../content/library.ts'
+import {books,guides,lives,passageBooks,reading,sources,stops} from '../content/library.ts'
 import {beforeText,originals,plates,textualNotes} from '../content/local.ts'
 import {passage,readingHtml} from '../src/life.ts'
 
@@ -305,4 +305,32 @@ test('The meeting by the spring distinguishes leaves, pages and columns',()=>{
   assert.match(data[2][2]!,/παρορᾷς/)
   assert.doesNotMatch(data[3][2]!,/τοῦ αὐτοῦ ὕδατος/)
   assert.match(data[3][2]!,/τέκνον/)
+})
+
+test('One calendar volume, two leaves, two independent readings',()=>{
+  const notice=reading('symeon-page')
+  assert.deepEqual(notice.local,['september',0,0])
+  assert.ok(sources[notice.source].url.endsWith('Vat.gr.1613/0024'))
+  assert.equal(sources[notice.source].title,sources[reading('theodora-notice').source].title)
+  assert.equal(plates.september[0],lives['simeon-stylite'].art)
+  assert.notEqual(plates.menologion[0],plates.september[0])
+  assert.match(rows('september')[0][2]!,/Λέοντος τοῦ μεγάλου/)
+  assert.match(textualNotes.september[0][1],/457/)
+  assert.deepEqual(textualNotes.september[0][2]?.filter(x=>x[0]==='syUrb').map(x=>x[2]),['page=28'])
+  assert.match(textualNotes.menologion[0][1],/#\/read\/symeon-page/)
+  assert.match(textualNotes.september[0][1],/#\/read\/theodora-notice/)
+})
+
+test('Simeon’s opening, comparison, deeper passage and whole texts stay distinct',()=>{
+  const life=lives['simeon-stylite']
+  assert.equal(life.reading.source,'simeO')
+  assert.equal(reading('symeon-foot').source,'syEvWPdf')
+  assert.deepEqual(life.recognition.map(row=>row[1]),['mci','simeO','syJuly'])
+  assert.equal(life.deeper[2],'symeon-keys')
+  assert.equal(passageBooks[life.deeper[2]!],'telneshe')
+  const body=life.sections.flat().join(' ')
+  for(const readingId of ['symeon-shoulder','stylite-12','panir-7','kontakion-6','symeon-foot','symeon-spring']){
+    assert.ok(body.includes('#/read/'+readingId),readingId)
+    assert.ok(life.books.includes(passageBooks[readingId]??stops[readingId]?.book),readingId)
+  }
 })
