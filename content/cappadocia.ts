@@ -186,6 +186,6 @@ export default {
       ],
       response:'Reread the last sentence about the garden. Which small arrangements of somebody else still give you pleasure?',
       evidence:[['macOriginal','The intervening rest and the conversation after it. The page marker at 47 falls in her first sentence.','p47'],['paulRace','The race and the crown in 2 Timothy 4.7–8.','63004007'],['nyO','His work as a teacher, deposition, return and bereavement.'],['nyA','The date of his death is uncertain. The later council of 394, the Life of Moses and his theology of the image of God.'],['nyB','On growth in virtue and prayer.']],
-      books:['life-of-macrina','soul-and-resurrection','life-of-moses','ecclesiastes-iv','for-meletius'],deeper:['soul-and-resurrection','Compare the man who cannot enjoy the garden with the grieving questioner in this dialogue. What does it mean to let a woman about to die teach the theology of resurrection?'],next:['nonna','In another Cappadocian family, the people at a bedside have to decide how much good news depends on a misunderstanding.']}
+      books:['life-of-macrina','soul-and-resurrection','human-image','life-of-moses','ecclesiastes-iv','for-meletius'],deeper:['soul-and-resurrection','Compare the man who cannot enjoy the garden with the grieving questioner in this dialogue. What does it mean to let a woman about to die teach the theology of resurrection?'],next:['nonna','In another Cappadocian family, the people at a bedside have to decide how much good news depends on a misunderstanding.']}
   ]
 } satisfies Batch

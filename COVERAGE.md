@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 124 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 434 | 60 |
-| Whole works with guides | 85 | 8 |
+| Distinct substantial works | 435 | 60 |
+| Whole works with guides | 86 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 134 extended studies
-Books · 435 entries and 86 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 847
+Books · 436 entries and 87 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 853
 
-Source records · 2625
-Credited works of art · 200
+Source records · 2673
+Credited works of art · 201
 Sections of the studies with marginal sources · 540
-Notes on the source texts · 1504
+Notes on the source texts · 1607
 Terms and practices · 41
-Sittings in the reading guides · 1526
+Sittings in the reading guides · 1584
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -62,6 +62,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - Funeral Oration on Meletius · 9 sittings
 - Life of Saint Augustine · 15 sittings
 - On St Meletius of Antioch · 8 sittings
+- On the Soul and the Resurrection · 58 sittings
 - The Heroic Deeds of Mar Simeon, the Chief of the Anchorites · 61 sittings
 - On Saint Symeon the Stylite · 8 sittings
 - The Life of Symeon the Stylite · 15 sittings

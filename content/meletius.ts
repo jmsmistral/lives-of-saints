@@ -7,7 +7,7 @@ const work='for-meletius'
 const title='Funeral Oration on Meletius'
 const sources={
   ymDeath:fifth(title,'Pp. 513–517. See the caution about note 6 on p. 515.'),
-  ymWiki:s(title,nyssen,'Moore and Wilson, NPNF, second series, V. Wikisource transcription, including the notes.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers%3A_Series_II/Volume_V/Oratorical_Works/Funeral_Oration_on_Meletius','Free','English',day),
+  ymWiki:s(title,nyssen,'Tr. William Moore. NPNF, second series, V. Wikisource transcription, including the notes.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers%3A_Series_II/Volume_V/Oratorical_Works/Funeral_Oration_on_Meletius','Free','English',day),
   ymAudio:s(title,nyssen,'Read by a LibriVox Volunteer. Catalogue date 8 May 2015. One track, 24 min 24 s. Credited to William Moore.','https://librivox.org/funeral-oration-on-meletius-by-gregory-of-nyssa/','Free','English audio',day),
   ymGreg:s('A Funeral Oration for Meletius, Bishop of Antioch',nyssen,'English version and introduction by Richard McCambly, OCSO. Lectio-Divina.org. Oration on PDF pp. 9–14, with page and column references. See the note on the Greek edition on p. 8.','https://www.lectio-divina.org/images/nyssa/Funeral%20Oration%20for%20Bishop%20Meletius.pdf','Free','English',day),
   ymOration:pg46('Εἰς τὸν μέγαν Μελέτιον · Funeral Oration','Cols. 852–864.'),
@@ -133,7 +133,8 @@ export default {
     note:'A bishop used to make a small movement with his hand. In the middle of a psalm Gregory feels the loss of it all over again. Read [those few lines](#/read/meletius-hand) alone. Then give the whole speech a hearing, from its protest at the timing of the death to its last offer of a drink.',
     borrow:'For hearing the speech at a stretch try the volunteer recording. Keep the older English open, with its long sentences. Its historical notes can be wrong about the parties at Antioch. For a closer reading use the translation by Richard McCambly with Spira’s numbers and compare the two versions of the passage about the right hand.',
     editions:[
-      ['ymDeath','The text here, printed in two columns with the translators’ notes. Start at p. 513.','page=533'],
+      ['ymDeath','The text here, printed in two columns with Moore’s notes. Start at p. 513.','page=533'],
+      ['yrContents','The footnote at the end of the contents identifies the translator of the oration.','page=17'],
       ['ymAudio','For a first hearing · the whole address in one track.'],
       ['ymGreg','Read the version on pp. 9–14. The letters M and J in the text refer to the editions described on p. 8.','page=9'],
       ['ymWiki','A searchable copy of the English with links to the notes.'],

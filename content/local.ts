@@ -10,8 +10,9 @@ import {affairsNotes} from './affairs-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {antiochNotes} from './antioch.ts'
+import {resurrectionNotes} from './resurrection-notes.ts'
 import {meletiusNotes} from './meletius.ts'
-import {fifthEdition} from './nyssa-texts.ts'
+import {fifthEdition,makingEdition} from './nyssa-texts.ts'
 import {saleNotes} from './ecclesiastes.ts'
 import {lawNotes} from './nazianzen-law.ts'
 import {sisterNotes} from './sister-notes.ts'
@@ -75,6 +76,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   silence:['grc','Greek','column'],
   'own-life':['grc','Greek','column'],affairs:['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
+  resurrection:['grc','Greek','column',[0,1,2,3,4,5,6,24,25,26,27,36,42,43,70,72,73,74,81,83,88,93,99,108,115,116,121,122,123,125,126,127,128,129,130,131,158,159,163,164,165,166,167,168,169,171,172,175,183,184,185,186,192,193,194,196,198,204,205,206,207,208,209,210,211,212,213,214]],
   'meletius-antioch':['grc','Greek','column'],
   meletius:['grc','Greek','column'],
   'ecclesiastes-iv':['grc','Greek','column'],
@@ -133,8 +135,10 @@ export const bylines:Record<string,string>={
   affairs:'Poem II.1.1 · Working translation from Greek for this collection, with AI assistance',
   'own-life':'Poem II.1.11 · Working translation from Greek for this collection, with AI assistance',
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  resurrection:'Translated by William Moore · 1893, reprinted 1917',
+  'human-image':'Translated by Henry Austin Wilson · 1893, reprinted 1917',
   'meletius-antioch':'Working translation from Greek for this collection, with AI assistance',
-  meletius:'English version in Moore and Wilson · 1893, reprinted 1917',
+  meletius:'Translated by William Moore · 1893, reprinted 1917',
   'ecclesiastes-iv':'Homily IV · Working translation from Greek for this collection, with AI assistance',
   'naz-law':'Oration 37 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-siblings':'Family poems · Greek Anthology VIII · English prose by W. R. Paton, 1917',
@@ -245,6 +249,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  resurrection:{36:'waterBird'},
   'naz-siblings':{4:'epigrams-336',13:'epigrams-338',28:'epigrams-340'},
   'naz-epigrams':{18:'epigrams-332',52:'epigrams-335'},
   telneshe:{24:'syToken'},
@@ -284,6 +289,8 @@ export const credits: Record<string,string>={
   affairs:'Gregory of Nazianzus, On His Own Affairs, II.1.1. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 969–1017. Public domain. Working translation and transcription with AI assistance. Line numbers follow the Greek. English line breaks, grouping, titles and minor changes to Greek punctuation and accents are editorial.',
   'own-life':'Gregory of Nazianzus, On His Own Life, II.1.11. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1029–1166. Public domain. Working translation and transcription with AI assistance. Lines refer to this Greek printing. English line breaks, groupings, titles and minor changes to Greek punctuation and accents are editorial.',
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
+  resurrection:fifthEdition+' Dialogue, pp. 430–468, via Wikisource. Shorter paragraphs. Without the editorial outline or printed notes. Greek at selected passages from Migne, Patrologia Graeca 46 (1863), cols. 12–160, with the help of Migne Reading Room. The English and Greek sometimes differ. Both public domain. AI-assisted transcription. Numbers for this guide.',
+  'human-image':makingEdition+' On the Making of Man, XXVIII and XXIX, pp. 419–422, via Wikisource. Complete chapters without footnotes. Public domain.',
   'meletius-antioch':'John Chrysostom, In praise of Meletius, CPG 4345. Migne, Patrologia Graeca 50 (Paris, 1862), cols. 515–520. Public domain. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. See §8 for a correction. New English version with AI assistance. Local numbering.',
   meletius:fifthEdition+' Pp. 513–517 via Wikisource. New paragraphs and punctuation adjustments, without the printed notes. Greek from Migne, Patrologia Graeca 46 (1863), cols. 852–864, with the help of Migne Reading Room. Some differences from the English. Both public domain. AI-assisted transcription. Numbers for this guide.',
   'ecclesiastes-iv':'Gregory of Nyssa, Fourth Homily on Ecclesiastes. Public-domain Greek, J. P. Migne, Patrologia Graeca 44 (Paris, 1858), cols. 664–680. Greek with the help of Migne Reading Room, checked against the print. Working translation and transcription with AI assistance. Numbers and paragraph breaks are for this guide. Some spellings, accents and punctuation have been regularised.',
@@ -746,6 +753,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eudocia:eudociaNotes,
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
+  resurrection:resurrectionNotes,
   'meletius-antioch':antiochNotes,
   meletius:meletiusNotes,
   'ecclesiastes-iv':saleNotes,

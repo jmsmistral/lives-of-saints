@@ -96,3 +96,63 @@ test('From the funeral in Constantinople to the feast in Antioch and back',()=>{
   assert.match(textualNotes.meletius[20][1],/#\/read\/meletius-antioch-7/)
   assert.match(textualNotes[work][18][1],/#\/read\/meletius-lamps/)
 })
+
+test('The whole dialogue and six visits take different ways from the death of Basil to the harvest',()=>{
+  const work='soul-and-resurrection',data=rows('resurrection'),order=guides[work]
+  const seen:number[]=[],paired:number[]=[]
+  for(const {reading:r} of order){
+    const [key,a,b]=r.local!
+    assert.equal(key,'resurrection')
+    assert.equal(r.source,'yrDialogue')
+    assert.equal(sources[r.source].by,'Gregory of Nyssa')
+    assert.match(sources[r.source].edition,/William Moore/)
+    const page=Number(r.span.match(/pp?\. (\d+)/)![1])
+    assert.equal(r.anchor,'page='+(page+20))
+    for(let i=a;i<=b;i++){
+      const [tag,en,gr]=data[i]
+      assert.equal(tag.split(' · ')[0],String(i+1))
+      if(gr){
+        assert.ok(tag.includes(' · ')&&!/[a-zA-Z∆]/.test(gr))
+        paired.push(i)
+      }
+      assert.ok(en)
+      seen.push(i)
+    }
+  }
+  assert.deepEqual(seen,Array.from({length:215},(_,i)=>i))
+  assert.equal(paired.length,68)
+  assert.match(data[0][1],/^Basil, great amongst/)
+  assert.match(data[127][2]!,/Θε/)
+  assert.match(textualNotes.resurrection[127][0],/objection/)
+  assert.match(data[131][2]!,/ὥστε σοι/)
+  assert.match(data[186][1],/influx and efflux/)
+  assert.match(data.at(-1)![1],/man as he was made\.$/)
+  assert.match(data.at(-1)![2]!,/ἡ ἀνθρωπίνη φύσις\.$/)
+  const brief=[1,6,35,50,56,58]
+  for(const [j,n] of brief.entries()){
+    const part=order[n-1],[,a,b]=part.reading.local!
+    assert.equal(part.skip?.[0],j<5?work+'-'+brief[j+1]:undefined)
+    for(let i=a;i<=b;i++)assert.ok(paired.includes(i))
+  }
+  assert.match(order.at(-1)!.pause,/#\/read\/mac-hands/)
+  for(const id of ['teacher','mac-doctor','mac-machine','mac-anger','the-mourner','mac-face','mac-seed'])assert.equal(passageBooks[id],work)
+  assert.deepEqual(reading('mac-seed').local,['resurrection',204,205])
+  assert.match(readingHtml(reading('mac-machine'),data),/hero-whistle.jpg/)
+  assert.match(readingHtml(reading('mac-face'),data),/influx and efflux/)
+})
+
+test('The printed chapter numbers govern both the clay figure and the soul in a bush',()=>{
+  const key='human-image',data=rows(key),fall=reading('human-fall'),wax=reading('human-wheat')
+  assert.equal(data.length,19)
+  assert.deepEqual(fall.local,[key,0,7])
+  assert.deepEqual(wax.local,[key,8,18])
+  assert.equal(passageBooks['human-wheat'],key)
+  assert.equal(passageBooks['human-fall'],key)
+  assert.equal(data[7][0],'XXVIII.8')
+  assert.match(data[8][1],/clay figure/)
+  assert.equal(data[14][0],'XXIX.7')
+  assert.match(data[14][1],/seal impressed on wax/)
+  assert.match(sources[wax.source].edition,/Henry Austin Wilson/)
+  assert.match(sources.yrManW29.url,/Chapter_29$/)
+  assert.match(sources.yrManW30.url,/Chapter_30$/)
+})

@@ -6,6 +6,7 @@ export const companionForBook:Record<string,string>={
   'life-of-macrina':'macrina',
   'ecclesiastes-iv':'gregory-nyssa',
   'for-meletius':'gregory-nyssa',
+  'soul-and-resurrection':'macrina',
   'meletius-antioch':'chrysostom',
   'praise-of-basil':'gregory-nazianzus',
   'theological-orations':'gregory-nazianzus',
