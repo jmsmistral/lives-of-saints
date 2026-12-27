@@ -40,3 +40,27 @@
   .reader .original .byline{line-height:1.46}
 }
 .quiet .reader .rail{position:static}
+
+/* Brought up by a tap inside a passage. Nothing stays over the page on scroll. */
+.reading-tools,.reading-hint{display:none}
+@media screen{
+  .quiet .reading-tools:not([hidden]){display:flex}
+  .quiet .reading-hint{display:block}
+  .reading-tools{
+    position:fixed;inset:auto 0 0;z-index:2;justify-content:center;align-items:center;
+    flex-wrap:wrap;gap:.1rem clamp(.22rem,2vw,1.5rem);padding:.28rem max(6px,env(safe-area-inset-right)) max(.28rem,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+    background:var(--paper);border-top:1px solid var(--line)
+  }
+  .reading-tools button{min-height:44px;min-width:44px;padding-inline:.3rem;color:var(--ink)}
+  .reading-tools .tool{font-size:1rem;gap:.33em;font-weight:530}
+  .reading-tools .tool:first-child{color:var(--red)}
+  .reading-tools button:focus-visible{outline-offset:0}
+}
+@media screen and (max-width:1050px){
+  .reading-tools:not([hidden]){display:flex}
+  .reading-hint{display:block}
+}
+@media screen and (max-width:350px){
+  .reading-tools{column-gap:.22rem}
+  .reading-tools .tool{padding-inline:.15rem}
+}

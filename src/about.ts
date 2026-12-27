@@ -45,6 +45,7 @@ export function about(){
       </nav>
       <div class="edition-details">
         <details><summary>Access, editions and reading times</summary>
+          <p>On a small screen or in quiet reading, tap a paragraph of the source text to write a note, consult the edition, look up a term or change the type. Tap again or scroll to put the tools away. The controls at the head of the reading stay available.</p>
           <p>Minutes are approximate, for the indicated passage or group of passages. Allow extra time for the essay, notes and pauses. The span on a book page describes the work. Guide times add up the sittings in that edition.</p>
           <p>A free reading may be a selection. Preview means a portion can be inspected. A loan may require membership, a purchase link takes you to an edition, and uncertain access means you should check before planning around the book. Availability can vary with country and time.</p>
           <p>External sources open in another tab. The date is the date of inspection. If your browser misses a highlighted phrase, use the directions with the passage. A scan includes covers and flyleaves. Its page counter may run ahead of the printed number.</p>

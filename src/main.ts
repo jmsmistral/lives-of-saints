@@ -135,6 +135,7 @@ function settings(){
     <label>Line spacing <output id="leading-out">${leading}%</output><input type="range" id="leading" min="135" max="215" step="5" value="${leading}"></label>
     <label><input type="checkbox" id="dark" ${dark?'checked':''}> Dark theme</label>
     <label><input type="checkbox" id="quiet" ${quiet?'checked':''}> Quiet reading</label>
+    ${main.querySelector('.reading-tools')?'<p class="meta reading-hint">Tap a paragraph of the source text for notes, the edition and more. Scroll to put the tools away.</p>':''}
     <p class="sample prose">A traveller takes the road up the mountain. <i>Who has been expecting him?</i></p>
     ${act('close','Done','button')}`
 }
@@ -335,6 +336,28 @@ function updateCatalogue(form:HTMLFormElement){
     }
   }
 }
+// When the margin is too narrow for the side controls, bring them to the
+// paragraph. Keep the ordinary controls available to keyboard users.
+function hideReadingTools(){
+  const bar=main.querySelector<HTMLElement>('.reading-tools:not([hidden])')
+  if(bar)bar.hidden=true
+}
+main.addEventListener('click',e=>{
+  const bar=main.querySelector<HTMLElement>('.reading-tools')
+  if(!bar||!(e.target instanceof Element)||bar.contains(e.target))return
+  if(!e.target.closest('.original p')||e.target.closest('a,button,summary')||
+     e.detail!==1||!window.getSelection()?.isCollapsed){
+    bar.hidden=true
+    return
+  }
+  if(reader.prefs.quiet||window.matchMedia('(max-width:1050px)').matches)bar.hidden=!bar.hidden
+})
+document.addEventListener('keydown',e=>{
+  if(!modal.open&&e.key==='Escape')hideReadingTools()
+})
+document.addEventListener('selectionchange',()=>{
+  if(!modal.open&&!window.getSelection()?.isCollapsed)hideReadingTools()
+})
 document.addEventListener('click',async e=>{
   if(!(e.target instanceof Element))return
   const anchor=e.target.closest('a')
@@ -362,6 +385,7 @@ document.addEventListener('click',async e=>{
   if(!btn)return
   const {action,key=''}=btn.dataset
   switch(action){
+    case 'hide-tools':hideReadingTools();break
     case 'close':modal.close();break
     case 'retry':await draw();break
     case 'after':after();break
@@ -566,6 +590,7 @@ window.addEventListener('resize',()=>{
 })
 window.addEventListener('scroll',()=>{
   if(rendering)return
+  if(!modal.open)hideReadingTools()
   clearTimeout(timer)
   timer=window.setTimeout(remember,180)
 },{passive:true})

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {books,extras,guides,lives,people,reading,routes,stops} from '../content/library.ts'
 import {companionForBook} from '../content/companions.ts'
-import {home,readingHtml} from '../src/life.ts'
+import {home,passage,readingHtml} from '../src/life.ts'
 import {route} from '../src/route.ts'
 import {reader} from '../src/store.ts'
 import {initial,parseBackup} from '../src/state.ts'
@@ -61,6 +61,17 @@ test('Every local selection renders its credited range and notes',()=>{
   assert.match(prayer,/IX\.33[\s\S]*?<details id="intervening"[\s\S]*?IX\.34[\s\S]*?IX\.36[\s\S]*?<\/details>[\s\S]*?IX\.37/)
   const printed=printOrder('paths/first-evenings')
   assert.match(plain(printed),/Book IX · chapters 11–12, then §37/)
+})
+test('Reading tools open the current edition and note even within a larger book',()=>{
+  for(const id of ['antony','life-of-antony-1','praise-of-basil-9']){
+    const bar=passage(id).match(/<div class="reading-tools"[^>]* hidden>([\s\S]+?)<\/div>/)?.[1]
+    assert.ok(bar,id)
+    assert.ok(bar.includes(note('read/'+id)),id)
+    for(const action of ['reading-source','lookup'])assert.ok(bar.includes(`data-action="${action}" data-key="${id}"`),action)
+    assert.ok(bar.includes('data-action="hide-tools"'))
+  }
+  const outside=people.find(p=>!p.reading.local)!
+  assert.doesNotMatch(passage(outside.id),/class="reading-tools"/)
 })
 test('Character places can be moved to another device or read from earlier exports',()=>{
   const r=initial()

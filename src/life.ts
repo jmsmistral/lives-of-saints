@@ -256,6 +256,13 @@ export function passage(id:string,visit?:Visit){
     <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(whole?'The whole work':guides[book]?'Related guide':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${visit?pathEnd(visit):''}
     ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
+    ${local?`<div class="reading-tools" role="group" aria-label="Reading tools" hidden>
+      ${note(key)}
+      ${act('reading-source','Edition','tool',id,'aria-haspopup="dialog"')}
+      ${act('lookup','Terms','tool',id,'aria-haspopup="dialog"')}
+      ${act('settings','Aa','settings-button','','aria-label="Reading settings" aria-haspopup="dialog"')}
+      ${smallAction('hide-tools','Hide reading tools','close')}
+    </div>`:''}
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }

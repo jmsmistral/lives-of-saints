@@ -50,7 +50,7 @@ export function termsFor(p:Person) {
   return `<div class="marginal terms"><div class="kicker">In the margin</div>${links.map(button).join('')}${lookupButton(p.id)}</div>`
 }
 
-const searchField=(target:string,value='')=>`<label class="search-field">${icon('search')}<input type="search" id="${target}" value="${esc(value)}" aria-label="Find a practice or term" autocomplete="off" spellcheck="false" placeholder="Find a word, such as nepsis"></label>`
+const searchField=(target:string,value='')=>`<label class="search-field">${icon('search')}<input type="search" id="${target}" value="${esc(value)}" aria-label="Find a practice or term" autocomplete="off" spellcheck="false" placeholder="Try “nepsis”"></label>`
 const termName=(id:string)=>esc(terms[id].term)+(headwords[id]?` <i>${esc(headwords[id])}</i>`:'')
 const fullLink=(key:string)=>link('practices/'+key,termName(key))
 export function practiceIndex(value=''){
