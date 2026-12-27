@@ -1,0 +1,136 @@
+import {s,webText,type Batch} from './batch.ts'
+import {chapter,day,seventh,speaker} from './gregory-texts.ts'
+import type {Citation,GuidePart,Reading} from './model.ts'
+
+const work='theological-letters'
+const cambridge='In The Cambridge Edition of Early Christian Writings, ed. Mark DelCogliano, Cambridge University Press, 2022. '
+const pg='J. P. Migne, Patrologia Graeca 37, Paris, 1862. University of Toronto copy, PDF, about 71 MB. '
+const sources={
+  nclLetters:seventh('Letters on the Apollinarian Controversy','Division I. Letters 202, 101 and 102, pp. 438–445. Letter 125 to Olympius follows.'),
+  nclGreek:s('Three letters · 101, 102 and 202',speaker,pg+'Cols. 175–201 and 329–333. The long Latin paragraph above 202 is editorial.','https://archive.org/download/patrologiaecursu37mignuoft/patrologiaecursu37mignuoft.pdf','Free','Greek and Latin',day),
+  nclOne:s('To Cledonius the Priest Against Apollinarius · 101',speaker,'Browne and Swallow, 1894. Wikisource. The second item in this division, headed Ep. CI. Check “nor” against “not” on p. 440.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VII/Letters_of_Gregory_Nazianzen/Letters_on_the_Apollinarian_Controversy/Letter_2','Free','English',day),
+  nclTwo:s('The Second Letter to Cledonius · 102',speaker,'Browne and Swallow, 1894. Wikisource. The third item, headed Ep. CII.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VII/Letters_of_Gregory_Nazianzen/Letters_on_the_Apollinarian_Controversy/Letter_3','Free','English',day),
+  nclThree:s('To Nectarius, Bishop of Constantinople · 202',speaker,'Browne and Swallow, 1894. Wikisource. The first item, headed Ep. CCII.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VII/Letters_of_Gregory_Nazianzen/Letters_on_the_Apollinarian_Controversy/Letter_1','Free','English',day),
+  nclSC:s('Lettres théologiques',speaker,'Paul Gallay, Greek text, translation, introduction and notes with the collaboration of Maurice Jourjon. Sources chrétiennes 208, Paris, Cerf. Publisher lists September 1976, 128 pp. ISBN 9782204036139.','https://www.editionsducerf.fr/librairie/sc-208-lettres-theologiques/','Purchase','Greek and French',day),
+  nclCam:s('Gregory of Nazianzus, Letter 101 to Cledonius',speaker,cambridge+'Chapter 32, pp. 388–398. DOI 10.1017/9781107449640.032. Summary available.','https://www.cambridge.org/core/books/abs/cambridge-edition-of-early-christian-writings/gregory-of-nazianzus-letter-101-to-cledonius/AAC27C9C36D7F61969C91F4A95E5B49D','Borrow','English',day),
+  nclOther:s('On the Faith and the Incarnation','Apollinarius of Laodicea',cambridge+'Chapter 25, pp. 322–326. DOI 10.1017/9781107449640.025. Summary available. The Greek survives only in part.','https://www.cambridge.org/core/books/abs/cambridge-edition-of-early-christian-writings/apollinarius-of-laodicea-on-the-faith-and-the-incarnation/D94EE58EB74AE2C83D934FCEFAD2D8F1','Borrow','English',day),
+  nclFaith:s('New Heresies','Orthodox Church in America','The Orthodox Faith, III, Church History, Fourth Century. See the closing paragraphs about Apollinaris and Gregory.','https://www.oca.org/orthodoxy/the-orthodox-faith/church-history/fourth-century/new-heresies','Free','English',day),
+  nclCare:s('The Son of God Became Man','Catechism of the Catholic Church','Part I, section 2, chapter 2, article 3, paragraph 1, especially §§470–474. Vatican.','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/artcile_3/paragraph_1.html','Free','English',day),
+  nclCreed:s('The Nicene Creed · 325','Council of Nicaea','In Henry R. Percival, The Seven Ecumenical Councils, Nicene and Post-Nicene Fathers, second series, XIV, 1900. Wikisource. Read the profession above the notes.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_XIV/The_First_Ecumenical_Council/The_Nicene_Creed','Free','English',day),
+  nclHist:s('Ecclesiastical History · Book VI','Sozomen','Tr. Chester D. Hartranft, Nicene and Post-Nicene Fathers, second series, II, 1890. Revised by Kevin Knight for New Advent. Chapters 17, 25 and 27.','https://www.newadvent.org/fathers/26026.htm','Free','English',day),
+  nclLaw:s('Theodosian Code 16.5.14 · 10 March 388','Marta Szada','Presbyters in the Late Antique West, ER 2280. Latin, Mommsen, 1905, p. 860. English, Clyde Pharr, 1952, p. 453. See the text of the law below the heading.','https://www.presbytersproject.ihuw.pl/index.php?SourceID=2280&id=6','Free','Latin and English',day),
+  nclFeet:chapter('Luke 24','luke/24'),nclServant:chapter('Numbers 12','numbers/12')
+}
+const first='Who came into the world?'
+const remedy='The part that needed healing'
+const trust='The words they both used'
+const bishop='A letter to his successor'
+function part(a:number,b:number,span:string,pages:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
+  return {source:'nclLetters',work,local:['cledonius',a,b],anchor:'page='+(74+parseInt(pages,10)),
+    span:'Letter '+span+' · p'+(pages.includes('–')?'p':'')+'. '+pages,minutes,lead,cue,references}
+}
+const guide:GuidePart[]=[
+  {movement:first,title:'Who has the minutes?',
+    reading:part(0,1,'101.1–11','439',5,
+      'In the early 380s a priest called Cledonius has a difficult case to settle. Several Christians are said to have come back into communion with the bishops of the West. Gregory of Nazianzus wants to see a document. We shall be well into his letter before we hear what he thinks separates them.',
+      'Read from the greeting to the first instructions to the priest. The figures after 101 give the sections of the letter. The English volume prints it second, after 202.',
+      ['nclCam','For the date, see the chapter summary.'],['syPs80','Passers-by and the vineyard · Psalm 80.13','23080013']),
+    pause:'Imagine the documents arriving and showing that these people had indeed been received. What has Gregory already decided must have happened?'},
+  {movement:first,title:'Was Mary a channel?',
+    reading:part(2,4,'101.12–21','439–440',5,
+      'The people he opposes follow Apollinarius, bishop of Laodicea. How can the eternal Word of God and a man be one? One answer might be to have the Word do the thinking for the man. Gregory’s reply takes us inside a mother’s body.',
+      'Begin with the “Man of the Lord”. Stop at the contrast with the Trinity. In the middle, allow a moment for the phrase about the time it takes to form a child.',
+      ['blEcho','The child and his mother · Luke 1.35–43','50001035'],['nnGalFour','Born of a woman · Galatians 4.4–5','56004004'],['nclOther','The argument for unity in a work of Apollinarius himself. See the summary.']),
+    pause:'When Elizabeth speaks of the mother of her Lord, what does she think has already happened? Could she call him Lord if being God were a distinction he was still to earn?'},
+  {movement:first,title:'Where is his body now?',
+    reading:part(5,7,'101.22–31','440',5,
+      'Anathema is a sentence of exclusion. Gregory also uses the terrible word “Deicides”, killers of God, against opponents who would withhold worship from the crucified Christ. Take care with its history of use against Jews. The question in this passage is how far a Christian is willing to identify the one who made the world with the man who died.',
+      'Listen for three things that disappear without leaving a trace. Read as far as the names passing from one nature to the other.',
+      ['steinCouncil','Nostra aetate §4 · the rejection of collective blame'],['nclFeet','The invitation to touch him · Luke 24.39','50024039'],['blWitness','Who will see him? · Revelation 1.7','74001007'],['ioMatthew','On the mountain · Matthew 17.2','48017002']),
+    pause:'The question has moved from what Christ took from Mary to what he has kept. What difference does that make to the future Gregory could imagine for his own flesh?'},
+  {movement:remedy,title:'Half of Adam',
+    reading:part(8,9,'101.32–36','440',4,
+      'Start here if you have only a few minutes. It matters to Gregory that he can bring his mind, with all its capacity for error, into the story of what Christ has done. Notice how quickly he finds a new way to insult the intelligence of people who disagree.',
+      'From the first mention of trust to the demand that we keep the whole man. Listen for the word that one of the copies gets wrong.',
+      ['nclFaith','A short Orthodox account. Look for Apollinaris.'],['nclCare','The soul of Christ · §§471–472',webText('Apollinarius of Laodicaea asserted')],['nclGreek','The crucial sentence crosses a page at the foot of col. 181.','page=97']),
+    pause:'Try the argument with one specific human act of the mind. Could Christ learn something, be surprised, need to ask the way?'},
+  {movement:remedy,title:'How many sounds can an ear hold?',
+    reading:part(10,11,'101.37–45','440–441',5,
+      'Try to take the objection seriously. If Christ is already complete as God, is there any room for a complete human being? Gregory begins by conceding the case for a measure of grain.',
+      'From a full container to the light from a torch. Look for a change in the meaning of “perfect”.',
+      ['nvNile','Moses in relation to Pharaoh · Exodus 7.1','02007001'],['nclServant','Moses in the house of God · Numbers 12.7','04012007']),
+    pause:'Is there any way to tell that the smaller flame is still there? What would a reader have to refuse about the last image to be faithful to the rest of the letter?'},
+  {movement:remedy,title:'A mistake by the painter',
+    reading:part(12,13,'101.46–53','441',6,
+      'Take one more objection. Perhaps the human mind is so capable of evil that it would be better for the Son of God to have nothing to do with it. Gregory is interested in the excuse this would give him the next time he used his own mind badly.',
+      'Follow the argument from a lump of dough to an injured eye and a misdrawn picture. Pay attention to what has to be put right first in each case.',
+      ['dvGen','The command · Genesis 2.16–17','01002016'],['perEve','The fruit · Genesis 3.6','01003006'],['syEx3','God could speak from a bush · Exodus 3.2–6','02003002']),
+    pause:'One can repair a picture without ever seeing the painter. What would it mean for God to be interested in teaching the painter to see?'},
+  {movement:remedy,title:'How did those souls get to Egypt?',
+    reading:part(14,17,'101.54–62','441–442',5,
+      'If John meant to say that the Son of God became a whole human being, why did he say that the Word became flesh? Gregory asks in return how Joseph’s family got to Egypt. To follow him you will need to read “letter” where the old translation says “latter”.',
+      'From the possibility of saving by a mere act of will through the cobbler’s shop and a visit to the stars. Read on to a first attempt to close the letter.',
+      ['syKepha','The Word became flesh · John 1.14','51001014'],['polotskActs','Count the people · Acts 7.14','52007014'],['scPs105','The chains · Psalm 105.18','23105018'],['taPs145','The end of Psalm 145','23145021']),
+    pause:'Once he has made the case for hearing “human being” each time John says “flesh”, why does he go back to the difference between the two?'},
+  {movement:remedy,title:'A third Testament',
+    reading:part(18,21,'101.63–74','442–443',6,
+      'A letter about the humanity of Christ ends with the prospect of a competition between poets. On the way Gregory uses anti-Jewish language to discredit his Christian opponents. Do not take his account as a description of Jewish life. He is trying to keep another Christian assembly from gathering.',
+      'Begin with the matter he cannot pass over. As you read past the ladder, keep an ear open for the two Testaments implied by the third at the end.',
+      ['nzLaw','The image behind the threat · Galatians 5.12','56005012'],['nvSe','For the Life of the World §57 · Orthodox reflections on Judaism','page=46'],['nclHist','Sozomen VI.25 · a church where people sang the poems of Apollinarius',webText('they sang some metrical songs')],['nrWife','Paul’s way of ending an argument · 1 Corinthians 7.40','54007040']),
+    pause:'What danger does Gregory recognise in a song people like? Try [one of his own](#/read/silence-fast-12).'},
+  {movement:trust,title:'Something left unsaid at Nicaea',
+    reading:part(22,23,'102.1–9','443',5,
+      'A second letter. People have been coming for reassurance. Cledonius would like a brief statement he can give them. It takes Gregory a few lines to get from promising that the creed is enough to spelling out a belief about the Holy Spirit it left unstated.',
+      'Read from the request to the end of the account he gives of his opponents’ teaching in private and in public. Notice in whose hands he places the decision to admit someone to communion.',
+      ['nclCreed','Read the creed of 325 as far as the Holy Ghost, just before the anathemas.'],['nclTwo','The editors’ footnote on Vitalius, below the letter.']),
+    pause:'Imagine trying to hand someone an entirely unaltered text in a room where every word has acquired a second meaning. What would fidelity require?'},
+  {movement:trust,title:'They wanted to believe him',
+    reading:part(24,26,'102.10–17','443–444',5,
+      'A Christian teacher named Vitalius has put his faith in writing. Gregory has taken it in a sense he was eager to find there. He thinks the bishop of Rome, Damasus, had done the same. Follow the words which might seem to promise agreement and the pictures that undo it.',
+      'Start with Paul’s claim to have the mind of Christ. At the end listen for Gregory’s explanation of his own readiness to trust.',
+      ['nzDepth','The last line · 1 Corinthians 2.16','54002016'],['anCor15','The two images · 1 Corinthians 15.49','54015049'],['anPhil','The likeness of men · Philippians 2.7','58002007'],['syHeb','The exception · Hebrews 4.15','66004015']),
+    pause:'In the first letter he had asked for something in writing. Has he received what he wanted?'},
+  {movement:trust,title:'A question at the tomb',
+    reading:part(27,29,'102.18–32','444–445',6,
+      'Try the experiment he proposes with the names for Christ. It may help to write them on paper. Then follow him to the grave of Lazarus. Of all the things Jesus did there, one in particular has long interested Gregory.',
+      'Read from the new proclamation to the statement of what peace is worth to the writer. At the grave, say the two lines aloud in the same voice.',
+      ['avJohn11','The question · John 11.34','51011034'],['avJohn11','The shout · John 11.43','51011043'],['nclGreek','The two speeches at the tomb · col. 201','page=107']),
+    pause:'Jesus weeps between the question and the command. Why might the tears be harder to assign to one side of the argument than either of the two speeches?'},
+  {movement:bishop,title:'Permission to meet',
+    reading:part(30,32,'202.1–9','438',4,
+      'Now Gregory is writing to Nectarius, the man who took his place as bishop of Constantinople. Pay attention to his first complaint about the followers of Apollinarius. We have to wait for the next part of the letter to learn what he has just read.',
+      'Begin at what looks like an admission of despair. After the catalogue of enemies, pause when a book comes into his hands.',
+      ['nvSoz7','The election of Nectarius · Sozomen VII.8',webText('A certain man of Tarsus')],['nclHist','Where the historian begins quoting Gregory · VI.27',webText('Eunomius, who is a constant source')]),
+    pause:'Why should a man who once needed a place to meet in this city be hurt that others have the same liberty to do so?'},
+  {movement:bishop,title:'What the man in heaven brought down',
+    reading:part(33,34,'202.10–17','438',4,
+      'We are listening to a hostile reader reporting the argument of a book. When does he first shift from explaining something he has read to telling Nectarius what he thinks it would entail?',
+      'From the claim about the body before the birth to the three days in the tomb. Stop at his refusal to go into further detail.',
+      ['nzWaters','Who came down? · John 3.13, including the note','51003013'],['anCor15','The second man · 1 Corinthians 15.47','54015047'],['nclOther','Another route into the argument from the other side, pp. 322–326.']),
+    pause:'In [the first letter](#/read/theological-letters-3) Gregory will have us worship the crucified God. What difference does he hear between saying that God underwent death and saying that the Godhead died?'},
+  {movement:bishop,title:'A freedom for whom?',
+    reading:part(35,36,'202.18–22','438–439',3,
+      'If you had only the passage of this letter which the church historian Sozomen gives us, you might not know how it ended. Read the assumption about official permission very carefully. Someone with the power to deny it is about to come into view.',
+      'Begin with the authority to meet. Follow the word for courage to its reappearance as freedom of speech. The last lines are over the page, above the greeting to Cledonius.',
+      ['nclHist','Where Sozomen stops · VI.27',webText('It would take too long to recount')],['nclLaw','On holding assemblies · Theodosian Code 16.5.14, March 388'],['nnDH','Dignitatis humanae §10 · the act of faith',webText('The act of faith is of its very nature a free act')]),
+    pause:'Go back to the request for a conversation [in the first few lines](#/read/theological-letters-1). After an order from the emperor, what chance would anyone have of knowing who had been persuaded?'}
+]
+
+export default {
+  sources,
+  books:{[work]:{title:'Theological Letters',by:speaker,art:'naz',genre:'Own words',scope:'Letters 101, 102 and 202 · 6,193 words',
+    note:'When a painter has made a mistake, which needs attention, the picture or the painter? For the argument behind that question, read from [half of Adam](#/read/theological-letters-4) to [the injured eye](#/read/theological-letters-6). Or begin with the two letters in full and follow the change when a priest asking for help gives way to a bishop in a position to give it.',
+    borrow:'For the two letters to Cledonius in modern English, choose On God and Christ. Reading them after the five speeches on God helps make sense of the difficult reversals of language in 101. For all three in Greek and French choose Gallay. They travelled in manuscripts of the orations. Keep these three together, apart from the more personal [letters to the same priest](#/read/naz-ears).',
+    editions:[
+      ['nclLetters','Browne and Swallow. Read 101 from p. 439, then 102. Go back one page from the beginning of 101 for 202.','page=513'],
+      ['nvCled','All three in a browser in the order 202, 101, 102. Stop before Letter 125.'],
+      ['nclSC','For the Greek, the apparatus and a translation in French. See also the publisher on the manuscripts.'],
+      ['nclGreek','Older Greek printing with a Latin translation. First letter to Cledonius, col. 175.','page=94'],
+      ['nclGreek','Second letter, col. 193, below the end of the first.','page=103'],
+      ['nclGreek','Nectarius and the proposal about the date, cols. 329–330.','page=171'],
+      ['nzGodChrist','Wickham’s translations of 101 and 102 follow the Five Theological Orations.'],
+      ['nclCam','Another edition of the first letter, with an account of this kind of correspondence.'],
+      ['nclOther','To read Apollinarius, try On the Faith and the Incarnation in the same Cambridge volume.']
+    ]}},
+  guides:{[work]:guide}
+} satisfies Batch

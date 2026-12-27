@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 123 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 429 | 60 |
-| Whole works with guides | 81 | 8 |
+| Distinct substantial works | 430 | 60 |
+| Whole works with guides | 82 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 133 extended studies
-Books · 430 entries and 82 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Books · 431 entries and 83 reading orders. The full account and abridgement of Ioannikios count as a single work.
 Individual readings outside the book guides · 832
 
-Source records · 2562
+Source records · 2577
 Credited works of art · 200
 Sections of the studies with marginal sources · 535
-Notes on the source texts · 1404
+Notes on the source texts · 1441
 Terms and practices · 41
-Sittings in the reading guides · 1484
+Sittings in the reading guides · 1498
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -51,6 +51,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - The Last Farewell · 12 sittings
 - On His Own Life · 36 sittings
 - On His Own Affairs · 21 sittings
+- Theological Letters · 14 sittings
 - Poems of Silence and Easter · 12 sittings
 - On the Death of his Father · 19 sittings
 - Panegyric on his Brother St Caesarius · 13 sittings

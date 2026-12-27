@@ -400,3 +400,36 @@ test('The will keeps the older date, the deacon’s freedom, the girls, the vari
   assert.deepEqual(reading('tokens-of-friendship').local,['naz-gifts',0,1])
   assert.equal(passageBooks['tokens-of-friendship'],'nazianzen-letters')
 })
+
+test('The three theological letters run in Greek order, with independent page references in English',()=>{
+  const data=rows('cledonius'),parts=guides['theological-letters']
+  assert.equal(data.length,37)
+  assert.equal(parts.length,14)
+  const expected=[[101,74],[102,32],[202,22]].flatMap(([n,k])=>Array.from({length:k},(_,i)=>n+'.'+(i+1)))
+  const actual:string[]=[]
+  let next=0
+  for(const {reading:r} of parts){
+    const [id,a,b]=r.local!
+    assert.equal(id,'cledonius')
+    assert.equal(a,next)
+    next=b+1
+    assert.equal(r.source,'nclLetters')
+    assert.equal(r.anchor,'page='+(74+Number(r.span.match(/pp?\. (\d+)/)?.[1])))
+    for(let i=a;i<=b;i++){
+      const [label,body]=data[i]
+      const [,n,x,y]=label.match(/^(\d+)\.(\d+)(?:–(\d+))?(?: ·|$)/)!
+      assert.ok(r.span.startsWith('Letter '+n+'.'))
+      assert.ok(body.trim()&&textualNotes.cledonius[i])
+      for(let j=Number(x);j<=Number(y||x);j++)actual.push(n+'.'+j)
+    }
+  }
+  assert.deepEqual(actual,expected)
+  assert.match(data[9][1],/intellectual and not without mind/)
+  assert.match(data[15][1],/deceived by the latter/)
+  assert.match(data[15][2]!,/τοῦ γράμματος/)
+  assert.match(data[35][2]!,/παρρησίᾳ/)
+  assert.match(data[36][2]!,/παρρησίας/)
+  assert.equal(data.filter(r=>r[2]).length,9)
+  assert.equal(parts.at(-1)?.reading.anchor,'page=512')
+  assert.match(parts[7].reading.lead??'',/anti-Jewish/)
+})

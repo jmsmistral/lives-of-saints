@@ -3,6 +3,7 @@ import {npnfCredit} from './gregory-texts.ts'
 import {lentNotes,nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {theologyNotes} from './oration-notes.ts'
 import {silenceNotes} from './silence-notes.ts'
+import {cledoniusNotes} from './cledonius-notes.ts'
 import {affairsNotes} from './affairs-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
@@ -62,6 +63,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'naz-lent':['grc','Greek','column'],
   'naz-night':['grc','Greek','column',[0]],
   'basil-pontus':['grc','Greek','column',[2,3,8]],
+  cledonius:['grc','Greek','column',[3,4,8,15,21,24,29,35,36]],
   theology:['grc','Greek','page',[4,11,14,25,32,33,55,57,58,59,65,67,75,85,90,94,96,108,110,115]],
   silence:['grc','Greek','column'],
   'own-life':['grc','Greek','column'],affairs:['grc','Greek','column'],
@@ -113,6 +115,7 @@ export const bylines:Record<string,string>={
   'naz-lent':'Letters from the fast · working translation from Greek for this collection, with AI assistance',
   'naz-night':'Letter 80 · a new working translation from the Greek',
   'basil-pontus':'To Gregory · John Henry Newman’s translation with the additions in Blomfield Jackson’s edition · 1895',
+  cledonius:'Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   theology:'Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   silence:'Poems II.1.34–38 · Working translation from Greek for this collection, with AI assistance',
   affairs:'Poem II.1.1 · Working translation from Greek for this collection, with AI assistance',
@@ -257,6 +260,7 @@ export const credits: Record<string,string>={
   'naz-lent':'Gregory of Nazianzus, Letters 107–114 and 116–119, J. P. Migne, Patrologia Graeca 37 (1862), cols. 207–214. Greek from this public domain printing. Some changes to punctuation and accents. Headings follow the printing. See the differences at 111 and 114. New working English translation with AI assistance. Letter 115 is in the separate group translated by Browne and Swallow.',
   'naz-night':'Letter 80. New AI-assisted working translation for this guide, from the Greek in J. P. Migne, Patrologia Graeca 37 (1862), col. 153. Greek transcribed here from the same public-domain printing. Some changes to punctuation and accents. See note 84 in the scan on the different addressees.',
   'basil-pontus':'Basil, Letters 2, 14 and 71. John Henry Newman, with passages supplied in brackets in Blomfield Jackson’s Nicene and Post-Nicene Fathers, second series, VIII (1895), pp. 110–112, 124–125 and 167. Wikisource transcriptions compared with the Brigham Young University scan. Corrected “tone of mind”. Greek from Patrologia Graeca 32 (1857), cols. 228–229, 437 and 440. Both editions public domain. AI assistance with transcription and comparison. Paragraphs, accents and punctuation adjusted in places.',
+  cledonius:npnfCredit+' Letters 101, 102 and 202. Division I, pp. 438–445. Numbers after the point follow the sections of the Greek. Greek selections from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 177–184, 188–189, 193, 197, 201, 333. Accents and punctuation lightly regularised. See the notes at 101.34–36 and 55 for two different English readings.',
   theology:npnfCredit+' Orations XXVII–XXXI, pp. 284–328. Section number 29.18 supplied. The end of 30.6 is given a second time in a new AI-assisted working translation to include lines missing in English. Greek transcribed here with AI assistance from A. J. Mason’s edition (Cambridge, 1899). Public domain. The numbers alongside the Greek refer to Mason’s pages.',
   silence:'Gregory of Nazianzus, Poems II.1.34–38. Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1307–1329. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. AI-assisted collation and working translation from Greek. Editorial grouping, headings, English verse breaks and minor changes to punctuation and accents.',
   affairs:'Gregory of Nazianzus, On His Own Affairs, II.1.1. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 969–1017. Public domain. Working translation and transcription with AI assistance. Line numbers follow the Greek. English line breaks, grouping, titles and minor changes to Greek punctuation and accents are editorial.',
@@ -720,7 +724,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eudocia:eudociaNotes,
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
-  theology:theologyNotes,'own-life':ownLifeNotes,affairs:affairsNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
+  theology:theologyNotes,cledonius:cledoniusNotes,'own-life':ownLifeNotes,affairs:affairsNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,
   'basil-elias':eliasNotes,
