@@ -113,10 +113,6 @@ for(const [id,b] of Object.entries(books)){
     expect(beside[id],id+' needs a free way in')
   }
   if(b.art)pictures.add(b.art)
-  for(const src of b.partSources??[]){
-    expect(used.has(src),id+' unlinked chapter '+src)
-    source(src,id)
-  }
 }
 for(const [key,parts] of Object.entries(guides)){
   refBook(key,'Guide')
@@ -149,6 +145,13 @@ for(const [key,notes] of Object.entries(textualNotes)){
     for(const [id,label] of witnesses??[]){source(id,key+' note '+n);expect(label,key+' missing witness label')}
     expect(ranges.get(key)?.has(+n)&&title&&text,key+' unused text note '+n)
     checkProse(text,key)
+  }
+}
+// A chapter of another edition may be reached through a note in the text.
+for(const [id,b] of Object.entries(books)){
+  for(const src of b.partSources??[]){
+    expect(used.has(src),id+' unlinked chapter '+src)
+    source(src,id)
   }
 }
 for(const [key,url] of Object.entries(licences))expect(credits[key]&&url.startsWith('https://'),key+' invalid licence')

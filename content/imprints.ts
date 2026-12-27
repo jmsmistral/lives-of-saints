@@ -6,6 +6,11 @@ const dositheos='Translated here through the Latin of Balthasar Corderius · Act
 export const imprints:Record<string,string>={
   lis5:lisieux,lis9:lisieux,lis10:lisieux,lis11:lisieux,
   passLatin:'Translated here from the Latin · J. Armitage Robinson, ed. · Cambridge University Press, 1891',
+  avWay:'Benedictines of Stanbrook, tr. · revised by B. Zimmerman, second edition · Thomas Baker, 1919',
+  avFound:'David Lewis, tr. · new and revised edition · Thomas Baker, 1913',
+  avL2:'Benedictines of Stanbrook, tr. · Thomas Baker, 1921 · volume II',
+  avL3:'Benedictines of Stanbrook, tr. · Thomas Baker, 1922 · volume III',
+  avMariaEn:'Extracts in English from the site supporting María’s cause · translator unnamed',
   avStan:'Benedictines of Stanbrook, tr. · revised by B. Zimmerman, third edition · Thomas Baker, 1921',
   anMigne:'Working translation from the Latin · J.-P. Migne, Patrologia Graeca 40, 1858, cols. 977–1000',
   ellOriginal:'H. Ellershaw, tr. · Nicene and Post-Nicene Fathers, second series, IV, 1892',

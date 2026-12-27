@@ -1,3 +1,4 @@
+import {avilaNotes} from './avila-notes.ts'
 import {castleNotes} from './castle-notes.ts'
 import {letterIntroductions,letterNotes} from './antony-letters.ts'
 import {webText} from './batch.ts'
@@ -9,6 +10,10 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  way:'Translated by the Benedictines of Stanbrook · revised by Benedict Zimmerman, 1919',
+  foundations:'Translated by David Lewis · revised edition with introduction by Benedict Zimmerman, 1913',
+  toledo:'Translated by the Benedictines of Stanbrook · volume II, 1921',
+  seville:'Translated by the Benedictines of Stanbrook · volume III, 1922',
   castle:'Translated by the Benedictines of Stanbrook · revised by Benedict Zimmerman, 1921',
   'antony-letters':'Working English translation · Latin of PG 40 (1858)',
   confessions:'Translated by J. G. Pilkington · 1886 edition',
@@ -79,6 +84,10 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  way:'Teresa of Ávila, The Way of Perfection. Translated by the Benedictines of Stanbrook, revised by Benedict Zimmerman, OCD. Thomas Baker, London, second edition, 1919. Public domain. Selected paragraphs transcribed from the Wellesley copy. Combined chapter and paragraph numbers supplied for navigation. Spacing, small capitals, type and footnote marks simplified.',
+  foundations:'Teresa of Ávila, The Book of the Foundations of S. Teresa of Jesus, translated by David Lewis. New and revised edition with introduction by Benedict Zimmerman, OCD. Thomas Baker, London, 1913. Public domain. Selected paragraphs transcribed from the Toronto copy. Spacing normalised and notes omitted. Chapter numbers added to the paragraph numbers.',
+  toledo:'Teresa of Ávila, The Letters of Saint Teresa II, translated and annotated by the Benedictines of Stanbrook. Thomas Baker, London, 1921. Public domain. CXI in part, CLIX and CLX in full. Letter text transcribed from the California copy. Type, line breaks, capitals and spacing simplified. Editorial headings, notes and manuscript notices omitted.',
+  seville:'Teresa of Ávila with Isabel de San Pablo in CCXXI. The Letters of Saint Teresa III, translated and annotated by the Benedictines of Stanbrook. Thomas Baker, London, 1922. Public domain. Selections transcribed from the California copy. Type, spacing, capitals and line breaks simplified. Notes and headings omitted. Postscript heading supplied for Isabel’s words.',
   castle:'Teresa of Ávila, The Interior Castle, or The Mansions. English translation by the Benedictines of Stanbrook, revised by Benedict Zimmerman, OCD. Thomas Baker, London, third edition, 1921, pp. 35–300. Public domain. Compared with the Wellesley copy and the electronic texts at the Catholic Library and CCEL. Includes the chapter headings and the Epilogue. Numbered outlines, editorial matter and footnotes omitted. Transcription slips corrected, paragraphs and punctuation lightly edited. VII.iii.6 in brackets from pp. 274–275 of the second edition. See the note there for the witnesses.',
   'antony-letters':'Seven letters attributed to Antony. AI-assisted working translation and reading transcription from the photographed Latin in J.-P. Migne, Patrologia Graeca 40 (1858), cols. 977–1000. Public domain. Ligatures expanded, punctuation and paragraphs editorial. Compare a published translation before citing. See the note at I.1 on the date of the Latin.',
   confessions:'Augustine, Confessions, tr. J. G. Pilkington in Nicene and Post-Nicene Fathers, first series, vol. 1, ed. Philip Schaff. Public-domain text via Wikisource, compared with the Buffalo printing of 1886, pp. 45–207. All thirteen books. Editorial headings, summaries and footnotes omitted. Transcription slips corrected, paragraphing and punctuation lightly edited. Reading titles, prompts and notes supplied here.',
@@ -158,6 +167,29 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  way:[
+    [0,'Teresa is writing for the sisters of Saint Joseph’s in Ávila. See how long she can talk about friendship before mentioning how many of them there are.'],
+    [2,'In the earlier version of the Way, the daughters who want to be taught to pray get a lesson in a game.'],
+    [3,'The two prayers are the Hail Mary and the Our Father.'],
+    [4,'The last paragraph describes the suffering of Christ in graphic detail. You can stop at the end of §3 with the glance he longs for.']
+  ],
+  foundations:[
+    [0,'He has had responsibility for others for fifteen years. The liberty Teresa admires in him may be easier to recognise if you leave his hours of work to him.'],
+    [2,'Teresa and her brother Lorenzo are looking for a house for the sisters in Seville. There are two very different bargains.']
+  ],
+  toledo:[
+    [0,'To María de San José, prioress in Seville. Their “Father” here is Jerónimo Gracián.'],
+    [1,'Jerónima de Tapia has died. Teresa is writing to Diego, her nephew and Jerónima’s husband. Her certainty about the time of a death can be hard to hear.'],
+    [2,'Diego has now lost a daughter as well as his wife. This letter went with a request from his uncle.']
+  ],
+  seville:[
+    [0,'From Ávila to María in Seville. Near the end Teresa suggests keeping a note without a sister’s knowledge. A sister in need of help deserves to know who will hear her story.'],
+    [1,'Teresa is dictating to Isabel de San Pablo. Watch for a little break in the voice before you get to the signature.'],
+    [3,'Two letters from María in Seville have arrived. Teresa is writing with her own hand again.']
+  ],
+  aminak:[[0,'Aminak remembers a massacre and the taking of children as hostages before the arrival of the monks.']],
+  ashe:[[1,'The pages of the original book around this passage describe killings. We enter with the capture of Walukaga.']],
+  studenica:[[2,'A son remembers the last days of his father. His account of what a dying man could take is no instruction about how to fast.']],
   'antony-letters':letterIntroductions,
   confessions:[
     [0,'You will hear Augustine address God even when he seems to be talking to himself. Try reading a few sentences aloud. I.1 means Book I, paragraph 1.'],
@@ -417,6 +449,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
       [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
   },
+  ...avilaNotes,
   castle:castleNotes,
   'antony-letters':letterNotes,
   confessions:{
