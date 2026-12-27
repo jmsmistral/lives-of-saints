@@ -1,3 +1,4 @@
+import {alexandrianNotes,menologionNotes,metaphrastesNotes} from './alexandrian-notes.ts'
 import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
 import {diveyevoNotes} from './diveyevo-notes.ts'
@@ -16,6 +17,8 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 export const originals:Record<string,[tag:string,language:string,unit:string]>={
   'antony-letters':['la','Latin','column'],
   feast:['la','Latin','column'],
+  menologion:['grc','Greek','page'],
+  metaphrastes:['grc','Greek','column'],
   judgement:['grc','Greek','column'],
   'gaza-sayings':['grc','Greek','column'],
   'gaza-letters':['cu','Church Slavonic','page'],
@@ -31,6 +34,9 @@ export const bylines:Record<string,string>={
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
   diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
+  alexandrian:'Anonymous · working translation from the Greek of Wessely’s first text, 1889',
+  menologion:'Menologion of Basil II · translated here from the Greek on p. 29',
+  metaphrastes:'Attributed to Symeon Metaphrastes · working translation from the Greek of PG 115',
   judgement:'Dorotheos of Gaza · working translation from the Greek in PG 88',
   'gaza-sayings':'The Greek alphabetical collection · translated here from PG 65',
   'gaza-letters':'Dorotheos, John and Barsanuphius · translated here through Church Slavonic, 1852',
@@ -101,6 +107,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  menologion:{0:'theodora'},
   'spiritual-son':{11:'fedCave',21:'fedSkete',46:'akhtyrka',51:'foundersKyiv',58:'fedDoor'},
   sviatohirsk:{4:'fedHerman'},
   erfurt:{0:'erfurt-132v',1:'erfurt-133r',2:'erfurt-133v',3:'erfurt-134r',4:'erfurt-134v',5:'erfurt-135r'},
@@ -115,6 +122,9 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  alexandrian:'The Life of Theodora of Alexandria. New AI-assisted English working translation of the ancient Greek text, Paris, grec 1454, as printed by K. Wessely in 1889. Consulted through Julie Van Pelt’s reproduction of his first text, Ghent, 2019, pp. 414–438. The numbers are hers. Titles are ours. The appendix, punctuation and apparatus are not reproduced.',
+  menologion:'Menologion of Basil II · Vat. gr. 1613, p. 29. AI-assisted transcription and working translation of the Greek of the notice. Accents and punctuation supplied, abbreviations expanded. See the Vatican Library for the whole leaf.',
+  metaphrastes:'Selections from the Life ascribed to Symeon Metaphrastes, PG 115, Paris, 1899. AI-assisted transcription and English. §1 opening, §17 and §21 complete. In the English two readings follow Vatican Library, Pal. gr. 1, ff. 87r and 101r. See the notes on nobility and pay. Punctuation and paragraphing adjusted.',
   judgement:'Dorotheos of Gaza, Instructions. VI in full and four recollections from V, IX, X and XI. Greek from the 1864 copy of Migne, Patrologia Graeca 88. AI-assisted working English and transcription for this guide. The numbering follows the printing. Punctuation, word division and some spellings regularised. Section headings supplied. The Latin and some uncertain readings are discussed in the notes.',
   'gaza-letters':'Ten questions of Dorotheos and the replies of John and Barsanuphius. New AI-assisted working English through the Optina Church Slavonic version, Moscow, 1852, pp. 240–243, 247–249, 251–252. Spellings and punctuation lightly regularised. Editorial headings and paragraphs. The printed footnotes are omitted. For a translation directly from Greek see John Chryssavgis, Letters, volume 1.',
   'gaza-sayings':'Isaac of Thebes 1 and Ammonas 10, Greek alphabetical collection. AI-assisted English and transcription from the Greek of PG 65, Paris, 1864, cols. 240 and 121–124. Word divisions, punctuation and accents normalised. Printed note numbers omitted.',
@@ -513,6 +523,9 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  alexandrian:alexandrianNotes,
+  menologion:menologionNotes,
+  metaphrastes:metaphrastesNotes,
   judgement:gazaNotes,
   'gaza-letters':correspondenceNotes,
   'gaza-sayings':twoEldersNotes,

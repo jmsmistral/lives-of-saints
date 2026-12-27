@@ -4,6 +4,10 @@
 const lisieux='Translated here from the edited French text · Cent vingt-cinquième mille, 1912'
 const dositheos='Translated here through the Latin of Balthasar Corderius · Acta Sanctorum, February III, 1865'
 export const imprints:Record<string,string>={
+  taGh:'Translated here from the early Greek Life · Wessely, 1889, as printed in Van Pelt, 2019',
+  ta115A:'Translated here from PG 115, 1899 · Greek text with a Latin version',
+  taVatP:'Translated here from the Greek · Vat. gr. 1613, p. 29',
+  taInterpretation:'Julie Van Pelt · doctoral thesis, Ghent University, 2019',
   diveScan:'Working translation from L. M. Chichagov, compiler · Chronicle of Diveyevo, Moscow, 1896',
   lis5:lisieux,lis9:lisieux,lis10:lisieux,lis11:lisieux,
   passLatin:'Translated here from the Latin · J. Armitage Robinson, ed. · Cambridge University Press, 1891',

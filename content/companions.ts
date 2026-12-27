@@ -23,6 +23,8 @@ export const openWith:Record<string,string>={
   diveyevo:'alexandra-price',
   sayings:'antony-rope',
   dorotheos:'gaza-whole',
+  alexandrian:'theodora-road',
+  disguise:'theodora-disguise',
   'gaza-letters':'gaza-books',
   'wounded-by-love':'lamps',
   'soul-and-resurrection':'teacher',
