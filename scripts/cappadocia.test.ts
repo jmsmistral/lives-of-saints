@@ -124,3 +124,29 @@ test('All five Theological Orations run in order with one separately identified 
   assert.match(data[115][1],/Amen\.$/)
   assert.match(data[115][2]!,/Ἀμήν\.$/)
 })
+
+test('The Last Farewell preserves the printing with the correction in sight before §15',()=>{
+  const data=rows('farewell'),work='last-farewell',sections:number[]=[]
+  assert.equal(data.length,27)
+  assert.equal(guides[work].length,12)
+  for(const [i,part] of guides[work].entries()){
+    const r=part.reading,[key,a,b]=r.local!
+    assert.equal(key,'farewell')
+    assert.equal(r.source,'nvOr42')
+    assert.equal(r.work,work)
+    assert.equal(r.anchor,'page='+(74+Number(r.span.match(/pp?\. (\d+)/)?.[1])))
+    if(a<=14&&b>=14)assert.match(passage(work+'-'+(i+1)),/would sooner be parted from this life/)
+    for(let j=a;j<=b;j++){
+      assert.equal(data[j][0].split(' · ')[0],'§'+(j+1))
+      assert.ok(textualNotes.farewell[j])
+      sections.push(j)
+    }
+  }
+  assert.deepEqual(sections,[...data.keys()])
+  assert.deepEqual(data.flatMap((row,i)=>row[2]?[i]:[]),originals.farewell[3])
+  assert.match(data[14][1],/sever anyone/)
+  assert.match(data[14][2]!,/διαζευχθῆναι.*διαζεῦξαι/)
+  assert.match(data[19][2]!,/αἰδέσθητε τὴν πολιὰν ταύτην/)
+  assert.match(data[26][2]!,/σώζοιο τοῖσδε, καὶ σώζοις τούσδε/)
+  assert.match(data[26][1],/Amen\.$/)
+})
