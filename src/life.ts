@@ -5,7 +5,7 @@ import type {Person, Reading} from '../content/model.ts'
 import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, people, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
 import {icon, flourish, compass} from './icons.ts'
-import {printEdition} from './print.ts'
+import {printEdition,printReference} from './print.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
 import {reader} from './store.ts'
 import {termsFor,lookupButton} from './practices.ts'
@@ -69,9 +69,9 @@ function related(id:string) {
   const b=books[book], person=lives[other]
   return `<div class="related">
     <article>${b.art?picture(b.art,true):''}<div><div class="kicker">${guides[book]?'Read the whole book':'Further reading'}</div>
-      <h2>${link('books/'+book,arrowTitle(b.title))}</h2><p>${esc(why)}</p></div></article>
+      <h2>${link('books/'+book,arrowTitle(b.title))}</h2><p>${esc(why)}</p>${printReference(book)}</div></article>
     <article>${person.art?picture(person.art,true):''}<div><div class="kicker">${person.discovery?'A life to discover':'Another life'}</div>
-      <h2>${personLink(other)}</h2><p>${esc(reason)}</p></div></article></div>`
+      <h2>${personLink(other)}</h2><p>${esc(reason)}</p>${printReference(person.reading)}</div></article></div>`
 }
 function furtherPassages(p:Person){
   const focus=p.deeper[2]
@@ -165,7 +165,7 @@ export function life(p:Person){
       <article class="prose">
         <div class="kicker">After reading · Editor’s reflection</div>
         ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${reference(p,i,head)}</h2>${reflection(pp)}</section>`).join('')}
-        <div class="suggestion"><span class="kicker">For this evening · A suggestion</span><p>${esc(p.response)}</p></div>
+        <div class="suggestion"><span class="kicker">For this evening · A suggestion</span>${reflection([p.response])}</div>
         ${furtherPassages(p)}
         ${p.discovery?`<details><summary>Why this life?</summary><p>${esc(p.discovery)}</p></details>`:''}
         <details id="evidence"><summary>Sources and further reading</summary>${evidence(p)}</details>

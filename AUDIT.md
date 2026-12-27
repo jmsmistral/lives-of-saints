@@ -146,3 +146,11 @@ Of 11 new web addresses, seven USCCB chapters returned HTTP 403 to the scripted 
 27 December. All seven new addresses returned 200. Checked the viewer against its manifest, the headings on pp. 294–298 and 349, the painter names at the side and the text against pp. 84 and 136 of Albani’s second part. [Readings and qualifications](editions/cappadocia.md#two-leaves-for-january). The notice on p. 297 is under the fourth of January. Leave the two modern recognitions of Syncletica on 5 January.
 
 24 browser views at four sizes with notes and parallel texts open. On paper the picture was often separate from the credit for the text and the question. Changed single readings with a landscape plate so there is room to study both sides of the image. Tested the four notices in English alone and with the Greek open, A4 and US Letter. All 16 documents had two pages with the miniature and reflection together. Build and 126 tests passed.
+
+### Gregory of Nazianzus and the references at the end of a study
+
+27 December. Checked the two January dates and Benedict XVI’s alternative year of death. McGuckin’s publisher lists 436 pages for ISBN 9780881418644. The Salamanca catalogue describes the 2001 book with xxviii and 433 pages. The listing in Books follows the publisher, without directions by page.
+
+Checked the seven new sections and source notes at 375, 768 and 1280 px. Repaired an exposed link in the closing suggestion and added checks for every life. Revisited all seven notes at each width and tested nine trips into a reading and back. Tested the 69 connected routes at 320 px with largest type and line space, including 150 expandable notes and 2,062 paragraphs. 24 axe checks at two widths with no violations reported.
+
+Printed all 136 studies to PDF. Thirteen ended with under 520 characters. The two recommendations now stay together with their author, edition, access and the other life’s first passage. Checked both headings on the last page of every PDF on A4 (317 pages) and Letter (330). No empty page and no remaining last page under that length. Read the print for Gregory, Ilia and Mary MacKillop. Added a regression test for both references on every life. Production build and 128 tests passed.

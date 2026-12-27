@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {books, guides, nameFor, paths, reading, selections, sourceHref, year, sources} from '../content/library.ts'
-import {printOrder} from '../src/print.ts'
+import {books, guides, lives, nameFor, paths, reading, selections, sourceHref, year, sources} from '../content/library.ts'
+import {printOrder,printReference} from '../src/print.ts'
 import {reader} from '../src/store.ts'
 import {esc} from '../src/shared.ts'
 
@@ -64,4 +64,22 @@ test('a book without a whole reading order prints all its references and the act
     }
     assert.doesNotMatch(page,/<button|undefined|\]\(#\//)
   }
+})
+
+test('each study ends on paper with a book to find and the precise next passage',()=>{
+  for(const p of Object.values(lives)){
+    const [id]=p.deeper, other=lives[p.next[0]]
+    const book=printReference(id), passage=printReference(other.reading)
+    assert.ok(book.includes(esc(books[id].by)),id)
+    assert.match(passage,/class="paper-work">.+? · <cite>/)
+    for(const ref of [book,passage]){
+      assert.match(ref,/class="print-only paper-reference"/)
+      assert.match(ref,/class="paper-edition">[^<]+/)
+      assert.match(ref,/class="paper-locator">.*?class="paper-access">.+? · <a href="https?:/)
+      assert.doesNotMatch(ref,/<button|undefined|\]\(#\//)
+    }
+  }
+  assert.match(printReference('life-of-antony'),/Ellershaw/)
+  assert.match(printReference('gregory-of-nazianzus'),/McGuckin[\s\S]*?9780881418644/)
+  assert.match(printReference(lives.basil.reading),/§§34–35/)
 })

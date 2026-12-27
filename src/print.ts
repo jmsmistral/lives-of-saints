@@ -74,6 +74,12 @@ function bookDetails(id:string,forGuide:boolean,preferred?:string){
     <div class="paper-locator">${forGuide?esc(b.scope)+' · ':''}${access(key,!!r?.local,r?undefined:anchor)}</div>
     ${other?`<p>Reading guide · ${esc(sources[guide.source].edition)} ${access(guide.source)}</p>`:''}`
 }
+// The two recommendations after a study must work away from the screen.
+// Keep the edition used in the guide even if a different one is on the shelf.
+export function printReference(ref:string|Reading){
+  const text=typeof ref==='string'?bookDetails(ref,Boolean(guides[ref])):citation(ref)
+  return `<div class="print-only paper-reference">${text}</div>`
+}
 // Where a number locates the exact reading, the question is more useful
 // beside a paper book than repeated directions for navigating the website.
 const numbered=new Set(['life-of-antony','life-of-martin','life-of-teresa','passion','life-of-macrina',

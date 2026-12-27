@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readdirSync} from 'node:fs'
 import {art,books,extras,guides,lives,people,reading,sources,stops} from '../content/library.ts'
 import {credits} from '../content/local.ts'
+import {life} from '../src/life.ts'
 import {normal} from '../src/find.ts'
 
 test('Personal names and transliterations identify one person, apart from the collective title',()=>{
@@ -83,4 +84,12 @@ test('Passages are accessible or identified as readings in a physical book',()=>
         assert.match(part.anchor,/^\d{8}(-\d+)?:~:text=.+/,id)
     }
   }
+})
+
+test('Editorial links open from the study and the suggestion beneath it',()=>{
+  for(const p of people)assert.doesNotMatch(life(p),/\]\(#\//,p.id)
+  const gregory=life(lives['gregory-nazianzus'])
+  const suggestion=gregory.split('For this evening · A suggestion')[1].split('</div>')[0]
+  assert.match(suggestion,/href="#\/read\/naz-bedside"/)
+  assert.match(gregory,/href="#\/read\/basil-answer"/)
 })

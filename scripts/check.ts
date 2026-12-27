@@ -91,7 +91,7 @@ for(const p of people){
   for(const k of p.books)refBook(k,id)
   if(p.art)pictures.add(p.art)
   expect(lives[p.next[0]]&&p.next[0]!==id&&p.next[1],id+' missing contrasting life')
-  for(const line of p.sections.flat())checkProse(line,id)
+  for(const line of [...p.sections.flat(),p.response])checkProse(line,id)
   checkRead(p.reading,id)
 }
 for(const [id,r] of Object.entries(extras)){

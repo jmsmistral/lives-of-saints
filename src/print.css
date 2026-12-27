@@ -76,7 +76,12 @@
   .compare .parallel h2{margin-block:0 .75em}
   .compare .parallel .meta,.compare .reader-imprint{font-size:10pt}
   .compare .parallel .meta{margin-top:1em}
-  .related{gap:2em}
+  .related{display:inline-grid;vertical-align:top;width:100%;gap:2em}
+  .essay+.divider{margin-block:.8em;break-after:avoid}
+  .essay .suggestion{break-before:avoid}
+  .related .paper-reference{font:10pt/1.26 var(--serif);border-top:.5pt solid var(--line);margin-top:.75em;padding-top:.6em}
+  .paper-reference .paper-work{margin-bottom:.26em}
+  .paper-reference .paper-locator{font:9.5pt/1.28 var(--sans);margin-top:.4em}
   .related h2{font-size:15pt}
   .original .byline{font-size:10pt}
   .reader .page-title{margin-bottom:2.2mm}
