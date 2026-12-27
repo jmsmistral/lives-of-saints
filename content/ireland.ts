@@ -96,6 +96,6 @@ export default {
       ],
       response:'Consider the last meal someone else provided. What did it cost in labour, and was the person who did the work able to sit down too?',
       evidence:[['briLife','The dairy, pp. 61–63, the veil, p. 67, and Lassair, p. 83','pb.61'],['briC','The double monastery and the tradition of hospitality'],['briUC','Kildare and the problem of the name'],['briH','The earlier Latin sources, publisher’s account']],
-      books:['two-lives','brigit'],deeper:['two-lives','Change witnesses. Look for a woman able to command resources as well as one expected to give them away.'],next:['olympias','This deaconess has a small fortune, and no shortage of advice about where it should go.']}
+      books:['two-lives','brigit','south-english'],deeper:['two-lives','Change witnesses. Look for a woman able to command resources as well as one expected to give them away.'],next:['olympias','This deaconess has a small fortune, and no shortage of advice about where it should go.']}
   ]
 } satisfies Batch

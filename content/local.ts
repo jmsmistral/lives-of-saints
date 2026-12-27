@@ -1,3 +1,5 @@
+import {laudNotes} from './laud-notes.ts'
+import {aldhelmNotes,boddekenNotes,rhymeNotes,sermonNotes} from './scholastica-notes.ts'
 import {alexandrianNotes,menologionNotes,metaphrastesNotes} from './alexandrian-notes.ts'
 import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
@@ -16,6 +18,11 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A third field on a section is a transcription aligned with the translation.
 export const originals:Record<string,[tag:string,language:string,unit:string]>={
   'antony-letters':['la','Latin','column'],
+  laud:['enm','Middle English','line'],
+  cassino:['la','Latin','line'],
+  boddeken:['la','Latin','page'],
+  aldhelm:['la','Latin','page'],
+  bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
   menologion:['grc','Greek','page'],
   metaphrastes:['grc','Greek','column'],
@@ -34,6 +41,11 @@ export const bylines:Record<string,string>={
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
   diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
+  laud:'South English Legendary · from the Middle English of Laud Misc. 108',
+  cassino:'Two poems from Monte Cassino · working translations from the Latin',
+  boddeken:'Anonymous · working translation from the Latin in Acta Sanctorum',
+  aldhelm:'Aldhelm of Sherborne · working translation from Ehwald’s Latin, 1919',
+  bertarius:'Attributed to Bertarius · working translation from the Basel Latin, 1563',
   alexandrian:'Anonymous · working translation from the Greek of Wessely’s first text, 1889',
   menologion:'Menologion of Basil II · translated here from the Greek on p. 29',
   metaphrastes:'Attributed to Symeon Metaphrastes · working translation from the Greek of PG 115',
@@ -122,6 +134,11 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  laud:'New AI-assisted working versions in modern English prose. The Middle English is from Carl Horstmann, The Early South-English Legendary I, Early English Text Society (1887), no. 34, pp. 197–199, and no. 32, pp. 192–193. Public domain, Internet Archive. Editorial breaks. The midpoint of each line has a raised dot. Some punctuation and capitals adjusted. The brackets are Horstmann’s. Marginal references and footnotes omitted.',
+  cassino:'New AI-assisted English working versions in pairs of lines, with the echoes varied and some lines turned round to make room for them. I. Sponsa decora Dei, Latin from d’Achery and Mabillon, Acta Sanctorum Ordinis S. Benedicti I, Paris, 1668, pp. 42–44, compared with Vat. lat. 1202. II. Invocation and O benedicta soror, Latin from Opera Bedae Venerabilis VII, Basel, 1563, cols. 488–489. Both from e-rara. Spelling, capitalisation, stops and accents normalised. Abbreviations expanded. For two changes in translation see the notes on I.76 and II.13. Compare Gabriel Silagi’s edition of 1979 and Adriano Russo’s study of 2022.',
+  boddeken:'Alia vita, BHL 7523. New AI-assisted English working translation. Latin as printed in Acta Sanctorum, February II (1658), from the transcription at the Ökumenisches Heiligenlexikon, compared with the 1864 printing, pp. 403–404. Spelling and punctuation lightly regularised. Abbreviations expanded, marginalia and footnote letters omitted. Read naturaliter and pertransire in §§4 and 7. The editors dispute some of the information in this Life. See the notes alongside it.',
+  aldhelm:'De virginitate. Both passages on Scholastica. New AI-assisted English working translation in prose. Latin from Rudolf Ehwald, Aldhelmi Opera, Monumenta Germaniae Historica, 1919, p. 300 and pp. 436–437. Angle brackets mark the letters the editor supplies. The breaks between groups of verses are ours. See Consolino in the notes for the readings of the heart and the fleeces.',
+  bertarius:'In natale sanctae Scolasticae virginis. Complete sermon, here in 24 divisions. New AI-assisted English working translation. Latin transcribed from Opera Bedae Venerabilis VII, Basel, 1563, cols. 477–488, e-rara, University Library Basel, UBH Aleph D II 3. Abbreviations expanded, spelling, capitals and punctuation lightly regularised. The attribution to Bede belongs to this printing. The alternative attribution to Bertarius has been challenged. See the first note. The words from Scripture and Gregory follow the sermon, with occasional corrections explained in the notes. For older and later readings see the links to Vat. lat. 1202 and the 1668 printing.',
   alexandrian:'The Life of Theodora of Alexandria. New AI-assisted English working translation of the ancient Greek text, Paris, grec 1454, as printed by K. Wessely in 1889. Consulted through Julie Van Pelt’s reproduction of his first text, Ghent, 2019, pp. 414–438. The numbers are hers. Titles are ours. The appendix, punctuation and apparatus are not reproduced.',
   menologion:'Menologion of Basil II · Vat. gr. 1613, p. 29. AI-assisted transcription and working translation of the Greek of the notice. Accents and punctuation supplied, abbreviations expanded. See the Vatican Library for the whole leaf.',
   metaphrastes:'Selections from the Life ascribed to Symeon Metaphrastes, PG 115, Paris, 1899. AI-assisted transcription and English. §1 opening, §17 and §21 complete. In the English two readings follow Vatican Library, Pal. gr. 1, ff. 87r and 101r. See the notes on nobility and pay. Punctuation and paragraphing adjusted.',
@@ -523,6 +540,18 @@ export const introductions: Record<string,[index:number, note:string][]>={
 }
 
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
+  ben:{
+    32:['Whose hands?','The boy’s body has lain on the ground. Look for the moment at which Benedict puts his own body in the same place. The word “power” at the end is very carefully qualified. What part of the action can the man on the ground perform on his own? The question Peter asks next is the reason we hear about Scholastica.'],
+    33:['What Paul heard','The first thing we are told is that a man very dear to God did not get what he wanted. Read the next line of Paul’s letter too. He has an answer. His trouble remains.\\n\\nThe older English here gives us mutual comfort over the course of the night. The Latin has the sense of filling each other up, taking turns. They have been at the table the whole time. See what a sermon read in the abbey makes of [the position of those hands](#/read/scholastica-hands).',
+      [['io2Cor12','Paul’s request and the reply · 2 Corinthians 12.7–9','55012007'],['scDys','The last sentence of 33.4 · look for satiarent'],['geLove','1 John 4.7–12','70004008']]],
+    34:['How large is a cell?','What the English calls a nunnery is her own cell or dwelling, cella propria, in Latin. A great deal has been built around those words. The women of Stanbrook tell the story with some reserve.\\n\\nFor a more certain piece of geography follow the instructions to the brothers. Where exactly was her brother proposing to lie when his time came?',
+      [['scDys','The first sentence of 34'],['scStan','A patron of Benedictine women · read through to the prayer'],['scFranchi','Roberta Franchi on the two chapters · abstract and link to the Italian study']]]
+  },
+  laud:laudNotes,
+  cassino:rhymeNotes,
+  boddeken:boddekenNotes,
+  aldhelm:aldhelmNotes,
+  bertarius:sermonNotes,
   alexandrian:alexandrianNotes,
   menologion:menologionNotes,
   metaphrastes:metaphrastesNotes,

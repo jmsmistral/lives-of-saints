@@ -225,8 +225,8 @@ details .kicker{margin:2em 0 1em}
 .original .chapter-argument{font-style:italic;color:var(--soft);break-after:avoid;text-wrap:pretty}
 .original .monogram{letter-spacing:.17em;text-align:center;color:var(--wine);break-after:avoid}
 .original .stanza{line-height:calc(var(--leading) * .96);break-inside:avoid}
-.stanza span{display:block;padding-left:1.4em;text-indent:-1.4em}
-.stanza span+span{margin-left:.72em}
+.stanza span{--indent:min(1.4em,6.4vw);display:block;padding-left:var(--indent);text-indent:calc(-1 * var(--indent));text-wrap:pretty}
+.stanza span+span{margin-left:min(.72em,3.25vw)}
 .original section h3{position:absolute;right:calc(100% + 1.4rem);top:.21rem;font:500 1.15rem/1.25 var(--serif);color:var(--wine);width:112px;text-align:right;text-wrap:balance}
 .original section h3.inset{position:static;width:auto;color:var(--red);text-align:left;font:italic 500 calc(1.48rem * var(--factor))/1.2 var(--serif);margin:1.75em 0 .67em}
 .original section:first-of-type h3.inset{margin-top:0}
@@ -236,7 +236,7 @@ details .kicker{margin:2em 0 1em}
 .original .parallel-text summary{color:var(--soft)}
 .original .parallel-text summary:hover{color:var(--wine)}
 .original .parallel-text[open] summary{margin-bottom:.65rem}
-.original .parallel-text>div{padding-left:1.05em;border-left:1px solid var(--gold);hyphens:auto}
+.original .parallel-text>div{padding-left:min(1.05em,4.2vw);border-left:1px solid var(--gold);hyphens:auto}
 .original .parallel-text p{font-size:calc(1.25rem * var(--factor))}
 /* The font's Latin localisation changes every u to v. Keep each Latin witness’s spelling. */
 .original .parallel-text [lang=la] p{font-feature-settings:"locl" 0}
