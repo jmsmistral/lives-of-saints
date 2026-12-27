@@ -16,7 +16,7 @@ import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './pract
 import {printOrder} from './print.ts'
 import {margins} from '../content/margins.ts'
 import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms} from '../content/library.ts'
-import {act, artCredit, esc, evidence, link, mark, note, refEntry, save, saveEdition, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {act, artCredit, esc, evidence, link, mark, note, citationList, save, saveEdition, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {route} from './route.ts'
 import {currentPlace,identifyParagraphs,returnToPlace} from './place.ts'
@@ -318,7 +318,7 @@ document.addEventListener('click',async e=>{
     case 'art':showModal('The illustration',`<img src="./art/${art[key].file}" alt="${esc(art[key].alt)}">${artCredit(key)}`,'lightbox');break
     case 'margin':{
       const p=lives[key], index=Number(btn.dataset.section)
-      const notes=margins[key][index].map(n=>refEntry(p.evidence[n-1])).join('')
+      const notes=citationList(margins[key][index].map(n=>p.evidence[n-1]))
       showModal(esc(p.sections[index][0]),notes+'<div class="actions">'+act('evidence','All sources for '+esc(p.name),'under',key)+'</div>')
       break
     }

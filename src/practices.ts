@@ -1,7 +1,7 @@
 import {art, books, extras, lives, personFor, reading, readingTitle, stops, terms} from '../content/library.ts'
 import {chapters,headwords} from '../content/practices.ts'
-import type {Citation, Person} from '../content/model.ts'
-import {act,arrowTitle,esc,link,locator,picture,readingMeta,reflection,refEntry,roman,sourceLinks,titlePage,tools} from './shared.ts'
+import type {Person} from '../content/model.ts'
+import {act,arrowTitle,esc,link,locator,picture,readingMeta,reflection,citationList,roman,sourceLinks,titlePage,tools} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 
@@ -89,13 +89,11 @@ export function lookup(id:string){
 }
 function termSources(id:string){
   const t=terms[id]
-  const groups:Record<string,Citation[]>={}
-  for(const ref of t.sources)(groups[ref[0]]??=[]).push(ref)
   return `<details class="word-refs"><summary>Sources and editions</summary>
     <div class="kicker">For the passages</div>
     ${t.readings.map(r=>`<details><summary>${esc(readingTitle(r))}</summary>${sourceLinks(reading(r))}</details>`).join('')}
     <div class="kicker">For this entry</div>
-    ${Object.values(groups).map(([ref,...also])=>refEntry(ref,undefined,also)).join('')}</details>`
+    ${citationList(t.sources)}</details>`
 }
 function passages(id:string){
   return `<div class="word-passages">${terms[id].readings.map(key=>{

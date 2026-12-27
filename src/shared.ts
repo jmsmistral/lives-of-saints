@@ -70,8 +70,19 @@ export function refEntry([id,where,loc]:Citation,anchor?:string,also:Citation[]=
   return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title).replaceAll(' ·','&nbsp;·'))}</h3>
     <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
     ${where?`<p class="why">${esc(where)}</p>`:''}
-    ${also.map(([,label,at])=>`<p>${ext(sourceHref(id,at),esc(label),'under')}</p>`).join('')}
+    ${also.map(([,label,at])=>at?`<p>${ext(sourceHref(id,at),esc(label),'under')}</p>`:`<p class="why">${esc(label)}</p>`).join('')}
     <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small>${book?saveEdition(book,id):''}</div>`
+}
+// Many passages in one edition still give us only one witness.
+// Preserve every locator and keep the order in which the sources first occur.
+export function citationList(refs:Iterable<Citation>){
+  const groups=new Map<string,Citation[]>()
+  for(const ref of refs){
+    const id=ref[0], group=groups.get(id)
+    if(group)group.push(ref)
+    else groups.set(id,[ref])
+  }
+  return [...groups].map(([id,entries])=>entries.length===1?refEntry(entries[0]):refEntry([id,''],undefined,entries)).join('')
 }
 export function sourceLinks(r:Reading) {
   const key=r.local?.[0]
@@ -82,10 +93,7 @@ export function sourceLinks(r:Reading) {
     const [file,from,to]=r.local
     for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(JSON.stringify(citation),citation)
   }
-  const groups:Record<string,Citation[]>={}
-  for(const ref of witnesses.values())(groups[ref[0]]??=[]).push(ref)
-  const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+Object.values(groups)
-    .map(([ref,...others])=>refEntry(ref,undefined,others)).join(''):''
+  const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+citationList(witnesses.values()):''
   return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further
 }
 export function recognition(p:Person){
@@ -99,7 +107,7 @@ export function recognition(p:Person){
 export function evidence(p:Person){
   const refs=[...p.evidence]
   for(const [,src,detail,anchor] of p.recognition) if(!refs.some(([ref,,at])=>ref===src&&(!anchor||anchor===at)))refs.push([src,detail,anchor])
-  return `<h3 class="kicker">Evidence for this life</h3>${refs.map(ref=>refEntry(ref)).join('')}<h3 class="kicker">Further reading</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
+  return `<h3 class="kicker">Evidence for this life</h3>${citationList(refs)}<h3 class="kicker">Further reading</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
 }
 export function bookLine(id:string,reason?:string) {
   const b=books[id]

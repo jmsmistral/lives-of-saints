@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {guides,extras,passageBooks,reading,sources,books} from '../content/library.ts'
+import {guides,extras,passageBooks,reading,sources,books,people,sourceHref} from '../content/library.ts'
 import {beforeText,textualNotes} from '../content/local.ts'
 import {readingHtml} from '../src/life.ts'
-import {esc,reflection,roman,sourceLinks} from '../src/shared.ts'
+import {esc,reflection,roman,sourceLinks,citationList} from '../src/shared.ts'
 import {printOrder} from '../src/print.ts'
 import {route} from '../src/route.ts'
 
@@ -83,4 +83,15 @@ test('All notes open beside the relevant paragraph and lead back to named source
   assert.equal(books[key].editions[0][0],'anMigne')
   assert.match(reflection(['[Test](#/books/antony-letters)']),/href="#\/books\/antony-letters"/)
   assert.match(reflection(['[Test](#/practices/fasting)']),/href="#\/practices\/fasting"/)
+})
+
+test('Each source is typeset once, even when several paragraphs point to it',()=>{
+  for(const person of people){
+    const html=citationList(person.evidence)
+    assert.equal((html.match(/class="reference"/g)??[]).length,new Set(person.evidence.map(([id])=>id)).size,person.id)
+    for(const [id,line,anchor] of person.evidence){
+      assert.ok(html.includes(esc(sourceHref(id,anchor))),person.id+' '+id)
+      assert.ok(plain(html).includes(esc(line)),person.id+' '+line)
+    }
+  }
 })
