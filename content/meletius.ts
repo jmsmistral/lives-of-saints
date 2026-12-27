@@ -47,7 +47,7 @@ const guide:GuidePart[]=[
       'A lamp goes out, a ship sinks inside the harbour. The orator has described the scale of his loss. Now he names the very small thing he needs from the people in front of him.',
       'From the riches they came with to the two speakers Gregory calls Ephraim and Manasses. Hear the way he uses each half of one line of Paul.',
       ['nzBody','In earthen vessels · 2 Corinthians 4.7','55004007'],['scilLove','An exchange · Romans 12.15','53012015']),
-    pause:'The first half was easy. They had a wedding to celebrate. How could one person return to another a tear that has to be freely shed?'},
+    pause:'They had a wedding to celebrate. Who could return a tear that has to be freely shed? Keep the wreck in mind for [a different voyage](#/read/meletius-antioch-4).'},
   {movement:room,title:'Fingers that spoke',
     reading:part(7,9,'514',3,
       'The story of Job supplies all manner of ways a person can be hurt. Which of them will do for a whole Church? Watch an image of a body in pain give way to the memory of an actual face.',
@@ -119,7 +119,7 @@ export const meletiusNotes:Record<number,[string,string,Citation[]]>={
     [ark,veil,['geGain','The mirror · 1 Corinthians 13.12','54013012']]],
   19:['A sandal for the soul','The garments come from the story of the first couple leaving the garden. The man who can approach holy ground without shoes is Moses. Between the two is a difficult line. The Greek printed beside this passage speaks of a breaking of limbs or members, μελῶν. “Bonds” in the English fits the line from the psalm that follows it.',
     [['perEve','Clothes of skin · Genesis 3.21','01003021'],['ymOration','μελῶν and δεσμούς · col. 861','page=437'],['ymBonds','Death and release · Psalm 116.15–16','23116015'],['ymSnare','The escaped bird · Psalm 124.7','23124007'],['syEx3','The command to Moses · Exodus 3.5','02003005']]],
-  20:['The bones on the road','Joseph asked his people to take his bones with them when God brought them up out of Egypt. Gregory has a description for them to take to Antioch too. Listen to the imperatives now. What we are hearing is the story he asks them to tell. There is no way to count the lamps or to tell how many people did what he describes.',
+  20:['The bones on the road','Joseph asked his people to take his bones with them when God brought them up out of Egypt. Gregory has a description for them to take to Antioch too. Listen to the imperatives now. What we are hearing is the story he asks them to tell. There is no way to count the lamps or to tell how many people did what he describes. Read [what John Chrysostom makes of the time on the road](#/read/meletius-antioch-7) when he addresses the people at the other end of the journey.',
     [['ymJacob','An oath · Genesis 50.25','01050025'],['ymJoseph','Moses remembers · Exodus 13.19','02013019'],['ketPaul','What to say to one another · 1 Thessalonians 4.13–18','60004013']]],
   21:['The cloths','A cloth that has touched a body can be a relic. The English word “amulets” brings out the expectation of protection. Gregory gives no instructions and records no cure here. Compare the account of the cloths taken from Paul in Acts. On this occasion the people have to take pieces from the coverings of the dead man’s face. What do they believe a body can still give?',
     [['ymOration','σουδάρια and φυλακτήρια near the foot of col. 861','page=437'],['syActs19','Cloths and healing · Acts 19.12','52019012'],procession]],
@@ -156,6 +156,6 @@ export default {
         'Meletius of Antioch has died at the council in Constantinople. His body is going home. People who could not be there will want to know what happened. Gregory has instructions for the bearers.',
         'From the people carrying the bones to the last prayer. Follow the lights and the hands reaching for the cloths.',
         death,procession),
-      note:'Compare [the space another Gregory gives the procession](#/read/gregory-poems-28). What does each writer make time to notice and what are the demands on him once the body is gone?'}
+      note:'Compare [the space another Gregory gives the procession](#/read/gregory-poems-28). What does each writer make time to notice? And what happens [at the tomb in Antioch](#/read/meletius-antioch-1) some years later?'}
   }
 } satisfies Batch

@@ -57,7 +57,7 @@ export default {
       ],
       response:'Read back from the prison to the table. Which cost would be met by giving money and which by going somewhere?',
       evidence:[['chr50','§§3–5, especially Peter and the cup of cold water'],['chrV','Silpius, illness and service as a priest'],['chrV2','Opposition and banishment'],['olyHist','VIII.9, the advice about gifts'],['olyLetter','The fourth letter here, §5']],
-      books:['golden-mouth','wealth','dialogue','olympia'],deeper:['golden-mouth','Follow the changes in the authority of the man who gave this advice, and in the opposition it brought him.'],next:['olympias','Meet the woman whose gifts he questioned, answering questions from a very different authority.']},
+      books:['golden-mouth','wealth','dialogue','olympia','meletius-antioch'],deeper:['golden-mouth','Follow the changes in the authority of the man who gave this advice, and in the opposition it brought him.'],next:['olympias','Meet the woman whose gifts he questioned, answering questions from a very different authority.']},
     {id:'olympias',name:'Olympias the Deaconess',aliases:['Olympia','Olympiada','Olympiade','Olympias of Constantinople'],dates:'4th century – c. 410',century:5,region:'Asia Minor',place:'Constantinople, Cyzicus and Nicomedia',setting:'Early',states:['Widow','Deaconess','Founder','Exile'],themes:['Almsgiving','Freedom','Discernment','Wealth','Friendship','Illness','Exile','Hospitality'],art:'olympias',extended:true,
       recognition:[['Catholic','olyN','Roman Martyrology · Nominis lists a local feast on 25 July'],['Eastern Orthodox','olyO','OCA · 25 July']],
       discovery:'Read the woman on the receiving end of a celebrated preacher’s advice. Bishops also took advice from her.',

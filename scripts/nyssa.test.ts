@@ -68,3 +68,31 @@ test('A hand at the council, on the road home and in two accounts of the funeral
   assert.match(textualNotes['own-life'][68][1],/#\/read\/for-meletius-3/)
   assert.match(textualNotes['own-life'][71][1],/#\/read\/meletius-lamps/)
 })
+
+test('From the funeral in Constantinople to the feast in Antioch and back',()=>{
+  const work='meletius-antioch',data=rows(work)
+  const all:number[]=[]
+  for(const {reading:r} of guides[work]){
+    const [key,a,b]=r.local!
+    assert.equal(key,work)
+    assert.equal(r.source,'yaSaint')
+    assert.equal(sources[r.source].by,'John Chrysostom')
+    const col=parseInt(data[a][0].split(' · ')[1])
+    assert.equal(r.anchor,'page='+(col<517?111:col<519?112:115))
+    for(let i=a;i<=b;i++){
+      all.push(i)
+      const [tag,en,gr]=data[i]
+      assert.equal(tag.split(' · ')[0],String(i+1))
+      assert.ok(gr&&en&&!/[a-zA-Z∆]/.test(gr))
+    }
+  }
+  assert.deepEqual(all,Array.from({length:24},(_,i)=>i))
+  assert.match(data[7][2]!,/ῥίζας/)
+  assert.match(data.at(-1)![2]!,/Ἀμήν\.$/)
+  for(const k of ['the-carriage','a-name-at-home'])assert.equal(passageBooks[k],work)
+  assert.match(readingHtml(reading('the-carriage'),data),/a snowstorm of stones/i)
+  assert.match(guides[work][3].pause,/#\/read\/for-meletius-2/)
+  assert.match(guides['for-meletius'][1].pause,/#\/read\/meletius-antioch-4/)
+  assert.match(textualNotes.meletius[20][1],/#\/read\/meletius-antioch-7/)
+  assert.match(textualNotes[work][18][1],/#\/read\/meletius-lamps/)
+})
