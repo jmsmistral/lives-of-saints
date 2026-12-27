@@ -7,11 +7,16 @@ const volume='alBook'
 const short='alKattady'
 const other='alphonsa-beatitudes'
 const friar='Aloysius Kattady'
+const study='Kerala Christian Sainthood: Collisions of Culture and Worldview in South India'
+const historian='Corinne G. Dempsey'
 const modern='St Alphonsa · A Woman of Beatitudes'
 const art={collection:'Wikimedia Commons',licence:'CC BY-SA 4.0 · resized',licenceUrl:'https://creativecommons.org/licenses/by-sa/4.0/',checked:'2026-12-26'}
 const edition='St Joseph’s Press, Trivandrum, fourth edition, 1956. Kerala Digital Archive, 153 scanned pages, around 25 MB. For the Life and letters add 34 to the printed page number.'
 export default {
   sources:{
+    alResearch:s(study,historian,'Oxford University Press, 2001. Print ISBN 9780195130287. Publisher’s abstract and contents. Oxford may ask for browser verification and an institutional login. Use the catalogue link below to find the print edition.','https://academic.oup.com/book/12854','Borrow','English','2026-12-27'),
+    alDempsey:s('The Life and Cult of Sr. Alphonsa: A Celebration of Complexity and Paradox',historian,'Chapter 4 of Kerala Christian Sainthood, pp. 115–55. The abstract is available from Oxford Academic.','https://academic.oup.com/book/12854/chapter-abstract/163136294','Preview','English','2026-12-27'),
+    alStudy:s(study,historian,'Google Books record with publisher, contents and identifiers. Preview and library links vary by region.','https://books.google.com/books?id=lN9CxynGdo8C','Uncertain','English','2026-12-27'),
     alCanon:s('Canonisation of four blesseds','Benedict XVI','12 October 2008. Read from the citation of Isaiah 25.8 through the paragraph on Alphonsa.','https://www.vatican.va/content/benedict-xvi/en/homilies/2008/documents/hf_ben-xvi_hom_20081012_canonizzazioni.html'),
     alProfile:s(name,'Holy See','Biographical account for 12 October 2008. Includes the attempts to arrange a marriage, her injury and selections from her diary.','https://press.vatican.va/news_services/liturgy/saints/2008/ns_lit_doc_20081012_alfonsa_en.html'),
     alLocal:s('Life of St Alphonsa','St Alphonsa Shrine, Eparchy of Palai','The account from Bharananganam. It tells of the novena to Chavara and the recovery reported by the novices.','https://alphonsa.org/about/life'),
@@ -29,6 +34,9 @@ export default {
       note:'Written close to the events. The preface tells us how much the author owes to a Malayalam account by her confessor and to friends who reworked his English. For a full reading use this fourth edition. The guide takes in the preliminary pieces, then every chapter and the separate letters and reports. Some readers will find the language about self-denial very hard. Keep the woman who prepares the bath on p. 61 in mind as you read. The large scan has no searchable text.',
       borrow:'For the years of illness. The letters after the narrative can overturn the impression left by a page of praise. Look for the fourth edition or use the open scan here.',
       editions:[[volume,'The preface starts on file page 11. For just the complete Life, begin with chapter I on file page 35 and finish on 117.','page=11'],['alLetters','The preamble begins on p. 87, after the Life. It explains how little remains in her own hand.','page=121'],['alProfile','For a short text you can search and enlarge. Look for the period 1930–35 and the account of her writing work.']]},
+    'kerala-christian-sainthood':{title:study,by:historian,genre:'Commentary',scope:'A study of devotion in Kerala · chapter 4 on Alphonsa',art:'alT',
+      note:'People who have heard the story of a woman in almost constant pain come to her to ask for relief. Can anyone who hears only one side of that exchange understand the devotion? Dempsey brings the lives of pilgrims into view alongside the Lives of the saints. Read chapter 4 after Chacko’s reports of favours. For the larger question of what neighbours of different faiths can recognise in one another’s holy people, borrow the whole study.',
+      editions:[['alResearch','For the contents and the author’s account of her methods. Published seven years before the canonisation, so it still speaks of Sister Alphonsa.'],['alDempsey','The abstract sets out the problem of suffering and the comparison with Hindu understandings of women’s renunciation. These recommendations follow the author’s summaries.'],['alStudy','Alternative catalogue entry with a link to find a library.']]},
     [other]:{title:modern,by:friar,genre:'Life',scope:'A Franciscan reading her through the Beatitudes',
       note:'If you prefer a short modern book in print, try this one. According to St Pauls the author spoke to two of her companions. His starting point is the face of Jesus in the Beatitudes. Read Matthew 5.1–12 first, keeping track of what is promised to those who mourn. I have verified the publisher’s description and the catalogue record.',
       editions:[[short,'For the whole volume, in print from Mumbai.'],['alKattadyCat','For a library request, search with the longer subtitle and the ISBN.']]}
@@ -92,6 +100,6 @@ export default {
       ],
       response:'If you are tempted to tell someone they never complain, consider making it easier for them to tell you what hurts.',
       evidence:[['alBook','Chacko’s preface, pp. v–vii, and his account of family life at pp. 4–7. His judgement on the injury is on p. 15.','page=11'],['alProfile','Upbringing, opposition to her vocation, teaching and correspondence. See also the profession on 12 August 1936 and death on 28 July 1946.',webText('The period 1930')],['alLocal','The novices’ prayer and the reported appearance of Chavara.',webText('Her condition remained crucial')],['alBook','Care at night, the bath and the servant’s reply on pp. 60–62. The report comes through Chacko, who does not give her name here.','page=94'],['alLetters','Her director’s comparison, 30 November 1943, pp. 91–92. For the petition for health see p. 96.','page=125'],['alLetters','Cheerfulness, complaint and the need for consolation, February 1946, pp. 97–100. These are extracts.','page=131'],['alCanon','The promise in Isaiah and the invitation to the feast.',webText('These words of the prophet Isaiah')]],
-      books:[book,other],deeper:[book,'After chapter X, take a detour to the letter of February 1946. Then read the whole book with two different accounts of her silence in mind.','alphonsa-silence'],next:['moses','Moses carries other people’s water until he can carry no more. What does his elder hear in his determination to keep going?']}
+      books:[book,other,'kerala-christian-sainthood'],deeper:[book,'After chapter X, take a detour to the letter of February 1946. Then read the whole book with two different accounts of her silence in mind.','alphonsa-silence'],next:['moses','Moses carries other people’s water until he can carry no more. What does his elder hear in his determination to keep going?']}
   ]
 } satisfies Batch

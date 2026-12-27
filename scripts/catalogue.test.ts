@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import {books, extras, guides, lives, paths, people, personFor, reading, sources, stops} from '../content/library.ts'
 import {additionalStates, interests, questions, subjectsByWord} from '../content/finding.ts'
 import {emptyBooks, emptyLives, facets, findBooks, findLives, findPassages, findPaths} from '../src/indices.ts'
-import {invitation, searchPanel} from '../src/catalogue.ts'
+import {beside} from '../content/companions.ts'
+import {printOrder} from '../src/print.ts'
+import {esc} from '../src/shared.ts'
+import {bookPage, invitation, searchPanel} from '../src/catalogue.ts'
 import {normal} from '../src/find.ts'
 
 test('Every displayed name and variant, across scripts, leads back to the person',()=>{
@@ -85,5 +88,17 @@ test('Works and recommended editions are distinct entries',()=>{
     const b=books[work]
     assert.ok(b.borrow&&b.editions.some(([id])=>id===edition),interest)
     assert.ok(sources[edition].checked&&sources[edition].url.startsWith('https:'),interest)
+  }
+})
+
+test('A free reading beside a library book has its own title, reference and link',()=>{
+  for(const [id,[key,reason]] of Object.entries(beside)){
+    const html=bookPage(id),title=lives[key]?.title??extras[key]?.title??stops[key].part.title
+    const r=reading(key),s=sources[r.source]
+    assert.ok(html.includes('href="#/read/'+key+'"'),id)
+    assert.ok(html.includes(esc(reason))&&html.includes(esc(s.title)),key)
+    assert.ok(html.replace(/<[^>]*>/g,'').replaceAll('&nbsp;',' ').includes(esc(title)),key)
+    assert.ok(printOrder('books/'+id).includes(esc(reason)),id)
+    assert.ok(!printOrder('shelf',['books/'+id]).includes(esc(reason)),id)
   }
 })

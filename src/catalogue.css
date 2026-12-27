@@ -104,3 +104,8 @@
   .five-minutes .text-link{margin-right:.8rem}
 }
 @media print{.five-minutes,.index-return,.borrow,#matches{display:none}}
+
+.beside{margin-top:2rem;padding:.2rem 0 .2rem clamp(1rem,2vw,1.7rem);border-left:2px solid var(--gold)}
+.beside>h2{margin:.27em 0;font-size:calc(1.85rem * var(--factor))}
+.beside .duration,.beside .meta{margin:.22em 0}
+.beside p:last-child{font-size:var(--small);line-height:var(--leading);color:var(--soft);margin-top:.55em}

@@ -1,7 +1,8 @@
-import {books,extras,guides,lives,people,personFor,reading,selections,sources,stopId,terms,paths} from '../content/library.ts'
+import {books,extras,guides,lives,people,personFor,reading,selections,sources,stopId,stops,terms,paths} from '../content/library.ts'
+import {beside} from '../content/companions.ts'
 import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
-import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
+import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
@@ -44,7 +45,7 @@ function resultLives(state:SearchState){
   }).join('')+(result.length>5?returnToSearch:'')
 }
 function readingLabel(id:string){
-  return lives[id]?.title??extras[id].title
+  return lives[id]?.title??extras[id]?.title??stops[id].part.title
 }
 export function livesPage(state:SearchState=emptyLives()){
   const active=Object.values(state.filters).filter(Boolean).length
@@ -235,6 +236,17 @@ function readingOrder(id:string,last:string) {
     <div class="actions">${mark('books/'+id)}${act('jump','Reading order '+icon('up'),'under','contents')}</div>
   </section>`
 }
+function companion(id:string){
+  const choice=beside[id]
+  if(!choice)return ''
+  const [key,reason]=choice, r=reading(key), s=sources[r.source]
+  return `<section class="beside" id="companion">
+    <div class="kicker">To read alongside</div>
+    <h2>${link('read/'+key,arrowTitle(readingLabel(key)))}</h2>
+    <div class="duration">${readingMeta(r)}</div>
+    <p class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite></p>
+    <p>${esc(reason)}</p></section>`
+}
 export function bookPage(id:string){
   const b=books[id], parts=guides[id], key='books/'+id
   const cursor=reader.cursors[key]
@@ -262,6 +274,7 @@ export function bookPage(id:string){
     </div>
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
     <p class="prose">${esc(b.note)}</p>
+    ${companion(id)}
     ${readingOrder(id,last)}
     ${passages?`<section id="passages" tabindex="-1"><h2>Related passages</h2>${passages}</section>`:''}
     ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>

@@ -2,6 +2,7 @@ import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
 import {chapters,headwords} from '../content/practices.ts'
 import {imprints} from '../content/imprints.ts'
+import {beside} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
 import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
@@ -94,9 +95,21 @@ for(const id of [...people.map(p=>p.id),...Object.keys(extras)]){
   expect(k&&p.books.includes(k)&&cites(books[k],r.source)&&selections[k]?.[p.id]?.includes(id),
     id+' needs a book from the same life citing '+r.source+' (set reading.work for ambiguous editions)')
 }
+for(const [key,[id,reason]] of Object.entries(beside)){
+  const r=reading(id),s=sources[r?.source]
+  expect(books[key]&&r&&s&&reason,key+' needs a companion passage and a reason')
+  if(r&&s){
+    expect(r.local||s.access==='Free'||s.access==='Preview',key+' companion is not free')
+    if(r.second)expect(['Free','Preview'].includes(sources[r.second.source]?.access),key+' second text is not free')
+  }
+}
+uniq(Object.values(beside).map(([,reason])=>reason),'companion invitation')
 for(const [id,b] of Object.entries(books)){
   expect(b.title&&b.note&&b.editions.length&&b.scope&&b.by,id+' incomplete book')
   for(const [k,why] of b.editions){source(k,id);expect(why,id+' missing edition note')}
+  if(b.editions.every(([k])=>!['Free','Preview'].includes(sources[k]?.access))&&!selections[id]&&!guides[id]){
+    expect(beside[id],id+' needs a free way in')
+  }
   if(b.art)pictures.add(b.art)
   for(const src of b.partSources??[]){
     expect(used.has(src),id+' unlinked chapter '+src)

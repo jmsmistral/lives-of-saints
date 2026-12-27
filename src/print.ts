@@ -2,6 +2,7 @@ import {books, comparison, guides, lives, nameFor, origin, pairs, paths, personF
 import type {Reading} from '../content/model.ts'
 import {credits,bylines} from '../content/local.ts'
 import {seasons} from '../content/months.ts'
+import {beside} from '../content/companions.ts'
 import {imprints} from '../content/imprints.ts'
 import {esc,locator,roman,selectedReference} from './shared.ts'
 
@@ -91,7 +92,9 @@ function bookOrder(id:string){
         <h3><i>${i+1}</i> ${esc(p.title)} <span>· ${r.minutes} min</span></h3>
         <div class="paper-locator"><a href="${esc(sourceHref(r.source,r.anchor))}">${locator(span)}</a></div>
         <p>${esc(numbered.has(id)?p.pause:r.cue)}</p>${p.skip?paperAlternative(id,p.skip):''}`,'paper-stop')
-    }).join(''):unit(`<p>${esc(b.note)}</p>`)+b.editions.slice(1).map(([k,why])=>
+    }).join(''):unit(`<p>${esc(b.note)}</p>`)+
+      (beside[id]?paperPassage(beside[id][0],'To read alongside',beside[id][1]):'')+
+      b.editions.slice(1).map(([k,why])=>
       unit(`<h3>${esc(sources[k].title)}</h3>${esc(sources[k].by)} · ${esc(sources[k].edition)} · ${access(k)}<p>${esc(why)}</p>`)).join(''))
 }
 function firstOrder(){
