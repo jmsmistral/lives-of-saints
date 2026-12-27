@@ -1,3 +1,4 @@
+import {lyonNotes} from './lyon-notes.ts'
 import {avilaNotes} from './avila-notes.ts'
 import {castleNotes} from './castle-notes.ts'
 import {letterIntroductions,letterNotes} from './antony-letters.ts'
@@ -10,6 +11,7 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  lyon:'Translated by Kirsopp Lake · Eusebius I, 1926',
   way:'Translated by the Benedictines of Stanbrook · revised by Benedict Zimmerman, 1919',
   foundations:'Translated by David Lewis · revised edition with introduction by Benedict Zimmerman, 1913',
   toledo:'Translated by the Benedictines of Stanbrook · volume II, 1921',
@@ -74,6 +76,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  lyon:{8:'lyon-confession'},
   castle:{274:'avila-print',450:'avila-kitchen'},
   ter:{347:'mtOpen'},
   confessions:{13:'ben285',54:'ben287',115:'ben288',122:'ben290',128:'ben301',208:'ben302',222:'ben303',240:'benDeath',411:'ben304'},
@@ -84,6 +87,7 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  lyon:'The letter from Gaul and its setting in Eusebius, The Ecclesiastical History, Book V, Preface to the end of chapter IV. Tr. Kirsopp Lake, Loeb Classical Library, I, 1926, pp. 405–445. Public domain. Punctuation and paragraphing lightly adjusted, section numbers grouped, notes and running heads omitted. The historian himself made the selections. The letters do not survive here in full.',
   way:'Teresa of Ávila, The Way of Perfection. Translated by the Benedictines of Stanbrook, revised by Benedict Zimmerman, OCD. Thomas Baker, London, second edition, 1919. Public domain. Selected paragraphs transcribed from the Wellesley copy. Combined chapter and paragraph numbers supplied for navigation. Spacing, small capitals, type and footnote marks simplified.',
   foundations:'Teresa of Ávila, The Book of the Foundations of S. Teresa of Jesus, translated by David Lewis. New and revised edition with introduction by Benedict Zimmerman, OCD. Thomas Baker, London, 1913. Public domain. Selected paragraphs transcribed from the Toronto copy. Spacing normalised and notes omitted. Chapter numbers added to the paragraph numbers.',
   toledo:'Teresa of Ávila, The Letters of Saint Teresa II, translated and annotated by the Benedictines of Stanbrook. Thomas Baker, London, 1921. Public domain. CXI in part, CLIX and CLX in full. Letter text transcribed from the California copy. Type, line breaks, capitals and spacing simplified. Editorial headings, notes and manuscript notices omitted.',
@@ -449,6 +453,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
       [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
   },
+  lyon:lyonNotes,
   ...avilaNotes,
   castle:castleNotes,
   'antony-letters':letterNotes,
