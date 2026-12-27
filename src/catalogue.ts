@@ -96,7 +96,13 @@ function firstListing(id:string) {
   const editions=books[id].editions
   const first=sources[editions[0][0]]
   const access=first.access==='Uncertain'?'Access uncertain':first.access
-  return (localSelection(id)?'Free reading here · ':'')+(editions.length>1?'First listing · ':'')+first.language+' · '+access
+  const available=Object.values(selections[id]??{}).flat().filter(key=>{
+    const r=reading(key)
+    return r.local||['Free','Preview'].includes(sources[r.source].access)
+  }).length
+  const extracts=available===1?'Free passage':available+' free passages'
+  const heading=localSelection(id)?'Free reading here · ':available?extracts+' · ':''
+  return heading+(editions.length>1?'First listing · ':'')+first.language+' · '+access
 }
 
 export function oneBook(i:number) {

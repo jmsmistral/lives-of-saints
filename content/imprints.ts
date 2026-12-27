@@ -1,8 +1,11 @@
 // Short imprints for pages meant to travel beside the books. Keys refer to
 // source records. The expanded notices with collation and access notes remain
 // in the reader. Where a translation was prepared here, name its source.
+const lisieux='Translated here from the edited French text · Cent vingt-cinquième mille, 1912'
 const dositheos='Translated here through the Latin of Balthasar Corderius · Acta Sanctorum, February III, 1865'
 export const imprints:Record<string,string>={
+  lis5:lisieux,lis9:lisieux,lis10:lisieux,lis11:lisieux,
+  passLatin:'Translated here from the Latin · J. Armitage Robinson, ed. · Cambridge University Press, 1891',
   anMigne:'Working translation from the Latin · J.-P. Migne, Patrologia Graeca 40, 1858, cols. 977–1000',
   ellOriginal:'H. Ellershaw, tr. · Nicene and Post-Nicene Fathers, second series, IV, 1892',
   martOriginal:'Alexander Roberts, tr. · Nicene and Post-Nicene Fathers, second series, XI, 1894',

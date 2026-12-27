@@ -239,7 +239,7 @@ export function passage(id:string,visit?:Visit){
     ${introduction?`<p class="before-text">${esc(introduction)}</p>`:''}
     ${local&&skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p class="opening-text" role="status">Opening the text…</p>${goSource(r,'Open the reference edition','under')}</article>`:''}
-    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,'Open second text')}</div>`:''}
+    ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,r.second.action?undefined:'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${esc(rec.part.pause)}</p></div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}

@@ -6,7 +6,7 @@ const carmel='Archives du Carmel de Lisieux'
 const author='Thérèse of Lisieux'
 const french='Histoire d’une âme écrite par elle-même'
 function printed(chapter:string,url:string){
-  return s(french+' · '+chapter,author,'French printing of 1912, Cent vingt-cinquième mille. This is the arranged text first published in 1898, with revisions. Wikisource, from the BnF copy. English selection here translated from the printed pages. The wording of the manuscripts can differ.',url,'Free','French')
+  return s(french,author,'Chapter '+chapter+'. French printing of 1912, Cent vingt-cinquième mille. This is the arranged text first published in 1898, with revisions. Wikisource, from the BnF copy. English selection here translated from the printed pages. The wording of the manuscripts can differ.',url,'Free','French')
 }
 function leaf(name:string,url:string){
   return s('Autobiographical manuscripts · '+name,author,carmel+'. Photograph of one leaf in the author’s hand. Compare with the separate printed text.',url,'Free','French')
@@ -30,6 +30,7 @@ export default {
   },
   guides:{'story-of-a-soul':taylor},
   extras:{
+    'therese-bird':choice('Where has the bird gone?','lis11','Chapter XI · pp. 217–218','217',4,12,13,'Begin at Comment une âme in the last paragraph of p. 217. Stop at the foot of p. 218, before the new address to the Word.','Pause at the puddle. In the note “Is the bird still in the light?” try the two readings in turn. Then see what [her sister Marie](#/read/therese-marie) thought the story meant.'),
     'therese-christmas':choice('The last Christmas for the shoes','lis5','Chapter V · pp. 73–75','73',4,0,0,'Read from the opening of the chapter to the net full of fish. Notice the sound of the father’s voice at each end of the scene.','If holding back her tears were the whole story this would be a rather sad Christmas. Who else has recovered something? Where does she put the work of Jesus?'),
     'therese-flower':choice('What came away with the flower','lis5','Chapter V · pp. 82–83','82',4,1,1,'Begin when she has settled matters with Céline. Read through the comparison of the stem and the ties that bind her to earth. A plate intervenes between the two pages.','Both of them cry. Would that be possible if the test of conversion at Christmas were never again to shed a tear?'),
     'therese-night':choice('What she sings about heaven','lis9','Chapter IX · pp. 158–161','158',7,2,4,'Start on p. 158, with the days of Easter. Read to the third paragraph on p. 161, stopping before she returns to her wish to fly away.','Try to locate the point at which explaining the darkness to her prioress becomes speaking to God. There is a change in the number of people for whom she can speak. What is she still able to ask?'),

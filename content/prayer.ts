@@ -65,7 +65,7 @@ export const prayer: Record<string,Term>={
       'A much later conversation from the world of Greek monasticism makes that distinction audible. A woman asks Paisios why her thoughts seem so much worse since she entered the monastery. The elder asks whether aircraft seek her permission to fly overhead. His account of temptation includes the devil. Even within that understanding of spiritual warfare he insists on distinguishing an incursion from a welcome.',
       'The return of an unwanted thought, even an appalling one, is no evidence by itself of consent. One can get caught in repeated attempts to prove one’s innocence. Further scrutiny can make a poor remedy. Take a persistent fear of sin to a steady confessor. Distressing or intrusive thoughts are also a reason to seek qualified care.'
     ],
-    readings:['paisios-planes','life-of-antony-2'],
+    readings:['paisios-planes','life-of-antony-2','therese-cousin'],
     sources:[['prEvagrius','Praktikos 6 in Greek and English. Keep the last distinction with the list.'],['paiPlane','The exchange on acquiescence. The published English gives no precise reference to a transcript.',webText('Acquiescence to thoughts')],['catechism','Compare question 596 on temptation and consent.',webText('We ask God our Father not to leave us alone')],['prScruples','A clinical perspective on religious fears and repeated reassurance.']],
     related:['watchfulness','confession','discernment'],themes:['Spiritual warfare']
   },

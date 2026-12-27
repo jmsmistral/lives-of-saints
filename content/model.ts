@@ -34,13 +34,14 @@ export type Reading = {
   work?: string // Explicit choice if several books cite this source.
   span: string
   cue: string
+  action?: string // Specific label for an external document or image
   lead?: string // Brief context before a selected passage, beyond the locator
   minutes: number
   anchor?: string
   local?: [string, number, number]
   intervening?: [first:number, last:number, invitation:string] // Available in place, outside the proposed reading.
   references?: Citation[] // Parallel texts and witnesses for this reading
-  second?: {source: string, span: string, cue: string, anchor?: string}
+  second?: {source: string, span: string, cue: string, anchor?: string, action?: string}
 }
 export type StudySection = [heading: string, ...paragraphs: string[]]
 export type Citation = [id: string, where: string, anchor?: string]

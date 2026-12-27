@@ -26,7 +26,7 @@ export const conversion:Record<string,Term>={
       'Try asking how the person I spoke about would have heard the conversation. Is there something I could put right without spreading the story further? Francis’s preceding chapter asks an angry person to make good the injury to the very person who suffered it.',
       'If the question has to be asked over and over before it feels safe to stop, set aside the exercise. Ask a regular confessor for guidance. The International OCD Foundation describes how repeated reassurance can become part of scrupulosity and how professional support and pastoral care can work together.'
     ],
-    readings:['sales','anger','moses-basket','antony-wind'],
+    readings:['sales','anger','moses-basket','antony-wind','therese-apron'],
     sources:[['devoutSFS','Part III, chapters 8 and 9. See the two examples of the judge.',webText('One of the excellent practices')],['prExam','The opening two paragraphs on preparation.'],['prConscience','§§1783–1785 on formation, Scripture and counsel.'],['prScruples','Repeated checking, the involvement of faith leaders and access to care.']],
     related:['repentance','confession','thoughts'],themes:['Conscience']
   },

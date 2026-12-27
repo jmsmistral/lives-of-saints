@@ -237,7 +237,8 @@ export const introductions: Record<string,[index:number, note:string][]>={
     [5,'A longer version of the winter walk. The printed text differs in small ways from the notebook quoted in the opening pair.'],
     [8,'She has just told her prioress how happy she was to give up ten minutes of prayer to help a sick sister. Now comes a sound she finds hard to bear while she prays.'],
     [9,'She speaks to Jesus. The military language and the desire for martyrdom belong to her imagination of a life in the Church. This selection stops before her catalogue of torments.'],
-    [10,'Thérèse has been imagining other lives she might have led, from priest to missionary, and even the deaths of the martyrs. We leave out the details of those deaths. Now she opens Saint Paul.']
+    [10,'Thérèse has been imagining other lives she might have led, from priest to missionary, and even the deaths of the martyrs. We leave out the details of those deaths. Now she opens Saint Paul.'],
+    [12,'Thérèse is praying. A person who longs to love God wonders why she is so easy to distract. The words about deserving to suffer are hers. Leave the cold and the wet to the bird.']
   ],
   antonysay:[
     [0,'Acedia is the desolation in which even the things one cares for can seem intolerable. Listen for the movement in the answer given to Antony.'],
@@ -556,7 +557,10 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     8:['The noise of two shells','The printed book suggests a rosary. On C 30v, near the top, she compares the sound to two shells rubbing together. A simile tells us how the listener heard it. It cannot tell us what the other sister was doing. The joke about quiet works particularly well alongside [Teresa on the prayer of quiet](#/read/life-of-teresa-15), chapter XIV, §1.', [['lisNoise','C · 30v, the noise']]],
     9:['Two desires','She imagines a priest at the Eucharist. She also imagines Francis declining ordination. Here we learn how Thérèse understood Francis. That is a separate question from what can be established about his life.'],
     10:['Bending down to look again','On p. 213 the line about lowering herself is set in quotation marks and attributed in a footnote to John of the Cross. Look at the foot of B 3r and the turn to 3v. It is Mary Magdalene bending down by the empty tomb who shows Thérèse how to keep looking. Compare John 20.11–16.', [['lisMagdalen','B · 3r, last lines'],['lisHeart','B · 3v, first lines']]],
-    11:['What she supplied','Read 1 Corinthians 12.12–31 and the opening of chapter 13. The heart as an organ within the body is Thérèse’s way of crossing from one chapter to the other. Notice her correction of the word “joy” in her account of what happened next.', [['lisHeart','B · 3v, the heart']]]
+    11:['What she supplied','Read 1 Corinthians 12.12–31 and the opening of chapter 13. The heart as an organ within the body is Thérèse’s way of crossing from one chapter to the other. Notice her correction of the word “joy” in her account of what happened next.', [['lisHeart','B · 3v, the heart']]],
+    12:['When nothing is visible','In [the last notebook](#/read/therese-night) a country disappears in the fog. Here a little bird fixes its eyes on a sun it can no longer see. There is no argument in the letter that will make the clouds disperse. Watch for the one decision the bird can still make.',[['lisB','B · 4v–5r'],['ls5r','B · 5r, top of the page']]],
+    13:['Is the bird still in the light?','Look halfway down B 5r. The bird has not changed its place. Thérèse adds, in parentheses, that it is still in the sun’s rays. It chases a worm, finds a puddle and gets wet. The edited French text of 1912 switches to the first person and reads “je m’éloigne de vous”, I draw away from you. The older English has the same change of direction. Read on down the handwritten page. After getting distracted the bird even falls asleep, quite sure that it is still looking. What, if anything, has gone on uninterrupted?',[
+      ['ls5r','B · 5r, the parenthesis and the sleep'],['lis11','French printing · p. 218','218'],['soulOld','Older English · XI, the swallow','id00763']]]
   },
   kyamtha:{
     0:['Sunday', 'The compilers speak of each Sunday as a feast of the Resurrection. The book includes the order for the Eucharist, or Qurbana.'],

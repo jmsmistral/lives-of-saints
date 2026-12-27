@@ -49,7 +49,7 @@
   :root{--leading:1.34!important}
   :root,:root.dark{--tint:white;--gold:#8b6632;--sheet:white}
   body{display:block;min-height:0}
-  dialog[open],.rail,.bee,.reader .outline,.reader .button,.reader .source-end a,.page-turn,.reader .route-nav,.route-cue,.route-hint,.reading-ticket .more,.reading-ticket .duration,.original .frame,.terms,.essay aside,.path-end,.reader .duration,details:not([open]),.essay .more-passages,.parallel .mini{display:none!important}
+  dialog[open],.rail,.bee,.reader .outline,.reader .button,.reader .source-end a,.page-turn,.reader .route-nav,.route-cue,.route-hint,.reading-ticket .more,.reading-ticket .duration,.original .frame,.terms,.essay aside,.path-end,.reader .duration,details:not([open],.textual-note),.essay .more-passages,.parallel .mini{display:none!important}
   .opening,.spread,.reader,.reader .page-title{margin-top:0;padding-top:0}
   .opening{padding-bottom:0}
   .wrap,.narrow,.reader,.spread,.parallel,.essay,.quiet .essay{width:100%;max-width:none}
@@ -66,10 +66,8 @@
   .reader-imprint{font-size:10.5pt;line-height:1.25;color:var(--soft);margin:.45em 0 .75em}
   .reader .reader-imprint{text-align:center;margin-bottom:1em}
   .reader .local-head{margin-bottom:.5em}
-  .reader .original .source-heading{padding-top:1em;margin-bottom:1em}
-  .reader .original section h3,.reader .original section h3.inset{position:static;text-align:left;font-size:13pt;width:auto;margin:1em 0 .65em}
+  .reader .original section h3,.reader .original section h3.inset{position:static;text-align:left;font-size:13pt;width:auto;margin:.8em 0 .5em}
   .reader .original section:first-of-type h3{margin-top:0}
-  .reader .original .source-end,.reader .source-end .meta{margin-top:.7em}
   .reader .suggestion,.essay .suggestion,.reader .prompt,.reader .source-end,.reader .band,.related,.reader .textual-note,.parallel article{break-inside:avoid}
   .suggestion,.prompt{margin-block:1em;padding:.35em 0 .35em 1em}
   .kicker,.original .source-heading,.textual-note summary,.original-latin summary{break-after:avoid}
@@ -87,17 +85,24 @@
   .reader .original.prose p{margin-bottom:.61em}
   .reader .original .original-latin p{font-size:11.5pt;line-height:1.31}
   .reader .original .original-latin summary{font-size:10pt}
-  .reader .original .source-heading{padding-top:.75em;margin-bottom:.7em}
-  .reader .original section h3,.reader .original section h3.inset{margin:.8em 0 .5em}
+  /* A question can depend on the editor’s note. Leave optional parallel
+     texts as the reader chose them, and keep private material off paper. */
+  .reader .original .textual-note::details-content{content-visibility:visible}
+  .reader .original .textual-note{margin:.8em 0 1.1em;padding:0 0 0 .85em;border-left:.7pt solid var(--gold)}
+  .reader .original .textual-note summary{list-style:none;margin-bottom:.25em;padding:0;font-size:10pt}
+  .reader .original .textual-note p{margin:0;padding:0;border:none;font-size:10.75pt;line-height:1.29}
+  .reader .original .collation{margin:.2em 0 0;gap:.16em .9em}
+  .reader .original .collation a{font-size:9.5pt;padding:0}
+  .reader .original .collation svg{display:none}
+  .reader .original .source-heading{padding-top:.25em;margin-bottom:.25em}
   .reader .original section:last-of-type{break-after:avoid}
-  .reader .original .source-end .fleur{display:none}
-  .reader .source-end .meta{font-size:9pt}
-  .reader .original .source-end{margin-top:.6em;padding-top:0}
-  .reader .original:has(.original-latin),.reader .original:has(.original-latin) .source-end{break-after:avoid}
-  .reader .original:has(.original-latin) .byline{display:none}
-  .reader .original:has(.original-latin) .source-heading{padding-top:0;margin:0 0 .2em}
-  .reader .original:has(.original-latin) .source-end .meta{display:none}
-  .reader .original:has(.original-latin) .source-end .print-only{font-size:9.5pt;line-height:1.23}
+  .reader .original,.reader .original .source-end{break-after:avoid}
+  .reader .original:has(.source-end .print-only) .byline:not(:has(a)){display:none}
+  .reader .original .source-end :is(.fleur,.meta){display:none}
+  .reader .original .source-end{margin-top:.55em;padding-top:0}
+  .reader .original .source-end .print-only{font-size:9.5pt;line-height:1.23}
+  .reader .suggestion{margin:.7em 0 0;padding-block:.2em}
+  .reader .suggestion p{margin:.22em 0 0}
   .paper-access{white-space:normal}
   .paper-access a{overflow-wrap:anywhere}
 }
