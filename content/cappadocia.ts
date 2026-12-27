@@ -1,3 +1,4 @@
+import {basket} from './nazianzen-family.ts'
 import {twoStudents,famine} from './praise.ts'
 import {s,oca,webText,type Batch} from './batch.ts'
 
@@ -31,9 +32,6 @@ export default {
     nyssa:{file:'gregNArt.jpg',size:[331,450],title:'Gregory of Nyssa',maker:'Unknown, Byzantine tradition',date:'eleventh century according to the file record',collection:'Wikimedia Commons · via Svetigora',licence:'Public domain',checked:'2026-12-26',url:'https://commons.wikimedia.org/wiki/File:St._Gregory_of_Nyssa.jpg',alt:'Gregory, with a white band bearing crosses around his shoulders, lifts a hand in blessing.'}
   },
   books:{
-    'death-of-his-father':{title:'On the Death of his Father',by:'Gregory of Nazianzus',genre:'Testimony',art:'nonna',scope:'Funeral oration · start with §§8–12 and 30',
-      note:'A family history folded into a public act of mourning. An entire portrait of Nonna lies inside the account of her husband. Listen for the changes of address. With Basil in the audience and his widowed mother to console, the speaker has several kinds of obligation at once.',
-      editions:[['nonText','Oration 18, complete text with numbered paragraphs. Try §30 before the extended praise of the parents. The title refers to Gregory the Elder.',webText('The same miracle occurred in the case of my mother')]]},
     'gregory-of-nazianzus':{title:'Saint Gregory of Nazianzus · An Intellectual Biography',by:'John A. McGuckin',genre:'Life',art:'naz',scope:'Full critical biography · 436 pages',
       note:'Choose this if the succession of councils and rival bishops obscures the person speaking. A long account lets theology have a history in a life. Keep Gregory’s poems beside it to hear what he thought his public responsibilities had cost him.',
       editions:[['nazM','The SVS Press paperback. For a shorter way in, begin with Benedict XVI’s account on the life page.'],['nazYale','Yale’s guide identifies this biography among the studies and lists translations of the poetry and correspondence.']]},
@@ -52,7 +50,7 @@ export default {
       recognition:[['Catholic','nonC','Roman Martyrology · local feast listed in France, 5 August'],['Eastern Orthodox','nonO','OCA · 5 August']],
       title:'A signal from the women',scene:'Nonna has been unable to eat. When her son comes to visit one morning she looks so much better that he asks how she has passed the night. Her answer astonishes him. The women attending her make signs.',
       question:'Who knows what happened in the night?',
-      reading:{source:'nonText',span:'§30 alone',minutes:3,anchor:webText('The same miracle occurred in the case of my mother'),cue:'Begin with the turn from father to mother at paragraph 30. Stop when the speaker promises a further instance involving both parents. Listen for a little joke about being the favourite.'},
+      reading:basket,
       sections:[
         ['Bread in a basket','The women want Gregory to let his mother’s answer stand. She thinks he came in the night, blessed some white loaves and fed her. The gesture with which he blessed them was one she knew. The women appear to think a contradiction might take away the good the experience has done her. They have their own sense of what really happened.',
         'Gregory tells us that the vision was an action. His evidence includes something he saw in the morning, a change in the face and spirits of the woman before him. He can distinguish the two visits, one he remembers making and one he knows about only from her. He believes God sustained her. How much more difficult it is to say what it would mean to have been the means of that kindness in one’s absence.'],
@@ -62,7 +60,7 @@ export default {
       ],
       response:'Remember the last time someone told you a puzzling experience. What part of it did you understand well enough to acknowledge?',
       evidence:[['nonText','§§9–12 for the psalm, the household and the son’s dedication.',webText('What time or place for prayer ever escaped her')],['nonText','§30 on the basket and §42 for the address to his mother.',webText('The nature of God, my mother')],['nonO','The order of bereavements and the end of her life. This retelling draws on Gregory and is no second witness to the bread.'],['nazA','For her son’s reluctance about ordination and his own writings.']],
-      books:['death-of-his-father','gregory-of-nazianzus'],deeper:['death-of-his-father','Read the whole oration, marking each change of addressee. Who is being consoled when he praises his parents?'],next:['perpetua','A daughter sees her dead brother drinking in a dream. Here the surviving account is placed in the dreamer’s own voice.']},
+      books:['death-of-his-father','cappadocian-families','gregory-of-nazianzus'],deeper:['death-of-his-father','Read the whole oration, marking each change of addressee. Who is being consoled when he praises his parents?'],next:['perpetua','A daughter sees her dead brother drinking in a dream. Here the surviving account is placed in the dreamer’s own voice.']},
     {id:'gregory-nazianzus',name:'Gregory of Nazianzus',aliases:['Gregory Nazianzen','Gregory the Theologian','Gregory Nazianzos','Gregory of Nazianzus the Younger','Gregory of Constantinople','Gregory Nazianzus','Γρηγόριος ο Θεολόγος'],dates:'c. 330–389 or 390',century:4,region:'Asia Minor',place:'Nazianzus, Athens and Constantinople',setting:'Early',states:['Bishop','Writer','Poet'],themes:['Friendship','Vocation','Humility','Speech','Grief','Freedom'],art:'naz',
       recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 25 January, Gregory the Theologian'],['Eastern Orthodox','nazO','OCA · 25 January']],
       title:'An exception for a friend',scene:'In Athens the new student is surrounded and shouted at. There is a procession to the baths, a great show of barring the door and at last admission as an equal. Gregory arranges an exception for Basil.',

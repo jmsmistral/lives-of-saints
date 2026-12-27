@@ -243,3 +243,40 @@ test('The fast and its Easter hymn keep each Greek line once, with the new start
   assert.equal(data.at(-1)![1].split('Today').length,5)
   assert.match(lines[38][51],/ἢν ἐθέλῃ\.$/)
 })
+
+test('Nonna’s basket and the two sleepers have different narrators and distinct places in the family oration',()=>{
+  const work='death-of-his-father',data=rows('naz-father')
+  const parts=guides[work]
+  const sections:number[]=[]
+  assert.equal(parts.length,19)
+  assert.equal(data.length,43)
+  assert.equal(passageBooks.nonna,work)
+  assert.deepEqual(lives.nonna.reading,parts[11].reading)
+  assert.deepEqual(parts[11].reading.local,['naz-father',29,29])
+  assert.deepEqual(parts[12].reading.local,['naz-father',30,30])
+  for(const {reading:r} of parts){
+    const [k,a,b]=r.local!
+    assert.equal(k,'naz-father')
+    assert.equal(r.work,work)
+    assert.equal(r.source,'nfDeath')
+    assert.equal(r.anchor,'page='+(74+Number(r.span.match(/pp?\. (\d+)/)?.[1])))
+    for(let i=a;i<=b;i++){
+      sections.push(i)
+      assert.equal(data[i][0].split(' · ')[0],'§'+(i+1))
+    }
+  }
+  assert.deepEqual(sections,[...data.keys()])
+  assert.deepEqual(data.flatMap((row,i)=>row[2]?[i]:[]),originals['naz-father'][3])
+  assert.match(data[28][2]!,/χειραγωγίᾳ/)
+  assert.match(data[29][1],/Her maids too made signs/)
+  assert.match(data[29][2]!,/οὐ μικρὸν ὕστερον/)
+  assert.match(data[30][1],/a boy most kindly/)
+  assert.match(data[30][2]!,/ἄθλιος ἀπελθεῖν/)
+  assert.match(data[39][2]!,/τοῦ λόγου συγγνώμην/)
+  assert.match(data[42][0],/1041–1044/)
+  assert.match(data[42][2]!,/χειραγωγίαν/)
+  assert.match(data[42][2]!,/ἀνθρώπους ἄνθρωποι προπέμποντες\.$/)
+  const html=passage(work+'-12')
+  assert.match(html,/href="#\/lives\/nonna\/after"/)
+  assert.doesNotMatch(html,/\]\(#\//)
+})

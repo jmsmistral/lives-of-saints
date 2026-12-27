@@ -113,6 +113,7 @@ import cappadocia from './cappadocia.ts'
 import orations from './orations.ts'
 import ownLife from './own-life.ts'
 import silence from './silence.ts'
+import family from './nazianzen-family.ts'
 import farewell from './farewell.ts'
 import praise from './praise.ts'
 import nazianzen from './nazianzen-letters.ts'
@@ -141,7 +142,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, Comparison, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [{sources:practiceSources},household,cloak,table,place,known,castle,avila,lamp,witnesses,carthage,lyon,desert,gaza,jordan,alexandrian,nursia,scholastica,laud,cappadocia,praise,orations,farewell,ownLife,silence,basil,nazianzen,alexandria,constantinople,frontiers,pearl,teleda,telneshe,evagrius,column,mandra,panir,stone,iberia,kartli,nune,ireland,kildare,cogitosus,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,monastery,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,lisieuxLetters,infirmary,marburg,scilli,holymountains,sviatohirsk,spiritualSon,theophil,gemma,confessions,antonyLetters,]
+const batches: Batch[] = [{sources:practiceSources},household,cloak,table,place,known,castle,avila,lamp,witnesses,carthage,lyon,desert,gaza,jordan,alexandrian,nursia,scholastica,laud,cappadocia,praise,orations,farewell,ownLife,silence,family,basil,nazianzen,alexandria,constantinople,frontiers,pearl,teleda,telneshe,evagrius,column,mandra,panir,stone,iberia,kartli,nune,ireland,kildare,cogitosus,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,monastery,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,lisieuxLetters,infirmary,marburg,scilli,holymountains,sviatohirsk,spiritualSon,theophil,gemma,confessions,antonyLetters,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){

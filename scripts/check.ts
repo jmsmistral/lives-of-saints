@@ -17,7 +17,7 @@ function checkProse(text:string,where:string){
   for(const [,key] of text.matchAll(/\]\(#\/([^)]+)\)/g)){
     const read=/^read\/([a-z0-9-]+)$/.exec(key)
     if(key.startsWith('art/'))pictures.add(key.slice(4))
-    else if(/^lives\/[a-z0-9-]+$/.test(key))expect(lives[key.slice(6)],where+' unknown life '+key)
+    else if(/^lives\/[a-z0-9-]+(?:\/after)?$/.test(key))expect(lives[key.split('/')[1]],where+' unknown life '+key)
     else if(/^books\/[a-z0-9-]+$/.test(key))expect(books[key.slice(6)],where+' unknown book '+key)
     else if(/^practices\/[a-z0-9-]+$/.test(key))expect(terms[key.slice(10)],where+' unknown practice '+key)
     else expect(read?reading(read[1]):visitFor(key),where+' unknown internal link '+key)

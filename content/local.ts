@@ -4,6 +4,7 @@ import {theologyNotes} from './oration-notes.ts'
 import {silenceNotes} from './silence-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
+import {parentsNotes} from './parents-notes.ts'
 import {praiseNotes} from './praise-notes.ts'
 import {jackson,lightNotes,makerNotes,eliasNotes,clothingNotes} from './basil.ts'
 import {septemberNotes} from './pillar.ts'
@@ -55,6 +56,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   silence:['grc','Greek','column'],
   'own-life':['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
+  'naz-father':['grc','Greek','column',[8,20,28,29,30,39,42]],
   praise:['grc','Greek','column',[18,19,34,58,81]],
   'basil-light':['grc','Greek','column'],
   'basil-elias':['grc','Greek','column'],
@@ -96,6 +98,7 @@ export const bylines:Record<string,string>={
   silence:'Poems II.1.34–38 · Working translation from Greek for this collection, with AI assistance',
   'own-life':'Poem II.1.11 · Working translation from Greek for this collection, with AI assistance',
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'naz-father':'Oration 18 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   praise:'Oration 43 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'basil-maker':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'basil-light':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
@@ -227,6 +230,7 @@ export const credits: Record<string,string>={
   silence:'Gregory of Nazianzus, Poems II.1.34–38. Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1307–1329. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. AI-assisted collation and working translation from Greek. Editorial grouping, headings, English verse breaks and minor changes to punctuation and accents.',
   'own-life':'Gregory of Nazianzus, On His Own Life, II.1.11. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1029–1166. Public domain. Working translation and transcription with AI assistance. Lines refer to this Greek printing. English line breaks, groupings, titles and minor changes to Greek punctuation and accents are editorial.',
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
+  'naz-father':npnfCredit+' Oration XVIII, pp. 255–269. Seven Greek passages from Migne, Patrologia Graeca 35 (1857), cols. 996–1044, with the help of the Migne Reading Room. Public domain. Some changes to punctuation and accents.',
   praise:npnfCredit+' Oration XLIII, pp. 395–422. Greek at §§19, 20, 35, 59 and 82 transcribed here with AI assistance from Patrologia Graeca 36 (1858), cols. 520–524, 544–545, 572–573 and 604–605. Public domain. Some changes to punctuation and accents.',
   'basil-maker':jackson+' Hexaemeron I.7, pp. 55–56.',
   'basil-light':jackson+' On the Holy Spirit IX.22–23, pp. 15–16. Greek transcribed here with AI assistance from Patrologia Graeca 32 (1857), cols. 108–109, through the end of Jackson’s chapter. Public domain. Punctuation and accents adjusted in places.',
@@ -676,7 +680,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   torrey:torreyNotes,
   eudocia:eudociaNotes,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
-  theology:theologyNotes,'own-life':ownLifeNotes,silence:silenceNotes,farewell:farewellNotes,praise:praiseNotes,
+  theology:theologyNotes,'own-life':ownLifeNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,
   'basil-elias':eliasNotes,
