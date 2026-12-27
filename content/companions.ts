@@ -5,6 +5,7 @@ export const companionForBook:Record<string,string>={
   'spiritual-son':'ioannikios',
   'life-of-macrina':'macrina',
   'praise-of-basil':'gregory-nazianzus',
+  'theological-orations':'gregory-nazianzus',
   'passion':'perpetua',
   'life-of-benedict':'benedict',
   'isidore-madrid':'isidore',

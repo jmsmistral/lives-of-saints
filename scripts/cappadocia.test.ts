@@ -88,3 +88,39 @@ test('The letter exchange can be followed from the broken promise through the tw
   assert.match(passage('antony'),/Athanasius of Alexandria/)
   assert.match(passage('basil'),/Gregory of Nazianzus/)
 })
+
+test('All five Theological Orations run in order with one separately identified repair at the end of 30.6',()=>{
+  const data=rows('theology'),work='theological-orations'
+  const expected=[9,31,21,21,33].flatMap((n,i)=>Array.from({length:n},(_,j)=>(27+i)+'.'+(j+1)))
+  expected.splice(67,0,'End of 30.6 (working translation)')
+  assert.deepEqual(data.map(row=>row[0].split(' · ')[0]),expected)
+  const sections:number[]=[]
+  assert.equal(guides[work].length,50)
+  for(const [i,part] of guides[work].entries()){
+    const r=part.reading,[key,a,b]=r.local!
+    assert.equal(key,'theology')
+    assert.equal(r.work,work)
+    assert.equal(r.source,'nzOrations')
+    assert.equal(r.anchor,'page='+(74+Number(r.span.match(/pp?\. (\d+)/)?.[1])))
+    const shorter:Record<number,number>={8:13,19:27}
+    assert.equal(part.skip?.[0],shorter[i+1]?work+'-'+shorter[i+1]:undefined)
+    for(let j=a;j<=b;j++)sections.push(j)
+  }
+  assert.deepEqual(sections,[...data.keys()])
+  assert.deepEqual(data.flatMap((row,i)=>row[2]?[i]:[]),originals.theology[3])
+  assert.match(data[57][1],/^But in opposition/)
+  assert.match(data[57][2]!,/τὸ δακρύειν/)
+  assert.match(data[65][2]!,/πρόσχες μοι/)
+  assert.match(data[66][1],/entirely like\.$/)
+  assert.match(data[67][2]!,/ὅλοι θεοειδεῖς/)
+  assert.match(data[67][2]!,/ἐν πᾶσι Χριστός\.$/)
+  assert.match(data[68][1],/^As your third point/)
+  const r=guides[work][30].reading
+  assert.deepEqual(r.local,['theology',66,67])
+  const html=readingHtml(r,data)
+  assert.match(html,/entirely like\.<\/p>[\s\S]*?End of 30\.6 \(working translation\)<\/h3>[\s\S]*?Christ is all and in all/)
+  assert.match(html,/Room for the whole of God/)
+  assert.match(data[75][2]!,/πείθει καρτερεῖν/)
+  assert.match(data[115][1],/Amen\.$/)
+  assert.match(data[115][2]!,/Ἀμήν\.$/)
+})
