@@ -47,8 +47,11 @@ function checkRead(r:Reading,where:string){
     expect(existsSync(path),where+' missing text')
     const data=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[]
     expect(a>=0&&a<=b&&b<data.length&&data.slice(a,b+1).every((x:string[])=>x[0]&&x[1]),where+' invalid reading range')
-    for(const [head,,parallel] of data.slice(a,b+1)){
-      if(parallel||originals[key])expect(originals[key]&&parallel?.trim()&&/^[^·]+ · [^·]+$/.test(head),where+' incomplete parallel text or locator in '+key)
+    const language=originals[key]
+    for(let i=a;i<=b&&i<data.length;i++){
+      const [head,,parallel]=data[i]
+      const expected=language&&(language[3]?.includes(i)??true)
+      if(expected||parallel)expect(expected&&parallel?.trim()&&/^[^·]+ · [^·]+$/.test(head),where+' incomplete parallel text or locator in '+key+' at '+i)
     }
     if(sources[key+'Original'])used.add(key+'Original')
   }

@@ -1,3 +1,4 @@
+import {brigitNotes,cogNotes,firstNotes} from './kildare-notes.ts'
 import {laudNotes} from './laud-notes.ts'
 import {aldhelmNotes,boddekenNotes,rhymeNotes,sermonNotes} from './scholastica-notes.ts'
 import {alexandrianNotes,menologionNotes,metaphrastesNotes} from './alexandrian-notes.ts'
@@ -16,8 +17,11 @@ import type {Reading, Citation} from './model.ts'
 export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/'}
 
 // A third field on a section is a transcription aligned with the translation.
-export const originals:Record<string,[tag:string,language:string,unit:string]>={
+export const originals:Record<string,[tag:string,language:string,unit:string,sections?:number[]]>={
   'antony-letters':['la','Latin','column'],
+  cogitosus:['la','Latin','page'],
+  'vita-prima':['la','Latin','page'],
+  brigit:['mga','Middle Irish','page',[7,8,9,10,13,24,31,32,34,35]],
   laud:['enm','Middle English','line'],
   cassino:['la','Latin','line'],
   boddeken:['la','Latin','page'],
@@ -41,6 +45,9 @@ export const bylines:Record<string,string>={
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
   diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
+  cogitosus:'Cogitosus · working translation from the Latin of the Bollandists',
+  'vita-prima':'Anonymous · working translation from the Latin of the Bollandists',
+  brigit:'Anonymous preacher · Whitley Stokes’s translation of 1877, with his corrections',
   laud:'South English Legendary · from the Middle English of Laud Misc. 108',
   cassino:'Two poems from Monte Cassino · working translations from the Latin',
   boddeken:'Anonymous · working translation from the Latin in Acta Sanctorum',
@@ -134,6 +141,9 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  cogitosus:'Vita II, BHL 1457. New AI-assisted English working translation of all 40 sections of the Life in Acta Sanctorum, February I (1658). Latin from the transcription at the Ökumenisches Heiligenlexikon compared with the Paris printing, pp. 135–141. Spelling and punctuation lightly regularised, abbreviations expanded. Without the editors’ titles, marginal references and note letters. In §37 read paries with Cambrai 865, f. 122r.',
+  'vita-prima':'Vita I S. Brigidæ, BHL 1455. Fourteen sections of an anonymous Latin Life in Acta Sanctorum, February I (1658), §§1–5, 13–16, 100, 104, 106, 113–114. AI-assisted working translation with the Latin from the transcription at the Ökumenisches Heiligenlexikon checked against the Paris printing, pp. 119–121 and 133–135. Spelling and punctuation lightly regularised, abbreviations expanded, marginal references and note letters omitted. Follow the page links for variant readings.',
+  brigit:'On the Life of Saint Brigit, Three Middle-Irish Homilies on the Lives of Saints Patrick, Brigit and Columba, ed. Whitley Stokes, Calcutta, 1877, pp. 50–87. The whole English sermon with his Corrections and Additions, pp. 138–140. Public domain. AI-assisted transcription from the print with new headings and paragraph breaks, punctuation tidied and footnotes omitted. […] on p. 53 marks what Stokes says he could not translate. Other dots and brackets follow his text. Ten sections include the Irish, with 7 for the sign meaning “and”. See the edition for expanded letters in italics and for all the notes.',
   laud:'New AI-assisted working versions in modern English prose. The Middle English is from Carl Horstmann, The Early South-English Legendary I, Early English Text Society (1887), no. 34, pp. 197–199, and no. 32, pp. 192–193. Public domain, Internet Archive. Editorial breaks. The midpoint of each line has a raised dot. Some punctuation and capitals adjusted. The brackets are Horstmann’s. Marginal references and footnotes omitted.',
   cassino:'New AI-assisted English working versions in pairs of lines, with the echoes varied and some lines turned round to make room for them. I. Sponsa decora Dei, Latin from d’Achery and Mabillon, Acta Sanctorum Ordinis S. Benedicti I, Paris, 1668, pp. 42–44, compared with Vat. lat. 1202. II. Invocation and O benedicta soror, Latin from Opera Bedae Venerabilis VII, Basel, 1563, cols. 488–489. Both from e-rara. Spelling, capitalisation, stops and accents normalised. Abbreviations expanded. For two changes in translation see the notes on I.76 and II.13. Compare Gabriel Silagi’s edition of 1979 and Adriano Russo’s study of 2022.',
   boddeken:'Alia vita, BHL 7523. New AI-assisted English working translation. Latin as printed in Acta Sanctorum, February II (1658), from the transcription at the Ökumenisches Heiligenlexikon, compared with the 1864 printing, pp. 403–404. Spelling and punctuation lightly regularised. Abbreviations expanded, marginalia and footnote letters omitted. Read naturaliter and pertransire in §§4 and 7. The editors dispute some of the information in this Life. See the notes alongside it.',
@@ -547,6 +557,9 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     34:['How large is a cell?','What the English calls a nunnery is her own cell or dwelling, cella propria, in Latin. A great deal has been built around those words. The women of Stanbrook tell the story with some reserve.\\n\\nFor a more certain piece of geography follow the instructions to the brothers. Where exactly was her brother proposing to lie when his time came?',
       [['scDys','The first sentence of 34'],['scStan','A patron of Benedictine women · read through to the prayer'],['scFranchi','Roberta Franchi on the two chapters · abstract and link to the Italian study']]]
   },
+  brigit:brigitNotes,
+  cogitosus:cogNotes,
+  'vita-prima':firstNotes,
   laud:laudNotes,
   cassino:rhymeNotes,
   boddeken:boddekenNotes,
