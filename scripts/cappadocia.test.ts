@@ -202,3 +202,44 @@ test('De vita sua keeps each Greek line once and marks its verse numbers indepen
   assert.match(parts[19].reading.lead??'',/Roman execution/)
   assert.match(parts[26].reading.lead??'',/anti-Jewish/)
 })
+
+test('The fast and its Easter hymn keep each Greek line once, with the new starts in 35–38',()=>{
+  const parts=guides['silence-fast'],data=rows('silence')
+  const sections:number[]=[],lines:Record<string,string[]>={},markers:number[]=[],expected:number[]=[]
+  assert.equal(parts.length,12)
+  assert.equal(data.length,22)
+  for(const {reading:r} of parts){
+    const [k,a,b]=r.local!
+    assert.equal(k,'silence')
+    assert.equal(r.source,'nsLent')
+    const col=parseInt(data[a][0].split(' · ')[1],10)
+    assert.equal(r.anchor,'page='+Math.floor((col+13)/2))
+    for(let i=a;i<=b;i++){
+      sections.push(i)
+      const [title,english,greek]=data[i]
+      const [,poem,first,last]=title.match(/^(\d+)\s+Lines (\d+)–(\d+) · /)!
+      const text=lines[poem]??=[]
+      assert.equal(text.length+1,Number(first))
+      assert.ok(textualNotes.silence[i]&&english.trim()&&greek?.trim())
+      for(const line of greek!.split(/\n+/)){
+        text.push(line)
+        if(text.length%5===0)expected.push(text.length)
+      }
+      assert.equal(text.length,Number(last))
+    }
+    const html=readingHtml(r,data)
+    assert.equal(html.split('class="parallel-text"').length-1,b-a+1)
+    markers.push(...Array.from(html.matchAll(/data-verse="(\d+)"/g),m=>Number(m[1])))
+    assert.doesNotMatch(html.replace(/<details class="parallel-text">[\s\S]*?<\/details>/g,''),/data-verse/)
+  }
+  assert.deepEqual(sections,[...data.keys()])
+  assert.deepEqual(Object.values(lines).map(p=>p.length),[210,12,12,12,52])
+  assert.deepEqual(markers,expected)
+  assert.match(lines[34][0],/^Ἴσχεο, γλῶσσα φίλη/)
+  assert.match(lines[34][150],/καὶ λόγον ἄλλον/)
+  assert.match(lines[34][209],/λαλέον\.$/)
+  assert.match(lines[37][11],/Γρηγόριος/)
+  assert.equal(lines[38].filter(l=>l.startsWith('Σήμερον')).length,4)
+  assert.equal(data.at(-1)![1].split('Today').length,5)
+  assert.match(lines[38][51],/ἢν ἐθέλῃ\.$/)
+})

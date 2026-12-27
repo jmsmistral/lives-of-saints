@@ -8,6 +8,7 @@ export const companionForBook:Record<string,string>={
   'theological-orations':'gregory-nazianzus',
   'last-farewell':'gregory-nazianzus',
   'gregory-poems':'gregory-nazianzus',
+  'silence-fast':'gregory-nazianzus',
   'passion':'perpetua',
   'life-of-benedict':'benedict',
   'isidore-madrid':'isidore',
