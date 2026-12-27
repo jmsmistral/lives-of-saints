@@ -9,6 +9,7 @@ import {cledoniusNotes} from './cledonius-notes.ts'
 import {affairsNotes} from './affairs-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
+import {saleNotes} from './ecclesiastes.ts'
 import {lawNotes} from './nazianzen-law.ts'
 import {sisterNotes} from './sister-notes.ts'
 import {testamentNotes,giftsNotes} from './testament.ts'
@@ -71,6 +72,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   silence:['grc','Greek','column'],
   'own-life':['grc','Greek','column'],affairs:['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
+  'ecclesiastes-iv':['grc','Greek','column'],
   'naz-law':['grc','Greek','column'],
   'naz-siblings':['grc','Greek','page'],
   'naz-epigrams':['grc','Greek','page'],
@@ -126,6 +128,7 @@ export const bylines:Record<string,string>={
   affairs:'Poem II.1.1 · Working translation from Greek for this collection, with AI assistance',
   'own-life':'Poem II.1.11 · Working translation from Greek for this collection, with AI assistance',
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'ecclesiastes-iv':'Homily IV · Working translation from Greek for this collection, with AI assistance',
   'naz-law':'Oration 37 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-siblings':'Family poems · Greek Anthology VIII · English prose by W. R. Paton, 1917',
   'naz-epigrams':'Epigrams on Nonna · Greek Anthology VIII · English prose by W. R. Paton, 1917',
@@ -274,6 +277,7 @@ export const credits: Record<string,string>={
   affairs:'Gregory of Nazianzus, On His Own Affairs, II.1.1. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 969–1017. Public domain. Working translation and transcription with AI assistance. Line numbers follow the Greek. English line breaks, grouping, titles and minor changes to Greek punctuation and accents are editorial.',
   'own-life':'Gregory of Nazianzus, On His Own Life, II.1.11. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1029–1166. Public domain. Working translation and transcription with AI assistance. Lines refer to this Greek printing. English line breaks, groupings, titles and minor changes to Greek punctuation and accents are editorial.',
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
+  'ecclesiastes-iv':'Gregory of Nyssa, Fourth Homily on Ecclesiastes. Public-domain Greek, J. P. Migne, Patrologia Graeca 44 (Paris, 1858), cols. 664–680. Greek with the help of Migne Reading Room, checked against the print. Working translation and transcription with AI assistance. Numbers and paragraph breaks are for this guide. Some spellings, accents and punctuation have been regularised.',
   'naz-law':npnfCredit+' Oration XXXVII.6–7, pp. 339–340. Greek in Patrologia Graeca 36 (1858), cols. 289 and 292, via Migne Reading Room. Public domain. AI-assisted transcription and working translation of the omitted Greek in the note.',
   'naz-siblings':'Gregory of Nazianzus, Greek Anthology VIII.75–103, including 85b. From The Greek Anthology II, tr. W. R. Paton (1917, reprinted 1919), pp. 432–445. Public domain. English prose and Greek verse transcribed with AI assistance. The numbers follow Paton. Headings shortened. Some punctuation and capitalisation adjusted. See the scan for footnotes.',
   'naz-epigrams':'Gregory of Nazianzus, Greek Anthology VIII.24–74. From The Greek Anthology II, tr. W. R. Paton (1917, reprinted 1919), pp. 410–431. Public domain. English prose and Greek verse transcribed with AI assistance. Headings reduced to numbers. Some punctuation and capitalisation adjusted. See the scan for footnotes and the break in 26.',
@@ -733,6 +737,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eudocia:eudociaNotes,
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
+  'ecclesiastes-iv':saleNotes,
   theology:theologyNotes,'naz-flight':flightNotes,cledonius:cledoniusNotes,'own-life':ownLifeNotes,affairs:affairsNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,

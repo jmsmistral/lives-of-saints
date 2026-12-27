@@ -154,3 +154,9 @@ Of 11 new web addresses, seven USCCB chapters returned HTTP 403 to the scripted 
 Checked the seven new sections and source notes at 375, 768 and 1280 px. Repaired an exposed link in the closing suggestion and added checks for every life. Revisited all seven notes at each width and tested nine trips into a reading and back. Tested the 69 connected routes at 320 px with largest type and line space, including 150 expandable notes and 2,062 paragraphs. 24 axe checks at two widths with no violations reported.
 
 Printed all 136 studies to PDF. Thirteen ended with under 520 characters. The two recommendations now stay together with their author, edition, access and the other life’s first passage. Checked both headings on the last page of every PDF on A4 (317 pages) and Letter (330). No empty page and no remaining last page under that length. Read the print for Gregory, Ilia and Mary MacKillop. Added a regression test for both references on every life. Production build and 128 tests passed.
+
+### Ecclesiastes IV
+
+27 December. [Text and editions](editions/nyssa.md#fourth-homily-on-ecclesiastes). All 4,373 words of the working English with Greek for each section. Checked all nine Greek columns against the printing. Ten of the eleven new addresses returned 200 to the script. Psalm 7 returned 403 but opened at verse 15 in Chromium. Visited the verse targets in thirteen chapters. Verified Genesis 1.26–29 in the HTML after a browser 403. Checked the headings and redirects of the two CiNii records, Google Books, and the journal article’s second section.
+
+Chromium opened all 11 sittings, 27 sections and 16 notes. Tested the 14 readings and five earlier passages with the new links at 320, 390, 768 and 1280 px with all notes and Greek open, then repeated 16 checks after editing. 14 PDFs on A4 and 14 with Greek on Letter. Checked the contract and the wine-pourers in print. 58 pages, no empty page. Production build and 129 tests passed.

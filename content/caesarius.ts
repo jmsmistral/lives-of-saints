@@ -76,7 +76,7 @@ const guide:GuidePart[]=[
     'Now he speaks to the people most entitled to tell him how to mourn. He has just said what a sufferer needs from somebody standing beside him. Judge what he says next by that standard.',
     'From the remedy for sorrow to the things which cannot be shaken. The man who planted orchards and acquired other human beings is the speaker in Ecclesiastes.',
     ['ncGrass','What the wind does to a flower · Psalm 103.15–16','23103015'],['ncGardens','The king’s experiment · Ecclesiastes 2.4–11','25002005'],['nvDust','What remains · Ecclesiastes 12.13','25012013']),
-    pause:'Which of these things would it have helped you to hear? Is there anything here that grief gives Gregory the right to say and no one else?'},
+    pause:'Which of these things would it have helped you to hear? Is there anything here that grief gives Gregory the right to say and no one else? [Basil’s brother stops in the middle of this same list](#/read/ecclesiastes-iv-1).'},
   {movement:broken,title:'The heirs he wanted',reading:section(20,20,'236',5,
     'Set one loss against one relief. The doctor can no longer discuss Hippocrates. A particular kind of pain has gone with that pleasure. What happens when the same argument reaches the children he will never have?',
     'The whole of §20, including the announcement about the family property. The English loses a negative in the very first comparison. Open the note before you begin.',
