@@ -1,3 +1,4 @@
+import {teledaNotes} from './teleda.ts'
 import {kartliNotes,kartliIntroductions,socratesNotes,rufinusNotes,sozomenNotes,cyrrhusNotes,moktsevaiNotes,nuneNotes,nouniNotes} from './kartli-notes.ts'
 import {brigitNotes,cogNotes,firstNotes} from './kildare-notes.ts'
 import {laudNotes} from './laud-notes.ts'
@@ -30,6 +31,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string,sec
   aldhelm:['la','Latin','page'],
   bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
+  teleda:['grc','Greek','page',[9,22,23,25]],
   menologion:['grc','Greek','page'],
   metaphrastes:['grc','Greek','column'],
   judgement:['grc','Greek','column'],
@@ -50,6 +52,7 @@ export const bylines:Record<string,string>={
   moktsevai:'The Conversion of Georgia · a shorter Georgian account',
   nune:'History of the Armenians · attributed to Moses of Chorene',
   nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
+  teleda:'Theodoret of Cyrrhus · working translation from Greek',
   kartli:'A Georgian Life · translated by Marjory Wardrop and J. O. Wardrop',
   socrates:'Socrates Scholasticus · English revised by A. C. Zenos',
   rufinus:'Rufinus of Aquileia · working translation from Latin',
@@ -155,6 +158,7 @@ export const credits: Record<string,string>={
   moktsevai:'Passage relating to Nino in the MS. entitled ‘The Conversion of Georgia’, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 61–64. Public domain. AI-assisted transcription of their whole extract. Brackets, variant names and gaps as in print. Fresh headings and some changes to punctuation and paragraphs. See the scan for notes.',
   nune:'Passage relating to Nino in the Armenian History of Moses of Chorene, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 65–66. Public domain. AI-assisted transcription of this English extract, with new headings and paragraphing. Read the note on a discrepancy in the promise on p. 65.',
   nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
+  teleda:'Historia religiosa XXVI. New AI-assisted working translation of the complete chapter from the Greek text in H. Lietzmann and others, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908, pp. 1–18. Public domain original. Greek alongside §§10, 23, 24 and 26. Punctuation, word division and letter forms regularised. Headings and paragraph divisions added here. The printed apparatus includes an alternative ending.',
   kartli:'Life of St. Nino, translated from Georgian by Marjory Wardrop and J. O. Wardrop. Oxford, Studia Biblica et Ecclesiastica V, part I, 1900, pp. 7–58. Public domain. The full continuous narrative from the heading The Conversion of King Mirian through the accession of Bakar. AI-assisted transcription from the Cornell and Princeton copies. Fresh headings, paragraphing and occasional changes to punctuation. Square brackets, dots and variant spellings in names follow the translation. See the scans for notes, preface and separate comparative texts.',
   rufinus:'Historia ecclesiastica X.11. New AI-assisted English working translation. Latin from Theodor Mommsen’s edition in Eusebius Werke II.2, Leipzig, 1908, pp. 973–976. Public domain. Punctuation and capitals regularised. No apparatus. The first-person plural at the close is Rufinus’s own.',
   socrates:'The Ecclesiastical History of Socrates Scholasticus I.20. Revised with notes by A. C. Zenos, Nicene and Post-Nicene Fathers, second series, vol. 2, New York, 1890, pp. 24–25. Public domain. AI-assisted transcription of the chapter from the print, omitting title and notes, with new divisions and punctuation.',
@@ -587,6 +591,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   moktsevai:moktsevaiNotes,
   nune:nuneNotes,
   nouni:nouniNotes,
+  teleda:teledaNotes,
   kartli:kartliNotes,
   socrates:socratesNotes,
   rufinus:rufinusNotes,

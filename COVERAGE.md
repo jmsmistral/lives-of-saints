@@ -20,9 +20,9 @@ Calculated from the library with npm run check. Settings are editorial groupings
 Additional Oriental Orthodox lives · 10
 All lives · 134 including 130 extended studies
 Books · 408 entries and 67 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 745
+Individual readings outside the book guides · 756
 
-Source records · 2019
+Source records · 2032
 Credited works of art · 194
 Section notes · 515
 Terms and practices · 41

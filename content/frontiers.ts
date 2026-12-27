@@ -43,10 +43,7 @@ export default {
       ]},
     'stylite':{title:'The Lives of Simeon Stylites',by:'Three early accounts · translated by Robert Doran',genre:'Life',scope:'Three narratives · 248 pages',art:'simeon',
       note:'Choose the three accounts together if you can. Follow the people bringing disputes to Simeon across the different narratives. A reader preoccupied with his physical endurance could miss a whole society seeking a judgement it can trust.',
-      editions:[['simeB','Doran’s collection. Use the free OCA narrative as a map of the episodes, without expecting identical details.']]},
-    'syrian-monks':{title:'A History of the Monks of Syria',by:'Theodoret of Cyrrhus',genre:'Testimony',scope:'A regional history in portraits · 264 pages',
-      note:'The bishop is fascinated by the variety of forms a life of prayer can take. Begin with the man on the pillar. Ask when the bishop is describing something he has seen, when he cites a witness, and when he turns to defending the whole enterprise. Includes distressing accounts of physical austerity.',
-      editions:[['simePrice','Price’s translation of the Religious History. In the account of Symeon read §§10–12 on the chain and pillar, then §§25–26 about petitioners.']]}
+      editions:[['simeB','Doran’s collection. Use the free OCA narrative as a map of the episodes, without expecting identical details.']]}
   },
   extras:{
     edessa:{person:'ephrem',title:'Someone the donors can trust',note:'Palladius gets almost to the last word of this short chapter before he mentions anything the poet wrote.',

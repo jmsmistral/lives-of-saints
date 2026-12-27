@@ -1,0 +1,11 @@
+# Simeon Stylites the Elder
+
+The visitor Meletius in Theodoret, the desert messengers in Evagrius, and the woman outside the enclosure in the hymn deserve separate hearings. The histories, translations and later liturgical uses vary.
+
+## Theodoret, Historia religiosa XXVI
+
+- Read and translated from the 1908 Greek text in [Lietzmann and colleagues](https://archive.org/download/texteunduntersuc32akad/texteunduntersuc32akad.pdf#page=623), using the Toronto copy at the Internet Archive. The principal text ends with the double petition. For a different ending see below the rule on pp. 17–18. The footnotes and editorial headings are outside the translation. All the numbered paragraphs are present.
+- New AI-assisted working translation, subject to correction against the Greek. The reader includes the Greek of §10 (the smith), §§23–24 (the afternoon) and §26 (the prayer). Normalised glyphs and punctuation, joined words over line breaks and introduced paragraphs for reading. See the scan for the apparatus. In §10 judgment renders γνώμη. The visitor thinks this human capacity for deciding could bind a body without the iron. In §24 there is a genuine change from plural petitions to the conversation with God. The particular division of the hours and the many visitors make both forms of attention bodily and public.
+- Compare the other numbering before quoting. The 1908 §§1–13 agree in division with R. M. Price, *A History of the Monks of Syria*, chapter 26. The 1908 §14 corresponds to 14 and 15 there, §15 to 16 and 17, §§16–26 to 18–28. For the two meetings start at §10 and §23 here, 10 and 25 there. Use Price to read the surrounding portraits, Canivet and Leroy-Molinghen for a newer Greek text.
+- The note on §12 points to the Greek biblical tradition. Compare the numbers of days and the division of the hair in [Iezekiel 4–5](https://ccat.sas.upenn.edu/nets/edition/38-iezekiel-nets.pdf#page=5). The difference matters to the apparent freedom with which Theodoret quotes.
+- The working copy is in `public/text/teleda.json`, the eleven readings and notes in `content/teleda.ts`. The section test reads each label against the PDF offset. All eleven readings were opened with notes, including the four Greek comparisons, in Chromium at 320, 375 and 1280 pixels and printed to A4.

@@ -72,7 +72,6 @@ export const beside:Record<string,[passage:string,reason:string]>={
   paradise:['ephrem','In a hymn about a child, see how many different ways there are of meaning the word “carry”. Take the same care over words for a garden.'],
   georgian:['nino','The captive is at the centre of the account in Socrates. Try to learn her name from it. Which details depend on the longer Georgian memory?'],
   stylite:['simeon-stylite','The short Life gives the men at the foot of the pillar a test to carry out. What would the reader lose if the story ended with the first instruction?'],
-  'syrian-monks':['simeon-stylite','Keep track of who visits Simeon in the Church’s account. Then follow an artisan and a beggar into Theodoret’s account.'],
   'pilgrim-patrick':['captives','Try a page meant to be read aloud. When Patrick describes the clothes of the newly baptised, which of his hearers might actually have seen them?'],
   'two-lives':['loom','A different telling, in a homily. Look at the size of the object a widow has to part with to entertain Brigid. Why give that detail room in a sermon?'],
   'francis-thompson':['francis-wall','Here is a story to take to a historian. An anxiety about the fate of a body and the sound of singing have reached us together. How did the compiler come to know about either?'],
