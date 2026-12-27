@@ -57,10 +57,10 @@ export default {
       'Start with the court in 96. Listen for two uses of the word “neighbours”. Read to the horses at the end of 100.',
       'Suppose the dead who rest beside this family can do something the living neighbours cannot. What exactly has Gregory asked of them? Keep listening. [His sister has business with the same neighbours.](#/read/kin-couple)',
       ['ns339','The word for neighbours stands at the opening of 99.'],['nsRose','Compare the last line of 98 · p. 6','page=6']),
-    'kin-couple':poems('gregory-nazianzus','A sudden plural',27,29,'101–103','444–445',2,
+    'kin-couple':poems('gorgonia','A sudden plural',27,29,'101–103','444–445',2,
       'Gorgonion is Gregory’s sister Gorgonia. The last of these three poems is one of the few places where we can learn the name of her husband.',
       'Begin at 101. Go on to the two accounts of her bones. In the last two lines of 103, how many people are being addressed?',
-      'Try saying a name at a grave. When you come to the end of the name, what gives you courage to go on speaking? Gregory also devoted a whole speech to his sister. Here he has given her the first two lines.',
+      'Try saying a name at a grave. When you come to the end of the name, what gives you courage to go on speaking? Gregory also devoted [a whole speech](#/read/sister-gorgonia-1) to his sister. Here he has given her the first two lines.',
       ['ns339','Look for the little poem written right across the foot of the column.'],['ns340','The next two are the first things on this page.'])
   }
 } satisfies Batch
