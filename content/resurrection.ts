@@ -476,7 +476,7 @@ const guide:GuidePart[]=[
       'In a field of people restored to life, what of the seed that has been starved by thorns? The Teacher brings back the farm workers who were once forbidden to weed. The language of judgement and fire remains to the last page.',
       'Begin with the remedy offered by the overseer. Attend to what goes into the fire and what comes out of it. Read all the way to the last word and wait for Gregory to tell us how he received her answer.',
       weeds,greek('The remedy and note 85',157),greek('The final list and a different ending',160),all),
-    pause:'He never does. Go back to [the first line](#/read/teacher), where one man has died and another is looking for someone to weep with. Then read [what Gregory did with his sister’s hands](#/read/mac-hands). What difference might an answer have made to the way he touched them?'}
+    pause:'He never does. Go back to [the first line](#/read/teacher), where one man has died and another is looking for someone to weep with. Then read [what Gregory did for his sister](#/read/mac-hands). What difference might an answer have made to the way he touched her face?'}
 ]
 
 export default {
@@ -487,6 +487,7 @@ export default {
       borrow:'Take Catharine Roth if you want to sit with one small volume. Take Anna Silvas if your question concerns Macrina. There you can read the dialogue with the Life and the family papers.',
       editions:[
         ['yrDialogue','The text used here. Moore, pp. 430–468. For the outline turn back two pages. See the foot of each page for variants and the translator’s difficulties.','page=450'],
+        ['ymCallahan','For the dialogue and the Life together, see Callahan’s translations in Ascetical Works.'],
         ['macRoth','Roth’s own English version, a separate paperback from St Vladimir’s.'],
         ['yrBook','Silvas, Macrina the Younger. The dialogue in a collection of ancient testimony.'],
         ['yrCase','Christensen argues for the possibility of learning what Macrina thought. See the summary.'],

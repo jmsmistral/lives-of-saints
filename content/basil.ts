@@ -21,7 +21,7 @@ const sources={
   nzEus:s('Letter 223 · Against Eustathius of Sebasteia',basil,html,'https://www.newadvent.org/fathers/3202223.htm','Free','English',day),
   nzGarment:s('Letter 223',basil,basWS,'https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VIII/The_Letters/Letter_223','Free','English',day),
   nzBOrbs:eighth(hex+' · the first homily','I.7, pp. 55–56.'),
-  nzBSpirit:eighth(title,'Chapter IX, pp. 15–16.'),
+  nzBSpirit:eighth(title,'Chapter IX, pp. 15–16. Also XXIX.73 on p. 46.'),
   nzBLetter:eighth(letter,'Pp. 179–180. The heading and the first lines are in the right column on p. 179.'),
   nzBPG:basilGreek(chapter9,'Cols. 108–109.'),
   nzEPG:basilGreek(letter,'Cols. 485, 488–489. Look in col. 488 for those who care for the sick.'),
@@ -74,6 +74,8 @@ export default {
         ['nzSp','Complete in one page. Start with chapter I for the dispute about the words of prayer or open at IX.',webText('Let us now investigate what are our common conceptions')],
         ['nzBSpirit','The 1895 translation and notes. For chapter IX start in the left column of p. 15.','page=103'],
         ['nzGreekSp','Greek of IX in a single page. The last sentence here opens chapter X in Jackson.'],
+        ['nzBSpirit','The evening thanksgiving. Go to the middle of the right column on p. 46.','page=134'],
+        ['ymBasil','For this prayer in Greek, start near the top of col. 205.','page=107'],
         ['nzBPG','Printed Greek, beginning on the right under ΚΕΦΑΛΑΙΟΝ Θ.','page=58'],
         ['nzBSp','Starting transcription for the English reading here.']
       ]}

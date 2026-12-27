@@ -10,6 +10,7 @@ import {affairsNotes} from './affairs-notes.ts'
 import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {antiochNotes} from './antioch.ts'
+import {macNotes,eveningNotes,riverNotes} from './macrina-notes.ts'
 import {resurrectionNotes} from './resurrection-notes.ts'
 import {meletiusNotes} from './meletius.ts'
 import {fifthEdition,makingEdition} from './nyssa-texts.ts'
@@ -76,6 +77,9 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   silence:['grc','Greek','column'],
   'own-life':['grc','Greek','column'],affairs:['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
+  mac:['grc','Greek','column'],
+  'basil-lamp':['grc','Greek','column'],
+  'naz-nets':['grc','Greek','page'],
   resurrection:['grc','Greek','column',[0,1,2,3,4,5,6,24,25,26,27,36,42,43,70,72,73,74,81,83,88,93,99,108,115,116,121,122,123,125,126,127,128,129,130,131,158,159,163,164,165,166,167,168,169,171,172,175,183,184,185,186,192,193,194,196,198,204,205,206,207,208,209,210,211,212,213,214]],
   'meletius-antioch':['grc','Greek','column'],
   meletius:['grc','Greek','column'],
@@ -135,6 +139,9 @@ export const bylines:Record<string,string>={
   affairs:'Poem II.1.1 · Working translation from Greek for this collection, with AI assistance',
   'own-life':'Poem II.1.11 · Working translation from Greek for this collection, with AI assistance',
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  mac:'Translated by W. K. Lowther Clarke · 1916',
+  'basil-lamp':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
+  'naz-nets':'Epigrams on Naucratius · English prose by W. R. Paton, 1917',
   resurrection:'Translated by William Moore · 1893, reprinted 1917',
   'human-image':'Translated by Henry Austin Wilson · 1893, reprinted 1917',
   'meletius-antioch':'Working translation from Greek for this collection, with AI assistance',
@@ -250,6 +257,7 @@ export const bylines:Record<string,string>={
 
 export const plates:Record<string,Record<number,string>>={
   resurrection:{36:'waterBird'},
+  'naz-nets':{0:'epigrams-347'},
   'naz-siblings':{4:'epigrams-336',13:'epigrams-338',28:'epigrams-340'},
   'naz-epigrams':{18:'epigrams-332',52:'epigrams-335'},
   telneshe:{24:'syToken'},
@@ -419,7 +427,9 @@ export const credits: Record<string,string>={
   ell:'Translated by H. Ellershaw · 1892',
   mart:'Translated by Alexander Roberts · 1894',
   ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
-  mac:'Translated by W. K. Lowther Clarke · 1916',
+  mac:'Tr. W. K. Lowther Clarke, SPCK, 1916, pp. 17–79, via Roger Pearse. Greek from Migne, PG 46 (1863), cols. 960–1000, via Migne Reading Room. Public domain. AI-assisted transcription checked against print.',
+  'naz-nets':'Gregory of Nazianzus, Greek Anthology VIII.156–158. W. R. Paton, tr. The Greek Anthology II (1917, reprinted 1919), pp. 468–469. Public domain. AI-assisted transcription of the Greek and English. Headings shortened and punctuation adjusted. See the scan for Paton’s note.',
+  'basil-lamp':'Tr. Blomfield Jackson. Nicene and Post-Nicene Fathers, second series, VIII (1895), p. 46. Greek from Patrologia Graeca 32 (1857), cols. 204–205. Last paragraph of XXIX.73, with punctuation adjusted. Both public domain. AI-assisted transcription. See the scans for notes.',
   pass:'The Passion of the Holy Martyrs Perpetua and Felicitas. Translated by R. E. Wallis, Ante-Nicene Fathers III, Wikisource transcription. Public domain. Here the ancient preface, six chapters and invocation. Printed summaries and editorial footnotes omitted. Paragraphs divided for reading. Compare the 1903 American printing, pp. 699–706.'
 }
 
@@ -701,7 +711,7 @@ export const introductions: Record<string,[index:number, note:string][]>={
     [8,'The account of the beating in the tombs is severe. Follow the friend who comes with bread.'],
     [14,'Once the door opens, look for the people in sorrow and the people who have fallen out.']
   ],
-  mac:[[20,'After the prayer, watch what her brother can still make out as the light changes.']],
+  mac:[[20,'After the prayer, watch what her brother can still make out as the light changes.'],[22,'At the last offices, open “Whose hand?” for a word the translation changes.']],
   mart:[
     [3,'Stay with the people watching Martin before you read the dream.'],
     [8,'Chapter 8 tells of the suicide of an enslaved man and of what Martin is said to have done next.']
@@ -741,9 +751,9 @@ export const introductions: Record<string,[index:number, note:string][]>={
 export const textualNotes:Record<string,Record<number,[string,string,Citation[]?]>>={
   ben:{
     32:['Whose hands?','The boy’s body has lain on the ground. Look for the moment at which Benedict puts his own body in the same place. The word “power” at the end is very carefully qualified. What part of the action can the man on the ground perform on his own? The question Peter asks next is the reason we hear about Scholastica.'],
-    33:['What Paul heard','The first thing we are told is that a man very dear to God did not get what he wanted. Read the next line of Paul’s letter too. He has an answer. His trouble remains.\\n\\nThe older English here gives us mutual comfort over the course of the night. The Latin has the sense of filling each other up, taking turns. They have been at the table the whole time. See what a sermon read in the abbey makes of [the position of those hands](#/read/scholastica-hands).',
+    33:['What Paul heard','The first thing we are told is that a man very dear to God did not get what he wanted. Read the next line of Paul’s letter too. He has an answer. His trouble remains.\n\nThe older English here gives us mutual comfort over the course of the night. The Latin has the sense of filling each other up, taking turns. They have been at the table the whole time. See what a sermon read in the abbey makes of [the position of those hands](#/read/scholastica-hands).',
       [['io2Cor12','Paul’s request and the reply · 2 Corinthians 12.7–9','55012007'],['scDys','The last sentence of 33.4 · look for satiarent'],['geLove','1 John 4.7–12','70004008']]],
-    34:['How large is a cell?','What the English calls a nunnery is her own cell or dwelling, cella propria, in Latin. A great deal has been built around those words. The women of Stanbrook tell the story with some reserve.\\n\\nFor a more certain piece of geography follow the instructions to the brothers. Where exactly was her brother proposing to lie when his time came?',
+    34:['How large is a cell?','What the English calls a nunnery is her own cell or dwelling, cella propria, in Latin. A great deal has been built around those words. The women of Stanbrook tell the story with some reserve.\n\nFor a more certain piece of geography follow the instructions to the brothers. Where exactly was her brother proposing to lie when his time came?',
       [['scDys','The first sentence of 34'],['scStan','A patron of Benedictine women · read through to the prayer'],['scFranchi','Roberta Franchi on the two chapters · abstract and link to the Italian study']]]
   },
   moktsevai:moktsevaiNotes,
@@ -753,6 +763,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eudocia:eudociaNotes,
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
+  mac:macNotes,'basil-lamp':eveningNotes,'naz-nets':riverNotes,
   resurrection:resurrectionNotes,
   'meletius-antioch':antiochNotes,
   meletius:meletiusNotes,

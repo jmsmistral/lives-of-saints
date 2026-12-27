@@ -124,6 +124,9 @@
   .reader .original:has(.source-end .print-only) .byline:not(:has(a)){display:none}
   .reader .original .source-end :is(.fleur,.meta){display:none}
   .reader .original .source-end{margin-top:.55em;padding-top:0;break-after:avoid}
+  /* A first reading has no printed response below the credit. Keep the
+     end of the text or its last editorial note with the credit instead. */
+  .reader:not(:has(.suggestion)) .original .source-end{break-before:avoid}
   .reader .original .source-end .print-only{font-size:9.5pt;line-height:1.23}
   .reader .band{margin:1em 0;padding:.75em 0}
   .reader .second-reading{break-inside:avoid}

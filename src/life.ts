@@ -333,7 +333,7 @@ function parallelText(key:string,copy:string,location:string,index:number,headin
   // The working English has its own line breaks. Number the printed Greek alone.
   const numbered=key==='own-life'||key==='affairs'||key==='silence'
   const first=numbered?Number(heading.match(/\bLines (\d+)/)?.[1]):undefined
-  const verse=numbered||key==='naz-epigrams'||key==='naz-siblings'||key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
+  const verse=numbered||key==='naz-epigrams'||key==='naz-siblings'||key==='naz-nets'||key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
   const unit=(Array.isArray(label)?label[index]:label)+(/[–,]/.test(location)?'s':'')
   return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy,first):paras(copy.split(/\n+/))}</div></details>`
 }

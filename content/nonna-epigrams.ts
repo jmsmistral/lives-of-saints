@@ -117,6 +117,7 @@ export default {
       ['neLoeb','Greek on the left, English on the right. Start lower down p. 410.','page=422'],
       ['neLoeb','The end of the sequence and the beginning of the parents’ reply · pp. 430–433','page=442'],
       ['neLoeb','Paton, p. 399. Why the translator would have preferred to leave Book VIII out of his anthology.','page=411'],
+      ['ymNets','Compare the much shorter sequence for Naucratius, 156–158 · pp. 468–469','page=480'],
       ['nsKin','Seven further readings from this volume · 75–103, pp. 432–445','page=444'],
       ['nsWaltz','For the whole of Book VIII in Greek with French facing it and an appendix on metre.'],
       ['neOrder','The three groups proposed on pp. 299–300 have given this guide its shape. For the last line as a seal see p. 297.','page=10'],

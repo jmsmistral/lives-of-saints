@@ -156,3 +156,56 @@ test('The printed chapter numbers govern both the clay figure and the soul in a 
   assert.match(sources.yrManW29.url,/Chapter_29$/)
   assert.match(sources.yrManW30.url,/Chapter_30$/)
 })
+
+test('The ten visits to Macrina carry both texts without a change of bookmarks',()=>{
+  const key='life-of-macrina',data=rows('mac'),covered:number[]=[]
+  assert.equal(guides[key].length,10)
+  for(const [i,{reading:r}] of guides[key].entries()){
+    const [file,a,b]=r.local!
+    assert.equal(file,'mac')
+    assert.equal(r.source,'macOriginal')
+    const start=[17,23,29,36,41,49,54,60,68,73][i]
+    assert.equal(r.anchor,i===0?undefined:'p'+start)
+    assert.ok(r.span.includes('pp. '+start+'–'))
+    assert.ok(!r.cue.includes('](#/'))
+    for(let j=a;j<=b;j++){
+      const [h,en,gr]=data[j]
+      assert.equal(h.split(' · ').length,2)
+      assert.match(h,/ · \d+(–\d+)?$/)
+      assert.ok(en&&gr&&!/[a-zA-Z]/.test(gr)&&textualNotes.mac[j])
+      covered.push(j)
+    }
+  }
+  assert.deepEqual(covered,Array.from({length:34},(_,i)=>i))
+  assert.match(data[3][1],/defiled with/)
+  assert.match(data[15][1],/what was coming/)
+  assert.match(data[18][1],/his own land/)
+  assert.match(data[24][1],/from the deep/)
+  assert.match(data[33][0],/997–1000$/)
+  for(const k of ['macrina','mac-hands','vestiana','mac-school','mac-river','mac-table','mac-blessing','mac-complaint','mac-linen','mac-eye'])assert.equal(passageBooks[k],key)
+})
+
+test('At the bedside the printing and the Greek can be compared from either short reading',()=>{
+  const data=rows('mac')
+  assert.match(data[18][2]!,/ἐπιλυχνίους εὐχαριστίας/)
+  assert.match(data[20][2]!,/ὡς θυμίαμα/)
+  assert.match(data[21][2]!,/ἐπιλύχνιον εὐχαριστίαν/)
+  assert.equal(data[22][1].match(/her hands/g)?.length,2)
+  assert.match(data[22][2]!,/τὰς ἐμὰς τοῖς ὀφθαλμοῖς αὐτῆς ἐπιβληθῆναι χεῖρας/)
+  assert.match(data[22][2]!,/νεναρκυῖαν ἐκ τοῦ πάθους τὴν χεῖρα/)
+  assert.match(data[25][2]!,/ταῖς σαῖς χερσὶ/)
+  for(const k of ['macrina','mac-hands','life-of-macrina-7']){
+    const r=reading(k),html=readingHtml(r,data)
+    assert.ok(html.includes('Whose hand?')&&html.includes('“my hands”'))
+    assert.ok(html.includes('href="#/read/vestiana"')&&html.includes('href="#/read/basil-lamp"'))
+    assert.ok(!html.includes('\\n'))
+    assert.ok(r.references!.some(([id,,p])=>id==='ymLife'&&p==='page=499'))
+    assert.ok(r.references!.some(([id,,p])=>id==='ymClarke'&&p==='page=62'))
+  }
+  assert.equal(passageBooks['basil-lamp'],'basil-spirit')
+  assert.match(rows('basil-lamp')[0][2]!,/ἐπιλυχνίου εὐχαριστίας/)
+  assert.deepEqual(rows('naz-nets').map(([,,gr])=>gr!.split('\n').length),[6,4,2])
+  const poems=readingHtml(reading('three-nets'),rows('naz-nets'))
+  assert.match(poems,/epigrams-347.jpg/)
+  assert.match(poems,/class="stanza"/)
+})

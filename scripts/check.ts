@@ -14,6 +14,7 @@ function uniq(ids:string[],type:string) {
   for(const id of ids){expect(!set.has(id),'Duplicate '+type+' '+id);set.add(id)}
 }
 function checkProse(text:string,where:string){
+  expect(!text.includes('\\n'),where+' has literal newline escapes in the copy')
   for(const [,key] of text.matchAll(/\]\(#\/([^)]+)\)/g)){
     const read=/^read\/([a-z0-9-]+)$/.exec(key)
     if(key.startsWith('art/'))pictures.add(key.slice(4))

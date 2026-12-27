@@ -114,5 +114,5 @@ export const simeon:Person={
   ],
   books:['telneshe','panir','stylite','syrian-monks','evagrius','monks-of-palestine','letters-on-the-pillar','kontakion','syria-georgia'],
   deeper:['telneshe','For three months the hearing of petitions stops. Read about the people who suffer, the two sorts of visitor and the man prepared to answer for Simeon.','symeon-keys'],
-  next:['macrina','One more meeting of hands and eyes. When Gregory remembers his sister’s request, he must lift her hands to her own face. What is there left for him to do?']
+  next:['macrina','One more meeting of hands and eyes. When Gregory remembers his sister’s request, her eyes are already closed. What is there left for him to do? Read the note about the hand he lifts.']
 }
