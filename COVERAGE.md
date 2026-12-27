@@ -11,19 +11,19 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 70 | 60 |
 | Extended studies | 113 | 36 |
 | Less familiar extended studies | 65 | 18 |
-| Distinct substantial works | 360 | 60 |
-| Whole-work guides | 58 | 8 |
+| Distinct substantial works | 361 | 60 |
+| Whole-work guides | 59 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 
-Source records · 1588
-Credited works of art · 178
-Section notes · 470
+Source records · 1616
+Credited works of art · 180
+Section notes · 471
 Terms and practices · 40
-Complete-book sittings · 961
+Complete-book sittings · 1020
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -33,6 +33,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - On the Life of St Martin · 9 sittings
 - Matushka Olga Michael of Alaska · 5 sittings
 - The Life of St. Teresa of Jesus · 41 sittings
+- The Interior Castle, or The Mansions · 59 sittings
 - Life of St. Macrina · 10 sittings
 - The Passion of Perpetua and Felicitas · 7 sittings
 - Life of St. Mary of Egypt · 12 sittings

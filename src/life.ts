@@ -250,7 +250,11 @@ export function passage(id:string,visit?:Visit){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-function readingCopy(key:string,body:string) {
+function readingCopy(key:string,body:string,heading:string) {
+  if(key==='castle'){
+    if(/^[IV]+\.[ivx]+$/.test(heading))return '<p class="chapter-argument">'+esc(body)+'</p>'
+    if(body.startsWith('IHS\n'))return '<p class="monogram">IHS</p>'+paras(body.slice(4).split('\n'))
+  }
   if(['canticle','assisi','confessions','mac'].includes(key))return body.split(/\n\n/).map(stanza=>{
     if(!stanza.includes('\n'))return '<p>'+esc(stanza)+'</p>'
     const lines=stanza.split('\n').map(line=>`<span>${esc(line)}</span>`)
@@ -292,7 +296,7 @@ export function readingHtml(r:Reading,text:ReadingSection[]){
       const n=i+from
       const fold=r.intervening
       return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
-        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body)}${latin?parallelLatin(latin,columns):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'')}</section>
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head)}${latin?parallelLatin(latin,columns):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
         ${fold?.[1]===n?'</details>':''}`
     }).join('')+
     `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`

@@ -218,6 +218,8 @@ details .kicker{margin:2em 0 1em}
 .source-heading small{display:block}
 .original{margin:2.7rem auto}
 .original section{position:relative}
+.original .chapter-argument{font-style:italic;color:var(--soft);break-after:avoid;text-wrap:pretty}
+.original .monogram{letter-spacing:.17em;text-align:center;color:var(--wine);break-after:avoid}
 .original .stanza{line-height:calc(var(--leading) * .96);break-inside:avoid}
 .stanza span{display:block;padding-left:1.4em;text-indent:-1.4em}
 .stanza span+span{margin-left:.72em}

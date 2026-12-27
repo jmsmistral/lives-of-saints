@@ -56,11 +56,12 @@ export function artCredit(id:string) {
   const a=art[id]
   return `<p><i>${esc(a.title)}</i><br>${esc(a.maker)}, ${esc(a.date)}.<br>${esc(a.collection)}</p><p>${a.licenceUrl?ext(a.licenceUrl,a.licence):esc(a.licence)} · ${ext(a.url,'Collection record')}<br>Checked ${date(a.checked)}</p>`
 }
-export function picture(id:string,small=false){
+export function picture(id:string,small=false,printCredit=false){
   const a=art[id]
   if(!a) return ''
   const [width,height]=a.size
-  return `<figure class="${small?'mini':'plate'}" style="--ratio:${width/height};--native:${width+16}px"><button class="frame" data-action="art" data-key="${id}" aria-label="View artwork and credit · ${esc(a.title)}"><img ${small?'loading="lazy"':'fetchpriority="high"'} width="${width}" height="${height}" src="./art/${a.file}" alt="${esc(a.alt)}">${small?'':`<span>${icon('expand')}</span>`}</button>${small?'':`<figcaption>${act('art',`<i>${esc(a.title)}</i><span>${esc(a.maker)}, ${a.date}</span>`,'caption',id)}</figcaption>`}</figure>`
+  const imprint=printCredit?`<span class="print-only"><i>${esc(a.title)}</i> · ${esc(a.maker)}, ${esc(a.date)}<br>${esc(a.collection)} · ${a.licenceUrl?ext(a.licenceUrl,esc(a.licence)):esc(a.licence)} · ${ext(a.url,'Source')}</span>`:''
+  return `<figure class="${small?'mini':'plate'}" style="--ratio:${width/height};--native:${width+16}px"><button class="frame" data-action="art" data-key="${id}" aria-label="View artwork and credit · ${esc(a.title)}"><img ${small?'loading="lazy"':'fetchpriority="high"'} width="${width}" height="${height}" src="./art/${a.file}" alt="${esc(a.alt)}">${small?'':`<span>${icon('expand')}</span>`}</button>${small?'':`<figcaption>${act('art',`<i>${esc(a.title)}</i><span>${esc(a.maker)}, ${a.date}</span>`,'caption',id)}${imprint}</figcaption>`}</figure>`
 }
 export function date(d:string){
   return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})

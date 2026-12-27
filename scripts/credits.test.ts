@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {art,reading,nameFor,sources,sourceHref} from '../content/library.ts'
-import {credits} from '../content/local.ts'
+import {credits,plates} from '../content/local.ts'
 import {about,creditList,register} from '../src/about.ts'
-import {esc} from '../src/shared.ts'
+import {esc,picture} from '../src/shared.ts'
 
 test('Each illustration has a linked source, rights statement and route back to a reading',()=>{
   const html=creditList('plates','')
@@ -45,4 +45,18 @@ test('About links the selection to the cited texts',()=>{
     assert.ok(nameFor(key),key)
   }
   assert.ok(page.includes('read/tatev-atom'))
+})
+
+test('Illustrations in a reading keep their source and rights with the image on paper',()=>{
+  for(const group of Object.values(plates)){
+    for(const id of Object.values(group)){
+      const a=art[id], notice=picture(id,false,true).split('<span class="print-only">')[1]!
+      assert.ok(notice,id)
+      for(const text of [a.title,a.maker,a.date,a.collection,a.licence]){
+        assert.ok(notice.replace(/<[^>]+>/g,'').includes(esc(text)),id+' '+text)
+      }
+      assert.ok(notice.includes(esc(a.url)),id)
+      if(a.licenceUrl)assert.ok(notice.includes(esc(a.licenceUrl)),id)
+    }
+  }
 })
