@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {extras,guides,lives,passageBooks,reading,sources} from '../content/library.ts'
-import {originals,textualNotes} from '../content/local.ts'
+import {originals,plates,textualNotes} from '../content/local.ts'
 import {passage,readingHtml} from '../src/life.ts'
 
 type Section=[string,string,string?]
@@ -446,4 +446,20 @@ test('Six readings from the Defence keep the gaps, the reasons for coming home a
   assert.match(d[10][2]!,/βακτηρία/)
   assert.match(d[23][2]!,/Ἔχετε.*ἔχετε.*ἔχεις.*πάτερ/)
   assert.match(d[24][1],/Amen\.$/)
+})
+
+test('The two January notices keep each manuscript leaf beside its own miniature',()=>{
+  const texts=rows('january')
+  for(const [i,id,page,person,printed]of [[0,'syncletica-page',297,'syncletica',84],[1,'gregory-page',349,'gregory-nazianzus',136]] as const){
+    const text=reading(id)!
+    assert.equal(plates.january[i],lives[person].art)
+    assert.deepEqual(text.local,['january',i,i])
+    assert.equal(sources[text.source].url.split('/').at(-1),'0'+(page+22))
+    assert.equal(text.references!.find(([k])=>k==='njUrb')![2],'page='+(printed+12))
+    assert.ok(texts[i][0].endsWith(' · '+page))
+  }
+  assert.match(texts[0][2]!,/^Τῇ αὐτῇ ἡμέρᾳ/)
+  assert.match(texts[1][2]!,/ἐπίσκοπος Σασίμων/)
+  assert.match(textualNotes.january[0][1],/three and a half/)
+  assert.match(textualNotes.january[1][1],/never took possession/)
 })

@@ -140,3 +140,9 @@ Of 11 new web addresses, seven USCCB chapters returned HTTP 403 to the scripted 
 ### In Defence of His Flight
 
 27 December. Eight new addresses, five returned 200 and three returned 403 to the script. Checked all the verse targets in the browser, including Jeremiah 1, Exodus 4 and Proverbs 4. The six [extracts](editions/cappadocia.md#in-defence-of-his-flight-to-pontus) and related passages in On His Own Life opened with notes and Greek at widths of 320, 390, 768 and 1280 px. A4, six readings and 13 pages. Checked the titles, the breaks in section numbering and the change to a singular verb at §116. Build and 125 tests passed.
+
+### Two leaves for January
+
+27 December. All seven new addresses returned 200. Checked the viewer against its manifest, the headings on pp. 294–298 and 349, the painter names at the side and the text against pp. 84 and 136 of Albani’s second part. [Readings and qualifications](editions/cappadocia.md#two-leaves-for-january). The notice on p. 297 is under the fourth of January. Leave the two modern recognitions of Syncletica on 5 January.
+
+24 browser views at four sizes with notes and parallel texts open. On paper the picture was often separate from the credit for the text and the question. Changed single readings with a landscape plate so there is room to study both sides of the image. Tested the four notices in English alone and with the Greek open, A4 and US Letter. All 16 documents had two pages with the miniature and reflection together. Build and 126 tests passed.

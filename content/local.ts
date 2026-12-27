@@ -3,6 +3,7 @@ import {npnfCredit} from './gregory-texts.ts'
 import {lentNotes,nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {theologyNotes} from './oration-notes.ts'
 import {silenceNotes} from './silence-notes.ts'
+import {januaryNotes} from './january.ts'
 import {flightNotes} from './flight.ts'
 import {cledoniusNotes} from './cledonius-notes.ts'
 import {affairsNotes} from './affairs-notes.ts'
@@ -88,6 +89,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   pitra:['grc','Greek','page'],
   evagrius:['grc','Greek','page'],
   teleda:['grc','Greek','page',[9,22,23,25]],
+  january:['grc','Greek','page'],
   september:['grc','Greek','page'],
   menologion:['grc','Greek','page'],
   metaphrastes:['grc','Greek','column'],
@@ -159,6 +161,7 @@ export const bylines:Record<string,string>={
   aldhelm:'Aldhelm of Sherborne · working translation from Ehwald’s Latin, 1919',
   bertarius:'Attributed to Bertarius · working translation from the Basel Latin, 1563',
   alexandrian:'Anonymous · working translation from the Greek of Wessely’s first text, 1889',
+  january:'Translated here from the Greek of the manuscript',
   september:'Translated here from the Greek on p. 2',
   menologion:'Translated here from the Greek on p. 29',
   metaphrastes:'Attributed to Symeon Metaphrastes · working translation from the Greek of PG 115',
@@ -236,6 +239,7 @@ export const plates:Record<string,Record<number,string>>={
   'naz-epigrams':{18:'epigrams-332',52:'epigrams-335'},
   telneshe:{24:'syToken'},
   kartli:{0:'nnPlate'},
+  january:{0:'syncletica',1:'naz'},
   september:{0:'simeon'},
   menologion:{0:'theodora'},
   'spiritual-son':{11:'fedCave',21:'fedSkete',46:'akhtyrka',51:'foundersKyiv',58:'fedDoor'},
@@ -305,6 +309,7 @@ export const credits: Record<string,string>={
   aldhelm:'De virginitate. Both passages on Scholastica. New AI-assisted English working translation in prose. Latin from Rudolf Ehwald, Aldhelmi Opera, Monumenta Germaniae Historica, 1919, p. 300 and pp. 436–437. Angle brackets mark the letters the editor supplies. The breaks between groups of verses are ours. See Consolino in the notes for the readings of the heart and the fleeces.',
   bertarius:'In natale sanctae Scolasticae virginis. Complete sermon, here in 24 divisions. New AI-assisted English working translation. Latin transcribed from Opera Bedae Venerabilis VII, Basel, 1563, cols. 477–488, e-rara, University Library Basel, UBH Aleph D II 3. Abbreviations expanded, spelling, capitals and punctuation lightly regularised. The attribution to Bede belongs to this printing. The alternative attribution to Bertarius has been challenged. See the first note. The words from Scripture and Gregory follow the sermon, with occasional corrections explained in the notes. For older and later readings see the links to Vat. lat. 1202 and the 1668 printing.',
   alexandrian:'The Life of Theodora of Alexandria. New AI-assisted English working translation of the ancient Greek text, Paris, grec 1454, as printed by K. Wessely in 1889. Consulted through Julie Van Pelt’s reproduction of his first text, Ghent, 2019, pp. 414–438. The numbers are hers. Titles are ours. The appendix, punctuation and apparatus are not reproduced.',
+  january:'Menologion of Basil II · Vat. gr. 1613, pp. 297 and 349. AI-assisted reading of the manuscript and working translations with help from the Greek printed at Urbino in 1727, II, pp. 84 and 136. Abbreviations expanded. Spelling, accents and punctuation lightly regularised. On p. 297 the print helps with a stain across lines 5–6. I take ἀστίων in line 2 to mean of good standing. The miniature reproductions are from Wikimedia Commons.',
   september:'Menologion of Basil II · Vat. gr. 1613, p. 2. AI-assisted working translation and reading of the manuscript, with help from the Greek printed at Urbino in 1727, p. 4, especially in the faded last lines. Abbreviations expanded, spelling, punctuation and accents regularised. See the Vatican viewer for the leaf. The separate reproduction of the painting comes from Wikimedia Commons.',
   menologion:'Menologion of Basil II · Vat. gr. 1613, p. 29. AI-assisted transcription and working translation of the Greek of the notice. Accents and punctuation supplied, abbreviations expanded. See the Vatican Library for the whole leaf.',
   metaphrastes:'Selections from the Life ascribed to Symeon Metaphrastes, PG 115, Paris, 1899. AI-assisted transcription and English. §1 opening, §17 and §21 complete. In the English two readings follow Vatican Library, Pal. gr. 1, ff. 87r and 101r. See the notes on nobility and pay. Punctuation and paragraphing adjusted.',
@@ -755,6 +760,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   aldhelm:aldhelmNotes,
   bertarius:sermonNotes,
   alexandrian:alexandrianNotes,
+  january:januaryNotes,
   september:septemberNotes,
   menologion:menologionNotes,
   metaphrastes:metaphrastesNotes,
@@ -1098,7 +1104,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     101:['Two accounts of the same wind','This is the last of the long speeches. Read [the shorter collection](#/read/syncletica-illness), numbers 7–9, to see which sayings keep each other company there.'],
     105:['The reckoning','The writer treats Syncletica’s three and a half years as a tenth of Job’s thirty-five. The book of Job does not supply that duration for his illness. Read the arithmetic as a way of making a claim for this woman in the company of Job and the martyrs.'],
     109:['Who is speaking?','This is the biographer’s account of what the women received through their eyes. When the physician comes, the teacher will have words of her own again.'],
-    110:['A burial','Compare John 19.39–40. The physician’s language belongs to care for the dead. In the writer’s telling it makes possible a small relief for living people. The narrative gives no secure modern diagnosis.'],
+    110:['A burial','Compare John 19.39–40. The physician’s language belongs to care for the dead. In the writer’s telling it makes possible a small relief for living people. The narrative gives no secure modern diagnosis. See how differently this part of her life ends [in a calendar](#/read/syncletica-page).'],
     112:['After Amen','The printing adds a collector’s prayer for grace, invoking the Mother of God and the fathers whose Lives he gathered. A closing notice names Arsenius of Pegada in connection with the discourses. A note traces both paragraphs to the papers of Combefis and says they are absent in Cotelier. Here the Life ends with the doxology.']
   },
   syncletica:{
