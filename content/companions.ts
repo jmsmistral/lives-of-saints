@@ -18,6 +18,7 @@ export const companionForBook:Record<string,string>={
 // A book may be available only in a library or through a publisher.
 // These passages come from other works. Keep them distinct from extracts.
 export const beside:Record<string,[passage:string,reason:string]>={
+  'perpetua-salisbury':['hearing','Perpetua’s father comes with the baby. What can we learn about obligations between generations from one hearing? Take the question along to Salisbury.'],
   'acts-of-the-martyrs':['lyon-biblis','Begin with Biblis. A woman the letter almost lost to view remembers a very precise detail about what her community can eat.'],
   'lyon-colloquium':['lyon-advocate','Take one public intervention into the history of the city. What can you find out about the position of this man from the few lines we have?'],
   'medwick-teresa':['teresa-post','Take a biographer’s problem to the postmaster in Toledo. How much can a historian make of the fact that the nun who secured his help is called a cousin in one letter and the connection is described differently elsewhere?'],

@@ -6,6 +6,9 @@ const dositheos='Translated here through the Latin of Balthasar Corderius · Act
 export const imprints:Record<string,string>={
   lis5:lisieux,lis9:lisieux,lis10:lisieux,lis11:lisieux,
   passLatin:'Translated here from the Latin · J. Armitage Robinson, ed. · Cambridge University Press, 1891',
+  perPlPdf:'New working translation from J.-P. Migne, Patrologia Latina 38, 1845 · Sermons 280–282',
+  perLeaf270:'New working translation from UB Erfurt, Dep. Erf., CA 12° 11, ff. 132v–134r',
+  perLeaf273:'New working translation from UB Erfurt, Dep. Erf., CA 12° 11, ff. 134r–135r',
   blLakePdf:'Kirsopp Lake, tr. · Eusebius I · Loeb Classical Library, 1926',
   avWay:'Benedictines of Stanbrook, tr. · revised by B. Zimmerman, second edition · Thomas Baker, 1919',
   avFound:'David Lewis, tr. · new and revised edition · Thomas Baker, 1913',

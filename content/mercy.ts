@@ -82,7 +82,7 @@ export const mercy: Record<string,Term>={
       'The Catholic Catechism puts two expressions side by side. Christ is the one intercessor. Through the Holy Spirit we share in that prayer, even for people who do us harm. Read how freely Gregory of Narek speaks of his critics. Nobody can exact such words of an injured person. Their safety and the pursuit of justice still matter.',
       'A name can be enough. If you want a name read aloud in church, ask about permission and the practice of the parish. A confidence about someone’s illness can travel a long way under cover of a request for prayer.'
     ],
-    readings:['io-nikita','monica','ollur-booklet','narek-enemies'],
+    readings:['io-nikita','monica','ollur-booklet','narek-enemies','felicity-branches'],
     sources:[['prIntercede','The opening on Christ’s priesthood and the last two paragraphs on time.'],['prPrayers','§§2634–2636. Notice what the Spirit does.'],['gregoryFrancis','How the Armenian prayer is heard at a centenary. Compare what Francis says of remembering.',webText('May this sorrowful anniversary become')]],
     related:['remembrance','hours','troparion'],themes:['Intercession','Love of enemies']
   },

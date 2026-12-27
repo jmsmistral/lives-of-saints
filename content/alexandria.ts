@@ -109,6 +109,6 @@ export default {
       ],
       response:'Read the last question of §12 as a prayer, if you wish. Where did the first desire to ask for help come from?',
       evidence:[['augW5','The three links and the sleep of habit. Pilkington’s footnote 3 belongs in the apparatus. In a revised online text part of the note interrupts §10.'],['augW6','The book at Trier and the two other lives it affects.'],['augW12','The fig tree, Romans, Alypius and Monica.'],['augHelp','§§7.4–6. The language of will, habit and grace across different works.','WillFree'],['augA','The North African background, studies, Ambrose, baptism and return.'],['possOriginal','IV, XIX, XXII and XXXI for the second half of the life.','C4']],
-      books:['confessions','possidius','brown','life-of-antony'],deeper:['possidius','Let the friend who ate with him tell the part the Confessions scarcely tell. Begin with what Possidius declines to repeat.'],next:['mary-of-egypt','The story of a woman who chooses a new life in Jerusalem makes the education of desire a matter of many years.']}
+      books:['confessions','possidius','brown','life-of-antony','augustine-saints'],deeper:['possidius','Let the friend who ate with him tell the part the Confessions scarcely tell. Begin with what Possidius declines to repeat.'],next:['mary-of-egypt','The story of a woman who chooses a new life in Jerusalem makes the education of desire a matter of many years.']}
   ]
 } satisfies Batch

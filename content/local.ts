@@ -1,3 +1,4 @@
+import {feastNotes,erfurtNotes} from './carthage-notes.ts'
 import {lyonNotes} from './lyon-notes.ts'
 import {avilaNotes} from './avila-notes.ts'
 import {castleNotes} from './castle-notes.ts'
@@ -11,6 +12,8 @@ export const licences: Record<string,string>={lviv:'https://creativecommons.org/
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  feast:'Augustine · working translation from the Latin in PL 38',
+  erfurt:'Augustine · working translation from the Latin manuscript in Erfurt',
   lyon:'Translated by Kirsopp Lake · Eusebius I, 1926',
   way:'Translated by the Benedictines of Stanbrook · revised by Benedict Zimmerman, 1919',
   foundations:'Translated by David Lewis · revised edition with introduction by Benedict Zimmerman, 1913',
@@ -76,6 +79,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  erfurt:{0:'erfurt-132v',1:'erfurt-133r',2:'erfurt-133v',3:'erfurt-134r',4:'erfurt-134v',5:'erfurt-135r'},
   lyon:{8:'lyon-confession'},
   castle:{274:'avila-print',450:'avila-kitchen'},
   ter:{347:'mtOpen'},
@@ -87,6 +91,8 @@ export const plates:Record<string,Record<number,string>>={
 }
 
 export const credits: Record<string,string>={
+  feast:'Augustine of Hippo. Sermons 280, 281 and the short form of 282 on the feast of Perpetua and Felicity. Latin from J.-P. Migne, Patrologia Latina 38 (1845), cols. 1281–1286. Public domain. Running titles, summaries, references and notes omitted. Paragraphs supplied. New AI-assisted working translation. Compare Hill for a published English translation.',
+  erfurt:'Augustine of Hippo. Erfurt 1, longer form of Sermon 282, from UB Erfurt, Dep. Erf., CA 12° 11, ff. 132v–135r. Public domain. Abbreviations expanded, spelling lightly regularised, punctuation and paragraph breaks supplied. Section numbers and comparison with Clemens Weidmann’s edition of 2008. AI-assisted reading text and working translation. A published English version is available in Cobb, ch. 5.',
   lyon:'The letter from Gaul and its setting in Eusebius, The Ecclesiastical History, Book V, Preface to the end of chapter IV. Tr. Kirsopp Lake, Loeb Classical Library, I, 1926, pp. 405–445. Public domain. Punctuation and paragraphing lightly adjusted, section numbers grouped, notes and running heads omitted. The historian himself made the selections. The letters do not survive here in full.',
   way:'Teresa of Ávila, The Way of Perfection. Translated by the Benedictines of Stanbrook, revised by Benedict Zimmerman, OCD. Thomas Baker, London, second edition, 1919. Public domain. Selected paragraphs transcribed from the Wellesley copy. Combined chapter and paragraph numbers supplied for navigation. Spacing, small capitals, type and footnote marks simplified.',
   foundations:'Teresa of Ávila, The Book of the Foundations of S. Teresa of Jesus, translated by David Lewis. New and revised edition with introduction by Benedict Zimmerman, OCD. Thomas Baker, London, 1913. Public domain. Selected paragraphs transcribed from the Toronto copy. Spacing normalised and notes omitted. Chapter numbers added to the paragraph numbers.',
@@ -453,6 +459,8 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     347:['A turn of the page','Look at the last four lines on the left. Teresa is writing here about growing tired. Which of the two will tire first, she of sinning or God of forgiving? On the right the number lxxxi marks leaf 81. The chapter on rapture begins at the very top, with scarcely a line of space between one thought and the next.',
       [['terVerso','The page on the left · 80v'],['terRecto','The page on the right · 81r'],['terVitrinas','The manuscript at El Escorial']]]
   },
+  feast:feastNotes,
+  erfurt:erfurtNotes,
   lyon:lyonNotes,
   ...avilaNotes,
   castle:castleNotes,

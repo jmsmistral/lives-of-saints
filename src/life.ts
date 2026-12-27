@@ -276,12 +276,13 @@ function textualNote(key:string,index:number) {
   const note=textualNotes[key]?.[index]
   if(!note)return ''
   const copies=note[2]?.map(([id,title,anchor])=>ext(sourceHref(id,anchor),esc(title),'under')).join('')
-  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection([note[1]])}${copies?`<div class="collation">${copies}</div>`:''}</details>`
+  return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection(note[1].split(/\n\n+/))}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
 type ReadingSection=[heading:string, copy:string, latin?:string]
-function parallelLatin(latin:string,columns:string){
-  const label=columns.includes('–')?'columns':'column'
-  return `<details class="original-latin"><summary>Latin · ${label} ${locator(columns)}</summary><div lang="la">${paras(latin.split(/\n+/))}</div></details>`
+function parallelLatin(latin:string,location:string){
+  const label=/\d[rv]$/.test(location)?'folio':'column'
+  const unit=location.includes('–')?label+'s':label
+  return `<details class="original-latin"><summary>Latin · ${unit} ${locator(location)}</summary><div lang="la">${paras(latin.split(/\n+/))}</div></details>`
 }
 // One section at a time so the printed locator, notes, illustrations and
 // a returning reader’s position refer to the same numbered text.
@@ -292,11 +293,11 @@ export function readingHtml(r:Reading,text:ReadingSection[]){
   if(selected.length!==to-from+1||selected.some(([head,body])=>!head||!body))throw new Error('Incomplete reading')
   return `<header class="source-heading"><h2 class="kicker">Source text</h2><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
     selected.map(([title,body,latin],i)=>{
-      const [head,columns]=latin?title.split(' · '):[title,'']
+      const [head,location]=latin?title.split(' · '):[title,'']
       const n=i+from
       const fold=r.intervening
       return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
-        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head)}${latin?parallelLatin(latin,columns):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head)}${latin?parallelLatin(latin,location):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
         ${fold?.[1]===n?'</details>':''}`
     }).join('')+
     `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`

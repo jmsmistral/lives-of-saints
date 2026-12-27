@@ -233,7 +233,7 @@ details .kicker{margin:2em 0 1em}
 .original .original-latin summary:hover{color:var(--wine)}
 .original .original-latin[open] summary{margin-bottom:.65rem}
 .original .original-latin div{padding-left:1.05em;border-left:1px solid var(--gold);hyphens:auto}
-/* The font's Latin localisation changes every u to v. Keep the spelling of PG 40. */
+/* The font's Latin localisation changes every u to v. Keep each Latin witness’s spelling. */
 .original .original-latin p{font-size:calc(1.25rem * var(--factor));font-feature-settings:"locl" 0}
 .original .original-latin summary{text-wrap:balance}
 .original .textual-note[open] summary{margin-bottom:.35rem}
