@@ -160,3 +160,9 @@ Printed all 136 studies to PDF. Thirteen ended with under 520 characters. The tw
 27 December. [Text and editions](editions/nyssa.md#fourth-homily-on-ecclesiastes). All 4,373 words of the working English with Greek for each section. Checked all nine Greek columns against the printing. Ten of the eleven new addresses returned 200 to the script. Psalm 7 returned 403 but opened at verse 15 in Chromium. Visited the verse targets in thirteen chapters. Verified Genesis 1.26–29 in the HTML after a browser 403. Checked the headings and redirects of the two CiNii records, Google Books, and the journal article’s second section.
 
 Chromium opened all 11 sittings, 27 sections and 16 notes. Tested the 14 readings and five earlier passages with the new links at 320, 390, 768 and 1280 px with all notes and Greek open, then repeated 16 checks after editing. 14 PDFs on A4 and 14 with Greek on Letter. Checked the contract and the wine-pourers in print. 58 pages, no empty page. Production build and 129 tests passed.
+
+### Meletius at Constantinople
+
+27 December. [Edition and cautions](editions/nyssa.md#funeral-oration-on-meletius). Checked the funeral speech in two languages, five pages of English and seven Greek columns. Compared the alternative translation, edition details and catalogue entry for the recording. Eight new destinations returned HTTP 200 to the script. Hebrews 9, Exodus 13 and Psalms 116 and 124 returned 403 to it. Checked verse targets in 30 chapters in Chromium.
+
+Followed all nine sittings, 23 sections and 16 notes. Checked the two shorter readings, the nine main readings and the corresponding sittings of Gregory of Nazianzus’s poem on desktop at 1280 and 1440 px with notes and Greek open. Inspected the gallery of editions, the psalm, the procession and the historical note at enlarged type in dark mode. 11 A4 documents, 20 pages, no empty page. Production build and 130 tests passed.

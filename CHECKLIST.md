@@ -37,8 +37,10 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
 
 ## 5 · Audit and handover
 
+**Reader preference · 27 December 2026, 22:05 UTC**. Desktop only from this point by request, including the final review. Retain earlier evidence from smaller screens. Do not run phone or tablet checks.
+
 - [x] Validate identities, links, provenance, orphan records, route order, coverage, full guide continuity and edition metadata. Distinguish network failures, redirects and dead destinations.
-- [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect desktop, tablet and mobile captures.
+- [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
 - [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 
 ## Handover log
@@ -253,7 +255,8 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
     - [x] Rework the study around the texts. Seven sections with references, three calendars, the disagreement about his death, edition of McGuckin. Reader and book journeys, phone, tablet, desktop, high magnification and print. Corrected links in suggested practice for the entire collection. Added book and passage references below every study on paper. A4 and Letter, 272 studies. Build and 128 tests.
   - [ ] Gregory of Nyssa · the family, Macrina, Moses and the meaning of desire. Revisit the passages in the opening, the long guide and the editions.
     - [x] Connect Gregory of Nazianzus’s will §7 on enslavement, his lines 79–82 and 143–147 and his praise of his mother to [Gregory of Nyssa’s sermon](editions/nyssa.md#fourth-homily-on-ecclesiastes). Added the funeral of Caesarius at Ecclesiastes 2. Whole Homily IV in Greek with working English, 27 sections and 11 sittings, 16 notes, three shorter visits. Read the two uses of “contract” beside Matthew 25. Verified references, browser, print, build and 129 tests.
-    - [ ] Compare both Gregories on Meletius at Constantinople. Check the funeral oration, the council and the biographical sources.
+    - [x] Compare both Gregories on Meletius at Constantinople. [The funeral oration](editions/nyssa.md#funeral-oration-on-meletius) in full with the English of 1893 and the Greek of 1863. Nine sittings and two short passages. Compare the hand in the psalm with the gesture in the calendar. Mark the misidentification of Paulinus in the notes. 26 desktop reading checks, A4 and 130 tests.
+    - [ ] Follow the coffin back to Antioch. Compare the speech by John Chrysostom and the problem of who belonged to the community.
     - [ ] Read the garden scene and Macrina’s words against the dialogue and the Greek Life. Find the passages in Moses and a way to read further. Review the study, links and presentation.
   - [ ] John Chrysostom · preaching, correspondence, exile and the life of Olympias. Review primary and later accounts and how to read the difficult texts.
   - [x] Brigid of Kildare · the whole homily and a second account of the work in the dairy. Compare the record of worship at Kildare, the claims made by the Lives and the status of the women.

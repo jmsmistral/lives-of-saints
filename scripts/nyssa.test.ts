@@ -38,3 +38,33 @@ test('Ecclesiastes IV leads from the king’s inventory to the writing hand, in 
   assert.match(textualNotes.affairs[10][1],/#\/read\/ecclesiastes-iv-3/)
   assert.match(readingHtml(reading('a-loan'),data),/strips Christ naked/)
 })
+
+test('A hand at the council, on the road home and in two accounts of the funeral',()=>{
+  const work='for-meletius', data=rows('meletius')
+  const order=guides[work], seen:number[]=[]
+  for(const {reading:r} of order){
+    const [key,a,b]=r.local!
+    assert.equal(key,'meletius')
+    assert.equal(r.source,'ymDeath')
+    assert.equal(sources[r.source].by,'Gregory of Nyssa')
+    for(let i=a;i<=b;i++){
+      const [head,en,gr]=data[i]
+      assert.equal(head.split(' · ')[0],String(i+1))
+      assert.ok(gr&&en&&!/[a-zA-Z]/.test(gr))
+      seen.push(i)
+    }
+  }
+  assert.deepEqual(seen,Array.from({length:23},(_,i)=>i))
+  assert.equal(data.at(-1)![0],'23 · 864')
+  assert.match(data.at(-1)![2]!,/Ἀμήν\.$/)
+  for(const k of ['meletius-hand','meletius-lamps'])assert.equal(passageBooks[k],work)
+  const hand=readingHtml(reading('meletius-hand'),data)
+  assert.match(hand,/right hand that has forgotten us/)
+  assert.match(hand,/ἡ δεξιὰ ἡμῶν/)
+  assert.match(hand,/href="#\/read\/for-meletius-3"/)
+  assert.match(readingHtml(reading('for-meletius-5'),data),/Paulinus was a rival/)
+  assert.match(order[2].pause,/#\/read\/gregory-poems-27/)
+  assert.match(order[5].pause,/#\/read\/gregory-poems-28/)
+  assert.match(textualNotes['own-life'][68][1],/#\/read\/for-meletius-3/)
+  assert.match(textualNotes['own-life'][71][1],/#\/read\/meletius-lamps/)
+})
