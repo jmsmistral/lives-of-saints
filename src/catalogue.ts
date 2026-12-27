@@ -1,4 +1,4 @@
-import {books,extras,guides,lives,people,personFor,reading,selections,sourceHref,sources,stopId,stops,terms,paths} from '../content/library.ts'
+import {books,distinctWorks,extras,guides,lives,people,personFor,reading,selections,sourceHref,sources,stopId,stops,terms,paths} from '../content/library.ts'
 import {beside} from '../content/companions.ts'
 import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
@@ -123,7 +123,8 @@ export function oneBook(i:number) {
 }
 function resultBooks(state:BookState){
   const result=findBooks(state)
-  const header=selection('',result.length,'work','works')
+  const works=distinctWorks(result.map(r=>r.id))
+  const header=selection(works<result.length?result.length+' entries including abridgements':'',works,'work','works')
   if(!result.length)return header+`<div class="no-hits"><p>No books match these choices. Try a surname or a shorter title.</p>${act('clear-books','Show all books','under')}</div>`
   return header+result.map(({id,b})=>{
     const parts=guides[id]
@@ -268,6 +269,7 @@ export function bookPage(id:string){
   const groups=Object.entries(selections[id]??{})
   const count=groups.reduce((total,[,ids])=>total+ids.length,0)
   const passages=parts||count>1?groups.map(([person,ids])=>passageList(ids,lives[person].name)).join(''):''
+  const versions=b.abridges?[b.abridges]:Object.keys(books).filter(k=>books[k].abridges===id)
   const editions=b.editions.length>1?'Choosing an edition':'The edition'
   const nav=`<nav aria-label="In this book" class="book-jumps">
     ${parts?act('jump','Contents','under','contents'):''}
@@ -287,6 +289,7 @@ export function bookPage(id:string){
     </div>
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
     <p class="prose">${esc(b.note)}</p>
+    ${versions.map(k=>`<p class="meta">${b.abridges?'For the full text':'For the abridgement'} · ${link('books/'+k,arrowTitle(books[k].title.split(' · ')[0]),'under')} · ${esc(guideLength(k))}</p>`).join('')}
     ${companion(id)}
     ${readingOrder(id,last)}
     ${passages?`<section id="passages" tabindex="-1"><h2>Related passages</h2>${passages}</section>`:''}

@@ -38,6 +38,8 @@ export const imprints:Record<string,string>={
   synlifeOriginal:'Translated here from Greek · J.-P. Migne, ed., Patrologia Graeca 28, 1857',
   rusChron:'Samuel Hazzard Cross and Olgerd P. Sherbowitz-Wetzor, tr. and ed. · 1953',
   nimNov:'English revised by the Family of Saint Sharbel USA',
+  ioSonA:'Translated here from A. Kovalevsky · Душеполезное чтение, 1882 III',
+  ioSonB:'Translated here from A. Kovalevsky · Душеполезное чтение, 1883 I',
   ioJohnA:'Translated here from A. Kovalevsky · Душеполезное чтение, 1874 I',
   ioHerman:'Translated here from A. Kovalevsky · Душеполезное чтение, 1893 I',
   ioRus:'Translated here from the Russian · February, 10th, item 11, at Azbyka',

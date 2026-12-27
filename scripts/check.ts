@@ -1,5 +1,5 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
-import {art, books, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
+import {art, books, distinctWorks, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
 import {chapters,headwords} from '../content/practices.ts'
 import {imprints} from '../content/imprints.ts'
 import {beside,openWith} from '../content/companions.ts'
@@ -114,6 +114,7 @@ for(const [key,[id,reason]] of Object.entries(beside)){
 uniq(Object.values(beside).map(([,reason])=>reason),'companion invitation')
 for(const [id,b] of Object.entries(books)){
   expect(b.title&&b.note&&b.editions.length&&b.scope&&b.by,id+' incomplete book')
+  if(b.abridges)expect(books[b.abridges]&&!books[b.abridges].abridges&&guides[b.abridges]&&guides[id],id+' abridgement needs its own guide and the full work')
   for(const [k,why] of b.editions){source(k,id);expect(why,id+' missing edition note')}
   if(b.editions.every(([k])=>!['Free','Preview'].includes(sources[k]?.access))&&!selections[id]&&!guides[id]){
     expect(beside[id],id+' needs a free way in')
@@ -263,8 +264,8 @@ const measures: [string,number,number][]=[
   ['Less familiar lives',core.filter(p=>p.discovery).length,60],
   ['Extended studies',core.filter(p=>p.extended).length,36],
   ['Less familiar extended studies',core.filter(p=>p.extended&&p.discovery).length,18],
-  ['Distinct substantial works',Object.keys(books).length,60],
-  ['Whole-work guides',Object.keys(guides).length,8],
+  ['Distinct substantial works',distinctWorks(Object.keys(books)),60],
+  ['Whole works with guides',distinctWorks(Object.keys(guides)),8],
   ['Opening readings',evenings.length,14],
   ['Thematic paths',Object.keys(paths).length,10],
   ['Months',year.length,12]
@@ -275,14 +276,17 @@ const report=[
   '| Measure | Actual | Aim |','| --- | ---: | ---: |',
   ...measures.map(([what,n,target])=>'| '+what+' | '+n+' | '+target+' |'),'',
   'Additional Oriental Orthodox lives · '+(people.length-core.length),
+  'All lives · '+people.length+' including '+people.filter(p=>p.extended).length+' extended studies',
+  'Books · '+Object.keys(books).length+' entries and '+Object.keys(guides).length+' reading orders. The full account and abridgement of Ioannikios count as a single work.',
+  'Individual readings outside the book guides · '+(people.length+Object.keys(extras).length),
   '','Source records · '+Object.keys(sources).length+'  ',
   'Credited works of art · '+Object.keys(art).length+'  ',
   'Section notes · '+Object.values(margins).flat().filter(a=>a.length).length+'  ',
   'Terms and practices · '+Object.keys(terms).length+'  ',
-  'Complete-book sittings · '+Object.keys(stops).length,
+  'Sittings in the reading guides · '+Object.keys(stops).length,
   'Year · '+annualWorks.size+' whole works, '+year.reduce((n,_,i)=>n+routes['month-'+(i+1)].steps.length-2,0)+' main sittings and '+2*year.length+' short readings','',
   '## Reading guides','',
-  ...Object.keys(guides).map(k=>'- '+books[k].title+' · '+guides[k].length+' sittings'),
+  ...Object.keys(guides).map(k=>'- '+books[k].title+(books[k].abridges?' (abridgement)':'')+' · '+guides[k].length+' sittings'),
   '','## Extended studies','',core.filter(p=>p.extended).map(p=>p.name).join(' · '),''
 ].join('\n').replace(/ +\n/g,'\n')
 writeFileSync('COVERAGE.md',report)

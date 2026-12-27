@@ -6,6 +6,7 @@ import antonyLetters from './antony-letters.ts'
 import gemma from './gemma.ts'
 import holymountains from './holy-mountains.ts'
 import sviatohirsk from './sviatohirsk.ts'
+import spiritualSon from './spiritual-son.ts'
 import scilli from './scilli.ts'
 import marburg from './marburg.ts'
 import infirmary from './infirmary.ts'
@@ -115,7 +116,7 @@ import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, Comparison, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special} from './model.ts'
 import * as first from './first.ts'
 
-const batches: Batch[] = [{sources:practiceSources},household,cloak,table,place,known,castle,avila,lamp,witnesses,carthage,lyon,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,monastery,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,lisieuxLetters,infirmary,marburg,scilli,holymountains,sviatohirsk,gemma,confessions,antonyLetters,]
+const batches: Batch[] = [{sources:practiceSources},household,cloak,table,place,known,castle,avila,lamp,witnesses,carthage,lyon,desert,jordan,nursia,cappadocia,alexandria,constantinople,frontiers,ireland,chesterton,assisi,martins,lucca,madrid,paris,ugine,essex,annecy,byzantium,kyiv,sarov,diveyevo,monastery,siena,carmel,dijon,stein,castello,ponziani,athens,smolensk,camillus,vannini,lima,naples,magenta,crimea,vysha,souroti,pharasa,evia,jrabta,annaya,kfifan,damascus,bharananganam,mannanam,ollur,spruce,unalaska,atka,tokyo,korea,kateri,uganda,rakunai,jerico,salvador,niepokalanow,penola,montreal,phucnhac,studenica,korisa,arta,thomais,tamar,ketevan,rila,iasi,beijing,cyprus,polotsk,valamo,sarah,abraam,laketana,tekle,narek,tatev,serugh,nisibis,parumala,vattasseril,spindle,loom,reeds,lisieux,lisieuxLetters,infirmary,marburg,scilli,holymountains,sviatohirsk,spiritualSon,gemma,confessions,antonyLetters,]
 function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
   const out:Record<string,T>={}
   for(const batch of batches){
@@ -129,6 +130,7 @@ function group<T>(get:(b:Batch)=>Record<string,T>|undefined){
 export const people: Person[] = [...first.people,...batches.flatMap(b=>b.people??[])]
 export const sources: Sources = {...first.sources,...group(b=>b.sources)}
 export const books: Record<string,Book> = {...first.books,...group(b=>b.books)}
+export const distinctWorks=(ids:string[])=>new Set(ids.map(id=>books[id].abridges??id)).size
 export const art: Record<string,Art> = {...first.art,yearIcon,...group(b=>b.art)}
 export const pairs: Pair[] = [...first.pairs,...batches.flatMap(b=>b.pairs??[])]
 export const guides: Record<string,GuidePart[]> = {'life-of-antony':antonyGuide,...group(b=>b.guides)}

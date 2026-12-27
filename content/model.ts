@@ -76,6 +76,7 @@ export type Person = {
 export type Book = {
   title: string
   subtitleLang?: string
+  abridges?: string // A separate reading order and bookmark in a shorter version of this work.
   by: string
   genre: Genre
   editions: Citation[]

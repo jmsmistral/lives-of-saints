@@ -12,18 +12,21 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Extended studies | 114 | 36 |
 | Less familiar extended studies | 66 | 18 |
 | Distinct substantial works | 382 | 60 |
-| Whole-work guides | 60 | 8 |
+| Whole works with guides | 60 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
+All lives · 133 including 124 extended studies
+Books · 383 entries and 61 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 658
 
-Source records · 1744
-Credited works of art · 187
-Section notes · 486
+Source records · 1774
+Credited works of art · 188
+Section notes · 487
 Terms and practices · 40
-Complete-book sittings · 1031
+Sittings in the reading guides · 1070
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -83,7 +86,8 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - Story of a Soul · 43 sittings
 - Life of Dositheos · 8 sittings
 - The four women · Dicta quatuor ancillarum · 26 sittings
-- The confessor of the Holy Mountains · 19 sittings
+- The confessor of the Holy Mountains (abridgement) · 19 sittings
+- A spiritual son remembers Ioannikios · Духовник Святогорской Успенской пустыни иеромонах Иоанникий · 39 sittings
 - The Autobiography of Saint Gemma Galgani · 26 sittings
 - Letters of St. Gemma Galgani · 7 sittings
 - Confessions · 128 sittings

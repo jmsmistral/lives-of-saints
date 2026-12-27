@@ -18,6 +18,7 @@ export const companionForBook:Record<string,string>={
 // These invitations follow the advice about where to begin in the book note.
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
+  'spiritual-son':'io-honey',
   diveyevo:'alexandra-price',
   sayings:'antony-rope',
   'wounded-by-love':'lamps',

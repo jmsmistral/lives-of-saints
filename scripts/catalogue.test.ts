@@ -135,3 +135,24 @@ test('the book index opens one specific reading or reference without confusing a
     }
   }
 })
+
+test('The full journal article and calendar abridgement count once and lead to one another',()=>{
+  const short='holy-mountains',long='spiritual-son'
+  assert.equal(books[short].abridges,long)
+  const all=booksPage()
+  assert.ok(all.includes((Object.keys(books).length-1)+' works · '+Object.keys(books).length+' entries including abridgements'))
+  for(const [here,there] of [[short,long],[long,short]]){
+    const html=bookPage(here)
+    assert.ok(html.includes('href="#/books/'+there+'"'))
+    assert.ok(html.includes(guides[there].length+' sittings'))
+    assert.ok(html.includes('href="#/read/'+here+'-1"'))
+  }
+})
+
+test('A printed reading order names a new instalment without repeating the imprint on each leaf',()=>{
+  const journal=printOrder('books/spiritual-son')
+  assert.equal(journal.match(/Душеполезное чтение/g)?.length,2)
+  assert.match(journal,/1882 III[\s\S]*1883 I/)
+  const life=printOrder('books/hadjiephentis')
+  assert.match(life,/instalment 1 of 3[\s\S]*instalment 2 of 3[\s\S]*instalment 3 of 3/)
+})

@@ -48,3 +48,72 @@ test('The calendar Life remains a complete, separately marked abridgement',()=>{
   assert.equal(a[32][2]?.[0][2],'page=68')
   assert.match(readingHtml(reading('io-attendant'),rows),/lectern/)
 })
+
+test('Both instalments of the spiritual son run in order, with numbered printed leaves',()=>{
+  const book='spiritual-son',rows=text(book)
+  assert.equal(guides[book].length,39)
+  assert.equal(rows.length,60)
+  let index=0
+  const pages:number[]=[]
+  const pageRange=(i:number)=>rows[i][0].split(' · ')[1].split('–').map(Number)
+  for(const [n,part] of guides[book].entries()){
+    const r=part.reading
+    const [,a,b]=r.local!
+    assert.equal(a,index)
+    assert.ok(b>=a)
+    const first=pageRange(a)[0],last=pageRange(b).at(-1)!
+    assert.equal(r.source,n<17?'ioSonA':'ioSonB')
+    assert.equal(r.anchor,'page='+first)
+    assert.ok(r.span.endsWith(first===last?'p. '+first:'pp. '+first+'–'+last))
+    for(;index<=b;index++){
+      const range=pageRange(index)
+      for(let page=range[0];page<=range.at(-1)!;page++){
+        if(page!==pages.at(-1))pages.push(page)
+      }
+      assert.ok(textualNotes[book][index])
+      assert.match(rows[index][2]!,/[ѣіѲ]/)
+    }
+    assert.ok(beforeText(r))
+    assert.ok(sourceLinks(r).includes('AI-assisted'))
+  }
+  assert.deepEqual(pages,[452,37].flatMap(p=>Array.from({length:32},(_,i)=>p+i)))
+  assert.equal(index,rows.length)
+  assert.ok(rows[25][1].endsWith('Andrei Kovalevsky'))
+  assert.ok(rows[59][1].endsWith('Andrei Kovalevsky'))
+  for(const n of [3,4,6,9,10,12,15,16,17,18,19,20,21,22,23,24,28,30,32,33,37,38,39]){
+    assert.ok(guides[book][n-1].skip,'Missing alternative at '+n)
+  }
+  assert.match(beforeText(reading(book+'-23')),/urgent medical/)
+  assert.match(beforeText(reading(book+'-33')),/no programme or target/)
+  assert.match(textualNotes[book][18][1],/January 1868.*September 1868/)
+  assert.match(textualNotes[book][58][1],/Julian.*Saturday/)
+})
+
+test('Journal notes keep reading direction, language, date and two-way navigation',()=>{
+  const id='spiritual-son',rows=text(id)
+  const html=guides[id].map(part=>readingHtml(part.reading,rows)).join('')
+  assert.ok(!html.includes('*)'))
+  assert.equal(html.match(/aria-label="Back to the text at note/g)?.length,26)
+  assert.equal(html.match(/class="printed-note"/g)?.length,26)
+  assert.equal(html.match(/class="textual-note"/g)?.length,60)
+  const refs=new Map([[0,1],[2,1],[11,1],[12,1],[14,1],[16,1],[18,1],[22,1],[23,2],[26,1],[39,1],[48,1]])
+  for(const [section,count] of refs){
+    for(const tag of ['en','ru']){
+      for(let n=1;n<=count;n++){
+        const key=`printed-${section}-${tag}-${n}`
+        for(const attr of ['id','data-key']){
+          for(const suffix of ['','-origin']){
+            assert.equal(html.split(`${attr}="${key}${suffix}"`).length,2)
+          }
+        }
+        assert.ok(html.includes(`Read note ${n} of ${section<26?1882:1883} in ${tag==='ru'?'Russian':'English'}`))
+      }
+    }
+  }
+  const excerpt=readingHtml(reading('io-meeting'),rows)
+  assert.ok(excerpt.includes('printed-39-en-1-origin'))
+  assert.ok(!excerpt.includes('printed-0-en-1-origin'))
+  const art=readingHtml(reading('io-journey'),rows)
+  assert.ok(art.includes('akhtyrka.jpg'))
+  assert.ok(art.includes('different example'))
+})

@@ -120,6 +120,9 @@ h3{font-size:1.7rem}
 .frame{display:block;position:relative;width:100%;padding:7px;border:1px solid var(--gold);background:var(--paper)}
 .frame:after{content:"";position:absolute;inset:3px;border:1px solid var(--line);pointer-events:none}
 .frame img{width:100%;height:auto}
+/* The catalogue sheet has white bands above and below the complete panel.
+   Frame the panel in the text. The viewer still shows the full sheet. */
+.frame img[src$="/akhtyrka.jpg"]{aspect-ratio:480/568;object-fit:cover;object-position:center 59%}
 .plate .frame span{position:absolute;right:17px;bottom:17px;padding:.35em;background:#201b14c9;color:white;opacity:0;transition:opacity .2s}
 .frame:hover span,.frame:focus-visible span{opacity:1}
 figcaption{max-width:365px;text-align:center;margin:.95rem auto 0;text-wrap:balance}
@@ -232,11 +235,18 @@ details .kicker{margin:2em 0 1em}
 .original .parallel-text summary{color:var(--soft)}
 .original .parallel-text summary:hover{color:var(--wine)}
 .original .parallel-text[open] summary{margin-bottom:.65rem}
-.original .parallel-text div{padding-left:1.05em;border-left:1px solid var(--gold);hyphens:auto}
+.original .parallel-text>div{padding-left:1.05em;border-left:1px solid var(--gold);hyphens:auto}
 .original .parallel-text p{font-size:calc(1.25rem * var(--factor))}
 /* The font's Latin localisation changes every u to v. Keep each Latin witness’s spelling. */
 .original .parallel-text [lang=la] p{font-feature-settings:"locl" 0}
 .original .parallel-text summary{text-wrap:balance}
+.printed-call{vertical-align:baseline;line-height:0}
+.printed-call button{position:relative;bottom:.48em;color:var(--wine);font:600 .68em/1 var(--sans);scroll-margin-top:24vh;text-decoration:underline;text-underline-offset:.17em;min-width:24px;min-height:24px;margin-inline:-4px -3px}
+.printed-note{margin:1.25em 0 1.65em;scroll-margin-top:15vh}
+.printed-head{display:flex;justify-content:space-between;align-items:baseline;gap:0 1em;flex-wrap:wrap;color:var(--wine);font:550 calc(.95rem * var(--factor))/1.4 var(--sans);margin-bottom:.36em}
+.printed-note::before{content:"";display:block;width:2.4em;border-top:1px solid var(--gold);margin-bottom:.35em}
+.printed-head .under{font-size:1em;padding:.36em 0}
+.reader .original .printed-note p{font-size:var(--small);line-height:calc(var(--leading) * .96)}
 .original .textual-note[open] summary{margin-bottom:.35rem}
 .original .textual-note p{font-size:var(--small);line-height:1.48;color:var(--soft);margin:.3rem 0 .4rem .23rem;padding-left:1em;border-left:1px solid var(--gold)}
 .collation{display:flex;flex-wrap:wrap;gap:.3rem 1.15em;margin-left:1.15em}

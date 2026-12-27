@@ -220,7 +220,8 @@ export function passage(id:string,visit?:Visit){
   const title=rec?.part.title??extras[id]?.title??p?.title
   const book=passageBooks[id]
   const whole=guides[book]?.some(x=>x.reading.source===r.source)
-  const parent=rec?link('books/'+rec.book,esc(books[rec.book].title).replaceAll(' ·','&nbsp;·'))+
+  const volume=rec&&books[rec.book]
+  const parent=rec?link('books/'+rec.book,esc(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
   const local=r.local, introduction=beforeText(r), firstNote=reader.items['read/antony']?.note
   return `<div class="narrow reader">
@@ -252,7 +253,31 @@ export function passage(id:string,visit?:Visit){
     <details><summary>Sources for this passage</summary>${sourceLinks(r)}</details>
   </div>`
 }
-function readingCopy(key:string,body:string,heading:string) {
+// The journal resets its asterisk on every printed page. Number the calls
+// within each section and keep the two languages independently navigable.
+function journalCopy(body:string,index:number,lang:'en'|'ru'){
+  const year=index<26?1882:1883
+  const key=`printed-${index}-${lang}-`
+  const mark=lang==='ru'?'*)':'*'
+  const language=lang==='ru'?'Russian':'English'
+  let calls=0,notes=0
+  return body.split(/\n+/).map(line=>{
+    if(line.startsWith(mark+' ')){
+      const id=key+(++notes)
+      return `<div class="printed-note" id="${id}" role="note" tabindex="-1">
+        <div class="printed-head" lang="en"><span>${year} · Printed note ${notes}</span>
+        <button type="button" class="under" data-action="jump" data-key="${id}-origin" aria-label="Back to the text at note ${notes} in ${language}">Back to the text</button></div>
+        <p>${esc(line.slice(mark.length+1))}</p></div>`
+    }
+    const paragraph=esc(line).replace(/ ?\*\)?/g,()=>{
+      const id=key+(++calls)
+      return `&#8288;<sup class="printed-call"><button type="button" lang="en" data-action="jump" data-key="${id}" id="${id}-origin" aria-label="Read note ${calls} of ${year} in ${language}">${calls}</button></sup>`
+    })
+    return '<p>'+paragraph+'</p>'
+  }).join('')
+}
+function readingCopy(key:string,body:string,heading:string,index:number) {
+  if(key==='spiritual-son')return journalCopy(body,index,'en')
   if(key==='castle'){
     if(/^[IV]+\.[ivx]+$/.test(heading))return '<p class="chapter-argument">'+esc(body)+'</p>'
     if(body.startsWith('IHS\n'))return '<p class="monogram">IHS</p>'+paras(body.slice(4).split('\n'))
@@ -281,10 +306,10 @@ function textualNote(key:string,index:number) {
   return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection(note[1].split(/\n\n+/))}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
 type ReadingSection=[heading:string, copy:string, parallel?:string]
-function parallelText(key:string,copy:string,location:string){
+function parallelText(key:string,copy:string,location:string,index:number){
   const [lang,language,label]=originals[key]
   const unit=location.includes('–')?label+'s':label
-  return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${paras(copy.split(/\n+/))}</div></details>`
+  return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):paras(copy.split(/\n+/))}</div></details>`
 }
 // One section at a time so the printed locator, notes, illustrations and
 // a returning reader’s position refer to the same numbered text.
@@ -299,7 +324,7 @@ export function readingHtml(r:Reading,text:ReadingSection[]){
       const n=i+from
       const fold=r.intervening
       return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
-        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head)}${parallel?parallelText(key,parallel,location):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head,n)}${parallel?parallelText(key,parallel,location,n):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
         ${fold?.[1]===n?'</details>':''}`
     }).join('')+
     `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`

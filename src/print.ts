@@ -107,8 +107,11 @@ function bookOrder(id:string){
     unit(bookDetails(id,true)+(parts?'':'<p>'+esc(b.editions[0][1])+'</p>'),'main-work')+
     (parts?parts.map((p,i)=>{
       const r=p.reading, group=p.movement!==parts[i-1]?.movement
+      const prior=parts[i-1]?.reading
+      const imprintChanged=prior&&imprint(edition(prior),prior.local?.[0])!==imprint(edition(r),r.local?.[0])
       const span=id==='confessions'?'Book '+p.movement.split(' · ')[0]+' · '+r.span:r.span
       return unit(`${group?label(p.movement):''}
+        ${imprintChanged?`<div class="paper-edition">${esc(imprint(edition(r),r.local?.[0]))}</div>`:''}
         <h3><i>${i+1}</i> ${esc(p.title)} <span>· ${r.minutes} min</span></h3>
         <div class="paper-locator"><a href="${esc(sourceHref(r.source,r.anchor))}">${locator(span)}</a></div>
         <p>${esc(numbered.has(id)?p.pause:r.cue)}</p>${p.skip?paperAlternative(id,p.skip):''}`,'paper-stop')
