@@ -8,8 +8,11 @@ export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('
 // Keep the arrow with the last word, even across a short mobile line.
 const withArrow=(label:string,dir:'arrow'|'external')=>label.replace(/[^ ]+$/,last=>`<span class="with-arrow">${last} ${icon(dir)}</span>`)
 export const arrowTitle=(text:string)=>withArrow(esc(text).replaceAll(' ·','&nbsp;·'),'arrow')
-// Keep small locators such as “pp. 49–51” intact even at the end of a line.
-export const locator=(s:string)=>esc(s).replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
+// Keep the number with a short label, even when a title wraps.
+export const locator=(s:string)=>esc(s)
+  .replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
+  .replace(/\b(Letters?|Orations?|cols?\.|pp?\.) (?=\d|<span class="range">\d)/g,'$1&nbsp;')
+  .replaceAll(' ·','&nbsp;·')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
 // Editorial links to a reading, a book, a path step or a detail in an illustration.
 export const reflection=(pp:string[])=>pp.map(p=>'<p>'+editorialLine(p)+'</p>').join('')

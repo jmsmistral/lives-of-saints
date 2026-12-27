@@ -1,4 +1,5 @@
 import {npnfCredit} from './gregory-texts.ts'
+import {nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {praiseNotes} from './praise-notes.ts'
 import {jackson,lightNotes,makerNotes,eliasNotes,clothingNotes} from './basil.ts'
 import {septemberNotes} from './pillar.ts'
@@ -42,6 +43,9 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
   eudocia:['grc','Greek',['folio','folio','page','column']],
+  'naz-letters':['grc','Greek','column',[0,18,22,23,24,27]],
+  'naz-night':['grc','Greek','column',[0]],
+  'basil-pontus':['grc','Greek','column',[2,3,8]],
   praise:['grc','Greek','column',[18,19,34,58,81]],
   'basil-light':['grc','Greek','column'],
   'basil-elias':['grc','Greek','column'],
@@ -75,6 +79,9 @@ export const bylines:Record<string,string>={
   nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
   torrey:'Disputed letters · translated from Syriac by Charles C. Torrey',
   eudocia:'Cyril and two later tellings · working translations from Greek',
+  'naz-letters':'Selected letters · translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'naz-night':'Letter 80 · a new working translation from the Greek',
+  'basil-pontus':'To Gregory · John Henry Newman’s translation with the additions in Blomfield Jackson’s edition · 1895',
   praise:'Oration 43 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'basil-maker':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'basil-light':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
@@ -198,6 +205,9 @@ export const credits: Record<string,string>={
   nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
   torrey:'Public domain. Charles C. Torrey, The Letters of Simeon the Stylite, Journal of the American Oriental Society 20 (1899), pp. 264–267 and 272. Transcription by Roger Pearse, compared with print. Supplied headings and some paragraph breaks. Diacritics normalised. Notes omitted.',
   eudocia:'New AI-assisted working translations and reading texts from Greek. Cyril of Scythopolis, Life of Euthymius 30, Vatican Library, Ott.gr.373, 87v–88r, compared with Vat.gr.1589, 110r. Later versions in Cotelier II, p. 271 and Patrologia Graeca 147, cols. 40–41. Spelling and accents normalised. See the edition notes.',
+  'naz-letters':npnfCredit+' Letters, Division II, pp. 446–456, and five from Division III, pp. 460–461, 467 and 472. Letter 40 transcribed here from the print. Recipient labels supplied. Greek for 1, 25, 49, 60, 76 and 115 transcribed here with AI assistance from Patrologia Graeca 37 (1862), cols. 21, 60–61, 101, 120, 140–141 and 212. Public domain. Some changes to punctuation and accents.',
+  'naz-night':'Letter 80. New AI-assisted working translation for this guide, from the Greek in J. P. Migne, Patrologia Graeca 37 (1862), col. 153. Greek transcribed here from the same public-domain printing. Some changes to punctuation and accents. See note 84 in the scan on the different addressees.',
+  'basil-pontus':'Basil, Letters 2, 14 and 71. John Henry Newman, with passages supplied in brackets in Blomfield Jackson’s Nicene and Post-Nicene Fathers, second series, VIII (1895), pp. 110–112, 124–125 and 167. Wikisource transcriptions compared with the Brigham Young University scan. Corrected “tone of mind”. Greek from Patrologia Graeca 32 (1857), cols. 228–229, 437 and 440. Both editions public domain. AI assistance with transcription and comparison. Paragraphs, accents and punctuation adjusted in places.',
   praise:npnfCredit+' Oration XLIII, pp. 395–422. Greek at §§19, 20, 35, 59 and 82 transcribed here with AI assistance from Patrologia Graeca 36 (1858), cols. 520–524, 544–545, 572–573 and 604–605. Public domain. Some changes to punctuation and accents.',
   'basil-maker':jackson+' Hexaemeron I.7, pp. 55–56.',
   'basil-light':jackson+' On the Holy Spirit IX.22–23, pp. 15–16. Greek transcribed here with AI assistance from Patrologia Graeca 32 (1857), cols. 108–109, through the end of Jackson’s chapter. Public domain. Punctuation and accents adjusted in places.',
@@ -646,6 +656,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   nouni:nouniNotes,
   torrey:torreyNotes,
   eudocia:eudociaNotes,
+  'naz-letters':nazianzenNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
   praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,

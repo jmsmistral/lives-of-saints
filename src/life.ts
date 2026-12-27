@@ -225,15 +225,16 @@ export function passage(id:string,visit?:Visit){
   const whole=guides[book]?.some(x=>x.reading.source===r.source)
   const volume=rec&&books[rec.book]
   const bookTitle=volume&&(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title)
+  const signed=r.local&&!rec&&p?.name===s.by
   const parent=rec?link('books/'+rec.book,esc(bookTitle).replaceAll(' ·','&nbsp;·'))+
-    '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,esc(p.name)):''
+    '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,(signed?'By ':'')+esc(p.name)):''
   const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
   const citation=rec&&bookTitle===s.title?esc(rec.part.movement):`<cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>`
   const introduction=lead?`<p class="before-text">${editorialLine(lead)}</p>`:''
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
-    ${local?`<div class="local-head"><p>${esc(s.by)}&nbsp;· ${citation}&nbsp;· ${locator(r.span)}</p>
+    ${local?`<div class="local-head"><p>${signed?'':esc(s.by)+'&nbsp;· '}${citation}&nbsp;· ${locator(r.span)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div></div>
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· ${citation}</div>
       <div class="locator">${locator(r.span)}</div>

@@ -1,9 +1,9 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {guides,lives,passageBooks,reading,sources} from '../content/library.ts'
+import {extras,guides,lives,passageBooks,reading,sources} from '../content/library.ts'
 import {originals,textualNotes} from '../content/local.ts'
-import {readingHtml} from '../src/life.ts'
+import {passage,readingHtml} from '../src/life.ts'
 
 type Section=[string,string,string?]
 const rows=(id:string):Section[]=>JSON.parse(readFileSync('public/text/'+id+'.json','utf8'))
@@ -55,4 +55,36 @@ test('Basil’s writings keep the two Macrinas, the end of the ninth chapter and
   assert.match(ch[0][2]!,/ὅλον ἑκάστῳ/)
   assert.match(ch[1][1],/oracles of the Spirit themselves\.$/)
   assert.match(ch[1][2]!,/τοιαῦται\.$/)
+})
+
+test('The letters retain the numbering of both collections including 40, 60 and 76',()=>{
+  const d=rows('naz-letters')
+  assert.deepEqual(d.map(([t])=>parseInt(t)),[1,2,4,5,6,8,19,16,17,18,40,41,43,42,45,46,47,48,49,50,58,59,60,76,25,26,27,115])
+  assert.match(d[10][1],/council has been called for the election/)
+  assert.match(d[22][1],/my lady Mother/)
+  assert.match(d[23][2]!,/περιπτύξασθαι τὴν ἁγίαν κόνιν/)
+  assert.match(d[27][2]!,/τοῦ ἁγίου Βασιλείου/)
+  assert.match(rows('naz-night')[0][2]!,/Χριστὸς καθεύδει/)
+  const all=Object.keys(extras).filter(k=>passageBooks[k]==='nazianzen-letters')
+  const count=all.reduce((n,id)=>{
+    const [,a,b]=reading(id).local!
+    return n+b-a+1
+  },0)
+  assert.equal(count,29)
+  assert.equal(guides['nazianzen-letters'],undefined)
+  assert.equal(reading('basil-solitude').anchor,'page=198')
+  assert.match(rows('basil-pontus')[1][1],/tone of mind/)
+  assert.equal(passageBooks['basil-answer'],'basil-letters')
+  assert.equal(reading('basil-answer').anchor,'page=255')
+  assert.equal(reading('naz-mirror').anchor,'page=534')
+})
+
+test('The letter exchange can be followed from the broken promise through the two voices to the gift',()=>{
+  const path=['naz-promise','basil-river','naz-river','naz-tree','basil-reading','basil-solitude','naz-vegetables','naz-eusebius','naz-election','naz-vote','naz-throne','naz-sasima','naz-reserve','basil-answer','naz-mask','naz-bedside','naz-mirror','naz-night','naz-gift','praise-of-basil-26']
+  for(const [i,next] of path.entries()){
+    if(i>0)assert.ok(extras[path[i-1]].note.includes('(#/read/'+next+')'),path[i-1])
+  }
+  assert.match(passage('naz-promise'),/>By Gregory of Nazianzus<\/a>/)
+  assert.match(passage('antony'),/Athanasius of Alexandria/)
+  assert.match(passage('basil'),/Gregory of Nazianzus/)
 })

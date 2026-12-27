@@ -102,3 +102,9 @@ Chromium followed all 31 sittings and the optional way past the accounts of illn
 At 390 px, using a note button several screens away had moved the bookmark out of the Greek of §20. Added controls on a tap in the text where the margin is too narrow or quiet reading is on. Wrote a Greek note, followed another reading, marked it and returned through the book on a wider screen. The original paragraph was expanded and the saved character in its line came back within 0.25 CSS px.
 
 Exercised Chromium’s touch emulation at 320, 390, 768, 1024 and 1260 px. Checked dark, quiet, the largest text and spacing, selecting words, edition and dictionary, closing, scrolling and print media. Changing both sliders to their minimum kept that line within 0.3 px. Rechecked the shorter dictionary prompt and searched for *nepsis* on the smallest layout. This does not simulate every phone keyboard or its effect on the visible viewport.
+
+### A correspondence · 27 December
+
+Walked the 19 readings from the collection in a fresh Chromium context, writing notes in both authors’ letters and marking them read. Reloaded at each of these points. Both notes and marks persisted, all three books stayed unfinished and the last link took the reader to the right sitting in the oration. Repeated after simplifying the bylines and keeping “Letter 115” together on a small screen. The test in scripts/cappadocia.test.ts checks the contents and route independently.
+
+Checked 48 views across 320–1240 px, then 57 with notes and parallel texts open. Rendered 25 readings on A4, 47 pages. Rechecked all 2,101 reading pages, 419 books and 134 lives for overflow at 320 px, dark, type 165%, line spacing 215%, opening folds in the text. No overflows or page errors recorded. Inspected the three USCCB links in a browser where the network check had a 403. Edition notes and page numbers in [Two friends and their readers](editions/cappadocia.md).

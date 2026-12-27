@@ -231,7 +231,7 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
   - [ ] Gregory of Nazianzus · Athens, the see of Sasima, the small church in Constantinople and the return to poetry.
     - [x] [Funeral oration on Basil](editions/cappadocia.md) · 23,717 words, through §82, 31 sittings, 41 section notes, five Greek passages. Four readings in Basil’s own voice including Letter 94 and On the Holy Spirit IX with Greek. Verified the guide, alternate route, page locators, 123 browser views and 41 prints.
     - [x] Let people on phones write a note, refer to an edition and adjust the text without scrolling to the top. Checked the same line within an open Greek passage on return. See AUDIT.md.
-    - [ ] Hear both sides of the correspondence. Check the sources for the disagreement and the letters after Basil’s death.
+    - [x] [Both sides of the correspondence](editions/cappadocia.md#what-passed-between-them). 19 readings, 29 letters from Gregory, three from Basil, ten Greek parallels. Checked the disagreement, the letters after Basil’s death, a misdirected letter in the transcription and the missing name in 115. Verified the whole sequence on a phone layout. 112 tests pass.
     - [ ] Follow the Five Theological Orations from the question of who ought to speak about God to what is said at baptism. Check names, numbering and scriptural references.
     - [ ] Gregory’s own view of the years in office. Verify the poetry, the competing accounts of his withdrawal and the recommended modern editions. Revisit the family orations and Nonna.
     - [ ] Rework the study around the texts. Check recognition, reading order, bibliography, links, print and browser.

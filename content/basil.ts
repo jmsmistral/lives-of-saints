@@ -4,7 +4,7 @@ import type {Citation} from './model.ts'
 
 const basil='Basil of Caesarea'
 const english='Tr. Blomfield Jackson. Nicene and Post-Nicene Fathers, second series, vol. VIII, New York, Christian Literature Company, 1895.'
-export const eighth=(title:string,where:string)=>s(title,basil,english+' '+where+' Brigham Young University copy. PDF, about 72 MB.','https://archive.org/download/selectlibraryofn08scha/selectlibraryofn08scha.pdf','Free','English',day)
+export const eighth=(title:string,where:string,credit=english)=>s(title,basil,credit+' '+where+' Brigham Young University copy. PDF, about 72 MB.','https://archive.org/download/selectlibraryofn08scha/selectlibraryofn08scha.pdf','Free','English',day)
 export const basilGreek=(title:string,where:string)=>s(title,basil,'J. P. Migne, Patrologia Graeca 32, Petit-Montrouge, 1857. '+where+' Greek with Latin translation. PDF, about 65 MB.','https://archive.org/download/PatrologiaGraeca/Patrologia%20Graeca%20Vol.%2032.pdf','Free','Greek and Latin',day)
 export const jackson='Blomfield Jackson, tr. Nicene and Post-Nicene Fathers, second series, VIII (1895). Public domain. From Wikisource, checked against the Brigham Young University scan with AI assistance. Paragraphs shortened for reading.'
 const html=english+' Revised by Kevin Knight for New Advent.'
@@ -54,7 +54,8 @@ export default {
         ['nzEPG','The letter begins in the left column under ΕΠΙΣΤΟΛΗ ϞΔ.','page=249'],
         ['nzEus','Read the self-defence in Letter 223. Compare what Basil says in §2 about education with Gregory’s enthusiasm for Athens.',webText('Much time had I spent in vanity')],
         ['nzElias','Starting transcription for the English of Letter 94.'],
-        ['nzGarment','Transcription of Letter 223.']
+        ['nzGarment','Transcription of Letter 223.'],
+        ['nzBToGreg','For the correspondence with Gregory, begin in the left column on p. 110.','page=198']
       ]},
     [days]:{title:'Hexaemeron · The six days of creation',by:basil,genre:'Own words',art:'basil',scope:'Nine homilies on Genesis',
       note:'Basil can find the whole world between the two nouns of the first verse. Start with a dancer and a weaver in the seventh section of the first homily. A very old account of matter follows. Its strangeness can help us hear a question that remains. Does the world exist because God could no more be without a world than a fire without brightness?',

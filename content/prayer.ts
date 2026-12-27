@@ -78,7 +78,7 @@ export const prayer: Record<string,Term>={
       'The Rule gives the pattern its author wants. We learn little from it about what any particular monk managed to finish. The person who cannot bear a heavy assignment has a place in this chapter too. At home one might make the conditions of reading more equally available by taking over a chore.',
       'Read the scene in which a visitor opens the book he finds on a gaming table in Augustine’s lodging. Conversation leads from Paul to Antony and to two men we know very little about. A Life can be as consequential as a friend. It can also have a friend’s limitations. When the author offers someone as a model, it is worth asking which of the people in the story would give the same advice.'
     ],
-    readings:['daily-labour','pontitianus','garden'],
+    readings:['daily-labour','pontitianus','garden','basil-reading'],
     sources:[['rbD','Chapter 48, especially the paragraphs on Lent and readers who disturb others.','chapter-48'],['prOrthRead','For the special case of Scripture see the section on reading through the Church.',webText('We read the Bible personally')]],
     related:['lectio','life','labour'],themes:['Spiritual reading','Scripture']
   },

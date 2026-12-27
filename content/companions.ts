@@ -21,6 +21,7 @@ export const companionForBook:Record<string,string>={
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
   'basil-letters':'basil-elias',
+  'nazianzen-letters':'naz-promise',
   'spiritual-son':'io-honey',
   diveyevo:'alexandra-price',
   sayings:'antony-rope',
