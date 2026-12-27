@@ -280,3 +280,32 @@ test('Nonna’s basket and the two sleepers have different narrators and distinc
   assert.match(html,/href="#\/lives\/nonna\/after"/)
   assert.doesNotMatch(html,/\]\(#\//)
 })
+
+test('The poems for Nonna preserve Paton’s two extra numbers, speakers and final single line',()=>{
+  const data=rows('naz-epigrams')
+  const order=Array.from({length:51},(_,i)=>24+i).flatMap(n=>n===52||n===67?[String(n),n+'b']:[String(n)])
+  assert.equal(data.length,53)
+  assert.deepEqual(data.map(([head])=>head.split(' · ')[0]),order.map(n=>'VIII.'+n))
+  assert.equal(data.filter(([,en,gr])=>en&&gr&&!/[a-zA-Z]/.test(gr)).length,53)
+  const seen:number[]=[]
+  const work='epigrams-for-nonna'
+  assert.ok(lives.nonna.books.includes(work))
+  for(const part of guides[work]){
+    const [key,a,b]=part.reading.local!
+    assert.equal(key,'naz-epigrams')
+    assert.equal(part.reading.anchor,'page='+(12+parseInt(data[a][0].split(' · ')[1])))
+    for(let i=a;i<=b;i++)seen.push(i)
+  }
+  assert.deepEqual(seen,[...data.keys()])
+  assert.match(data[2][2]!,/\*.*\*/)
+  assert.equal(data[6][2]!.match(/Γρηγόριον βοόωσα/g)?.length,2)
+  assert.match(data[18][2]!,/τράπεζα/)
+  assert.match(data[19][2]!,/τραπέζης/)
+  assert.match(data[47][2]!,/^Ἔκ με /)
+  assert.match(textualNotes['naz-epigrams'][47][1],/“me”/)
+  assert.ok(data.slice(36,52).every(row=>row[2]?.split('\n').length===2))
+  assert.equal(data[52][2]!.split('\n').length,1)
+  const html=readingHtml(reading(work+'-10'),data)
+  assert.match(html,/lang="grc"><p class="stanza">/)
+  assert.match(html,/epigrams-335\.jpg/)
+})
