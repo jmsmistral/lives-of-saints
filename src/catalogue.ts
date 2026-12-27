@@ -1,7 +1,7 @@
 import {books,extras,guides,lives,people,personFor,reading,selections,sources,stopId,terms,paths} from '../content/library.ts'
 import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
-import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,readLine,refEntry,save,smallAction,titlePage} from './shared.ts'
+import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
@@ -109,7 +109,7 @@ export function oneBook(i:number) {
     <div class="meta">${esc(s.title)} · ${esc(s.edition)}</div>
     <div class="actions">${ext(url,s.access==='Free'?'Open the text':'View this edition','under')}
       <small>${s.access==='Uncertain'?'Access uncertain':s.access} · ${esc(s.language)}</small>
-      ${save('books/'+key)}</div></div></article>`
+      ${saveEdition(key,source)}</div></div></article>`
 }
 function resultBooks(state:BookState){
   const result=findBooks(state)
@@ -266,7 +266,7 @@ export function bookPage(id:string){
     ${passages?`<section id="passages" tabindex="-1"><h2>Related passages</h2>${passages}</section>`:''}
     ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>
     ${b.borrow?`<p class="prose">${esc(b.borrow)}</p>`:''}
-    ${b.editions.map(entry=>refEntry(entry)).join('')}
+    ${b.editions.map(entry=>refEntry(entry,undefined,[],b.editions.length>1?id:'')).join('')}
     <div class="actions">${parts?act('jump','Return to reading order '+icon('up'),'under','contents'):mark(key)}</div>
     <h2 id="with-this-book" tabindex="-1">In these lives</h2><div class="actions">${related.map(p=>personLink(p.id)).join('')}</div></div>`
 }

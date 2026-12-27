@@ -1,4 +1,6 @@
-export type Item = {note?: string, marker?: string, read?: boolean}
+export const maxText={note:60_000,marker:500}
+export const maxState=5_000_000
+export type Item = {note?: string, marker?: string, edition?:string, read?: boolean}
 export type Position = {y:number, at?:string, offset?:number}
 export type Reader = {
   version: 1
@@ -30,18 +32,20 @@ function range(n:unknown,lo:number,hi:number){
 }
 function ref(id:unknown): asserts id is string {
   str(id,170)
-  valid(/^(read|lives|together|books|paths|practices)\/[a-z0-9][a-z0-9-]*$/.test(id),'Unknown type of entry')
+  valid(/^(read|lives|together|books|paths|practices)\/[A-Za-z0-9][A-Za-z0-9-]*$/.test(id),'Unknown type of entry')
 }
 
 // Only reading positions may include a third, public path segment.
 function place(id:unknown): asserts id is string {
   str(id,250)
-  if(!/^paths\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/.test(id))ref(id)
+  if(!/^paths\/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9][A-Za-z0-9-]*$/.test(id))ref(id)
 }
 
 // Keep well-formed IDs from other editions. They can be exported again.
 export function parseBackup(json:string): Reader {
-  valid(json.length<=5_000_000,'The backup is too large')
+  // Earlier exports used indentation. Limit the compact representation
+  // actually written to storage, including escaped characters.
+  valid(json.length<=20_000_000,'The backup is too large')
   const v:unknown = JSON.parse(json)
   dict(v,Object.keys(initial()))
   valid(v.version===1,'Unrecognised backup version')
@@ -55,9 +59,13 @@ export function parseBackup(json:string): Reader {
   dict(v.items)
   for(const [id,it] of Object.entries(v.items)){
     ref(id)
-    dict(it,['note','marker','read'])
-    if(it.note!==undefined) str(it.note,60000)
-    if(it.marker!==undefined) str(it.marker,500)
+    dict(it,['note','marker','read','edition'])
+    if(it.edition!==undefined){
+      str(it.edition,100)
+      valid(id.startsWith('books/')&&/^[A-Za-z0-9_-]+$/.test(it.edition),'Invalid book reference')
+    }
+    if(it.note!==undefined) str(it.note,maxText.note)
+    if(it.marker!==undefined) str(it.marker,maxText.marker)
     if(it.read!==undefined) valid(typeof it.read==='boolean')
   }
   dict(v.positions)
@@ -67,7 +75,7 @@ export function parseBackup(json:string): Reader {
     range(pos.y,0,5_000_000)
     if(pos.at!==undefined) {
       str(pos.at,100)
-      valid(/^[a-z0-9-]+$/.test(pos.at))
+      valid(/^[A-Za-z0-9-]+$/.test(pos.at))
     }
     if(pos.offset!==undefined) range(pos.offset,-5_000_000,5_000_000)
   }
@@ -75,10 +83,26 @@ export function parseBackup(json:string): Reader {
   for(const [id,val] of Object.entries(v.cursors)){
     ref(id)
     place(val)
+    const [section,key]=id.split('/')
+    const ok=section==='books'?val.startsWith('read/'+key+'-')&&/-(?:[1-9]\d*)$/.test(val):
+      section!=='paths'?false:
+      key==='first-evenings'?/^(lives|read|together)\//.test(val):
+      key==='year'?/^paths\/month-\d+\//.test(val):
+      val.startsWith(id+'/')
+    valid(ok,'Reading place belongs to a different book or path')
   }
+  valid(JSON.stringify(v).length<=maxState,'The backup is too large')
   return v as unknown as Reader
 }
 
+// Only a full entry, or a version already appended at a merge boundary,
+// is a duplicate. For example, ‘gate’ is a distinct note from ‘the gate’.
+function combine(current:string,other:string,kind:'note'|'marker'){
+  if(!current||!other)return current||other
+  const sep=kind==='note'?'\n\n———\n\n':'\n·\n'
+  if((sep+current+sep).includes(sep+other+sep))return current
+  return current+sep+other
+}
 export function mergeBackups(here:Reader,there:Reader): Reader {
   const combined=structuredClone(here)
   combined.order=Array.from(new Set([...here.order,...there.order]))
@@ -89,12 +113,9 @@ export function mergeBackups(here:Reader,there:Reader): Reader {
     const mine=here.items[id]??{}
     const entry={...item,...mine}
     for(const k of ['note','marker'] as const){
-      const other=item[k], current=mine[k]
-      if(other && current && !current.includes(other)){
-        entry[k]=current+(k==='note'?'\n\n———\n\n':' · ')+other
-      }
+      if(item[k])entry[k]=combine(mine[k]??'',item[k],k)
     }
-    entry.read=mine.read || item.read
+    if(mine.read||item.read)entry.read=true
     combined.items[id]=entry
   }
   return parseBackup(JSON.stringify(combined))

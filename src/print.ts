@@ -3,10 +3,10 @@ import type {Reading} from '../content/model.ts'
 import {credits,bylines} from '../content/local.ts'
 import {seasons} from '../content/months.ts'
 import {imprints} from '../content/imprints.ts'
-import {esc,locator,roman} from './shared.ts'
+import {esc,locator,roman,selectedReference} from './shared.ts'
 
 // A paper programme has no reader data. Only the shortlist takes an ordered
-// array of public identifiers. Even a note visible on screen stays off paper.
+// array of public identifiers and, optionally, their source identifiers. Even a note visible on screen stays off paper.
 function heading(kicker:string,title:string){
   return `<header><div class="running">In the Company of Saints <span>${esc(kicker)}</span></div>
     <h1>${esc(title)}</h1></header>`
@@ -62,13 +62,14 @@ export function printEdition(r:Reading){
   const id=edition(r)
   return `<div class="print-only reader-imprint">${esc(imprint(id,r.local?.[0]))} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>`
 }
-function bookDetails(id:string,forGuide:boolean){
+function bookDetails(id:string,forGuide:boolean,preferred?:string){
   const b=books[id], guide=guides[id]?.[0].reading, r=forGuide?guide:undefined
-  const key=r?edition(r):b.editions[0][0], s=sources[key]
+  const [listing,,anchor]=selectedReference(id,preferred)
+  const key=r?edition(r):listing,s=sources[key]
   const other=!forGuide&&guide&&guide.source!==key&&b.editions.some(([k])=>k===guide.source)&&!guide.local
   return `<div class="paper-work">${esc(b.by)}${s.title!==b.title?' · <cite>'+esc(s.title)+'</cite>':''}</div>
     <div class="paper-edition">${esc(r?imprint(key,r.local?.[0]):s.edition)}</div>
-    <div class="paper-locator">${forGuide?esc(b.scope)+' · ':''}${access(key,!!r?.local)}</div>
+    <div class="paper-locator">${forGuide?esc(b.scope)+' · ':''}${access(key,!!r?.local,r?undefined:anchor)}</div>
     ${other?`<p>Reading guide · ${esc(sources[guide.source].edition)} ${access(guide.source)}</p>`:''}`
 }
 // Where a number locates the exact reading, the question is more useful
@@ -109,12 +110,12 @@ function pathOrder(id:string){
     paperPassage(p.returnTo[0],'Return',p.returnTo[1])+
     unit(`${label('For a longer reading')}<h2>${esc(books[book].title)}</h2>${bookDetails(book,true)}<p>${esc(why)}</p>`)
 }
-function listEntry(key:string,i:number){
+function listEntry(key:string,i:number,preferred?:string){
   const [kind,id]=key.split('/'),name=nameFor(key)
   if(!name)return ''
   let detail=''
   if(kind==='read'||kind==='lives')detail=citation(reading(id))
-  if(kind==='books')detail=bookDetails(id,false)
+  if(kind==='books')detail=bookDetails(id,false,preferred)
   if(kind==='together')detail=comparison(id)!.passages.map(([read])=>citation(reading(read))).join('')
   if(kind==='practices')detail=esc(terms[id].context)
   if(kind==='paths'){
@@ -125,10 +126,13 @@ function listEntry(key:string,i:number){
   }
   return unit(`<h2><i>${i+1}</i> ${esc(name)}</h2>${detail}`)
 }
-export function printOrder(path:string,order:string[]=[]){
+export function printOrder(path:string,order:string[]=[],references:Record<string,string|undefined>={}){
   const [type,id,step]=path.split('/')
   if(step)return ''
-  if(type==='shelf')return heading('My shelf','Reading list')+(order.length?order.map(listEntry).join(''):'<p>No saved titles.</p>')
+  if(type==='shelf'){
+    const titles=order.filter(k=>nameFor(k))
+    return heading('My shelf','Reading list')+(titles.length?titles.map((k,i)=>listEntry(k,i,references[k])).join(''):'<p>No saved titles in this edition.</p>')
+  }
   if(type==='books'&&Object.hasOwn(books,id))return bookOrder(id)
   if(type!=='paths')return ''
   if(id==='year')return year.map((_,i)=>monthOrder(i)).join('')

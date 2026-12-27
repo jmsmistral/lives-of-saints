@@ -208,17 +208,17 @@ export function nameFor(key:string) {
   switch(type){
     case 'lives':return Object.hasOwn(lives,id)?lives[id].name:undefined
     case 'read':return readingTitle(id)
-    case 'books':return books[id]?.title
+    case 'books':return Object.hasOwn(books,id)?books[id].title:undefined
     case 'together':return comparison(id)?.theme
     case 'paths':{
       if(key==='paths/first-evenings')return 'The first evenings'
       if(key==='paths/year')return 'A year in the company of saints'
-      if(key===type+'/'+id)return routes[id]?.title
+      if(key===type+'/'+id)return Object.hasOwn(routes,id)?routes[id].title:undefined
       const visit=visitFor(key)
       if(visit)return (visit.step.kind==='return'?'Return · ':'')+readingTitle(visit.step.read)
       return
     }
-    case 'practices':return terms[id]?.term
+    case 'practices':return Object.hasOwn(terms,id)?terms[id].term:undefined
   }
 }
 export function origin(id:string) {

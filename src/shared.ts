@@ -24,11 +24,24 @@ export const act=(action:string,label:string,cl='text-link',key='',attrs='')=>`<
 export const smallAction=(action:string,label:string,symbol:string,key='')=>act(action,icon(symbol),'icon-button',key,`aria-label="${esc(label)}" title="${esc(label)}"`)
 export function save(key:string){
   const saved=reader.order.includes(key)
-  return act('save',icon(saved?'saved':'save')+(saved?'Saved':'Save'),'tool',key,`aria-pressed="${saved}" aria-label="${saved?'Remove from shelf':'Save to shelf'} · ${esc(nameFor(key))}"`)
+  return act('save',icon(saved?'saved':'save')+(saved?'Saved':'Save'),'tool',key,`aria-pressed="${saved}" aria-label="${saved?'Remove from shelf':'Save to shelf'} · ${esc(nameFor(key)||key)}"`)
+}
+// The shelf retains the reference selected in the bibliography. Never
+// interpret an imported identifier as an address or as a different work.
+export function selectedReference(id:string,preferred?:string){
+  const entries=books[id].editions
+  return entries.find(([key])=>key===preferred)??entries[0]
+}
+export function saveEdition(book:string,source:string){
+  const key='books/'+book
+  const saved=reader.order.includes(key)&&selectedReference(book,reader.items[key]?.edition)[0]===source
+  const label=saved?'Remove book from shelf':'Save book with this reference'
+  return act('edition',icon(saved?'saved':'save')+(saved?'On my shelf':'Save with this reference'),'tool',key,
+    `data-edition="${esc(source)}" aria-pressed="${saved}" aria-label="${label} · ${esc(sources[source].title)} · ${esc(sources[source].by)}"`)
 }
 export function note(key:string){
   const label=key.startsWith('paths/')?(reader.items[key]?.note?'My path note':'Path note'):(reader.items[key]?.note?'My note':'Note')
-  return act('note',icon('note')+label,'tool',key,`aria-label="${reader.items[key]?.note?'Edit':'Add'} note · ${esc(nameFor(key))}"`)
+  return act('note',icon('note')+label,'tool',key,`aria-label="${reader.items[key]?.note?'Edit':'Add'} note · ${esc(nameFor(key)||key)}"`)
 }
 export function mark(key:string){
   const done=!!reader.items[key]?.read
@@ -52,13 +65,13 @@ export function picture(id:string,small=false){
 export function date(d:string){
   return new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 }
-export function refEntry([id,where,loc]:Citation,anchor?:string,also:Citation[]=[]){
+export function refEntry([id,where,loc]:Citation,anchor?:string,also:Citation[]=[],book=''){
   const s=sources[id]
   return `<div class="reference"><h3>${ext(sourceHref(id,anchor??loc),esc(s.title).replaceAll(' ·','&nbsp;·'))}</h3>
     <span class="label">${esc(s.by)}</span><p>${esc(s.edition)}</p>
     ${where?`<p class="why">${esc(where)}</p>`:''}
     ${also.map(([,label,at])=>`<p>${ext(sourceHref(id,at),esc(label),'under')}</p>`).join('')}
-    <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small></div>`
+    <small>${s.access} · ${s.language} · ${origin(id)} · Checked ${date(s.checked)}</small>${book?saveEdition(book,id):''}</div>`
 }
 export function sourceLinks(r:Reading) {
   const key=r.local?.[0]

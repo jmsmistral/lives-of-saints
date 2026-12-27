@@ -8,21 +8,23 @@ import './journeys.css'
 import './practices.css'
 import './about.css'
 import './catalogue.css'
+import './shelf.css'
 import {about, register, creditList} from './about.ts'
 import './print.css'
 import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './practices.ts'
 import {printOrder} from './print.ts'
 import {margins} from '../content/margins.ts'
-import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms, visitFor} from '../content/library.ts'
-import {act, artCredit, esc, evidence, link, refEntry, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms} from '../content/library.ts'
+import {act, artCredit, esc, evidence, link, refEntry, saveEdition, smallAction, sourceLinks, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
-import {move} from './state.ts'
-import {item, prefs, privacy, reader, storageIssue, write} from './store.ts'
+import {route} from './route.ts'
+import {maxText,move} from './state.ts'
+import {item, listenToShelf, prefs, privacy, reader, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
 import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
 import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel, invitation, oneBook} from './catalogue.ts'
 import {emptyLives, emptyBooks} from './indices.ts'
-import {exportShelf, importPanel, preview, restore, shelf} from './shelf.ts'
+import {exportShelf, forgetPreview, importPanel, preview, restore, shelf, shelfContents} from './shelf.ts'
 
 const main=document.querySelector('main')!
 const modal=document.querySelector('dialog')!
@@ -32,7 +34,9 @@ const footer=document.querySelector('footer')!
 const paper=document.querySelector('#paper')!
 window.addEventListener('beforeprint',()=>{
   const path=location.hash.replace(/^#\/?/,'')
-  paper.innerHTML=printOrder(path,path==='shelf'?reader.order:[])
+  const order=path==='shelf'?reader.order:[]
+  const references=Object.fromEntries(order.map(k=>[k,reader.items[k]?.edition]))
+  paper.innerHTML=printOrder(path,order,references)
 })
 window.addEventListener('afterprint',()=>paper.replaceChildren())
 const brand='In the Company of Saints'
@@ -51,6 +55,7 @@ function layout(section:string){
 }
 function toast(message:string){
   clearTimeout(alertTimer)
+  if(storageIssue){notice.textContent=storageIssue;return}
   notice.textContent=message
   alertTimer=window.setTimeout(()=>{notice.textContent=storageIssue},3200)
 }
@@ -72,23 +77,26 @@ function settings(){
     ${act('close','Done','button')}`
 }
 function edit(key:string,isMarker=false){
-  const kind=isMarker?'marker':'note',title=esc(nameFor(key)??key)
+  const kind=isMarker?'marker':'note',title=esc(nameFor(key)||key)
   showModal(isMarker?'Paper bookmark':'A note in the margin',`<p>${title}</p>
     <label for="edit">${isMarker?'Page, section or place':'Private note'}</label>
-    <textarea autofocus id="edit" rows="${isMarker?3:8}" data-kind="${kind}" data-key="${key}" maxlength="${isMarker?500:60000}">${esc(reader.items[key]?.[kind])}</textarea>
-    <div class="meta" role="status" id="autosave">Changes save as you write.</div>
-    <p class="meta">${privacy}</p><div class="actions">${act('close','Done','button')}${act('erase','Clear '+kind,'under')}</div>`,'private')
+    <textarea autofocus id="edit" rows="${isMarker?3:8}" data-kind="${kind}" data-key="${key}" maxlength="${maxText[kind]}" spellcheck="false" autocomplete="off"></textarea>
+    <div class="meta" role="status" id="autosave">${storageIssue||'Changes save as you write.'}</div>
+    <p class="meta">${privacy}</p><div class="actions">${act('close','Done','button')}${act('erase','Clear '+kind,'under')}${act('undo','Undo clear','under','','hidden')}</div>`,'private')
+  const field=modal.querySelector<HTMLTextAreaElement>('#edit')!
+  field.value=reader.items[key]?.[kind]??''
+  field.setSelectionRange(field.value.length,field.value.length)
 }
 // Reopen only the public disclosures that were expanded in this history entry.
 // A paragraph below an edition note should stay in the same place on Back.
 main.addEventListener('toggle',e=>{
   if(rendering||!(e.target instanceof HTMLDetailsElement)||!main.contains(e.target))return
-  const open=[...main.querySelectorAll('details')].flatMap((el,i)=>el.open?[i]:[])
+  const open=[...main.querySelectorAll('details')].flatMap((el,i)=>el.open?[el.id||i]:[])
   history.replaceState({...history.state,open},'')
 },true)
 function reopen(){
   if(!Array.isArray(history.state?.open))return
-  main.querySelectorAll('details').forEach((el,i)=>{el.open=history.state.open.includes(i)})
+  main.querySelectorAll('details').forEach((el,i)=>{el.open=history.state.open.includes(el.id||i)})
 }
 function remember(){
   if(rendering)return
@@ -108,8 +116,8 @@ function resume(key:string){
   const node=pos?.at?document.getElementById(pos.at):null
   window.scrollTo(0,node?scrollY+node.getBoundingClientRect().top-(pos.offset??0):pos?.y??0)
 }
-function after(){
-  const el=document.getElementById('after')
+function after(target='after'){
+  const el=document.getElementById(target)
   el?.focus({preventScroll:true})
   el?.scrollIntoView()
 }
@@ -120,7 +128,7 @@ function page(section:string,id:string) {
   if(section==='about'&&(id==='texts'||id==='plates'))return register(id,history.state?.credit??'')
   if(section==='practices'&&!id)return practiceIndex(history.state?.word)
   if(section==='practices'&&Object.hasOwn(terms,id))return practicePage(id)
-  if(section==='shelf')return shelf()
+  if(section==='shelf'&&!id)return shelf(main.querySelector<HTMLInputElement>('#shelf-search')?.value)
   if(section==='lives'&&!id)return livesPage(history.state?.search)
   if(section==='lives'&&id==='companion')return companions()
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
@@ -141,14 +149,15 @@ async function draw(refresh=false){
   if(!refresh&&current&&nameFor(current))remember()
   displayed=location.hash
   const y=scrollY
+  const prior=refresh&&document.activeElement instanceof HTMLElement?document.activeElement:null
+  const selection=prior instanceof HTMLInputElement?prior.selectionStart:null
   const turn=++ticket
   rendering=true
   const path=location.hash.replace(/^#\/?/,'')
-  const [section='',id='',target='']=/^[a-z0-9/-]*$/.test(path)?path.split('/'):['missing']
-  const visit=section==='paths'&&target?visitFor(path):undefined
-  const read=visit?.step.read||(section==='read'?id:'')
-  current=visit?.step.key||(id?section+'/'+id:'')
-  if(current && nameFor(current)){
+  const destination=route(path)
+  const {section,id,target,visit,read}=destination
+  current=destination.current
+  if(!refresh&&current&&nameFor(current)){
     reader.last=current
     if(visit){
       reader.cursors['paths/'+id]=current
@@ -171,11 +180,20 @@ async function draw(refresh=false){
   reopen()
   await document.fonts.ready
   if(turn!==ticket)return
-  if(refresh)window.scrollTo(0,y)
-  else if(target==='after'&&history.state?.placed!==current){
+  if(refresh){
+    window.scrollTo(0,y)
+    if(prior){
+      const focused=prior.id?document.getElementById(prior.id):prior.dataset.action?
+        Array.from(main.querySelectorAll<HTMLButtonElement>('button[data-action]')).find(el=>
+          el.dataset.key===prior.dataset.key&&el.dataset.action===prior.dataset.action):undefined
+      focused?.focus({preventScroll:true})
+      if(focused instanceof HTMLInputElement&&selection!==null)focused.setSelectionRange(selection,selection)
+    }
+  }
+  else if((target==='after'||target==='editions')&&!visit&&history.state?.placed!==current){
     // A fresh link should land at the essay. Back and Reload should return
     // to the paragraph the visitor reached after following that link.
-    after()
+    after(target)
     history.replaceState({...history.state,placed:current},'')
   }
   else if(current&&nameFor(current))resume(current)
@@ -202,6 +220,13 @@ function updateEntry(key:string){
       el.setAttribute('aria-pressed',String(saved))
       el.setAttribute('aria-label',(saved?'Remove from shelf':'Save to shelf')+' · '+nameFor(key))
       el.innerHTML=icon(saved?'saved':'save')+(saved?'Saved':'Save')
+    } else if(action==='edition'){
+      const fragment=document.createElement('template')
+      fragment.innerHTML=saveEdition(key.split('/')[1],el.dataset.edition!)
+      const next=fragment.content.firstElementChild!
+      el.setAttribute('aria-pressed',next.getAttribute('aria-pressed')!)
+      el.setAttribute('aria-label',next.getAttribute('aria-label')!)
+      el.innerHTML=next.innerHTML
     } else if(action==='note'&&el.querySelector('svg')){
       el.innerHTML=icon('note')+(key.startsWith('paths/')?(it?.note?'My path note':'Path note'):(it?.note?'My note':'Note'))
       el.setAttribute('aria-label',(it?.note?'Edit':'Add')+' note · '+nameFor(key))
@@ -214,16 +239,23 @@ function updateEntry(key:string){
   })
 }
 // Keep the previous entry intact, including the filter, disclosures and focus.
+let erased='',shelfChanged=false
 const trail:{content:Node[],focus:HTMLElement,y:number}[]=[]
 modal.addEventListener('close',()=>{
   trail.length=0
+  erased=''
+  if(modal.querySelector('#preview')){
+    forgetPreview()
+    modal.replaceChildren()
+  }
   const input=modal.querySelector<HTMLTextAreaElement>('#edit')
   if(input){
     const key=input.dataset.key!
     modal.innerHTML=''
-    if(input.dataset.kind==='marker')void draw(true)
+    if(shelfChanged||input.dataset.kind==='marker'||current==='read/return'&&key==='read/antony')void draw(true)
     else updateEntry(key)
-  }
+  }else if(shelfChanged)void draw(true)
+  shelfChanged=false
 })
 function updateCatalogue(form:HTMLFormElement){
   filterForm(form)
@@ -232,7 +264,7 @@ function updateCatalogue(form:HTMLFormElement){
     if(hash!==location.hash){
       history.replaceState(history.state,'',hash)
       displayed=hash
-      current=hash.slice(2)==='books'?'':'books/guides'
+      current=route(hash.slice(2)).current
     }
   }
 }
@@ -286,20 +318,40 @@ document.addEventListener('click',async e=>{
     case 'marker':edit(key,true);break
     case 'erase':{
       const input=modal.querySelector('textarea')!
+      if(!input.value)break
+      erased=input.value
+      modal.querySelector<HTMLElement>('[data-action=undo]')!.hidden=false
       input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();break
+    }
+    case 'undo':{
+      const input=modal.querySelector('textarea')!
+      if(!erased||input.value)break
+      input.value=erased
+      input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();break
     }
     case 'settings':showModal('Reading settings',settings(),'settings');break
     case 'quiet':reader.prefs.quiet=false;prefs();write();break
-    case 'save':{
+    case 'save':case 'edition':{
       const i=reader.order.indexOf(key)
-      if(i<0)reader.order.push(key)
-      else reader.order.splice(i,1)
-      if(write())toast(i<0?'Saved to My shelf':'Removed from My shelf')
+      const adding=i<0||action==='edition'&&btn.getAttribute('aria-pressed')==='false'
+      if(adding){
+        if(i<0)reader.order.push(key)
+        if(btn.dataset.edition)item(key).edition=btn.dataset.edition
+      }else reader.order.splice(i,1)
+      if(write())toast(!adding?'Removed from My shelf':action==='edition'?'Reference saved to My shelf':'Saved to My shelf')
       updateEntry(key);break
     }
     case 'mark':item(key).read=!item(key).read;write();updateEntry(key);break
-    case 'up':case 'down':move(reader.order,key,action==='up'?-1:1);write();await draw(true)
-      main.querySelector<HTMLElement>(`[data-key="${key}"][data-action="${action}"]`)?.focus({preventScroll:true});break
+    case 'up':case 'down':{
+      move(reader.order,key,action==='up'?-1:1)
+      write()
+      await draw(true)
+      const selector=`.reorder [data-key="${key}"]`
+      const focus=main.querySelector<HTMLElement>(selector+`[data-action="${action}"]`)??main.querySelector<HTMLElement>(selector)
+      focus?.focus({preventScroll:true})
+      focus?.scrollIntoView({block:'nearest'})
+      break
+    }
     case 'print':window.print();break
     case 'export':exportShelf();break
     case 'import':showModal('Import a backup',importPanel(),'private');break
@@ -395,11 +447,17 @@ document.addEventListener('input',e=>{
       break
     }
     case 'quick':document.querySelector('#matches')!.innerHTML=searchPanel(target.value);break
-    case 'file':if(target.files?.[0])void preview(target.files[0]);break
+    case 'shelf-search':document.getElementById('shelf-contents')!.innerHTML=shelfContents(target.value);break
+    case 'file':void preview(target.files?.[0]);break
     case 'edit':{
       const key=target.dataset.key!
+      if(target.value){
+        erased=''
+        modal.querySelector<HTMLElement>('[data-action=undo]')!.hidden=true
+      }
       item(key)[target.dataset.kind as 'marker'|'note']=target.value
-      document.getElementById('autosave')!.textContent=write()?'Saved in this browser.':storageIssue
+      const status=target.value.length===target.maxLength?'The text limit has been reached. Saved up to this point.':'Saved in this browser.'
+      document.getElementById('autosave')!.textContent=write()?status:storageIssue
       break
     }
     case 'size':case 'leading':
@@ -432,5 +490,39 @@ window.addEventListener('scroll',()=>{
   clearTimeout(timer)
   timer=window.setTimeout(remember,180)
 },{passive:true})
+listenToShelf(previous=>{
+  prefs()
+  const field=modal.querySelector<HTMLTextAreaElement>('#edit')
+  const reviewing=modal.querySelector<HTMLElement>('#preview')
+  const itemsChanged=JSON.stringify([reader.items,reader.order])!==JSON.stringify([previous.items,previous.order])
+  if(modal.open&&reviewing&&(itemsChanged||JSON.stringify(reader.prefs)!==JSON.stringify(previous.prefs))){
+    forgetPreview()
+    reviewing.textContent='Your shelf changed in another tab. Choose the file again to compare the latest copies.'
+    modal.querySelector<HTMLInputElement>('#file')!.value=''
+  }
+  if(!itemsChanged)return
+  if(modal.open&&field){
+    const key=field.dataset.key!,kind=field.dataset.kind as 'note'|'marker'
+    const value=reader.items[key]?.[kind]??''
+    if(field.value!==value){
+      field.value=value
+      erased=''
+      modal.querySelector<HTMLElement>('[data-action=undo]')!.hidden=true
+      modal.querySelector<HTMLElement>('#autosave')!.textContent='Updated in another tab. Changes save as you write.'
+    }
+  }
+  const refreshedMarker=current.startsWith('books/')&&previous.items[current]?.marker!==reader.items[current]?.marker
+  const firstNote=current==='read/return'&&previous.items['read/antony']?.note!==reader.items['read/antony']?.note
+  if(location.hash==='#/shelf'||refreshedMarker||firstNote){
+    if(modal.open)shelfChanged=true
+    else void draw(true)
+    return
+  }
+  const keys=new Set([...main.querySelectorAll<HTMLElement>('[data-action=save],[data-action=edition],[data-action=note],[data-action=mark]')].map(el=>el.dataset.key!))
+  for(const key of keys){
+    if(previous.order.includes(key)!==reader.order.includes(key)||JSON.stringify(previous.items[key])!==JSON.stringify(reader.items[key]))updateEntry(key)
+  }
+})
 notice.textContent=storageIssue
+notice.classList.toggle('storage-warning',!!storageIssue)
 void draw()
