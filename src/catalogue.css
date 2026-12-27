@@ -109,3 +109,15 @@
 .beside>h2{margin:.27em 0;font-size:calc(1.85rem * var(--factor))}
 .beside .duration,.beside .meta{margin:.22em 0}
 .beside p:last-child{font-size:var(--small);line-height:var(--leading);color:var(--soft);margin-top:.55em}
+
+.book-info>div{min-width:0}
+.book-choice{margin-top:.52rem;display:flex;align-items:baseline;gap:.25em 1em;flex-wrap:wrap}
+.book-choice .under,.index-book .choice .under{max-width:100%;text-wrap:pretty;line-height:1.4}
+.book-choice .under:has(.i-arrow){
+  font:italic 500 var(--small)/1.18 var(--serif);text-decoration:none;color:var(--wine)
+}
+.book-choice .under:has(.i-arrow):hover{text-decoration:underline;text-underline-offset:.18em}
+.book-choice .duration{margin:0}
+.book-choice .i-arrow{font-size:.8em}
+.choice .under .with-arrow,.book-choice .under .with-arrow{text-decoration:inherit}
+.book-choice .duration span+span,.index-book .duration span+span{display:inline-block;max-width:100%}

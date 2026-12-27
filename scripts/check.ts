@@ -2,7 +2,7 @@ import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
 import {chapters,headwords} from '../content/practices.ts'
 import {imprints} from '../content/imprints.ts'
-import {beside} from '../content/companions.ts'
+import {beside,openWith} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
 import {credits,bylines,plates,introductions,licences,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
@@ -96,6 +96,9 @@ for(const id of [...people.map(p=>p.id),...Object.keys(extras)]){
   if(!k&&!Object.values(books).some(b=>cites(b,r.source)))continue
   expect(k&&p.books.includes(k)&&cites(books[k],r.source)&&selections[k]?.[p.id]?.includes(id),
     id+' needs a book from the same life citing '+r.source+' (set reading.work for ambiguous editions)')
+}
+for(const [book,id] of Object.entries(openWith)){
+  expect(passageBooks[id]===book&&Object.values(selections[book]??{})[0]?.[0]===id,book+' should open with '+id)
 }
 for(const [key,[id,reason]] of Object.entries(beside)){
   const r=reading(id),s=sources[r?.source]

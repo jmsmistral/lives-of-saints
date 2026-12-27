@@ -1,4 +1,4 @@
-import {books, comparison, guides, lives, nameFor, origin, pairs, paths, personFor, reading, routes, sourceHref, sources, stops, terms, year} from '../content/library.ts'
+import {books, comparison, guides, lives, nameFor, origin, pairs, paths, personFor, reading, routes, selections, sourceHref, sources, stops, terms, year} from '../content/library.ts'
 import type {Reading} from '../content/model.ts'
 import {credits,bylines} from '../content/local.ts'
 import {seasons} from '../content/months.ts'
@@ -32,12 +32,12 @@ function edition(r:Reading){
   if(file&&['ell','mart','confessions'].includes(file))return file+'Original'
   return r.source
 }
-function citation(r:Reading):string{
+function citation(r:Reading,showCue=false,short=false):string{
   const id=edition(r), s=sources[id]
-  return `<div class="paper-work">${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
-    <div class="paper-edition">${esc(imprint(id,r.local?.[0]))}</div>
-    <div class="paper-locator">${r.local?.[0]==='confessions'&&r.source==='conf9'?'Book IX · ':''}${locator(r.span)} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>
-    ${r.second?citation({...r.second,minutes:0}):''}`
+  const credit=short?'':`<div class="paper-work">${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
+    <div class="paper-edition">${esc(imprint(id,r.local?.[0]))}</div>`
+  return `${credit}<div class="paper-locator">${r.local?.[0]==='confessions'&&r.source==='conf9'?'Book IX · ':''}${locator(r.span)} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>
+    ${showCue?'<p>'+esc(r.cue)+'</p>':''}${r.second?citation({...r.second,minutes:0},showCue):''}`
 }
 function label(text:string){
   return `<div class="folio">${esc(text)}</div>`
@@ -82,9 +82,29 @@ function paperAlternative(book:string,[id,invitation]:[string,string]){
   const destination=stop?.book===book?'Sitting '+(stop.index+1):nameFor('read/'+id)
   return `<p class="bypass">${esc(invitation)} · ${esc(destination)}</p>`
 }
+function paperReadings(id:string){
+  const b=books[id]
+  const visits=Object.values(selections[id]??{}).flat()
+  return unit(`<p>${esc(b.note)}</p>${b.borrow?'<p>'+esc(b.borrow)+'</p>':''}`)+
+    (beside[id]?paperPassage(beside[id][0],'To read alongside',beside[id][1]):'')+
+    visits.map((key,i)=>{
+      const r=reading(key)
+      const prior=i>0?reading(visits[i-1]):undefined
+      const repeat=prior&&!prior.second&&edition(prior)===edition(r)&&prior.local?.[0]===r.local?.[0]
+      return unit(`${i===0?label(visits.length===1?'Related passage':'Related passages'):''}
+        <h3>${esc(nameFor('read/'+key))} <span>· ${r.minutes} min</span></h3>
+        ${citation(r,true,repeat)}`,'paper-stop')
+    }).join('')+
+    b.editions.slice(1).map(([k,why,anchor],i)=>{
+      const s=sources[k]
+      return unit(`${i===0?label('Other references'):''}<h3>${esc(s.title)}</h3>
+        ${esc(s.by)} · ${esc(s.edition)} · ${access(k,false,anchor)}<p>${esc(why)}</p>`)
+    }).join('')
+}
 function bookOrder(id:string){
   const b=books[id], parts=guides[id]
-  return heading(parts?'Reading order':'The book',b.title)+unit(bookDetails(id,true),'main-work')+
+  return heading(parts?'Reading order':'The book',b.title)+
+    unit(bookDetails(id,true)+(parts?'':'<p>'+esc(b.editions[0][1])+'</p>'),'main-work')+
     (parts?parts.map((p,i)=>{
       const r=p.reading, group=p.movement!==parts[i-1]?.movement
       const span=id==='confessions'?'Book '+p.movement.split(' · ')[0]+' · '+r.span:r.span
@@ -92,10 +112,7 @@ function bookOrder(id:string){
         <h3><i>${i+1}</i> ${esc(p.title)} <span>· ${r.minutes} min</span></h3>
         <div class="paper-locator"><a href="${esc(sourceHref(r.source,r.anchor))}">${locator(span)}</a></div>
         <p>${esc(numbered.has(id)?p.pause:r.cue)}</p>${p.skip?paperAlternative(id,p.skip):''}`,'paper-stop')
-    }).join(''):unit(`<p>${esc(b.note)}</p>`)+
-      (beside[id]?paperPassage(beside[id][0],'To read alongside',beside[id][1]):'')+
-      b.editions.slice(1).map(([k,why])=>
-      unit(`<h3>${esc(sources[k].title)}</h3>${esc(sources[k].by)} · ${esc(sources[k].edition)} · ${access(k)}<p>${esc(why)}</p>`)).join(''))
+    }).join(''):paperReadings(id))
 }
 function firstOrder(){
   return heading('The first evenings','Learning to notice')+

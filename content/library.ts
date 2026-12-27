@@ -108,6 +108,7 @@ import table from './table.ts'
 import cloak from './cloak.ts'
 import household from './household.ts'
 import type {Batch} from './batch.ts'
+import {openWith} from './companions.ts'
 import {antonyGuide, closing} from './antony-guide.ts'
 import type {Art, Book, Comparison, GuidePart, Month, Pair, Path, Person, Reading, Sources, Special} from './model.ts'
 import * as first from './first.ts'
@@ -163,7 +164,8 @@ export const passageBooks:Record<string,string>={}
 export function cites(book:Book,source:string){
   return book.editions.some(([id])=>source===id)||book.partSources?.includes(source)
 }
-for(const id of [...people.map(p=>p.id),...Object.keys(extras)]){
+const selectionsInOrder=new Set([...Object.values(openWith),...people.map(p=>p.id),...Object.keys(extras)])
+for(const id of selectionsInOrder){
   const p=personFor(id)!, {source,work}=reading(id)
   const choices=p.books.filter(k=>cites(books[k],source))
   const direct=choices.filter(k=>books[k].editions[0][0]===source||

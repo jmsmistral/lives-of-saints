@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {books, extras, guides, lives, paths, people, personFor, reading, sources, stops} from '../content/library.ts'
+import {books, extras, guides, lives, paths, people, personFor, reading, selections, sourceHref, sources, stops} from '../content/library.ts'
 import {additionalStates, interests, questions, subjectsByWord} from '../content/finding.ts'
 import {emptyBooks, emptyLives, facets, findBooks, findLives, findPassages, findPaths} from '../src/indices.ts'
 import {beside} from '../content/companions.ts'
 import {printOrder} from '../src/print.ts'
 import {esc} from '../src/shared.ts'
-import {bookPage, invitation, searchPanel} from '../src/catalogue.ts'
+import {bookPage, booksPage, invitation, searchPanel} from '../src/catalogue.ts'
 import {normal} from '../src/find.ts'
 
 test('Every displayed name and variant, across scripts, leads back to the person',()=>{
@@ -100,5 +100,38 @@ test('A free reading beside a library book has its own title, reference and link
     assert.ok(html.replace(/<[^>]*>/g,'').replaceAll('&nbsp;',' ').includes(esc(title)),key)
     assert.ok(printOrder('books/'+id).includes(esc(reason)),id)
     assert.ok(!printOrder('shelf',['books/'+id]).includes(esc(reason)),id)
+  }
+})
+
+test('the book index opens one specific reading or reference without confusing a companion with the book',()=>{
+  const rows=booksPage().split('<article class="index-row index-book">').slice(1)
+  assert.equal(rows.length,Object.keys(books).length)
+  for(const [i,{id,b}] of findBooks(emptyBooks()).entries()){
+    const page=bookPage(id)
+    const row=rows[i]
+    assert.ok(row.includes('href="#/books/'+id+'"'),id)
+    if(guides[id]){
+      assert.ok(row.includes('href="#/read/'+id+'-1"'))
+      continue
+    }
+    const primary=Object.values(selections[id]??{})[0]?.[0]
+    const next=primary??beside[id]?.[0]
+    if(next){
+      const link='href="#/read/'+next+'"'
+      assert.ok(row.includes(link)&&page.includes(link),id)
+      const r=reading(next)
+      assert.ok(row.includes(r.minutes+' min'),id)
+      if(!r.local&&sources[r.source].language!=='English')assert.ok(row.includes(esc(sources[r.source].language)),id)
+      if(!primary){
+        assert.match(row,/Read alongside/)
+        assert.match(page,/data-key="companion"/)
+        assert.equal(page.split(link).length,2,id)
+      }
+    }
+    if(!primary){
+      const [source,,at]=b.editions[0],href='href="'+esc(sourceHref(source,at))+'"'
+      assert.ok(page.split('class="actions"')[0].includes(href),id)
+      if(!next)assert.ok(row.includes(href),id)
+    }
   }
 })

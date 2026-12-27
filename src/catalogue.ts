@@ -1,4 +1,4 @@
-import {books,extras,guides,lives,people,personFor,reading,selections,sources,stopId,stops,terms,paths} from '../content/library.ts'
+import {books,extras,guides,lives,people,personFor,reading,selections,sourceHref,sources,stopId,stops,terms,paths} from '../content/library.ts'
 import {beside} from '../content/companions.ts'
 import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
@@ -6,7 +6,7 @@ import {act,arrowTitle,divider,esc,ext,link,mark,passageList,personLink,picture,
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
-import {emptyBooks,emptyLives,facets,findBooks,findLives,findPassages,findPaths,localSelection,type BookState,type SearchState} from './indices.ts'
+import {emptyBooks,emptyLives,facets,findBooks,findLives,findPassages,findPaths,type BookState,type SearchState} from './indices.ts'
 export {matches,period} from './indices.ts'
 
 const options=(items:string[],value:string)=>items.map(v=>`<option ${v===value?'selected':''}>${esc(v)}</option>`).join('')
@@ -92,17 +92,20 @@ export function companions(){
     </aside></div>`
 }
 
-function firstListing(id:string) {
-  const editions=books[id].editions
-  const first=sources[editions[0][0]]
-  const access=first.access==='Uncertain'?'Access uncertain':first.access
-  const available=Object.values(selections[id]??{}).flat().filter(key=>{
-    const r=reading(key)
-    return r.local||['Free','Preview'].includes(sources[r.source].access)
-  }).length
-  const extracts=available===1?'Free passage':available+' free passages'
-  const heading=localSelection(id)?'Free reading here · ':available?extracts+' · ':''
-  return heading+(editions.length>1?'First listing · ':'')+first.language+' · '+access
+// Put the cost and language of the reading next to its own link. A letter
+// available online may also be in a two-volume set available for purchase.
+function openingChoice(id:string,inIndex=false){
+  const key=Object.values(selections[id]??{})[0]?.[0]??(inIndex?beside[id]?.[0]:undefined)
+  if(key){
+    const besideBook=beside[id]?.[0]===key
+    const title=(besideBook?'Read alongside · ':'')+readingLabel(key)
+    return `${link('read/'+key,arrowTitle(title),'under')}<span class="duration">${readingMeta(reading(key))}</span>`
+  }
+  const [source,,at]=books[id].editions[0]
+  const {access,language}=sources[source]
+  const action={Free:'Open source',Borrow:'View record',Purchase:'View edition',Preview:'See preview',Uncertain:'Open reference'}
+  return `${ext(sourceHref(source,at),action[access],'under')}
+    <small>${esc(language)} · ${access==='Uncertain'?'Access uncertain':access}</small>`
 }
 
 export function oneBook(i:number) {
@@ -134,8 +137,9 @@ function resultBooks(state:BookState){
       </div>
       <div><p>${esc(state.borrow?b.borrow:b.note)}</p>
         <div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
-        <div class="choice">${parts?link(resume?last:'read/'+stopId(id,0),resume?'Resume':'First sitting','under'):''}
-          <small>${esc(parts?guideLength(id):firstListing(id))}</small></div>
+        <div class="choice">${parts?
+          link(resume?last:'read/'+stopId(id,0),resume?'Resume':'First sitting','under')+'<small>'+esc(guideLength(id))+'</small>':
+          openingChoice(id,true)}</div>
       </div>
       ${save('books/'+id)}
     </article>`
@@ -246,7 +250,7 @@ function companion(id:string){
   const choice=beside[id]
   if(!choice)return ''
   const [key,reason]=choice, r=reading(key), s=sources[r.source]
-  return `<section class="beside" id="companion">
+  return `<section class="beside" id="companion" tabindex="-1">
     <div class="kicker">To read alongside</div>
     <h2>${link('read/'+key,arrowTitle(readingLabel(key)))}</h2>
     <div class="duration">${readingMeta(r)}</div>
@@ -260,19 +264,21 @@ export function bookPage(id:string){
   const last=current<0?'':cursor
   const marker=reader.items[key]?.marker
   const related=people.filter(p=>p.books.includes(id))
-  const passages=Object.entries(selections[id]??{}).map(([person,ids])=>passageList(ids,lives[person].name)).join('')
+  const groups=Object.entries(selections[id]??{})
+  const count=groups.reduce((total,[,ids])=>total+ids.length,0)
+  const passages=parts||count>1?groups.map(([person,ids])=>passageList(ids,lives[person].name)).join(''):''
   const editions=b.editions.length>1?'Choosing an edition':'The edition'
-  const access=parts?guideLength(id):firstListing(id)
   const nav=`<nav aria-label="In this book" class="book-jumps">
     ${parts?act('jump','Contents','under','contents'):''}
-    ${passages?act('jump','Passages','under','passages'):''}
+    ${passages?act('jump',count+(count===1?' passage':' passages'),'under','passages'):''}
+    ${beside[id]?act('jump','Read alongside','under','companion'):''}
     ${last?act('jump','Your place','under','sitting-'+(current+1)):''}
     ${act('jump',b.editions.length>1?'Editions':'Edition','under','editions')}
     ${act('jump','Lives','under','with-this-book')}
   </nav>`
   return `<div class="narrow book">${titlePage(link('books','Books')+' · '+b.genre,bookHeading(b.title),esc(b.by),nav)}
     <div class="book-info">${b.art?picture(b.art,true):''}<div><div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
-    <div class="locator">${esc(access)}</div></div></div>
+    ${parts?`<div class="locator">${esc(guideLength(id))}</div>`:`<div class="book-choice">${openingChoice(id)}</div>`}</div></div>
     <div class="actions">
       ${parts?link(last||'read/'+stopId(id,0),(last?'Resume · '+(current+1)+' of '+parts.length:'Begin reading')+' '+icon('arrow'),'button'):''}
       ${save(key)}${act('marker','Paper bookmark','tool',key)}${act('note',reader.items[key]?.note?'My book note':'Book note','tool',key)}

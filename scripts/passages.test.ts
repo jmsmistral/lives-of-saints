@@ -40,7 +40,13 @@ test('the Lisieux correspondence counts exchanges and names the person or object
   const id='lisieux-letters'
   const readers=['therese-marie','therese-cousin','therese-portrait','therese-likeness']
   const book=bookPage(id)
-  assert.match(book,/4 free passages · First listing · English · Purchase/)
+  const top=book.split('class="actions"')[0]
+  assert.match(top,/4 passages/)
+  assert.match(top,/href="#\/read\/therese-marie"/)
+  assert.match(top,/8 min/)
+  assert.match(top,/Free/)
+  assert.doesNotMatch(top,/Purchase/)
+  assert.match(book,/Purchase · English/)
   for(const key of readers){
     const r=reading(key)
     const html=passage(key)

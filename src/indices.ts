@@ -1,4 +1,4 @@
-import {books,extras,guides,lives,paths,people,personFor,reading,selections,sources,stops} from '../content/library.ts'
+import {books,extras,guides,lives,paths,people,personFor,reading,sources,stops} from '../content/library.ts'
 import {additionalStates,questions,subjectsByWord} from '../content/finding.ts'
 import type {Person} from '../content/model.ts'
 import {normal,query,rank,type Query} from './find.ts'
@@ -281,8 +281,4 @@ export function findPassages(text:string){
 export function findPaths(text:string){
   const q=query(text)
   return Object.keys(paths).filter(id=>rank(normal(paths[id].title+' '+paths[id].question),q))
-}
-export function localSelection(id:string){
-  return Object.values(selections[id]??{}).flat().some(k=>reading(k).local)||
-    !!guides[id]?.some(item=>item.reading.local)
 }

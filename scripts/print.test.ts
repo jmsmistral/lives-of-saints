@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {guides, paths, year, sources} from '../content/library.ts'
+import {books, guides, nameFor, paths, reading, selections, sourceHref, year, sources} from '../content/library.ts'
 import {printOrder} from '../src/print.ts'
 import {reader} from '../src/store.ts'
 import {esc} from '../src/shared.ts'
@@ -46,4 +46,22 @@ test('only saved titles enter the shortlist, in the order chosen',()=>{
   assert.match(listing,/John Clarke[\s\S]*?T\. N\. Taylor[\s\S]*?Athanasius/)
   assert.doesNotMatch(listing,/My own page|Private paragraph|Monica|read\/antony|aria-pressed/)
   assert.doesNotMatch(printOrder('paths/first-evenings'),/Private paragraph/)
+})
+
+test('a book without a whole reading order prints all its references and the actual places to start',()=>{
+  for(const [id,b] of Object.entries(books)){
+    if(guides[id])continue
+    const page=printOrder('books/'+id)
+    for(const [k,why,at] of b.editions){
+      assert.ok(page.includes(esc(sourceHref(k,at))),id+'/'+k)
+      assert.ok(page.includes(esc(why)),id+'/'+k)
+    }
+    for(const key of Object.values(selections[id]??{}).flat()){
+      assert.ok(page.includes(esc(nameFor('read/'+key))),key)
+      const r=reading(key)
+      assert.ok(page.includes(esc(r.cue)),key)
+      if(r.second)assert.ok(page.includes(esc(r.second.cue)),key)
+    }
+    assert.doesNotMatch(page,/<button|undefined|\]\(#\//)
+  }
 })
