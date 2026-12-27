@@ -122,7 +122,11 @@ for(const [id,b] of Object.entries(books)){
   checkProse(b.note,id)
   if(b.borrow)checkProse(b.borrow,id)
   if(b.abridges)expect(books[b.abridges]&&!books[b.abridges].abridges&&guides[b.abridges]&&guides[id],id+' abridgement needs its own guide and the full work')
-  for(const [k,why] of b.editions){source(k,id);expect(why,id+' missing edition note')}
+  for(const [k,why] of b.editions){
+    source(k,id)
+    expect(why,id+' missing edition note')
+    expect(!why?.includes('](#/'),id+' put the link in the book introduction, edition notes print as plain text')
+  }
   if(b.editions.every(([k])=>!['Free','Preview'].includes(sources[k]?.access))&&!selections[id]&&!guides[id]){
     expect(beside[id],id+' needs a free way in')
   }

@@ -70,7 +70,7 @@ test('The letters retain the numbering of both collections including 40, 60 and 
     const [,a,b]=reading(id).local!
     return n+b-a+1
   },0)
-  assert.equal(count,44)
+  assert.equal(count,46)
   const lent=rows('naz-lent')
   const numbers=lent.map(([t])=>parseInt(t))
   numbers.splice(8,0,parseInt(d[27][0]))
@@ -357,4 +357,30 @@ test('Caesarius can be read on his own or with the other brother. Three disputed
     for(const source of ['ncMigne','ncDeath'])assert.ok(note[2]?.some(([id,,anchor])=>id===source&&anchor?.startsWith('page=')))
   }
   assert.match(d[23][1],/Amen\.$/)
+})
+
+test('The will keeps the older date, the deacon’s freedom, the girls, the variants in §14 and the notarial copy distinct',()=>{
+  const will=rows('naz-will')
+  assert.equal(will.length,22)
+  assert.deepEqual(guides['gregory-will'].map(part=>part.reading.local),[
+    ['naz-will',0,3],['naz-will',4,6],['naz-will',7,7],['naz-will',8,11],
+    ['naz-will',12,13],['naz-will',14,16],['naz-will',17,21]
+  ])
+  for(const [,en,gr] of will)assert.equal(en.split('\n\n').length,gr!.split('\n\n').length)
+  assert.match(will[0][2]!,/Ἰανουαρίων/)
+  assert.match(textualNotes['naz-will'][0][1],/31 December[\s\S]*31 May[\s\S]*30 June/)
+  assert.match(will[3][2]!,/πάλαι ἠλευθέρωσα/)
+  assert.equal(will[7][2]!.match(/ἐπιλέξηται/g)?.length,2)
+  assert.match(will[7][1],/Otherwise they too are to pass to the same Church/)
+  assert.match(will[14][2]!,/φιλίας σύμβολα/)
+  assert.match(textualNotes['naz-will'][14][1],/tokens of philosophy/)
+  assert.equal(will[20][1].match(/and so on/g)?.length,4)
+  assert.match(will[21][1],/reader and notary/)
+  assert.deepEqual(['ntDate','ntLand','ntGirls','ntGifts','ntSeal','ntEnd'].map(id=>sources[id].url.split('/').at(-1)),
+    ['0918','0919','0920','0921','0922','0923'])
+  const gifts=rows('naz-gifts')
+  assert.match(gifts[0][2]!,/φιλοσοφία[\s\S]*φιλίας γνωρίσμασιν/)
+  assert.match(gifts[1][2]!,/σύμβολα τῆς ἑορτῆς/)
+  assert.deepEqual(reading('tokens-of-friendship').local,['naz-gifts',0,1])
+  assert.equal(passageBooks['tokens-of-friendship'],'nazianzen-letters')
 })

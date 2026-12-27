@@ -111,6 +111,7 @@ export default {
         ['ngSister','Start at the heading in the right column on p. 238. The speech follows the editors’ introduction.','page=312'],
         ['ngNew','For searching the whole speech, including the editors’ conjecture about where it was delivered.'],
         ['ngW','The English text with the nineteenth-century footnotes.'],
+        ['ntDaley','Start Part 2 with the speech for Gorgonia, then turn to the will in Part 5.'],
         ['nfFour','For the family group · orations 7, 43, 8 and 18 in a second English translation.'],
         ['ncSc','The critical edition in Sources chrétiennes 405 with the speech for Caesarius.'],
         ['ngMigne','Greek with Latin. Near the foot of the left column beneath the large heading · col. 789','page=401'],
@@ -185,7 +186,7 @@ export default {
       ['ngMigne','The outsider in §12 and the group at the bed in §22 · cols. 804 and 813.','page=408'],
       ['ngLXX','Psalm 4.9 in the Greek text.']
     ],
-    books:[work,'epigrams-for-nonna','cappadocian-families','images-of-gregory','death-of-his-father','brother-caesarius'],
+    books:[work,'epigrams-for-nonna','cappadocian-families','images-of-gregory','death-of-his-father','brother-caesarius','gregory-will'],
     deeper:[work,'Begin at the first sentence and listen for each person Gregory addresses. At the end, who has become the audience for all those requests for a fair hearing?'],
     next:['macrina','At another bedside there is a lamp, another brother and a prayer the others can follow only for so long. See who takes over the singing.']
   }]

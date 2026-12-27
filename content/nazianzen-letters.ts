@@ -64,8 +64,8 @@ const fromBasil=(title:string,reading:Reading,note:string):Special=>({person:'ba
 export default {
   sources,
   books:{
-    [work]:{title:letters,by:speaker,art:'naz',genre:'Own words',scope:'44 letters here · longer editions below',
-      note:'Basil has found a place where a man can hear himself think. Gregory wonders how he can hear anything over the roar of the water. Start with [the river](#/read/basil-river) and let the friends describe it in turn. Or come in much later, when [a guest at a party](#/read/naz-reserve) accuses Basil of betraying the faith. For the longer reading, begin with the promise above and follow the links after each letter. For an exchange in the family, try [the news from Julian’s court](#/read/nc-blush). During Lent [a man who won’t speak is answering his post](#/read/naz-ears).',
+    [work]:{title:letters,by:speaker,art:'naz',genre:'Own words',scope:'46 letters here · longer editions below',
+      note:'Basil has found a place where a man can hear himself think. Gregory wonders how he can hear anything over the roar of the water. Start with [the river](#/read/basil-river) and let the friends describe it in turn. Or come in much later, when [a guest at a party](#/read/naz-reserve) accuses Basil of betraying the faith. For the longer reading, begin with the promise above and follow the links after each letter. For an exchange in the family, try [the news from Julian’s court](#/read/nc-blush). During Lent [a man who won’t speak is answering his post](#/read/naz-ears). With [Pansophius](#/read/tokens-of-friendship), what Gregory wants is a longer letter.',
       borrow:'Borrow Storin for the company Gregory kept. The arrangement brings together letters which are separated in an older edition. A letter you have just read as the complaint of a hurt friend can also do service in a portrait meant to outlive both men. Keep the short review by MacDougall at hand for questions about the English.',
       editions:[
         ['nzStorin','The whole collection in a modern English translation, with notes and a guide to the people. The English can be very colloquial.'],
@@ -76,7 +76,7 @@ export default {
         ['nzGallay','For Greek with a translation facing it. This first volume includes both the letters about Sasima and Letter 80.'],
         ['nzGall2','Continue with the letters of the fast in the second volume.'],
         ['nzLent','Print and numbering used for the exchange on silence. Begin at CVII on PDF page 110.','page=110'],
-        ['nzLetterGreek','An older Greek edition. The collection starts with the promise in col. 21.','page=15'],
+        ['nzLetterGreek','An older Greek edition. The collection starts with the promise in col. 21. For both letters to Pansophius turn to col. 372.','page=15'],
         ['nzPortrait','A separate study. In chapter 5, pp. 157–165, trace the case Gregory makes for having known Basil as few people could.'],
         ['nzLettersII','Transcription used for the letters in Division II, apart from 40.'],
         ['nzLettersIII','Starting transcriptions of the letters to Caesarius, Sophronius, Gregory of Nyssa, Amphilochius and Theodore.']

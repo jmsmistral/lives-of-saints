@@ -120,3 +120,9 @@ Chromium at 375 px followed 50 sittings, 116 text sections, 84 notes and both op
 The 1894 translation, page targets and six parallel passages were checked as described in [the edition notes](editions/cappadocia.md#the-farewell). The 21 new destinations include 17 chapters at the USCCB. Chromium returned those chapters with the verse identifiers even though the link script received 403 responses for 16. The other five, including both ancient historians and the second copy of the English, returned 200 in the link log. Total 2,529 destinations, 433 flagged by that script.
 
 The guide at 375 px opened all 27 sections and 27 notes across the 12 sittings. A screenshot of sitting six shows the note about the risk of a wrong reading before the English. Checked 13 views at 320 px in dark mode with the largest type and spacing, all notes and Greek passages expanded. No width overflow or script errors. Printed all twelve to 24 A4 pages in Chromium. No empty pages or very short first or last pages. Build and 114 tests passed.
+
+### A testament and two letters
+
+The six links into Vat. gr. 463 open three double pages in Chromium. The last opening initially showed a grey rectangle while the manuscript loaded. Allowed the image time to arrive, checked the leaves and added a note on each link indicating the correct side of the opening. The manuscripts remain at the Vatican Library. For the readings beside the printed text, see [the record of the collation](editions/cappadocia.md#a-will-and-two-letters).
+
+Seven stops, 22 sections, 17 notes in the will. Tried the new readings, including the letters, with Greek and notes expanded at 320, 375 and 1280 px. A4, 8 files and 12 pages. An internal link in an edition note failed the check on the printed bibliography. Moved the link to the introduction and added an explicit check for literal markup in that field. 122 tests pass.
