@@ -290,11 +290,16 @@ function journalCopy(body:string,index:number,lang:'en'|'ru'){
     return '<p>'+paragraph+'</p>'
   }).join('')
 }
-function verseCopy(body:string) {
+function verseCopy(body:string,firstLine?:number) {
+  let number=firstLine??0
   return body.split(/\n\n/).map(stanza=>{
-    if(!stanza.includes('\n'))return '<p>'+esc(stanza)+'</p>'
-    const lines=stanza.split('\n').map(line=>`<span>${esc(line).replaceAll(' · ','&#8239;· ')}</span>`)
-    return `<p class="stanza">${lines.join('\n')}</p>`
+    if(!firstLine&&!stanza.includes('\n'))return '<p>'+esc(stanza)+'</p>'
+    const lines=stanza.split('\n').map(line=>{
+      const mark=number&&number%5===0?` data-verse="${number}"`:''
+      if(firstLine)number++
+      return `<span${mark}>${esc(line).replaceAll(' · ','&#8239;· ')}</span>`
+    })
+    return `<p class="stanza${firstLine?' numbered':''}">${lines.join('\n')}</p>`
   }).join('')
 }
 function readingCopy(key:string,body:string,heading:string,index:number) {
@@ -303,7 +308,7 @@ function readingCopy(key:string,body:string,heading:string,index:number) {
     if(/^[IV]+\.[ivx]+$/.test(heading))return '<p class="chapter-argument">'+esc(body)+'</p>'
     if(body.startsWith('IHS\n'))return '<p class="monogram">IHS</p>'+paras(body.slice(4).split('\n'))
   }
-  if(['pitra','canticle','assisi','confessions','mac','cassino','brigit'].includes(key))return verseCopy(body)
+  if(['own-life','pitra','canticle','assisi','confessions','mac','cassino','brigit'].includes(key))return verseCopy(body)
   const lines=body.split(/\n+/)
   if(key!=='gkc')return paras(lines)
   // Preserve emphasis and the one four-line stanza. All transcription text is escaped first.
@@ -323,11 +328,13 @@ function textualNote(key:string,index:number) {
   return `<details class="textual-note"><summary>${esc(note[0])}</summary>${reflection(note[1].split(/\n\n+/))}${key==='judgement'&&index===8?compass:''}${copies?`<div class="collation">${copies}</div>`:''}</details>`
 }
 type ReadingSection=[heading:string, copy:string, parallel?:string]
-function parallelText(key:string,copy:string,location:string,index:number){
+function parallelText(key:string,copy:string,location:string,index:number,heading:string){
   const [lang,language,label]=originals[key]
-  const verse=key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
+  // The working English has its own line breaks. Number the printed Greek alone.
+  const first=key==='own-life'?Number(heading.match(/^Lines (\d+)/)?.[1]):undefined
+  const verse=key==='own-life'||key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
   const unit=(Array.isArray(label)?label[index]:label)+(/[–,]/.test(location)?'s':'')
-  return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy):paras(copy.split(/\n+/))}</div></details>`
+  return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy,first):paras(copy.split(/\n+/))}</div></details>`
 }
 // One section at a time so the printed locator, notes, illustrations and
 // a returning reader’s position refer to the same numbered text.
@@ -342,7 +349,7 @@ export function readingHtml(r:Reading,text:ReadingSection[]){
       const n=i+from
       const fold=r.intervening
       return `${fold?.[0]===n?`<details id="intervening" class="intervening"><summary>${esc(fold[2])}</summary>`:''}
-        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head,n)}${parallel?parallelText(key,parallel,location,n):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
+        <section id="text-${n}"><h3 class="${head.length>10&&key!=='ter'&&key!=='castle'?'inset':''}">${esc(key==='ter'?head.replace(/^Chapter /,''):head)}</h3>${readingCopy(key,body,head,n)}${parallel?parallelText(key,parallel,location,n,head):''}${textualNote(key,n)}${picture(plates[key]?.[n]||'',false,true)}</section>
         ${fold?.[1]===n?'</details>':''}`
     }).join('')+
     `<div class="source-end">${bylines[key]?`<small class="print-only">${esc(credits[key])}</small>`:''}${flourish}<div class="meta">End of this reading</div>${src.url!==sources[r.source].url?ext(src.url,'Transcription and notes','under'):''} ${goSource(r,'Reference edition','under')}</div>`

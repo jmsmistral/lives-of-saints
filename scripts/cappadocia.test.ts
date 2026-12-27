@@ -150,3 +150,43 @@ test('The Last Farewell preserves the printing with the correction in sight befo
   assert.match(data[26][2]!,/σώζοιο τοῖσδε, καὶ σώζοις τούσδε/)
   assert.match(data[26][1],/Amen\.$/)
 })
+
+test('De vita sua keeps each Greek line once and marks its verse numbers independently of the English',()=>{
+  const data=rows('own-life'),work='gregory-poems',parts=guides[work]
+  const lines:string[]=[],markers:number[]=[],sections:number[]=[]
+  assert.equal(parts.length,36)
+  assert.equal(data.length,89)
+  for(const {reading:r} of parts){
+    const [k,a,b]=r.local!
+    assert.equal(k,'own-life')
+    assert.equal(r.source,'nvLife')
+    const start=lines.length+1
+    const col=Number(data[a][0].split(' · ')[1].split('–')[0])
+    const last=Number(data[b][0].split(' · ')[1].split('–').at(-1))
+    assert.equal(r.anchor,'page='+Math.floor((col+13)/2))
+    for(let i=a;i<=b;i++){
+      sections.push(i)
+      const [title,english,greek]=data[i]
+      const first=lines.length+1
+      assert.ok(english.trim()&&greek?.trim())
+      lines.push(...greek!.split(/\n+/))
+      assert.equal(title.split(' · ')[0],'Lines '+first+'–'+lines.length)
+    }
+    assert.equal(r.span,'Lines '+start+'–'+lines.length+' · cols. '+col+'–'+last)
+    const html=readingHtml(r,data)
+    assert.equal(html.split('class="parallel-text"').length-1,b-a+1)
+    assert.doesNotMatch(html.replace(/<details class="parallel-text">[\s\S]*?<\/details>/g,''),/data-verse/)
+    markers.push(...Array.from(html.matchAll(/data-verse="(\d+)"/g),m=>Number(m[1])))
+  }
+  assert.deepEqual(sections,[...data.keys()])
+  assert.equal(lines.length,1949)
+  assert.deepEqual(markers,Array.from({length:389},(_,i)=>(i+1)*5))
+  assert.match(lines[0],/^Τὸ τοῦ λόγου βούλημα/)
+  for(const i of [505,1883])assert.match(lines[i-1],/^Οὐ χρυσ[όὸ]ν αἰτῶ/)
+  assert.match(lines[1735],/^Δέδοικα μὴ/)
+  assert.match(lines[1861],/^Εἰ μή τι πλεῖον τοῦ μέσου τὸ λάθριον/)
+  assert.match(lines[1948],/ὑψούμεθα\.$/)
+  assert.match(data.at(-1)![1],/Trinity lift us up\.$/)
+  assert.match(parts[19].reading.lead??'',/Roman execution/)
+  assert.match(parts[26].reading.lead??'',/anti-Jewish/)
+})

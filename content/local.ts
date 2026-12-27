@@ -1,6 +1,7 @@
 import {npnfCredit} from './gregory-texts.ts'
 import {nazianzenNotes,nightNotes,pontusNotes} from './letter-notes.ts'
 import {theologyNotes} from './oration-notes.ts'
+import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {praiseNotes} from './praise-notes.ts'
 import {jackson,lightNotes,makerNotes,eliasNotes,clothingNotes} from './basil.ts'
@@ -49,6 +50,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'naz-night':['grc','Greek','column',[0]],
   'basil-pontus':['grc','Greek','column',[2,3,8]],
   theology:['grc','Greek','page',[4,11,14,25,32,33,55,57,58,59,65,67,75,85,90,94,96,108,110,115]],
+  'own-life':['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
   praise:['grc','Greek','column',[18,19,34,58,81]],
   'basil-light':['grc','Greek','column'],
@@ -87,6 +89,7 @@ export const bylines:Record<string,string>={
   'naz-night':'Letter 80 · a new working translation from the Greek',
   'basil-pontus':'To Gregory · John Henry Newman’s translation with the additions in Blomfield Jackson’s edition · 1895',
   theology:'Translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'own-life':'Poem II.1.11 · Working translation from Greek for this collection, with AI assistance',
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   praise:'Oration 43 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'basil-maker':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
@@ -215,6 +218,7 @@ export const credits: Record<string,string>={
   'naz-night':'Letter 80. New AI-assisted working translation for this guide, from the Greek in J. P. Migne, Patrologia Graeca 37 (1862), col. 153. Greek transcribed here from the same public-domain printing. Some changes to punctuation and accents. See note 84 in the scan on the different addressees.',
   'basil-pontus':'Basil, Letters 2, 14 and 71. John Henry Newman, with passages supplied in brackets in Blomfield Jackson’s Nicene and Post-Nicene Fathers, second series, VIII (1895), pp. 110–112, 124–125 and 167. Wikisource transcriptions compared with the Brigham Young University scan. Corrected “tone of mind”. Greek from Patrologia Graeca 32 (1857), cols. 228–229, 437 and 440. Both editions public domain. AI assistance with transcription and comparison. Paragraphs, accents and punctuation adjusted in places.',
   theology:npnfCredit+' Orations XXVII–XXXI, pp. 284–328. Section number 29.18 supplied. The end of 30.6 is given a second time in a new AI-assisted working translation to include lines missing in English. Greek transcribed here with AI assistance from A. J. Mason’s edition (Cambridge, 1899). Public domain. The numbers alongside the Greek refer to Mason’s pages.',
+  'own-life':'Gregory of Nazianzus, On His Own Life, II.1.11. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1029–1166. Public domain. Working translation and transcription with AI assistance. Lines refer to this Greek printing. English line breaks, groupings, titles and minor changes to Greek punctuation and accents are editorial.',
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
   praise:npnfCredit+' Oration XLIII, pp. 395–422. Greek at §§19, 20, 35, 59 and 82 transcribed here with AI assistance from Patrologia Graeca 36 (1858), cols. 520–524, 544–545, 572–573 and 604–605. Public domain. Some changes to punctuation and accents.',
   'basil-maker':jackson+' Hexaemeron I.7, pp. 55–56.',
@@ -665,7 +669,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   torrey:torreyNotes,
   eudocia:eudociaNotes,
   'naz-letters':nazianzenNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
-  theology:theologyNotes,farewell:farewellNotes,praise:praiseNotes,
+  theology:theologyNotes,'own-life':ownLifeNotes,farewell:farewellNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,
   'basil-elias':eliasNotes,

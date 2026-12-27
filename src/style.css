@@ -243,6 +243,14 @@ details .kicker{margin:2em 0 1em}
 /* The font's Latin localisation changes every u to v. Keep each Latin witness’s spelling. */
 .original .parallel-text [lang=la] p{font-feature-settings:"locl" 0}
 .original .parallel-text summary{text-wrap:balance}
+.original .parallel-text>div:has(.numbered){border:0;padding-left:0}
+.stanza.numbered{padding-left:1.94em}
+.stanza.numbered span{position:relative;margin-left:0}
+.stanza.numbered [data-verse]::before{
+  content:attr(data-verse);position:absolute;top:.04em;right:calc(100% + .66em);
+  white-space:nowrap;width:max-content;text-indent:0;color:var(--muted);font:500 .67em/calc(var(--leading) * 1.43) var(--sans);
+  font-variant-numeric:tabular-nums;user-select:none
+}
 .printed-call{vertical-align:baseline;line-height:0}
 .printed-call button{position:relative;bottom:.48em;color:var(--wine);font:600 .68em/1 var(--sans);scroll-margin-top:24vh;text-decoration:underline;text-underline-offset:.17em;min-width:24px;min-height:24px;margin-inline:-4px -3px}
 .printed-note{margin:1.25em 0 1.65em;scroll-margin-top:15vh}

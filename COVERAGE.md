@@ -12,22 +12,22 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Extended studies | 121 | 36 |
 | Less familiar extended studies | 71 | 18 |
 | Distinct substantial works | 420 | 60 |
-| Whole works with guides | 73 | 8 |
+| Whole works with guides | 74 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 134 including 131 extended studies
-Books · 421 entries and 74 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Books · 421 entries and 75 reading orders. The full account and abridgement of Ioannikios count as a single work.
 Individual readings outside the book guides · 809
 
-Source records · 2376
+Source records · 2413
 Credited works of art · 195
 Sections of the studies with marginal sources · 523
-Notes on the source texts · 1098
+Notes on the source texts · 1184
 Terms and practices · 41
-Sittings in the reading guides · 1354
+Sittings in the reading guides · 1390
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -49,6 +49,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - Funeral Oration on the Great St Basil · 31 sittings
 - The Five Theological Orations · 50 sittings
 - The Last Farewell · 12 sittings
+- On His Own Life · 36 sittings
 - Life of Saint Augustine · 15 sittings
 - The Heroic Deeds of Mar Simeon, the Chief of the Anchorites · 61 sittings
 - On Saint Symeon the Stylite · 8 sittings
