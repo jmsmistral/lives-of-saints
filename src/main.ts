@@ -71,6 +71,64 @@ function showModal(title:string,html:string,cl=''){
   modal.scrollTop=0
   modal.querySelector<HTMLElement>('[autofocus]')?.focus()
 }
+function illustration(id:string){
+  const {file,size:[w,h],alt}=art[id]
+  showModal('The illustration',`<div class="art-view" role="group" aria-label="Illustration">
+      <img width="${w}" height="${h}" draggable="false" src="./art/${file}" alt="${esc(alt)}">
+    </div>${artCredit(id)}`,'lightbox')
+  const view=modal.querySelector<HTMLElement>('.art-view')!
+  const image=view.querySelector('img')!
+  const button=document.createElement('button')
+  button.className='under art-scale'
+  button.textContent='Enlarge'
+  modal.querySelector('h2')!.after(button)
+  // The same local file, at a scale where the handwriting can be read.
+  // Centre on the spot the reader chose, or the middle for the keyboard.
+  function scale(x=.5,y=.5){
+    const width=image.getBoundingClientRect().width
+    const detail=modal.classList.toggle('detail')
+    modal.scrollTop=0
+    button.textContent=detail?'Fit image':'Enlarge'
+    if(!detail){
+      view.removeAttribute('tabindex')
+      view.setAttribute('aria-label','Illustration')
+      image.style.removeProperty('width')
+      return
+    }
+    image.style.width=Math.round(Math.min(w*1.7,Math.max(w,width*2)))+'px'
+    view.tabIndex=0
+    view.setAttribute('aria-label','Enlarged illustration. Scroll or use the arrow keys to explore.')
+    view.scrollLeft=image.clientWidth*x-view.clientWidth/2
+    view.scrollTop=image.clientHeight*y-view.clientHeight/2
+    view.focus({preventScroll:true})
+  }
+  button.onclick=()=>scale()
+  image.onclick=e=>{
+    if(!modal.classList.contains('detail'))scale(e.offsetX/image.clientWidth,e.offsetY/image.clientHeight)
+  }
+  // Native touch and trackpad scrolling, plus drag with a primary mouse button.
+  image.onpointerdown=e=>{
+    if(e.pointerType!=='mouse'||e.button!==0||!modal.classList.contains('detail'))return
+    image.setPointerCapture(e.pointerId)
+    const left=view.scrollLeft+e.clientX, top=view.scrollTop+e.clientY
+    image.onpointermove=move=>{
+      if(move.pointerId!==e.pointerId)return
+      view.scrollLeft=left-move.clientX
+      view.scrollTop=top-move.clientY
+    }
+  }
+  image.onlostpointercapture=()=>{image.onpointermove=null}
+  function missing(){
+    if(!view.isConnected)return
+    modal.classList.remove('detail')
+    button.remove()
+    view.removeAttribute('tabindex')
+    view.textContent='The local image could not be opened. '+alt
+    view.setAttribute('role','status')
+  }
+  image.onerror=missing
+  if(image.complete&&!image.naturalWidth)missing()
+}
 function settings(){
   const {size,leading,dark,quiet}=reader.prefs
   return `<label>Type size <output id="size-out">${size}%</output><input type="range" id="size" min="80" max="165" step="5" value="${size}"></label>
@@ -315,7 +373,7 @@ document.addEventListener('click',async e=>{
       }
       break
     }
-    case 'art':showModal('The illustration',`<img src="./art/${art[key].file}" alt="${esc(art[key].alt)}">${artCredit(key)}`,'lightbox');break
+    case 'art':illustration(key);break
     case 'margin':{
       const p=lives[key], index=Number(btn.dataset.section)
       const notes=citationList(margins[key][index].map(n=>p.evidence[n-1]))

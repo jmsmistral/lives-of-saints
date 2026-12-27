@@ -336,9 +336,21 @@ body:has(dialog[open]){overflow:hidden}
 .settings output{float:right;font-weight:400}
 .settings input[type=range]{display:block;width:100%;margin:1em 0 1.5em}
 .settings .sample{margin-block:1.2em}
-.lightbox{width:max-content;max-width:95%;max-height:94dvh}
-.lightbox img{margin:auto;max-height:64dvh;max-width:min(80vw,1120px);object-fit:contain}
-.lightbox p{text-align:center;font-size:1.04rem;line-height:1.38}
+.lightbox{width:max-content;min-width:min(95vw,29rem);max-width:95vw;max-height:94dvh;padding-inline:clamp(.8rem,3vw,2.2rem)}
+.lightbox .modal-heading{gap:.4rem}
+.lightbox .modal-heading h2{font-size:clamp(1.38rem,5vw,1.8rem)}
+.lightbox .art-scale{margin-left:auto;min-height:42px;padding-inline:.4rem}
+.art-view{max-height:64dvh;overscroll-behavior:contain}
+.art-view img{margin:auto;width:auto;max-height:64dvh;max-width:min(100%,88vw,1120px);cursor:zoom-in}
+.lightbox.detail{max-width:min(95vw,1200px)}
+.lightbox.detail .art-view{overflow:auto}
+.lightbox.detail img{max-width:none;max-height:none;cursor:grab}
+.lightbox.detail img:active{cursor:grabbing}
+.lightbox p{text-align:center;font-size:1.04rem;line-height:1.38;max-width:36em;margin-inline:auto}
+@media(max-height:560px){
+  .lightbox .modal-heading{margin-bottom:.55rem;padding:.4rem 0}
+  .art-view,.art-view img{max-height:calc(94dvh - 5.5rem)}
+}
 dialog .kicker{margin-top:1.6rem}
 #matches a{display:block;margin-top:.65rem}
 #matches .under{margin-top:1.3em}
