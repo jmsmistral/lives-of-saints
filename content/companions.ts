@@ -4,6 +4,7 @@ export const companionForBook:Record<string,string>={
   'life-of-antony':'antony',
   'spiritual-son':'ioannikios',
   'life-of-macrina':'macrina',
+  'praise-of-basil':'gregory-nazianzus',
   'passion':'perpetua',
   'life-of-benedict':'benedict',
   'isidore-madrid':'isidore',
@@ -19,6 +20,7 @@ export const companionForBook:Record<string,string>={
 // These invitations follow the advice about where to begin in the book note.
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
+  'basil-letters':'basil-elias',
   'spiritual-son':'io-honey',
   diveyevo:'alexandra-price',
   sayings:'antony-rope',

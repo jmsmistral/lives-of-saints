@@ -1,3 +1,6 @@
+import {npnfCredit} from './gregory-texts.ts'
+import {praiseNotes} from './praise-notes.ts'
+import {jackson,lightNotes,makerNotes,eliasNotes,clothingNotes} from './basil.ts'
 import {septemberNotes} from './pillar.ts'
 import {torreyNotes,eudociaNotes} from './stone.ts'
 import {panirNotes} from './panir-notes.ts'
@@ -39,6 +42,9 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
   eudocia:['grc','Greek',['folio','folio','page','column']],
+  praise:['grc','Greek','column',[18,19,34,58,81]],
+  'basil-light':['grc','Greek','column'],
+  'basil-elias':['grc','Greek','column'],
   panir:['de','German','page'],
   mandra:['grc','Greek','page',[0,1,12,13,14,20,21,26]],
   'mandra-latin':['la','Latin','page'],
@@ -69,6 +75,11 @@ export const bylines:Record<string,string>={
   nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
   torrey:'Disputed letters · translated from Syriac by Charles C. Torrey',
   eudocia:'Cyril and two later tellings · working translations from Greek',
+  praise:'Oration 43 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
+  'basil-maker':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
+  'basil-light':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
+  'basil-cloak':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
+  'basil-elias':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   panir:'The instructions and the answer · working translation through German',
   mandra:'Antony · the Paris text A · working translation from Greek',
   'mandra-latin':'The Latin Life · working translation from L',
@@ -187,6 +198,11 @@ export const credits: Record<string,string>={
   nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
   torrey:'Public domain. Charles C. Torrey, The Letters of Simeon the Stylite, Journal of the American Oriental Society 20 (1899), pp. 264–267 and 272. Transcription by Roger Pearse, compared with print. Supplied headings and some paragraph breaks. Diacritics normalised. Notes omitted.',
   eudocia:'New AI-assisted working translations and reading texts from Greek. Cyril of Scythopolis, Life of Euthymius 30, Vatican Library, Ott.gr.373, 87v–88r, compared with Vat.gr.1589, 110r. Later versions in Cotelier II, p. 271 and Patrologia Graeca 147, cols. 40–41. Spelling and accents normalised. See the edition notes.',
+  praise:npnfCredit+' Oration XLIII, pp. 395–422. Greek at §§19, 20, 35, 59 and 82 transcribed here with AI assistance from Patrologia Graeca 36 (1858), cols. 520–524, 544–545, 572–573 and 604–605. Public domain. Some changes to punctuation and accents.',
+  'basil-maker':jackson+' Hexaemeron I.7, pp. 55–56.',
+  'basil-light':jackson+' On the Holy Spirit IX.22–23, pp. 15–16. Greek transcribed here with AI assistance from Patrologia Graeca 32 (1857), cols. 108–109, through the end of Jackson’s chapter. Public domain. Punctuation and accents adjusted in places.',
+  'basil-cloak':jackson+' Letter CCXXIII.2–3, pp. 263–264.',
+  'basil-elias':jackson+' Letter XCIV, pp. 179–180. Spelling of “harass” corrected. Greek transcribed here with AI assistance from Patrologia Graeca 32 (1857), cols. 485–489. Public domain. Punctuation and accents adjusted in places.',
   panir:'New AI-assisted working translation through Heinrich Hilgenfeld’s German version from Syriac, in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908, texts 4–5, pp. 180–187. Parallel German from the public-domain edition. Roman and paragraph numbers supplied here. The book’s closing inscription is a separate reading.',
   mandra:'New AI-assisted working translation from the Greek text marked A in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908. Public domain. Complete in the form printed from Paris, BnF grec 1468, §§1–21 and 28–33. Follow the even pages 20–54 and 64–78. Selected paragraphs have the Greek alongside. Letter forms, capitals, breaks and punctuation adjusted. Angle brackets indicate a supplied letter.',
   'mandra-latin':'New AI-assisted working translation from the Latin text marked L in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908. Public domain. Three consecutive sections from the text printed from Paris, BnF lat. 2289. New punctuation, capitals and paragraph breaks.',
@@ -630,6 +646,11 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   nouni:nouniNotes,
   torrey:torreyNotes,
   eudocia:eudociaNotes,
+  praise:praiseNotes,
+  'basil-light':lightNotes,
+  'basil-maker':makerNotes,
+  'basil-elias':eliasNotes,
+  'basil-cloak':clothingNotes,
   panir:panirNotes,
   mandra:mandraNotes,
   'mandra-latin':mandraLatin,
