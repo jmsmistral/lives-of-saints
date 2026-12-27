@@ -338,3 +338,23 @@ test('Six letters keep both voices, the order of the appeals and the reference i
   assert.match(rows('basil-caesarius')[0][2]!,/ὀφλήματος ἐκτίσει/)
   assert.equal(textualNotes['basil-caesarius'][0][2]?.[0][2],'53006013')
 })
+
+test('Caesarius can be read on his own or with the other brother. Three disputed English readings point back to the page.',()=>{
+  const book='brother-caesarius',d=rows('naz-brother'),parts=guides[book]
+  assert.ok(lives.caesarius.extended)
+  assert.deepEqual(parts[3].reading,lives.caesarius.reading)
+  assert.deepEqual(parts.flatMap(({reading:{local}})=>{
+    const [k,a,b]=local!
+    assert.equal(k,'naz-brother')
+    return d.slice(a,b+1).map(([s])=>parseInt(s.slice(1)))
+  }),Array.from({length:24},(_,i)=>i+1))
+  assert.match(d[7][1],/prayers to god-fearing parents/)
+  assert.match(d[7][2]!,/γονέων θεοφιλῶν ἔργον/)
+  assert.match(d[19][2]!,/οὐδὲ ἀρχθήσεται/)
+  assert.match(d[20][2]!,/δεσμωτήριον/)
+  for(const i of [7,19,20]){
+    const note=textualNotes['naz-brother'][i]
+    for(const source of ['ncMigne','ncDeath'])assert.ok(note[2]?.some(([id,,anchor])=>id===source&&anchor?.startsWith('page=')))
+  }
+  assert.match(d[23][1],/Amen\.$/)
+})

@@ -4,14 +4,14 @@ import type {Art,Citation,GuidePart,Reading} from './model.ts'
 
 const work='epigrams-for-nonna'
 const title='On his Mother who was taken to God from the Altar'
-const paton='The Greek Anthology, II, Books VII–VIII. W. R. Paton, tr. Loeb Classical Library. London, William Heinemann and New York, G. P. Putnam’s Sons. Printed 1917, reprinted 1919.'
+export const paton='The Greek Anthology, II, Books VII–VIII. W. R. Paton, tr. Loeb Classical Library. London, William Heinemann and New York, G. P. Putnam’s Sons. Printed 1917, reprinted 1919.'
 const manuscript='Universitätsbibliothek Heidelberg · Cod. Pal. graec. 23'
-function leaf(page:number,height:number,url:string,alt:string):Art{
+export function leaf(page:number,height:number,url:string,alt:string):Art{
   return {file:'epigrams-'+page+'.jpg',size:[1200,height],title:'Palatine Anthology · p. '+page,
     maker:'Constantinople',date:'tenth century',collection:manuscript,licence:'Public Domain Mark',
     licenceUrl:'https://creativecommons.org/publicdomain/mark/1.0/',checked:day,url,alt}
 }
-function facsimile(page:number,where:string,url:string){
+export function facsimile(page:number,where:string,url:string){
   return s('Palatine Anthology · p. '+page,manuscript,'Tenth century, Constantinople. '+where+' Image from the library, Public Domain Mark. The marginal numbers differ from the printed edition.',url,'Free','Greek',day)
 }
 const sources={

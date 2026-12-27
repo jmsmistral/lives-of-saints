@@ -10,6 +10,7 @@ export const companionForBook:Record<string,string>={
   'gregory-poems':'gregory-nazianzus',
   'silence-fast':'gregory-nazianzus',
   'death-of-his-father':'nonna',
+  'brother-caesarius':'caesarius',
   'epigrams-for-nonna':'nonna',
   'passion':'perpetua',
   'life-of-benedict':'benedict',

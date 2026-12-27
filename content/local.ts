@@ -7,6 +7,7 @@ import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {lawNotes} from './nazianzen-law.ts'
 import {nonnaNotes} from './nonna-notes.ts'
+import {brotherNotes} from './caesarius.ts'
 import {parentsNotes} from './parents-notes.ts'
 import {praiseNotes} from './praise-notes.ts'
 import {jackson,lightNotes,makerNotes,eliasNotes,clothingNotes} from './basil.ts'
@@ -63,6 +64,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
   'naz-law':['grc','Greek','column'],
   'naz-epigrams':['grc','Greek','page'],
+  'naz-brother':['grc','Greek','column',[7,8,14,19,20,22]],
   'naz-father':['grc','Greek','column',[8,20,28,29,30,39,42]],
   praise:['grc','Greek','column',[18,19,34,58,81]],
   'basil-light':['grc','Greek','column'],
@@ -109,6 +111,7 @@ export const bylines:Record<string,string>={
   farewell:'Oration 42 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-law':'Oration 37 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-epigrams':'Epigrams on Nonna · Greek Anthology VIII · English prose by W. R. Paton, 1917',
+  'naz-brother':'Oration 7 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'naz-father':'Oration 18 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   praise:'Oration 43 · Translated by Charles Gordon Browne and James Edward Swallow · 1894',
   'basil-maker':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
@@ -246,6 +249,7 @@ export const credits: Record<string,string>={
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
   'naz-law':npnfCredit+' Oration XXXVII.6–7, pp. 339–340. Greek in Patrologia Graeca 36 (1858), cols. 289 and 292, via Migne Reading Room. Public domain. AI-assisted transcription and working translation of the omitted Greek in the note.',
   'naz-epigrams':'Gregory of Nazianzus, Greek Anthology VIII.24–74. From The Greek Anthology II, tr. W. R. Paton (1917, reprinted 1919), pp. 410–431. Public domain. English prose and Greek verse transcribed with AI assistance. Headings reduced to numbers. Some punctuation and capitalisation adjusted. See the scan for footnotes and the break in 26.',
+  'naz-brother':npnfCredit+' Oration VII, pp. 230–238. See the notes at §§8, 20 and 21 for readings from the Greek, with new AI-assisted translations in the notes. Greek at §§8–9, 15, 20–21 and 23 from Migne, Patrologia Graeca 35 (1857), cols. 764–785, with the help of the Migne Reading Room. Public domain. Some changes to punctuation and accents.',
   'naz-father':npnfCredit+' Oration XVIII, pp. 255–269. Seven Greek passages from Migne, Patrologia Graeca 35 (1857), cols. 996–1044, with the help of the Migne Reading Room. Public domain. Some changes to punctuation and accents.',
   praise:npnfCredit+' Oration XLIII, pp. 395–422. Greek at §§19, 20, 35, 59 and 82 transcribed here with AI assistance from Patrologia Graeca 36 (1858), cols. 520–524, 544–545, 572–573 and 604–605. Public domain. Some changes to punctuation and accents.',
   'basil-maker':jackson+' Hexaemeron I.7, pp. 55–56.',
@@ -697,7 +701,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eudocia:eudociaNotes,
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
-  theology:theologyNotes,'own-life':ownLifeNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-epigrams':nonnaNotes,'naz-law':lawNotes,praise:praiseNotes,
+  theology:theologyNotes,'own-life':ownLifeNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-law':lawNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,
   'basil-elias':eliasNotes,
