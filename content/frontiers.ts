@@ -83,6 +83,6 @@ export default {
       ],
       response:'What is the difference between being free to reconsider a practice and being forced to abandon it? Leave the question with the two visits.',
       evidence:[['simeO','Beatitudes, messengers, Communion and Martha'],['simePrice','Symeon, §§10, 12, 25–26, in Price’s translation. Chain, prophetic signs and the time given to petitioners.']],
-      books:['telneshe','stylite','syrian-monks'],deeper:['telneshe','For three months the hearing of petitions stops. Read about the people who suffer, the two sorts of visitor and the man prepared to answer for Simeon.','symeon-keys'],next:['porphyrios','A monk leaves a mountain because he is ill. In a hospital people will be able to come very close indeed.']}
+      books:['telneshe','stylite','syrian-monks','evagrius'],deeper:['telneshe','For three months the hearing of petitions stops. Read about the people who suffer, the two sorts of visitor and the man prepared to answer for Simeon.','symeon-keys'],next:['porphyrios','A monk leaves a mountain because he is ill. In a hospital people will be able to come very close indeed.']}
   ]
 } satisfies Batch

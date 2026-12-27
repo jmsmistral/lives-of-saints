@@ -102,3 +102,27 @@ test('The short visits return to the same text without taking over a place in th
   assert.match(sources,/Bartholomew/)
   assert.match(sources,/Nostra aetate/)
 })
+
+test('Evagrius keeps both sides of the exchange and the breaks in the letter to Basil',()=>{
+  const data=rows('evagrius')
+  const stations=['foot','prefect','wall','star','basil'].map(k=>'symeon-'+k)
+  assert.deepEqual(stations.flatMap(key=>{
+    const r=reading(key),[name,a,b]=r.local!
+    assert.equal(name,'evagrius')
+    assert.equal(r.source,'syEvWPdf')
+    assert.equal(r.references![0][0],'syEvGPdf')
+    assert.equal(passageBooks[key],'evagrius')
+    const html=readingHtml(r,data)
+    for(const panel of ['parallel-text','textual-note'])assert.equal(html.split('class="'+panel+'"').length-1,1+b-a)
+    return data.slice(a,b+1)
+  }),data)
+  assert.equal(data.length,11)
+  assert.match(data[5][1],/nearly thirty stadia/)
+  assert.match(data[5][2]!,/τριακοσίους/)
+  for(const i of [1,10])assert.match(data[i][2]!,/ἴσχυε καὶ ἀνδρίζου/iu)
+  assert.match(data[9][2]!,/^Καὶ μετ’ ὀλίγα/)
+  assert.match(data[10][1],/^And afterwards/)
+  assert.match(data[10][1],/most faithful laity\.”$/)
+  assert.match(passage('symeon-prefect'),/#\/read\/symeon-wall/)
+  assert.match(passage('symeon-wall'),/#\/read\/symeon-star/)
+})

@@ -151,7 +151,7 @@ export const telnesheNotes:Record<number,[title:string,note:string,sources:Citat
     [['syRoman','The law in English · no. 27',webText('27. Policy on Synagogues')],['sySchDoi','Massa · pp. 265–267, 271–272'],['syTorPdf','Torrey · pp. 256–257','page=5'],['syNoldekeFull','Nöldeke · pp. 217–218','page=231']]],
   123:['Whose songs?','Having just praised the defeat of the Jews, the narrator can hardly put the joy of the church into words without borrowing the prayers of Israel. Give both psalms time to speak in their own right. Listen especially for the change of voice midway through the first.',
     [['syPs27','Psalm 27.6–9','23027006'],['ioPs118','Psalm 118.21','23118021'],['syLentPdf','Lent · p. 195','page=94']]],
-  124:['An armed escort','Evagrius says there was a fear that people from neighbouring cities would make off with the body. The people of Antioch will soon have to make a case to someone with much greater power to take it away.',
+  124:['An armed escort','[Evagrius](#/read/symeon-wall) says there was a fear that people from neighbouring cities would make off with the body. The people of Antioch will soon have to make a case to someone with much greater power to take it away.',
     [['syEvWPdf','Evagrius · I.13, p. 27','page=49'],['syLentPdf','Lent · p. 196','page=95']]],
   125:['He wanted to go with him','Mark’s man must go home to his own people. Here the man goes on to Antioch. The little words “as though” in the account of his first sight of the coffin do some delicate work. What can be said of the time he has waited? What would be cruel to say we knew about it?',
     [['nisibisMark','Mark 5.2–5, 15, 18–20','49005003'],['syPs111','Psalm 111.6','23111006'],['syLentPdf','Lent · p. 197','page=96']]],
