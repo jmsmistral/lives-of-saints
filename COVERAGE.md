@@ -11,22 +11,22 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 71 | 60 |
 | Extended studies | 120 | 36 |
 | Less familiar extended studies | 71 | 18 |
-| Distinct substantial works | 410 | 60 |
-| Whole works with guides | 67 | 8 |
+| Distinct substantial works | 411 | 60 |
+| Whole works with guides | 68 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 134 including 130 extended studies
-Books · 411 entries and 68 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 770
+Books · 412 entries and 69 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 771
 
-Source records · 2122
+Source records · 2129
 Credited works of art · 195
 Section notes · 515
 Terms and practices · 41
-Sittings in the reading guides · 1229
+Sittings in the reading guides · 1237
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -47,6 +47,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - Another Life of Scholastica · 4 sittings
 - Life of Saint Augustine · 15 sittings
 - The Heroic Deeds of Mar Simeon, the Chief of the Anchorites · 61 sittings
+- On Saint Symeon the Stylite · 8 sittings
 - Life of St. Nino · 30 sittings
 - Confession · Confessio · 12 sittings
 - On the Life of Saint Brigit · 19 sittings

@@ -126,3 +126,29 @@ test('Evagrius keeps both sides of the exchange and the breaks in the letter to 
   assert.match(passage('symeon-prefect'),/#\/read\/symeon-wall/)
   assert.match(passage('symeon-wall'),/#\/read\/symeon-star/)
 })
+
+test('The hymn follows Kuper’s proem and all 28 strophes, with the gap in the older printing kept apart',()=>{
+  const plan=guides.kontakion
+  assert.match(sources.syPna.url,/viewer\.html\?file=/)
+  assert.match(sources.syPnaFile.url,/article\/download\//)
+  assert.deepEqual(plan.map(p=>p.reading.anchor),[8,9,11,12,14,15,16,17].map(n=>'page='+n))
+  assert.deepEqual(plan.map(p=>p.reading.span.split(' · ')[0].split(' ').at(-1)),['1–3','4–8','9–11','12–16','17–18','19–21','22–24','25–28'])
+  for(const [i,{reading:r,skip}] of plan.entries()){
+    assert.equal(r.source,'syPna')
+    assert.equal(r.local,undefined)
+    assert.equal(stops['kontakion-'+(i+1)].book,'kontakion')
+    assert.match(passage('kontakion-'+(i+1)),/Read in the journal/)
+    if(skip)assert.match(passage('kontakion-'+(i+1)),new RegExp('#/read/'+skip[0]))
+  }
+  const data=rows('pitra'),r=reading('symeon-mother')
+  assert.deepEqual(r.local,['pitra',0,4])
+  assert.equal(passageBooks['symeon-mother'],'kontakion')
+  assert.deepEqual(data.map(x=>x[0].split(' · ')[0]),['20','21','22','23','24'])
+  assert.match(data[0][2]!,/πρεσβεύοντι…$/)
+  assert.match(data[1][2]!,/^…/)
+  assert.equal(r.anchor,'page=316')
+  const html=readingHtml(r,data)
+  assert.match(html,/ποιοῦσα/)
+  assert.match(html,/class="stanza"/)
+  assert.equal(html.split('class="parallel-text"').length-1,5)
+})

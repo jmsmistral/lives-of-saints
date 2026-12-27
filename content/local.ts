@@ -1,3 +1,4 @@
+import {pitraNotes} from './column.ts'
 import {evagriusNotes} from './evagrius.ts'
 import {telnesheNotes} from './telneshe-notes.ts'
 import {teledaNotes} from './teleda.ts'
@@ -33,6 +34,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string,sec
   aldhelm:['la','Latin','page'],
   bertarius:['la','Latin','column'],
   feast:['la','Latin','column'],
+  pitra:['grc','Greek','page'],
   evagrius:['grc','Greek','page'],
   teleda:['grc','Greek','page',[9,22,23,25]],
   menologion:['grc','Greek','page'],
@@ -55,6 +57,7 @@ export const bylines:Record<string,string>={
   moktsevai:'The Conversion of Georgia · a shorter Georgian account',
   nune:'History of the Armenians · attributed to Moses of Chorene',
   nouni:'Armenian adaptation of the Georgian chronicles · translated by F. C. Conybeare',
+  pitra:'A hymn for Symeon · working translation from Greek',
   evagrius:'Evagrius Scholasticus · translated by Edward Walford',
   telneshe:'Syriac Life of Simeon · translated by Frederick Lent',
   teleda:'Theodoret of Cyrrhus · working translation from Greek',
@@ -164,6 +167,7 @@ export const credits: Record<string,string>={
   moktsevai:'Passage relating to Nino in the MS. entitled ‘The Conversion of Georgia’, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 61–64. Public domain. AI-assisted transcription of their whole extract. Brackets, variant names and gaps as in print. Fresh headings and some changes to punctuation and paragraphs. See the scan for notes.',
   nune:'Passage relating to Nino in the Armenian History of Moses of Chorene, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 65–66. Public domain. AI-assisted transcription of this English extract, with new headings and paragraphing. Read the note on a discrepancy in the promise on p. 65.',
   nouni:'The Armenian Version of Djouansher, tr. F. C. Conybeare, printed with the Wardrops’ Life of St. Nino, Oxford, 1900. Public domain. AI-assisted transcription of separate extracts from VIII, X and XI. New headings and paragraph breaks. Parentheses, brackets and variant spellings in the text as printed. See the scan for notes.',
+  pitra:'De sancto Simeone Stylita, under the name of Romanos. New AI-assisted working translation from the Greek of J. B. Pitra, Analecta sacra I, Paris, 1876, XXVII.20–24, pp. 215–216, with recourse to his Latin. Public domain. New punctuation and line breaks. Dots for a gap before 21 and abbreviated endings. The English supplies “for us” from the first refrain. An uncertain Greek reading is in brackets. The full translation in the journal follows another edition.',
   evagrius:'Ecclesiastical History. I.13–14 and the end of II.10. Edward Walford, tr., 1846, pp. 24–30 and 78–79. Public-domain transcription by Roger Pearse, 2002, checked against the scan. Greek transcribed here from J. Bidez and L. Parmentier, eds., 1898, pp. 20–25 and 61–62. AI-assisted collation. Public domain. New paragraphs, adjustments to capitals and punctuation. Chapter headings, apparatus and notes in the scans.',
   telneshe:'The Heroic Deeds of Mar Simeon. Frederick Lent, tr. Journal of the American Oriental Society 35 (1915), pp. 111–198. Public domain. Roger Pearse’s 2007 public-domain transcription, checked with AI assistance against the printed pages. Complete narrative through the closing line. Paragraphs divided, punctuation and some accents regularised, obvious slips corrected. See the scan for the translator’s notes and original spellings. The second set of page numbers refers to Paul Bedjan’s Syriac text, vol. IV, 1894.',
   teleda:'Historia religiosa XXVI. New AI-assisted working translation of the complete chapter from the Greek text in H. Lietzmann and others, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908, pp. 1–18. Public domain original. Greek alongside §§10, 23, 24 and 26. Punctuation, word division and letter forms regularised. Headings and paragraph divisions added here. The printed apparatus includes an alternative ending.',
@@ -599,6 +603,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   moktsevai:moktsevaiNotes,
   nune:nuneNotes,
   nouni:nouniNotes,
+  pitra:pitraNotes,
   evagrius:evagriusNotes,
   telneshe:telnesheNotes,
   teleda:teledaNotes,

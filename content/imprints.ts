@@ -4,6 +4,8 @@
 const lisieux='Translated here from the edited French text · Cent vingt-cinquième mille, 1912'
 const dositheos='Translated here through the Latin of Balthasar Corderius · Acta Sanctorum, February III, 1865'
 export const imprints:Record<string,string>={
+  syPna:'Charles Kuper, tr. · Patristica Nordica Annuaria 34 (2019), pp. 86–96 · PDF pages 8–18',
+  syPitPdf:'Translated here from the Greek in J. B. Pitra, Analecta sacra I, Paris, 1876, pp. 215–216',
   syEvWPdf:'Edward Walford, tr. · London, 1846 · I.13–14 and II.10 · PDF pages 46–52 and 100–101',
   syLentPdf:'Frederick Lent, tr. · Journal of the American Oriental Society 35 (1915), pp. 111–198 · PDF pages 10–97',
   syHV:'Dina Boero · Hugoye, Journal of Syriac Studies 18.2 (2015), pp. 319–359',

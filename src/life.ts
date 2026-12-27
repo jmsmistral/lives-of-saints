@@ -295,7 +295,7 @@ function readingCopy(key:string,body:string,heading:string,index:number) {
     if(/^[IV]+\.[ivx]+$/.test(heading))return '<p class="chapter-argument">'+esc(body)+'</p>'
     if(body.startsWith('IHS\n'))return '<p class="monogram">IHS</p>'+paras(body.slice(4).split('\n'))
   }
-  if(['canticle','assisi','confessions','mac','cassino','brigit'].includes(key))return verseCopy(body)
+  if(['pitra','canticle','assisi','confessions','mac','cassino','brigit'].includes(key))return verseCopy(body)
   const lines=body.split(/\n+/)
   if(key!=='gkc')return paras(lines)
   // Preserve emphasis and the one four-line stanza. All transcription text is escaped first.
@@ -317,7 +317,7 @@ function textualNote(key:string,index:number) {
 type ReadingSection=[heading:string, copy:string, parallel?:string]
 function parallelText(key:string,copy:string,location:string,index:number){
   const [lang,language,label]=originals[key]
-  const verse=key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
+  const verse=key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
   const unit=location.includes('–')?label+'s':label
   return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy):paras(copy.split(/\n+/))}</div></details>`
 }

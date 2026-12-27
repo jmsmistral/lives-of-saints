@@ -62,3 +62,9 @@ Source pages, purchase options and catalogue holdings can change. Dates on indiv
 The resumed check covered twelve new destinations. The script received an empty HTTP 202 from Semantic Scholar. Chromium opened the Stafford record at the canonical article URL with a 200, title, journal, author, DOI and expandable abstract. The publisher’s full article is not promised. USCCB chapter and verse targets in Psalm 66, Ephesians 2 and Acts 15 opened in Chromium, including the two chapters refused to the script. Checked the four text fragments in the two HTML books of Evagrius and the file pages against the two scans.
 
 In Chromium opened the five readings at 320, 375 and 1280 px including large dark text at the smallest width. All eleven Greek panels and eleven notes at each width. Inspected the Communion, distance and letter screens and the A4 output for text and empty pages (five jobs, nine pages).
+
+### A hymn for Symeon · 27 December
+
+All seven added URLs opened. Lund’s article download is an attachment. The reader uses the same journal’s PDF viewer to open the desired page and offers the file separately. The copy retrieved by the viewer matched the direct download byte for byte. The static page checker cannot see inside the viewer. Checked file pages 4, 6, 8–9, 11–12, 14–17 and 19 in the article and followed all eight reading links in Chromium. Verified printed page number, strophe headings and preservation of the reading after closing each tab.
+
+Checked all eight stops, book and local reading at desktop and phone widths, the five parallel panels and five notes also in large dark type at 320 px. Inspected three A4 jobs (guide, local reading and external directions).
