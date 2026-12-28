@@ -312,6 +312,10 @@ function readingCopy(key:string,body:string,heading:string,index:number) {
   }
   if(['own-life','affairs','silence','pitra','canticle','assisi','confessions','mac','cassino','brigit'].includes(key))return verseCopy(body)
   const lines=body.split(/\n+/)
+  if((key==='mart'&&index>0)||(key==='martEp'&&lines[0].startsWith('Letter '))){
+    const title=lines.splice(0,key==='mart'?1:2)
+    return '<p class="chapter-argument">'+title.map(esc).join('<br>')+'</p>'+paras(lines)
+  }
   if(key!=='gkc')return paras(lines)
   // Preserve emphasis and the one four-line stanza. All transcription text is escaped first.
   const html=[]

@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 126 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 452 | 60 |
-| Whole works with guides | 93 | 8 |
+| Distinct substantial works | 457 | 60 |
+| Whole works with guides | 95 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 136 extended studies
-Books · 453 entries and 94 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 920
+Books · 458 entries and 96 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 939
 
-Source records · 2986
+Source records · 3037
 Credited works of art · 202
-Sections of the studies with marginal sources · 569
-Notes on the source texts · 2610
+Sections of the studies with marginal sources · 571
+Notes on the source texts · 2707
 Terms and practices · 41
-Sittings in the reading guides · 1711
+Sittings in the reading guides · 1744
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -36,6 +36,8 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - The Life of the Holy & Righteous Juliana of Lazarevo · 6 sittings
 - The Life of Juliana of Lazarevo · 9 sittings
 - On the Life of St Martin · 9 sittings
+- Genuine Letters · 10 sittings
+- Dialogues · 23 sittings
 - Matushka Olga Michael of Alaska · 5 sittings
 - The Life of St. Teresa of Jesus · 41 sittings
 - The Interior Castle, or The Mansions · 59 sittings

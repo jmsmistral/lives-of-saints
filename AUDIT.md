@@ -249,3 +249,9 @@ Checked the [notebook and the published recollections](editions/bakhita.md). Fou
 Opened the seven marginal notes at 1440 and 1280. Reviewed the study, six reading pages and five books at 1360 and 1140 in the two palettes including enlarged type, and 12 A4 documents. 153 tests passed.
 
 For a printed study, expand **Sources and further reading** to include the evidence, the annotated books and the picture credit. With it open, the Bakhita, Antony, Macrina, Palamas and Elizabeth studies used 35 A4 pages. Giving the bibliography a separate print style reduced this to 25, without changing the study type. Reviewed long entries, fine rules, the page break by the lamp references and the further reading.
+
+### From the cloak to the Eucharist
+
+[Martin of Tours](editions/tours.md) · 97 pairs of English and Latin passages with a note at each, in 42 sittings. The age at baptism, the conflicting chronology of the trial at Trier and the words of the prayer in III.12 each need a distinction between editions. The last sentence of the letter to Bassula is bracketed in Halm. The new text checks follow the printed page references in both series, including the second set of images of pp. 158–159.
+
+Opened the Amiens reading and every sitting in the three books in Chromium, light at 1,360 and dark with enlarged text at 1,140. Expanded the Latin and notes and measured for overflow. Inspected the dream, the longer prayer and Trier, then all six marginal references at 1,440 and 1,280. Eleven print routes. Replaced generic chapter directions with the questions on the two new printed plans. The final 29 A4 pages included all 23 questions in the Dialogues in three sheets. Reviewed the pages, text extraction and breaks. The link review queue stayed at 565 after 51 additional destinations. Build and all 158 tests passed.

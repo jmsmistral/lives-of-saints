@@ -48,6 +48,7 @@ import {aldhelmNotes,boddekenNotes,rhymeNotes,sermonNotes} from './scholastica-n
 import {alexandrianNotes,menologionNotes,metaphrastesNotes} from './alexandrian-notes.ts'
 import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
+import {martinNotes,toursLetters,gallusNotes} from './tours-notes.ts'
 import {lazarevoNotes} from './lazarevo-notes.ts'
 import {diveyevoNotes} from './diveyevo-notes.ts'
 import {feastNotes,erfurtNotes} from './carthage-notes.ts'
@@ -59,7 +60,10 @@ import {webText} from './batch.ts'
 import type {Reading, Citation} from './model.ts'
 
 // Licensing of specific modern editions used as the basis for a translation.
-export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/',olympia:olympiaLicence,eutropius:eutropiusLicence,'on-harm':olympiaSources.zcHarm.url+'#page=1','meletius-antioch':meletiusLicence}
+const leipzigLicence='https://creativecommons.org/licenses/by-sa/4.0/'
+const toursEdition='Translated by Alexander Roberts · 1894'
+const toursCredit='Sulpicius Severus. English tr. Alexander Roberts, NPNF II, XI (1894), via Wikisource. Public domain. Latin ed. Karl Halm, CSEL 1 (1866), digitised by Jouve for the University of Leipzig (2014), via Open Greek and Latin. Both texts corrected and redivided. Latin under CC BY-SA 4.0. Original XML in the first note.'
+export const licences: Record<string,string>={mart:leipzigLicence,martEp:leipzigLicence,gallus:leipzigLicence,lviv:'https://creativecommons.org/licenses/by/4.0/',olympia:olympiaLicence,eutropius:eutropiusLicence,'on-harm':olympiaSources.zcHarm.url+'#page=1','meletius-antioch':meletiusLicence}
 
 // A third field on a section is a transcription aligned with the translation.
 export const originals:Record<string,[tag:string,language:string,unit:string|string[],sections?:number[]]>={
@@ -132,6 +136,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   erfurt:['la','Latin','folio'],
   'spiritual-son':['ru','Russian','page'],
   sviatohirsk:['ru','Russian','page'],
+  mart:['la','Latin','page'],martEp:['la','Latin','page'],gallus:['la','Latin','page'],
   lazarevo:['ru','Russian','page'],
   diveyevo:['ru','Russian','page']
 }
@@ -139,6 +144,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  mart:toursEdition,martEp:toursEdition,gallus:toursEdition,
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
   lazarevo:'Working translation from Russian with AI assistance · St Petersburg, 1860',
@@ -473,7 +479,7 @@ export const credits: Record<string,string>={
   poss:'Translated by H. T. Weiskotten · 1919',
   ben:'Translated by P. W. · 1911 edition',
   ell:'Translated by H. Ellershaw · 1892',
-  mart:'Translated by Alexander Roberts · 1894',
+  mart:toursCredit,martEp:toursCredit,gallus:toursCredit,
   ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
   mac:'Tr. W. K. Lowther Clarke, SPCK, 1916, pp. 17–79, via Roger Pearse. Greek from Migne, PG 46 (1863), cols. 960–1000, via Migne Reading Room. Public domain. AI-assisted transcription checked against print.',
   'naz-nets':'Gregory of Nazianzus, Greek Anthology VIII.156–158. W. R. Paton, tr. The Greek Anthology II (1917, reprinted 1919), pp. 468–469. Public domain. AI-assisted transcription of the Greek and English. Headings shortened and punctuation adjusted. See the scan for Paton’s note.',
@@ -772,7 +778,30 @@ export const introductions: Record<string,[index:number, note:string][]>={
   mac:[[20,'After the prayer, watch what her brother can still make out as the light changes.'],[22,'At the last offices, open “Whose hand?” for a word the translation changes.']],
   mart:[
     [3,'Stay with the people watching Martin before you read the dream.'],
-    [8,'Chapter 8 tells of the suicide of an enslaved man and of what Martin is said to have done next.']
+    [6,'Martin is beaten and later eats a poisonous plant. Leave the account of his diet in the story.'],
+    [8,'Chapter 8 tells of the suicide of an enslaved man and of what Martin is said to have done next.'],
+    [13,'The destruction of rural sanctuaries follows. Think of the neighbours who defended them.'],
+    [17,'There is a distressing account of an exorcism in chapter 17. Leave the acts described with the teller.']
+  ],
+  martEp:[
+    [0,'Sulpicius turns the words of a critic against the Jewish people. Question his treatment of both.'],
+    [2,'The account of a fire includes a judgement Martin made about himself afterwards. The account gives no instruction about how to act in a fire.'],
+    [4,'Sulpicius imagines the tortures Martin might have suffered in an earlier generation. You can continue at II.15 with the return of the writer’s tears.'],
+    [8,'The account of Martin’s death includes his refusal of bodily comfort. It gives no direction for anyone else’s care.']
+  ],
+  gallus:[
+    [0,'Gallus is the man Roberts calls the Gaul. Postumianus has just returned from the East. The writer takes part in the conversation himself.'],
+    [9,'The two boys in chapter 10 are beaten. The abbot’s account of humility leaves much to question.'],
+    [15,'A story about wild plants follows. Leave the experiment in the telling.'],
+    [17,'The two orders given in chapters 18 and 19 are dangerous. Nobody owes a religious superior obedience to such commands.'],
+    [19,'At issue is the cost of fame. One man asks for affliction and another is punished for thinking of his family. Neither story gives a rule of life.'],
+    [28,'The second half of chapter 2 includes a graphic account of a snakebite. Do not imitate the treatment.'],
+    [29,'The account of the journey is violent, both towards Martin and towards the animals.'],
+    [31,'A prolonged fast without water is described here. Do not attempt it.'],
+    [37,'The account of a soldier and his wife is hard on women. Stay for the story of a woman who makes her own decision about a visit.'],
+    [40,'The speculations about the end of the world trade on fear of Jewish practice. They deserve a critical hearing.'],
+    [46,'Chapter 6 describes the public distress of people thought to be possessed.'],
+    [51,'An execution has taken place at Trier. The next three chapters concern the threat of further deaths.']
   ],
   ter:[
     [124,'Listen for the way Teresa speaks to God in the middle of telling you how hard it is to pray.'],
@@ -881,6 +910,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     3:['Two Thursdays','On the first Thursday the Church remembers the Last Supper. On the Thursday after Pascha she rejoices in the Resurrection. The monk is absent from the cave for both. What does the last sentence add to our understanding of his way of keeping the feast? The Russian word for the danger his brothers fear is прелесть. A man could be deceived precisely in his hopes of becoming holy.',[['ioTh','The first Thursday · the supper'],['ioBright','The second · Bright Week'],['ioDirection','Asking for guidance · Orthodox Church in America']]],
     4:['Within a day','At the end of the preceding paragraph Kovalevsky writes 20 October 1850. The same writer in his Life of Ioannikios has the 21st. Compare the two men’s memories of what Arseny was able to give them.',[['ioHerman','20 October · the paragraph before this one','page=224'],['ioSonA','21 October · p. 467','page=467']]]
   },
+  mart:martinNotes,martEp:toursLetters,gallus:gallusNotes,
   lazarevo:lazarevoNotes,
   diveyevo:diveyevoNotes,
   feast:feastNotes,
