@@ -92,6 +92,7 @@ export const beside:Record<string,[passage:string,reason:string]>={
   'life-of-moses':['mac-seed','Here is another occasion on which Gregory reads Scripture through the movement of a living thing. Watch a single grain change almost beyond recognition.'],
   'athanasius':['athanasius','The accused bishop gives his own account of leaving a church under attack. Why does he tell us which part of the psalm the congregation sang?'],
   brown:['pontitianus','It took several people, a walk and a book left lying in a house for the news of Antony to reach Augustine. A short exercise in the social history of a conversion.'],
+  'antioch-jews':['synagogue','Find the point where the preacher turns a question from a Christian into an attack on Jews. Then read Rabbi Judah on what to do when a synagogue lies in ruins.'],
   'golden-mouth':['maruthas','Try a letter from exile. Olympias has work to do in Constantinople and very little control over the outcome. How does John think she ought to judge her efforts?'],
   wealth:['chrysostom','Try a sermon on Matthew before the sermons on Luke. The rich man in the parable missed the person at his gate. Whom might the people at church walk past?'],
   miller:['olympias','When the prefect questions the deaconess, she reminds him of his office. What room to speak does the historian allow her in a court of law?'],

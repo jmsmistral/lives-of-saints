@@ -29,7 +29,7 @@ export default {
     vatKonat:s('Konat, Matta','George A. Kiraz',ged,'https://gedsh.bethmardutho.org/Konat-Matta'),
     vatContext:s('Malankara Syriac Orthodox Church','Thomas Joseph',ged,'https://gedsh.bethmardutho.org/Malankara-Syriac-Orthodox-Church'),
     vatLit:s('The Introduction of the West Syrian Liturgy in Malankara','Johns Abraham Konat','Malankara Sabha, English Quarterly, January–March 2026, pp. 15–20.','https://sbgocnj.org/wp-content/uploads/2026/01/malankara-sabha-english-quarterly-jan-mar-2026-online-edition.pdf'),
-    [t]:s('First letter to Timothy · 2','1 Timothy',bible,'https://bible.usccb.org/bible/1timothy/2'),
+    [t]:s('1 Timothy 2','New American Bible, Revised Edition','United States Conference of Catholic Bishops.','https://bible.usccb.org/bible/1timothy/2'),
     [p]:s('First letter to the Thessalonians · 5','Paul',bible,'https://bible.usccb.org/bible/1thessalonians/5')
   },
   books:{
