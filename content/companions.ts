@@ -91,6 +91,8 @@ export const beside:Record<string,[passage:string,reason:string]>={
   'olga-prayer':['olga','Before addressing Olga in prayer, listen to what she asks her children to leave unsaid. What would it mean to praise her for that very thing?'],
   'bakhita-dagnino':['bakhita-drawer','Before following Dagnino to the convent door, see what another sister saw when it opened at Schio. Which of the small movements of Bakhita’s hands would you want a biographer to keep?'],
   'bakhita-zanini':['bakhita','Keep one decision in view as the settings change. When the woman who left her with the sisters comes back to Venice, who is entitled to answer for Bakhita?'],
+  'nedungatt':['mt-founder','Read the account by Jossy Veliyan alongside his argument. When the women got permission had their work already begun?'],
+  'a-great-mystic':['mt-visits','Abhaya Rose CHF remembers what the foundress took with her from a visit when she went to pray before the Blessed Sacrament.'],
   'mathiyath':['post-box','Abhaya Rose, a sister in the community Mariam founded, takes us into the business of running a school. Which of these small decisions would you want a biographer to follow up?'],
   'city-hesychast':['lamps','Something Porphyrios learns on the mountain happens in the presence of another person. How much of that experience depends on where he lives?'],
   'pal-study':['pal-city','The defence of the monks is only part of his public life. Hear him take sides about a matter that went through the streets of his city.'],
