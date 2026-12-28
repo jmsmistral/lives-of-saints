@@ -25,6 +25,7 @@ import {nonnaNotes} from './nonna-notes.ts'
 import {brotherNotes} from './caesarius.ts'
 import {parentsNotes} from './parents-notes.ts'
 import {praiseNotes} from './praise-notes.ts'
+import {kindredNotes} from './basil-kindred.ts'
 import {jackson,lightNotes,makerNotes,eliasNotes,clothingNotes} from './basil.ts'
 import {septemberNotes} from './pillar.ts'
 import {torreyNotes,eudociaNotes} from './stone.ts'
@@ -99,6 +100,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'naz-father':['grc','Greek','column',[8,20,28,29,30,39,42]],
   praise:['grc','Greek','column',[18,19,34,58,81]],
   'basil-light':['grc','Greek','column'],
+  'basil-kindred':['grc','Greek','column'],
   'basil-elias':['grc','Greek','column'],
   panir:['de','German','page'],
   mandra:['grc','Greek','page',[0,1,12,13,14,20,21,26]],
@@ -169,6 +171,7 @@ export const bylines:Record<string,string>={
   'basil-maker':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'basil-light':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'basil-cloak':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
+  'basil-kindred':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'basil-elias':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   panir:'The instructions and the answer · working translation through German',
   mandra:'Antony · the Paris text A · working translation from Greek',
@@ -330,6 +333,7 @@ export const credits: Record<string,string>={
   'basil-maker':jackson+' Hexaemeron I.7, pp. 55–56.',
   'basil-light':jackson+' On the Holy Spirit IX.22–23, pp. 15–16. Greek transcribed here with AI assistance from Patrologia Graeca 32 (1857), cols. 108–109, through the end of Jackson’s chapter. Public domain. Punctuation and accents adjusted in places.',
   'basil-cloak':jackson+' Letter CCXXIII.2–3, pp. 263–264.',
+  'basil-kindred':jackson+' Letters LVIII–LX and CCXXV, pp. 159–161 and 267. The section titles here are editorial. Greek transcribed from PG 32 (1857), cols. 408–416 and 840–841 with AI assistance. Punctuation, accents and spelling adjusted in places. See the notes on Letter 59 for the bracketed word and Letter 60 for a difference in the last sentence.',
   'basil-elias':jackson+' Letter XCIV, pp. 179–180. Spelling of “harass” corrected. Greek transcribed here with AI assistance from Patrologia Graeca 32 (1857), cols. 485–489. Public domain. Punctuation and accents adjusted in places.',
   panir:'New AI-assisted working translation through Heinrich Hilgenfeld’s German version from Syriac, in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908, texts 4–5, pp. 180–187. Parallel German from the public-domain edition. Roman and paragraph numbers supplied here. The book’s closing inscription is a separate reading.',
   mandra:'New AI-assisted working translation from the Greek text marked A in Hans Lietzmann and colleagues, Das Leben des heiligen Symeon Stylites, Leipzig, J. C. Hinrichs, 1908. Public domain. Complete in the form printed from Paris, BnF grec 1468, §§1–21 and 28–33. Follow the even pages 20–54 and 64–78. Selected paragraphs have the Greek alongside. Letter forms, capitals, breaks and punctuation adjusted. Angle brackets indicate a supplied letter.',
@@ -789,6 +793,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   theology:theologyNotes,'naz-flight':flightNotes,cledonius:cledoniusNotes,'own-life':ownLifeNotes,affairs:affairsNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
   'basil-light':lightNotes,
   'basil-maker':makerNotes,
+  'basil-kindred':kindredNotes,
   'basil-elias':eliasNotes,
   'basil-cloak':clothingNotes,
   panir:panirNotes,

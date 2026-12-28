@@ -228,6 +228,7 @@ export function passage(id:string,visit?:Visit){
   const signed=r.local&&!rec&&p?.name===s.by
   const parent=rec?link('books/'+rec.book,esc(bookTitle).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,(signed?'By ':'')+esc(p.name)):''
+  const lifeLabel=p&&extras[id]?'Read about '+esc(p.name):'After reading'
   const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
   const besideTitle=rec&&bookTitle===s.title?'':s.title
   const citation=rec&&bookTitle===s.title?esc(rec.part.movement):`<cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>`
@@ -257,7 +258,7 @@ export function passage(id:string,visit?:Visit){
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div>${visit?'':`<p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`}`:''}
     <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(whole?'The whole work':guides[book]?'Related guide':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${visit?pathEnd(visit):''}
-    ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after','After reading '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
+    ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',extras[id]?lifeLabel:esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after',lifeLabel+' '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
     ${local?`<div class="reading-tools" role="group" aria-label="Reading tools" hidden>
       ${note(key)}
       ${act('reading-source','Edition','tool',id,'aria-haspopup="dialog"')}

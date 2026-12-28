@@ -196,3 +196,7 @@ Opened all four letters and the book at 1440 and 1280 with Greek and notes, incl
 28 December. [The Life of Moses](editions/nyssa.md#the-life-of-moses), 36 sections with both languages and notes. Checked the scripture identifiers on the chapter pages and the psalm numbering and pages in NETS. Of 17 new destinations, 11 returned HTTP 200. Six USCCB chapters gave 403 on the automated repeat. The individual verse checks had succeeded. Kept those links. Reviewed the Paulist ISBN beside the bibliographical record and used the latter for both translators.
 
 Opened every selection at 1440 and again at 1280 in dark with enlarged type. Expanded the originals and the notes, checking language, width and internal links. Inspected the view of §235 with its textual note and the Greek of the two psalms. 22 A4 pages, none empty. Checked the print of §§235–239. 138 tests.
+
+### Basil and the wrong letter
+
+Four letters, 2,324 words in English. [The Greek columns and the English pages](editions/cappadocia.md#the-two-gregories). Seven new web destinations returned HTTP 200. Checked the verses in Sirach, Isaiah, John, Philippians and Matthew in a browser. At 1440 and 1280 the notes and all Greek sections fit. Inspected the “to you” note on screen. Eight A4 pages. The closing panel on the shorter of the letters shares a final sheet with the edition credit. Its action originally repeated the heading of the panel. Changed the action to name the life, checked the result on Basil, Gregory and Macrina and followed the link on both desktop sizes. 139 tests.

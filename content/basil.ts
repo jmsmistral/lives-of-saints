@@ -44,7 +44,7 @@ export default {
   sources,
   books:{
     [correspondence]:{title:'Letters of Basil of Caesarea',partSources:['nzAwake'],by:basil,genre:'Own words',art:'basil',scope:'Collected letters · begin with 94',
-      note:'A long correspondence about travelling, falling out, getting help, finding silence and keeping churches in communion. Leave room for the different people who will hear the letter. When Basil writes to a governor, what would it be unsafe for a messenger to carry in writing? After [a friend escapes death](#/read/nc-give-thanks), he writes to him about a debt of gratitude. See what becomes of the word “debt” over the next few letters.',
+      note:'A long correspondence about travelling, falling out, getting help, finding silence and keeping churches in communion. Leave room for the different people who will hear the letter. When Basil writes to a governor, what would it be unsafe for a messenger to carry in writing? After [a friend escapes death](#/read/nc-give-thanks), he writes to him about a debt of gratitude. See what becomes of the word “debt” over the next few letters.\n\nFor his family read [58](#/read/basil-third), [59](#/read/basil-silence) and [60](#/read/basil-visitor) in that order, then [225](#/read/basil-hearing). How many things can be meant by calling someone your brother?',
       editions:[
         ['nzLetters','Older translation. The numbers link to individual letters. Some are written to Basil or pass under his name.'],
         ['nzBL1','Way’s first volume includes the letter to Elias. Try it for a second translation of the list of helpers.'],
@@ -53,6 +53,10 @@ export default {
         ['basLetter','Open just the letter on a single page.'],
         ['nzEPG','The letter begins in the left column under ΕΠΙΣΤΟΛΗ ϞΔ.','page=249'],
         ['nzEus','Read the self-defence in Letter 223. Compare what Basil says in §2 about education with Gregory’s enthusiasm for Athens.',webText('Much time had I spent in vanity')],
+        ['zaKin','Jackson’s Letters 58–60. Two Gregories and a letter Basil dared to show his friends.','page=247'],
+        ['zaKin','Letter 225 before the deposition of Gregory of Nyssa.','page=355'],
+        ['zaKinGreek','In Greek begin with the complaint against a brother, half way down the right column.','page=210'],
+        ['zaKinGreek','In Greek begin the letter about the summons at the name of Demosthenes.','page=430'],
         ['nzElias','Starting transcription for the English of Letter 94.'],
         ['nzGarment','Transcription of Letter 223.'],
         ['ncLetters','Letter 26. Two more letters follow at the foot of p. 134 and on p. 135.','page=219'],

@@ -463,3 +463,29 @@ test('The two January notices keep each manuscript leaf beside its own miniature
   assert.match(textualNotes.january[0][1],/three and a half/)
   assert.match(textualNotes.january[1][1],/never took possession/)
 })
+
+test('The two Gregories in Basil’s letters, the two directions for the message, and the defence before Demosthenes',()=>{
+  const key='basil-kindred', data=rows(key)
+  assert.equal(data.length,12)
+  for(const [id,a,b,n,page] of [['third',0,2,58,247],['silence',3,6,59,248],['visitor',7,8,60,249],['hearing',9,11,225,355]] as const){
+    const slug='basil-'+id,r=reading(slug)
+    assert.equal(passageBooks[slug],'basil-letters')
+    assert.deepEqual(r.local,[key,a,b])
+    assert.equal(r.anchor,'page='+page)
+    assert.equal(r.source,'zaKin')
+    assert.ok(r.references?.some(([k])=>k==='zaW'+n))
+    for(let i=a;i<=b;i++){
+      const [head,en,gr]=data[i]
+      assert.ok(head.startsWith(n+' ')&&gr&&en&&!/[a-zA-Z]/.test(gr))
+      assert.ok(textualNotes[key][i])
+    }
+    assert.match(passage(slug),/href="#\/lives\/basil\/after"[^>]*>Read about Basil of Caesarea/)
+  }
+  assert.match(data[0][1],/I showed it to many of my friends/)
+  assert.match(data[0][2]!,/συμπλάσας/)
+  assert.match(data[8][1],/to you by word of mouth/)
+  assert.match(data[8][2]!,/εἰπεῖν ἡμῖν/)
+  assert.match(textualNotes[key][8][1],/nobis/)
+  assert.match(data[11][1],/responsibility lies with the consecrators/)
+  assert.match(passage('basil'),/href="#\/lives\/basil\/after"[^>]*>After reading/)
+})
