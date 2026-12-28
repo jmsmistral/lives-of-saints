@@ -1,3 +1,4 @@
+import {silver} from './matthew-50.ts'
 import {s,oca,webText,type Batch} from './batch.ts'
 
 export default {
@@ -48,7 +49,7 @@ export default {
       title:'A table covered in silver',
       scene:'Imagine a man waiting for his dinner. Someone comes and covers the table in silver. The man is still waiting. In a sermon on Matthew, John invites his congregation to supply the man’s reply.',
       question:'Who is entitled to say whether a gift honours Christ?',
-      reading:{source:'chr50',span:'§4, from the golden vessels to the prison',minutes:4,anchor:webText('Let not this therefore be our aim'),cue:'Begin at the question of honest earnings in §4, just after the warning about Judas and Simon. Stop at the prisoner, before 5. Watch Peter try to honour Jesus.'},
+      reading:silver,
       sections:[
         ['A voice learnt in solitude','As a young man from Antioch, John had withdrawn into the hills. He learnt to live with the words of Scripture while living apart even from other hermits. Illness made him dependent on other people. The man who returned to the city became a deacon and then a priest. The nickname later attached to this preacher means “golden-mouthed”.',
           'In the homily he is teaching people to hear one voice in two places. They trust the word of Christ about the bread offered to them at the Eucharist. What authority do they allow the speaker when he says, in Matthew 25, that he has gone hungry?'],
@@ -57,7 +58,7 @@ export default {
       ],
       response:'Read back from the prison to the table. Which cost would be met by giving money and which by going somewhere?',
       evidence:[['chr50','§§3–5, especially Peter and the cup of cold water'],['chrV','Silpius, illness and service as a priest'],['chrV2','Opposition and banishment'],['olyHist','VIII.9, the advice about gifts'],['olyLetter','The fourth letter here, §5']],
-      books:['golden-mouth','wealth','dialogue','olympia','meletius-antioch'],deeper:['golden-mouth','Follow the changes in the authority of the man who gave this advice, and in the opposition it brought him.'],next:['olympias','Meet the woman whose gifts he questioned, answering questions from a very different authority.']},
+      books:['matthew-50','golden-mouth','wealth','dialogue','olympia','meletius-antioch'],deeper:['golden-mouth','Follow the changes in the authority of the man who gave this advice, and in the opposition it brought him.'],next:['olympias','Meet the woman whose gifts he questioned, answering questions from a very different authority.']},
     {id:'olympias',name:'Olympias the Deaconess',aliases:['Olympia','Olympiada','Olympiade','Olympias of Constantinople'],dates:'4th century – c. 410',century:5,region:'Asia Minor',place:'Constantinople, Cyzicus and Nicomedia',setting:'Early',states:['Widow','Deaconess','Founder','Exile'],themes:['Almsgiving','Freedom','Discernment','Wealth','Friendship','Illness','Exile','Hospitality'],art:'olympias',extended:true,
       recognition:[['Catholic','olyN','Roman Martyrology · Nominis lists a local feast on 25 July'],['Eastern Orthodox','olyO','OCA · 25 July']],
       discovery:'Read the woman on the receiving end of a celebrated preacher’s advice. Bishops also took advice from her.',

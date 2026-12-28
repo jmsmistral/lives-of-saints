@@ -8,6 +8,7 @@ export const companionForBook:Record<string,string>={
   'for-meletius':'gregory-nyssa',
   'soul-and-resurrection':'macrina',
   'meletius-antioch':'chrysostom',
+  'matthew-50':'chrysostom',
   'praise-of-basil':'gregory-nazianzus',
   'theological-orations':'gregory-nazianzus',
   'theological-letters':'gregory-nazianzus',

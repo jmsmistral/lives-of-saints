@@ -206,3 +206,7 @@ Four letters, 2,324 words in English. [The Greek columns and the English pages](
 28 December. Gregory’s first reading is now the complete bilingual section in the arbour. Rechecked the p46, p47 and p49 anchors and δρομεύς at col. 980 B. The new study leads to the sources of the dialogue, the letters, Moses, the sermons and the dispute with Basil. Five new destinations returned HTTP 200, including the complete bilingual volume of sermons from SBL. Checked the publication details and openings for Gray and Meredith separately from recommendations to borrow the books.
 
 Opened all 13 sets of marginal notes on the two lives at both desktop sizes. Followed the two readings added from Norris and checked PDF locators 15, 20, 57 and 67 in the links. Reviewed the paper layout of both studies, four readings and three books. 14 A4 pages.
+
+### The two outstretched hands
+
+28 December. [Homily 50](editions/antioch.md#homily-50-on-matthew). 3,701 words with Greek and notes in 29 sections. All five new source links returned 200. Visited the Bible chapters in a browser, including Matthew 9.13, and compared the two sets of section numbers and the odd pagination in PG 58 directly with the scans. Checked the seven sittings, two extra visits and John’s first reading with enlarged Greek in the dark theme and standard type in the light theme. Inspected the note on the speaker and the Greek passage about silver. 20 A4 pages in ten files. On the sixth sitting the credit and the question have a short page to themselves.
