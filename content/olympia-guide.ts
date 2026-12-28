@@ -392,5 +392,5 @@ export const olympiaGuide:GuidePart[]=[
       'The two friends have been expecting to meet again. So much has happened to him without killing him that he thinks they have good reason to be confident. There is one more parcel of writing.',
       'Read from the sentence about separation. Try saying the list of things he has survived aloud, then look at what he wants her to read aloud. The conditions he sets on a further letter are very hard. Let her question about her household be heard before the last, quite unexplained, piece of news.',
       ['zcHarm','The address on the other work · title','page=1'],['zcNemo','The treatise he sent · begin at §1'],['olyPal','For afterwards · XI, what happened on the road','C11']),
-    pause:'He wanted to be able to remind her, face to face, of the words in a letter. Does a sentence written in the confidence of that meeting lose its truth if the meeting never happens?'},
+    pause:'He wanted to be able to remind her, face to face, of the words in a letter. Does a sentence written in the confidence of that meeting lose its truth if the meeting never happens? When you are ready, open [the other enclosure](#/books/on-harm).'},
 ]

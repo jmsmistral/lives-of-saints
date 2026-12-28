@@ -75,6 +75,6 @@ export default {
         'John has just listed all the things that failed to make him ill. He has sent her a work arguing that nobody can do lasting harm to the person who does no wrong. Listen for the pressure he puts on a very sick woman to get well.',
         'Begin at the request to spare herself. Read to the few words about her household. Look at the little condition he puts on her reading aloud. Compare it with the much greater condition he puts on himself writing.',
         ['zcHarm','The other work · the address to her in Greek','page=1'],gr(27,'The sea that takes time to settle · 10.1'),wil(56,'The responsibility he assigns her')),
-      note:'The man who ministered to her could also be very hard on her. Try answering him out of his own image of the sea. No one owes another person recovery as evidence of their trust in God.'}
+      note:'The man who ministered to her could also be very hard on her. Try answering him out of his own image of the sea. No one owes another person recovery as evidence of their trust in God. Here is [the passage about Lazarus](#/read/harm-gate) in the work he asks her to read.'}
   }
 } satisfies Batch

@@ -11,8 +11,9 @@ import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {antiochNotes,meletiusLicence} from './antioch.ts'
 import {matthewNotes} from './matthew-50.ts'
+import {harmNotes} from './harm-notes.ts'
 import {olympiaNotes} from './olympia-notes.ts'
-import {licence as olympiaLicence} from './olympia-texts.ts'
+import {licence as olympiaLicence,olympiaSources} from './olympia-texts.ts'
 import {macNotes,eveningNotes,riverNotes} from './macrina-notes.ts'
 import {mosesNotes} from './nyssa-moses.ts'
 import {ogle,homeNotes,caseNotes,pilgrimNotes,womenNotes} from './nyssa-letters.ts'
@@ -55,7 +56,7 @@ import {webText} from './batch.ts'
 import type {Reading, Citation} from './model.ts'
 
 // Licensing of specific modern editions used as the basis for a translation.
-export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/',olympia:olympiaLicence,'meletius-antioch':meletiusLicence}
+export const licences: Record<string,string>={lviv:'https://creativecommons.org/licenses/by/4.0/',olympia:olympiaLicence,'on-harm':olympiaSources.zcHarm.url+'#page=1','meletius-antioch':meletiusLicence}
 
 // A third field on a section is a transcription aligned with the translation.
 export const originals:Record<string,[tag:string,language:string,unit:string|string[],sections?:number[]]>={
@@ -90,6 +91,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'naz-nets':['grc','Greek','page'],
   resurrection:['grc','Greek','column',[0,1,2,3,4,5,6,24,25,26,27,36,42,43,70,72,73,74,81,83,88,93,99,108,115,116,121,122,123,125,126,127,128,129,130,131,158,159,163,164,165,166,167,168,169,171,172,175,183,184,185,186,192,193,194,196,198,204,205,206,207,208,209,210,211,212,213,214]],
   'nyssa-moses':['grc','Greek','column'],
+  'on-harm':['grc','Greek','page'],
   olympia:['grc','Greek','page'],
   'matthew-50':['grc','Greek','column'],
   'meletius-antioch':['grc','Greek','column'],
@@ -161,6 +163,7 @@ export const bylines:Record<string,string>={
   resurrection:'Translated by William Moore · 1893, reprinted 1917',
   'human-image':'Translated by Henry Austin Wilson · 1893, reprinted 1917',
   'nyssa-moses':'Working translation from Greek for this collection, with AI assistance',
+  'on-harm':'Translated by W. R. W. Stephens · 1889',
   olympia:'Working translation from Greek for this collection, with AI assistance',
   'matthew-50':'Translated by George Prevost, revised by M. B. Riddle · 1888',
   'meletius-antioch':'Working translation from Greek for this collection, with AI assistance',
@@ -325,6 +328,7 @@ export const credits: Record<string,string>={
   resurrection:fifthEdition+' Dialogue, pp. 430–468, via Wikisource. Shorter paragraphs. Without the editorial outline or printed notes. Greek at selected passages from Migne, Patrologia Graeca 46 (1863), cols. 12–160, with the help of Migne Reading Room. The English and Greek sometimes differ. Both public domain. AI-assisted transcription. Numbers for this guide.',
   'human-image':makingEdition+' On the Making of Man, XXVIII and XXIX, pp. 419–422, via Wikisource. Complete chapters without footnotes. Public domain.',
   'nyssa-moses':'Gregory of Nyssa, Life of Moses, selections from I and II. Greek from the public-domain printing, PG 44 (1858), with the help of Migne Reading Room. AI-assisted transcription and working English checked against the scan. New headings and paragraph breaks. See the notes at II.96, 98, 235 and 321 for other readings. For a published English translation see Malherbe and Ferguson.',
+  'on-harm':'John Chrysostom on harm, CPG 4400. Tr. W. R. W. Stephens, NPNF I, IX (1889), pp. 271–284, via Wikisource, public domain. See the print for the notes. Greek from Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. At the ends of §§6 and 17 we supplement it from J. P. Migne, Patrologia Graeca 52 (1862), cols. 467 and 480. Small letters mark our subdivisions.',
   olympia:'John Chrysostom, Letters to Olympias, CPG 4405. Greek and order from Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. Repeated lines on pp. 43–44 given once. Letters 7, 9, 12, 16 and 17 translated by W. R. W. Stephens, NPNF I, IX (1889), pp. 289–303, via Wikisource, public domain. Compare the print for notes and the placement of the greeting. Other English and two supplements in brackets are AI-assisted working translations from Greek. Small letters mark our subdivisions.',
   'matthew-50':'John Chrysostom. Tr. George Prevost, revised by M. B. Riddle. NPNF I, X (1888), pp. 310–314 via Wikisource. See the print for the notes. Greek from Migne, Patrologia Graeca 58 (1862), cols. 503–510 with the help of Migne Reading Room. Public domain. AI-assisted transcription. Adjustments to paragraphing, punctuation and the capital in “hold of him”. Numbers after § as in the English. Further divisions for this guide.',
   'meletius-antioch':'John Chrysostom, In praise of Meletius, CPG 4345. Migne, Patrologia Graeca 50 (Paris, 1862), cols. 515–520. Public domain. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. See §8 for a correction. New English version with AI assistance. Local numbering.',
@@ -798,6 +802,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   'nyssa-moses':mosesNotes,
   'meletius-antioch':antiochNotes,
   'matthew-50':matthewNotes,
+  'on-harm':harmNotes,
   olympia:olympiaNotes,
   meletius:meletiusNotes,
   'ecclesiastes-iv':saleNotes,

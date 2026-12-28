@@ -100,3 +100,48 @@ test('The short visit to Persia retains its address, the printed translation and
   assert.match(html,/Stephens[\s\S]*Greek text licence[\s\S]*Maruthas[\s\S]*Moduarius[\s\S]*two mites/)
   assert.doesNotMatch(html,/AI-assisted supplement|Helladius the presbyter/)
 })
+
+test('The enclosure for Olympias has all seventeen sections, both texts and pointers to both Greek editions',()=>{
+  const work='on-harm',data=rows(work),order=guides[work]
+  const pages=[73,74,74,77,78,78,81,82,82,82,85,85,86,89,89,90,90]
+  let i=0
+  assert.equal(order.length,17)
+  for(const [n,{reading:r}] of order.entries()){
+    const [key,a,b]=r.local!
+    assert.equal(key,work)
+    assert.equal(a,i)
+    assert.equal(r.source,'zxPress')
+    assert.equal(r.anchor,'page='+(12+Number(r.span.match(/pp?\. (\d+)/)?.[1])))
+    assert.equal(r.references![0][2],'page='+parseInt(data[a][0].split(' · ')[1]))
+    assert.equal(r.references![1][2],'page='+pages[n])
+    for(;i<=b;i++){
+      const [label,en,el]=data[i]
+      assert.ok(label.startsWith('§'+(n+1)+String.fromCharCode(97+i-a)+' · '))
+      assert.ok(en&&el&&/[Α-ω]/u.test(el))
+      assert.ok(textualNotes[key][i]?.[2]?.length)
+    }
+  }
+  assert.equal(i,178)
+  assert.equal(data.length,i)
+  assert.match(data[68][2]!,/Τοῦτο δὲ τῆς ἀλογίας/)
+  assert.match(data[139][2]!,/καὶ θεοὺς ἐπεζήτουν/)
+  assert.match(data[141][2]!,/πονηρᾶς\.$/)
+  assert.match(data[145][2]!,/ἐκείνους/)
+  assert.match(data[166][2]!,/καὶ ἐὰν μή/)
+  assert.match(data[172][2]!,/Ἰουδαῖοι/)
+  assert.match(data[177][2]!,/δυνήσονται τὸν ἐν Κυρίῳ .*Ἀμήν\.$/)
+  assert.match(data[177][1],/Amen\.$/)
+})
+
+test('Four short visits to the enclosure keep the section breaks and the translation credit',()=>{
+  const work='on-harm',data=rows(work)
+  for(const [name,a,b] of [['penalty',34,37],['water',81,86],['gate',98,107],['if-not',164,169]] as const){
+    const id='harm-'+name,r=reading(id)
+    assert.equal(passageBooks[id],work)
+    assert.deepEqual(r.local,[work,a,b])
+    const html=readingHtml(r,data)
+    assert.match(html.replace(/<[^>]+>/g,''),/Stephens[\s\S]*Greek text licence/)
+    assert.equal((html.match(/class="textual-note"/g)||[]).length,b-a+1)
+    assert.doesNotMatch(html,/undefined|\]\(#\//)
+  }
+})
