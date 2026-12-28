@@ -142,6 +142,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'pal-crowd':['grc','Greek','column'],
   'pal-heart':['grc','Greek','column'],
   'pal-peace':['grc','Greek','column'],
+  ostia:['la','Latin','page'],
   mart:['la','Latin','page'],martEp:['la','Latin','page'],gallus:['la','Latin','page'],
   lazarevo:['ru','Russian','page'],
   diveyevo:['ru','Russian','page']
@@ -154,6 +155,7 @@ export const bylines:Record<string,string>={
   'pal-crowd':'Philotheos · working translation from Greek',
   'pal-heart':'Working translation from Greek · PG 150, 1865',
   'pal-peace':'Working translation from Greek · PG 151, 1865',
+  ostia:'Working translation from Latin · Riese 670, with a different ending',
   mart:toursEdition,martEp:toursEdition,gallus:toursEdition,
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
@@ -306,6 +308,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  ostia:{0:'ostia'},
   resurrection:{36:'waterBird'},
   'naz-nets':{0:'epigrams-347'},
   'naz-siblings':{4:'epigrams-336',13:'epigrams-338',28:'epigrams-340'},
@@ -493,6 +496,7 @@ export const credits: Record<string,string>={
   'pal-crowd':'Philotheos Kokkinos, Encomium of Gregory Palamas, Patrologia Graeca 151, Paris, 1865, cols. 617–618. Two adjacent extracts. New AI-assisted working translation of the public-domain Greek with reading text, using the Jerusalem edition of 1857, p. νεʹ, to supply words at the damaged left edge of the scan. Capitalisation, punctuation and paragraph breaks normalised. The hymns follow Philotheos.',
   'pal-heart':'Gregory Palamas, On Prayer and Purity of Heart, Patrologia Graeca 150, Paris, 1865, cols. 1117–1121. New AI-assisted working translation and reading transcription from the public-domain Greek. Spelling, word divisions, punctuation and paragraphs normalised. In chapter 2 the two readings of the psalm are preserved.',
   'pal-peace':'Gregory Palamas, Homily I, in Patrologia Graeca 151, Paris, 1865, cols. 9–18. New AI-assisted working translation of the public-domain Greek. Greek transcribed for this reader with normalised spelling, punctuation and paragraph breaks. The note on §3 compares the later text edited by Antonio Rigo, pp. 176–186. Biblical speech follows the preacher’s wording.',
+  ostia:'The epitaph for Monica at Ostia, attributed to Bassus. Public-domain Latin in A. Riese, Anthologia Latina I.2, Leipzig, 1870, no. 670, pp. 127–128. Line 6 reads subole here, following the reconstruction in the archaeological park’s guide, p. 101. Couplet spacing added. New AI-assisted English working translation. The fragment is pictured separately below the text.',
   mart:toursCredit,martEp:toursCredit,gallus:toursCredit,
   ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
   mac:'Tr. W. K. Lowther Clarke, SPCK, 1916, pp. 17–79, via Roger Pearse. Greek from Migne, PG 46 (1863), cols. 960–1000, via Migne Reading Room. Public domain. AI-assisted transcription checked against print.',
@@ -951,6 +955,9 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   'pal-crowd':crowdNotes,
   'pal-heart':heartNotes,
   'pal-peace':peaceNotes,
+  ostia:{0:['Where the stone breaks off',
+    'In the photograph find AVGVSTINE. Then look at the short word VOS in the fifth line. With it, the poem turns from one of them to both. The broken stone preserves that word. What follows it in the reading above comes mostly from copies of the poem.\n\nRiese prints subolis in the last line. One could then hear the line as calling Monica the mother of the virtues of her child. With subole, the reading in the archaeological park’s guide, one can hear that she is happier for her child. The stone breaks off long before it can decide the matter. The English takes the second reading. In the second line the Latin has the singular tui … meriti, as in Riese.\n\nThe name Bassus comes from a heading in a manuscript. The park discusses two men of the same name. The discovery of the fragment in 1945 has yet to tell us precisely where her grave was.',
+    [['moRiese','Riese · no. 670 and the readings of three manuscripts','page=569'],['moPasc','The six lines in 1912, before the find · p. 184','page=34'],['moGuide','The find and the reconstruction · pp. 100–101','page=100'],['moPhoto','Tineke Meinema · photograph and another transcription']]]},
   mart:martinNotes,martEp:toursLetters,gallus:gallusNotes,
   lazarevo:lazarevoNotes,
   diveyevo:diveyevoNotes,

@@ -321,7 +321,7 @@ function readingCopy(key:string,body:string,heading:string,index:number) {
     if(/^[IV]+\.[ivx]+$/.test(heading))return '<p class="chapter-argument">'+esc(body)+'</p>'
     if(body.startsWith('IHS\n'))return '<p class="monogram">IHS</p>'+paras(body.slice(4).split('\n'))
   }
-  if(['own-life','affairs','silence','pitra','canticle','assisi','confessions','mac','cassino','brigit'].includes(key))return verseCopy(body)
+  if(['own-life','affairs','silence','pitra','canticle','assisi','confessions','mac','cassino','brigit','ostia'].includes(key))return verseCopy(body)
   const lines=body.split(/\n+/)
   if((key==='mart'&&index>0)||(key==='martEp'&&lines[0].startsWith('Letter '))){
     const title=lines.splice(0,key==='mart'?1:2)
@@ -350,9 +350,10 @@ function parallelText(key:string,copy:string,location:string,index:number,headin
   // The working English has its own line breaks. Number the printed Greek alone.
   const numbered=key==='own-life'||key==='affairs'||key==='silence'
   const first=numbered?Number(heading.match(/\bLines (\d+)/)?.[1]):undefined
-  const verse=numbered||key==='naz-epigrams'||key==='naz-siblings'||key==='naz-nets'||key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
+  const verse=numbered||key==='ostia'||key==='naz-epigrams'||key==='naz-siblings'||key==='naz-nets'||key==='pitra'||key==='brigit'||key==='laud'||key==='cassino'||(key==='aldhelm'&&index===1)
   const unit=(Array.isArray(label)?label[index]:label)+(/[–,]/.test(location)?'s':'')
-  return `<details class="parallel-text"><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy,first):paras(copy.split(/\n+/))}</div></details>`
+  // The six lines on the stone are a reading in their own right.
+  return `<details class="parallel-text"${key==='ostia'?' open':''}><summary>${language} · ${unit} ${locator(location)}</summary><div lang="${lang}">${key==='spiritual-son'?journalCopy(copy,index,'ru'):verse?verseCopy(copy,first):paras(copy.split(/\n+/))}</div></details>`
 }
 // One section at a time so the printed locator, notes, illustrations and
 // a returning reader’s position refer to the same numbered text.

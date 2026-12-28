@@ -49,6 +49,9 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
 - [x] [Gregory in Thessalonica](editions/palamas.md) · Read the full sermon on peace in the earlier form, compare both versions and read three chapters on prayer with the Greek and notes. Expanded to eleven works, including the contemporary Life and sixteen paired passages.
 - [x] [The mountain and two processions](editions/palamas.md#the-city-and-the-mountain) · Full Transfiguration sermon, two passages from Philotheos and the whole of On Divine and Deifying Participation in Anderson’s English, with a guide. Twelve works for Gregory in all.
 - [ ] Review the shortest lists in the opening sequence for independent context, the best first book and reliable links.
+    - [x] Revisit Juliana, Martin, Olga, Bakhita, Mariam Thresia, Porphyrios, Teresa and Gregory Palamas with reading witnesses, new recommendations and comparison of the selected passages. See AUDIT.md for each addition.
+    - [x] [Monica’s epitaph](editions/ostia.md) and the photograph of the actual fragment, Latin and English together on paper.
+    - [ ] Read Monica in Augustine’s earlier dialogues. Compare the public-domain printed Latin of De beata vita with the Leipzig XML and distinguish the later comment on the text. Revisit the reading routes for Elizabeth of Hungary and Moses of Scetis.
 - [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
 - [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 
