@@ -50,6 +50,7 @@ import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
 import {taborNotes,crowdNotes} from './tabor-notes.ts'
 import {peaceNotes,heartNotes} from './palamas-notes.ts'
+import {summaNotes,commissionNotes,caseNotes as marburgCases} from './lahn.ts'
 import {beataNotes,reviewNotes,orderNotes} from './cassiciacum.ts'
 import {martinNotes,toursLetters,gallusNotes} from './tours-notes.ts'
 import {lazarevoNotes} from './lazarevo-notes.ts'
@@ -65,6 +66,8 @@ import type {Reading, Citation} from './model.ts'
 // Licensing of specific modern editions used as the basis for a translation.
 const leipzigLicence='https://creativecommons.org/licenses/by-sa/4.0/'
 const beataCredit='Augustine, ed. Pius Knöll. Latin, CSEL 63 (1922). Digitised by Jouve for the University of Leipzig, 2014, via Open Greek and Latin. Corrected against print and redivided here, with a new AI-assisted English working translation. Latin and English under CC BY-SA 4.0. XML in the first note.'
+const marburgByline='Working translation from Latin · Huyskens, 1908'
+const marburgCredit='New AI-assisted English working translation with the Latin of Albert Huyskens, ed., Quellenstudien zur Geschichte der hl. Elisabeth, Landgräfin von Thüringen, Marburg, 1908. Public domain edition. Reading divisions and notes are editorial. '
 const beataByline='Working translation from Latin · Knöll, 1922'
 const toursEdition='Translated by Alexander Roberts · 1894'
 const toursCredit='Sulpicius Severus. English tr. Alexander Roberts, NPNF II, XI (1894), via Wikisource. Public domain. Latin ed. Karl Halm, CSEL 1 (1866), digitised by Jouve for the University of Leipzig (2014), via Open Greek and Latin. Both texts corrected and redivided. Latin under CC BY-SA 4.0. Original XML in the first note.'
@@ -145,6 +148,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'pal-crowd':['grc','Greek','column'],
   'pal-heart':['grc','Greek','column'],
   'pal-peace':['grc','Greek','column'],
+  summa:['la','Latin','page'],'marburg-cases':['la','Latin','page'],'marburg-letter':['la','Latin','page'],
   ostia:['la','Latin','page'],beata:['la','Latin','page'],ordo:['la','Latin','page'],'beata-later':['la','Latin','page'],
   mart:['la','Latin','page'],martEp:['la','Latin','page'],gallus:['la','Latin','page'],
   lazarevo:['ru','Russian','page'],
@@ -159,6 +163,7 @@ export const bylines:Record<string,string>={
   'pal-heart':'Working translation from Greek · PG 150, 1865',
   'pal-peace':'Working translation from Greek · PG 151, 1865',
   ostia:'Working translation from Latin · Riese 670, with a different ending',
+  summa:marburgByline,'marburg-cases':marburgByline,'marburg-letter':marburgByline,
   ordo:beataByline,beata:beataByline,'beata-later':beataByline,
   mart:toursEdition,martEp:toursEdition,gallus:toursEdition,
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
@@ -312,6 +317,7 @@ export const bylines:Record<string,string>={
 }
 
 export const plates:Record<string,Record<number,string>>={
+  summa:{3:'etTableLeaf'},'marburg-letter':{0:'etReportLeaf'},
   ostia:{0:'ostia'},
   resurrection:{36:'waterBird'},
   'naz-nets':{0:'epigrams-347'},
@@ -501,6 +507,9 @@ export const credits: Record<string,string>={
   'pal-heart':'Gregory Palamas, On Prayer and Purity of Heart, Patrologia Graeca 150, Paris, 1865, cols. 1117–1121. New AI-assisted working translation and reading transcription from the public-domain Greek. Spelling, word divisions, punctuation and paragraphs normalised. In chapter 2 the two readings of the psalm are preserved.',
   'pal-peace':'Gregory Palamas, Homily I, in Patrologia Graeca 151, Paris, 1865, cols. 9–18. New AI-assisted working translation of the public-domain Greek. Greek transcribed for this reader with normalised spelling, punctuation and paragraph breaks. The note on §3 compares the later text edited by Antonio Rigo, pp. 176–186. Biblical speech follows the preacher’s wording.',
   ostia:'The epitaph for Monica at Ostia, attributed to Bassus. Public-domain Latin in A. Riese, Anthologia Latina I.2, Leipzig, 1870, no. 670, pp. 127–128. Line 6 reads subole here, following the reconstruction in the archaeological park’s guide, p. 101. Couplet spacing added. New AI-assisted English working translation. The fragment is pictured separately below the text.',
+  summa:marburgCredit+'Conrad of Marburg, Summa vitae, printed pp. 155–160. Complete letter as transmitted in the report of 1233.',
+  'marburg-letter':marburgCredit+'First commission, the covering letter to Gregory IX, p. 155.',
+  'marburg-cases':marburgCredit+'Selections from the first commission, cases 1, 3, 14 and 28, pp. 161–162, 163–164, 174–175 and 183–184.',
   ordo:'De ordine and Reconsiderations I.3 · '+beataCredit,beata:'De beata vita · '+beataCredit,'beata-later':'Reconsiderations I.2 · '+beataCredit,
   mart:toursCredit,martEp:toursCredit,gallus:toursCredit,
   ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
@@ -612,6 +621,20 @@ export const introductions: Record<string,[index:number, note:string][]>={
     [31,'The people the monk calls his own are his parents. Notice the neighbours at his bedside.']
   ],
   scilli:[[0,'Carthage, 17 July 180. A proconsul governed the province. The genius of the emperor is the spirit associated with him from birth. The oath is a religious act. The hearing ends with a death sentence.']],
+  summa:[
+    [0,'In 1232 Elizabeth’s confessor writes to Gregory IX. E. is Elizabeth. Her late husband Ludwig was landgrave, the lord of a territory in Germany. The hours are counted from daybreak.'],
+    [2,'Elizabeth is a widow with three children. A recluse would undertake to live apart, often in a room next to a church.'],
+    [5,'The pages that follow recall a child’s illness and death and the severe punishment of Elizabeth by her confessor. Violence has no place in spiritual direction.'],
+    [7,'These reports of prayer and of going for long periods without food offer no instruction about fasting.'],
+    [9,'It is November 1231. Elizabeth has made her confession and asked to be buried in the clothes she has on.']
+  ],
+  'marburg-letter':[[0,'In February 1233 three men put their names to a report on Elizabeth’s life and on the claims of help at her tomb. One of them had already sent a letter of his own.']],
+  'marburg-cases':[
+    [0,'This is a report of testimony, with a close description of a child’s eyes. The mother’s use of earth from the grave should never be imitated.'],
+    [1,'The commissioners describe Beatrix in the blunt language of their time. The note in brackets refers to the later inquiry.'],
+    [2,'A court recording a cure also judges a widow’s beliefs. The ugly language about her appearance is part of the record. Illness gives us no warrant to find fault with someone’s faith.'],
+    [3,'Notice who speaks for the man in the carriage and where the account seems to turn to the man himself.']
+  ],
   marburg:[
     [0,'Four women gave evidence in Marburg in 1235, a little over three years after Elizabeth’s death. Someone has made their words into a life. A landgrave was a territorial lord. Here he is Ludwig of Thuringia. The psalter is a book of psalms.'],
     [4,'Isentrud remembers Elizabeth and her husband Ludwig at table. The women of the court go hungry in what they believe to be a matter of justice. No one should be deprived of food for another person’s conscience.'],
@@ -963,6 +986,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   ostia:{0:['Where the stone breaks off',
     'In the photograph find AVGVSTINE. Then look at the short word VOS in the fifth line. With it, the poem turns from one of them to both. The broken stone preserves that word. What follows it in the reading above comes mostly from copies of the poem.\n\nRiese prints subolis in the last line. One could then hear the line as calling Monica the mother of the virtues of her child. With subole, the reading in the archaeological park’s guide, one can hear that she is happier for her child. The stone breaks off long before it can decide the matter. The English takes the second reading. In the second line the Latin has the singular tui … meriti, as in Riese.\n\nThe name Bassus comes from a heading in a manuscript. The park discusses two men of the same name. The discovery of the fragment in 1945 has yet to tell us precisely where her grave was.',
     [['moRiese','Riese · no. 670 and the readings of three manuscripts','page=569'],['moPasc','The six lines in 1912, before the find · p. 184','page=34'],['moGuide','The find and the reconstruction · pp. 100–101','page=100'],['moPhoto','Tineke Meinema · photograph and another transcription']]]},
+  summa:summaNotes,'marburg-letter':commissionNotes,'marburg-cases':marburgCases,
   ordo:orderNotes,beata:beataNotes,'beata-later':reviewNotes,
   mart:martinNotes,martEp:toursLetters,gallus:gallusNotes,
   lazarevo:lazarevoNotes,

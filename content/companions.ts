@@ -41,6 +41,7 @@ export const companionForBook:Record<string,string>={
 // These invitations follow the advice about where to begin in the book note.
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
+  'marburg-commission':'marburg-coin',
   'basil-letters':'basil-elias',
   'nyssa-song':'olympias-request',
   olympia:'maruthas',
@@ -147,5 +148,7 @@ export const beside:Record<string,[passage:string,reason:string]>={
   'serugh-table':['jacob-serugh','Jacob counts half a man missing from the liturgy. Where does your working day end? Try asking that at the table as well as at the church door.'],
   'serugh-time':['serugh-war','A chronicler places Jacob’s words in a particular emergency. What would you need to know about a town before you could advise its people to stay?'],
   'holy-women-syriac':['nisibis-friday','Watch the transfer of a book from one pair of hands to another. Who in this house is entrusted with the work of teaching the others?'],
+  'elizabeth-pieper':['elizabeth-foot','Watch a husband, a wife and the woman between them try to get through one night. What kind of attention to another person can cost someone else their sleep?'],
+  'elizabeth-robeck':['marburg-spring','Take this particular mother to the appendix. What would disappear from the account if a retelling left out one small detail, the basket?'],
   'elisabeth-reber':['elizabeth-bones','Hear what is remembered of the return of her husband’s remains. How could a biographer know what the widow would have given to have him back?']
 }

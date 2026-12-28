@@ -52,7 +52,8 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
     - [x] Revisit Juliana, Martin, Olga, Bakhita, Mariam Thresia, Porphyrios, Teresa and Gregory Palamas with reading witnesses, new recommendations and comparison of the selected passages. See AUDIT.md for each addition.
     - [x] [Monica’s epitaph](editions/ostia.md) and the photograph of the actual fragment, Latin and English together on paper.
     - [x] [Monica in conversation](editions/cassiciacum.md) · All 36 sections of the birthday dialogue, eleven sections from On Order and two retrospective notices. Check against print, distinguish selected and whole works and test the link to Confessions IX.32 and back.
-    - [ ] Revisit the reading routes for Elizabeth of Hungary and Moses of Scetis.
+    - [x] [Elizabeth of Hungary](editions/marburg.md#the-earlier-letters-and-the-first-inquiry) · Check the original letter, the first inquiry, two biographies and the route to the four women’s evidence.
+    - [ ] Check Moses of Scetis against the two narratives and the best first edition.
 - [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
 - [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 

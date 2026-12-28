@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 126 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 482 | 60 |
-| Whole works with guides | 103 | 8 |
+| Distinct substantial works | 486 | 60 |
+| Whole works with guides | 104 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 136 extended studies
-Books · 483 entries and 104 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 991
+Books · 487 entries and 105 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 999
 
-Source records · 3125
-Credited works of art · 203
+Source records · 3135
+Credited works of art · 205
 Sections of the studies with marginal sources · 585
-Notes on the source texts · 2794
+Notes on the source texts · 2810
 Terms and practices · 41
-Sittings in the reading guides · 1812
+Sittings in the reading guides · 1818
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -41,6 +41,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - Matushka Olga Michael of Alaska · 5 sittings
 - Righteous Mother Olga of Kwethluk · 6 sittings
 - Service to Righteous Olga of Kwethluk, Wonderworker, Matushka of All Alaska · 8 sittings
+- A life of Elizabeth · Summa vitae · 6 sittings
 - A Short Biography of Elder Porphyrios · 11 sittings
 - The Life of St. Teresa of Jesus · 41 sittings
 - On Peace with One Another · 5 sittings
