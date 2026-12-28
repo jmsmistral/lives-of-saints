@@ -194,7 +194,7 @@ function page(section:string,id:string) {
   if(section==='lives'&&id==='companion')return companions()
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
   if(section==='read'&&reading(id))return passage(id)
-  if(section==='books'&&(!id||id==='guides'))return booksPage(history.state?.search??emptyBooks(id==='guides'),history.state?.interest)
+  if(section==='books'&&(id===''||id==='guides'||id==='here'))return booksPage(history.state?.search??emptyBooks(id),history.state?.interest)
   if(section==='books'&&Object.hasOwn(books,id))return bookPage(id)
   if(section==='paths'&&!id)return pathsPage()
   if(section==='paths'&&id==='first-evenings')return firstEvenings()
@@ -328,7 +328,8 @@ modal.addEventListener('close',()=>{
 function updateCatalogue(form:HTMLFormElement){
   filterForm(form)
   if(form.id==='book-filter'){
-    const hash=history.state.search.full?'#/books/guides':'#/books'
+    const scope=history.state.search.scope
+    const hash=scope?'#/books/'+scope:'#/books'
     if(hash!==location.hash){
       history.replaceState(history.state,'',hash)
       displayed=hash

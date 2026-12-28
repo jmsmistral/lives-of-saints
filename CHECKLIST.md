@@ -40,6 +40,9 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
 **Reader preference · 27 December 2026, 22:05 UTC**. Desktop only from this point by request, including the final review. Retain earlier evidence from smaller screens. Do not run phone or tablet checks.
 
 - [x] Validate identities, links, provenance, orphan records, route order, coverage, full guide continuity and edition metadata. Distinguish network failures, redirects and dead destinations.
+- [x] Desktop index and shelf checks, 28 December. All 136 names lead to the chosen first readings and books. Added #/books/here, kept #/books/guides, checked the alphabetical jumps and removed the now redundant study length checkbox.
+- [x] Restore a shelf in an isolated browser, including merging a changed note and preserving unrelated material. Review the shortlist without the private text and marker. Test the two short invitations, seven filters and alternate names.
+- [ ] Check the depth of the opening bibliography against the later studies. Seek the dictated recollections of Bakhita and review the shortest lists for independent context, the best first book and reliable links.
 - [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
 - [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 

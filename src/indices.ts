@@ -124,10 +124,11 @@ const filters=(p:Person)=>({
     ...Object.keys(questions).filter(k=>choices[k].has(p.id))],
   ...material(p.id)
 })
-export type SearchState={q:string, filters:Record<string,string>,discovery:boolean,extended:boolean,open?:boolean}
-export type BookState={q:string,genre:string,full:boolean,borrow:boolean,az:boolean}
-export const emptyLives=():SearchState=>({q:'',filters:{},discovery:false,extended:false})
-export const emptyBooks=(full=false):BookState=>({q:'',genre:'',full,borrow:false,az:false})
+export type SearchState={q:string, filters:Record<string,string>,discovery:boolean,open?:boolean}
+export type BookScope=''|'guides'|'here'
+export type BookState={q:string,genre:string,scope:BookScope,borrow:boolean,az:boolean}
+export const emptyLives=():SearchState=>({q:'',filters:{},discovery:false})
+export const emptyBooks=(scope:BookScope=''):BookState=>({q:'',genre:'',scope,borrow:false,az:false})
 const byName=new Intl.Collator('en',{sensitivity:'base',numeric:true,ignorePunctuation:true})
 
 const subjects=new Map<string,string[]>()
@@ -168,7 +169,7 @@ const specialTopics:[string,RegExp][]=[
 ]
 function matchLife(record:typeof lifeIndex[number],state:SearchState,input:Query,topic?:string){
   const {p,fields,names,traits,brief,essay}=record
-  if((state.discovery&&!p.discovery)||(state.extended&&!p.extended))return
+  if(state.discovery&&!p.discovery)return
   const suggestion=topic?choices[topic]?.get(p.id):undefined
   if(topic&&!suggestion)return
   const id=suggestion?.id??p.id
@@ -231,11 +232,13 @@ function bookIndex(){
   return Object.entries(books).map(([id,b])=>{
     const persons=people.filter(p=>p.books.includes(id))
     const title=query(b.title).phrase
+    const sortTitle=normal(b.title).replace(/^(?:the|an?) /,'')
     const precedence=normal(b.title+' '+b.by)
     const names=normal(persons.flatMap(p=>[p.name,...p.aliases]).join(' '))
     const editions=b.editions.map(([k])=>sources[k])
     const detail=normal([b.scope,b.note,b.borrow,...editions.flatMap(s=>[s.title,s.by,s.edition,s.language])].join(' '))
-    return {id,b,title,precedence,names,detail}
+    const recommended=lifeIndex.filter(({p})=>p.deeper[0]===id).map(({names})=>names)
+    return {id,b,title,sortTitle,precedence,names,detail,recommended}
   })
 }
 let library:ReturnType<typeof bookIndex>|undefined
@@ -243,8 +246,9 @@ export function findBooks(state:BookState,quick=false){
   const input=query(state.q)
   const list=library??=bookIndex()
   const result=[]
-  for(const {id,b,title,precedence,names,detail} of list){
-    if(state.full&&!guides[id]||state.genre&&b.genre!==state.genre||state.borrow&&!b.borrow)continue
+  for(const {id,b,title,sortTitle,precedence,names,detail,recommended} of list){
+    if(state.scope&&!guides[id]||state.genre&&b.genre!==state.genre||state.borrow&&!b.borrow)continue
+    if(state.scope==='here'&&!guides[id].every(part=>part.reading.local))continue
     let score=0
     if(input.phrase){
       const high=rank(precedence,input),name=rank(names,input)
@@ -253,10 +257,17 @@ export function findBooks(state:BookState,quick=false){
       else if(name)score=20+name
       else if(!quick||input.phrase.length>3)score=rank(precedence+' '+names+' '+detail,input)
       if(!score)continue
+      // Prefer the book chosen in a matching life. An exact title still wins.
+      if(name&&score<50)for(const variants of recommended){
+        for(const [i,variant] of variants.entries()){
+          if(variant===input.phrase)score=Math.max(score,i?48:49)
+          else if(variant.startsWith(input.phrase+' '))score=Math.max(score,i?46:47)
+        }
+      }
     }
-    result.push({id,b,score})
+    result.push({id,b,score,sortTitle})
   }
-  return result.sort((a,b)=>b.score-a.score||(state.az?byName.compare(a.b.title,b.b.title):0))
+  return result.sort((a,b)=>state.az?byName.compare(a.sortTitle,b.sortTitle):b.score-a.score)
 }
 
 // Defer the index of individual passages until the reader opens Search.

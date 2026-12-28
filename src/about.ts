@@ -138,7 +138,7 @@ export function creditList(section:Register,query:string){
 }
 export function register(section:Register,query=''){
   const text=section==='texts'
-  const intro=text?`<p>These are the texts set here for reading. Select a title for a first passage. The ${inline('books','book catalogue')} also includes editions to read elsewhere.</p>
+  const intro=text?`<p>These are the texts set here for reading. Select a title for a first passage. See the ${inline('books/here','books you can read from beginning to end here')}. The ${inline('books','full catalogue')} also includes editions to read elsewhere.</p>
     <p>The guide and its new English translations were prepared with AI. A translation made here is a reading aid, open to correction. Where it follows an older translation, as in ${inline('lives/dositheos','Dositheos')}, we name the language in between. For work that turns on a particular word, compare the cited text and a scholarly edition.</p>
     <p>Free access to a book need not include permission to reprint it. The copies linked here may have different conditions of use. Follow the credit to the edition you wish to quote.</p>`
     :`<p>A likeness, a place, a page in someone’s hand. The captions distinguish them. Open a picture and touch the detail you want to see. Or choose Enlarge and use the arrow keys. The links below each credit lead back to the reading.</p>

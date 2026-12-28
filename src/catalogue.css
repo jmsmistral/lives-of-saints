@@ -13,13 +13,28 @@
 .filter-row label{min-height:36px;display:flex;gap:6px;align-items:center}
 .filter-row :is(button,label){min-height:36px}
 .filter-row button[aria-expanded=true] .icon{transform:rotate(180deg)}
-.index .search-field input{height:3rem}
+.index .search-field input{height:3rem;scroll-margin-top:2rem}
 .index .count{line-height:1.6}
+.index .count:has(+.alphabet){border:0;padding:0}
+.alphabet{
+  position:relative;display:flex;flex-wrap:wrap;gap:.15em .3em;
+  background:var(--paper);border-bottom:1px solid var(--line);padding-block:.35rem .55rem
+}
+.alphabet .up-index{margin-left:auto;display:grid;place-items:center;min-width:2rem;color:var(--wine)}
+.alphabet .initial{font:600 1.07rem/1.35 var(--serif);color:var(--wine);min-width:1.8rem;padding:.4em .2em}
+.alphabet .initial:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+.index .index-row:focus{outline:none}
+.index .index-row:focus-visible h2 a{color:var(--wine);text-decoration:underline;text-underline-offset:.12em}
+@media screen and (min-width:74em) and (min-height:41em){
+  .alphabet{position:sticky;top:0;z-index:1}
+  .alphabet~.index-row{scroll-margin-top:3.35rem}
+  .alphabet~.index-row :is(a,button){scroll-margin-top:5rem}
+}
+@media print{.alphabet{display:none}}
 .index .path-hit{padding:1rem 0;margin:0;color:var(--soft);border-bottom:1px solid var(--line);font:500 1rem/1.5 var(--sans)}
 .index .index-row{gap:1.25rem 4%;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr) auto;align-items:start}
 .index h2{overflow-wrap:anywhere}
 .index .index-who .alias{font-style:italic;color:var(--soft);font-size:var(--small)}
-.index .index-who small{display:block;color:var(--muted);margin-top:.4rem}
 .index .index-row .tool{min-height:34px}
 .index .index-row .kicker{margin-bottom:.67em}
 /* Keep the native picker and let a long chosen Church name wrap in full. */
@@ -71,8 +86,6 @@
   .catalogue-heading .under{text-wrap:balance;text-align:right;font-size:.94rem}
   .index .index-row{display:block;padding:1.3em 0 1.1em}
   .index .index-who{margin-bottom:.9rem}
-  .index .index-who .meta,.index .index-who small{display:inline}
-  .index .index-who .meta+small:before{content:" · "}
   .index .index-who h2{margin-bottom:.22em}
   .index .index-who .kicker{margin-bottom:.4em}
   .index .index-row .choice{margin:.6rem 0 .2rem;gap:.22rem 1rem}

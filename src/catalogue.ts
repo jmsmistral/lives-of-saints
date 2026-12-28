@@ -6,7 +6,7 @@ import {act,arrowTitle,divider,editorialLine,esc,ext,link,mark,reflection,passag
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
-import {emptyBooks,emptyLives,facets,findBooks,findLives,findPassages,findPaths,type BookState,type SearchState} from './indices.ts'
+import {emptyBooks,emptyLives,facets,findBooks,findLives,findPassages,findPaths,type BookState,type BookScope,type SearchState} from './indices.ts'
 export {matches,period} from './indices.ts'
 
 const options=(items:string[],value:string)=>items.map(v=>`<option ${v===value?'selected':''}>${esc(v)}</option>`).join('')
@@ -17,27 +17,41 @@ const wrapSelect=(label:string,control:string,value:string)=>`<label>${label}<sp
   <span class="picked" aria-hidden="true">${esc(value)}${icon('down')}</span>${control}</span></label>`
 const selection=(title:string,count:number,singular:string,plural:string)=>`<div class="count" role="status">${count} ${count===1?singular:plural}${title?' · '+esc(title):''}</div>`
 const returnToSearch=act('jump','Return to search '+icon('up'),'under index-return','search')
+// The alphabet follows the visible results. Do not offer it when the
+// entries are ranked by relevance or arranged by a reading question.
+function alphabet(sorted:string[],by:'name'|'title'){
+  if(sorted.length<18)return ''
+  const initials=new Map<string,number>()
+  for(const [i,key] of sorted.entries()){
+    const c=key[0]
+    const initial=/[a-z]/.test(c)?c.toUpperCase():/\d/.test(c)?'0–9':/\p{Script=Cyrillic}/u.test(c)?'А–Я':/\p{Script=Hangul}/u.test(c)?'한':c
+    if(!initials.has(initial))initials.set(initial,i)
+  }
+  if(initials.size<3)return ''
+  const letters=Array.from(initials,([letter,i])=>act('jump',esc(letter),'initial','entry-'+i)).join('')
+  return `<nav class="alphabet" aria-label="Jump by ${by}">${act('jump','Skip to entries','skip','entry-0')}${letters}${act('jump',icon('up'),'up-index','search','aria-label="Return to search" title="Return to search"')}</nav>`
+}
 export function invitation(topic:string):SearchState{
   return {...emptyLives(),discovery:true,filters:{Practice:topic,Length:'5 min or less',Access:'English'}}
 }
 function resultLives(state:SearchState){
   const result=findLives(state)
   const names=Object.values(state.filters).filter(Boolean)
-  const path=normal(state.q).includes(' ')&&!names.length&&!state.discovery&&!state.extended?findPaths(state.q)[0]:undefined
+  const path=normal(state.q).includes(' ')&&!names.length&&!state.discovery?findPaths(state.q)[0]:undefined
   const trail=path?`<p class="path-hit">Follow the question · ${link('paths/'+path,arrowTitle(paths[path].title),'under')}</p>`:''
-  const heading=selection(names.join(' · '),result.length,'life','lives')+trail
+  const index=state.q||result.some(row=>row.suggestion)?'':alphabet(result.map(row=>normal(row.p.name)),'name')
+  const heading=selection(names.join(' · '),result.length,'life','lives')+index+trail
   if(!result.length)return heading+`<div class="no-hits"><p>No life matches this search. Try part of a name or remove a filter.</p>${act('clear','Show all lives','under')}</div>`
-  return heading+result.map(({p,id,alias,suggestion})=>{
+  return heading+result.map(({p,id,alias,suggestion},i)=>{
     const r=reading(id)
     const s=sources[r.source]
     const access=r.local?'Read here':s.access==='Preview'?'Free excerpt':s.access
     const language=r.local||s.language==='English'?'':' · '+esc(s.language)
-    return `<article class="index-row">
+    return `<article class="index-row" id="entry-${i}" tabindex="-1">
       <div class="index-who">${p.community?`<div class="label">${link('lives/companion',esc(p.community))}</div>`:''}
         <h2>${personLink(p.id)}</h2>
         ${alias?`<div class="alias">${esc(alias)}</div>`:''}
-        <div class="meta">${esc(p.place)} · ${esc(p.dates)}</div>
-        ${p.extended?'<small>Extended study</small>':''}</div>
+        <div class="meta">${esc(p.place)} · ${esc(p.dates)}</div></div>
       <div><p>${esc(suggestion?.invitation??(state.discovery?p.discovery:p.scene))}</p>
         <div class="choice">${link('read/'+id,esc(suggestion?readingLabel(id):p.title),'under')}
           <span class="meta">${r.minutes} min · ${access}${language}</span></div></div>
@@ -62,7 +76,6 @@ export function livesPage(state:SearchState=emptyLives()){
       ${searchField('Search lives',state.q,'Name, place, work, question…')}
       <div class="filter-row">
         <label><input type="checkbox" name="discovery" ${state.discovery?'checked':''}> Less familiar lives</label>
-        <label><input type="checkbox" name="extended" ${state.extended?'checked':''}> Extended studies</label>
         ${act('filters','Filters <span id="filter-total">'+(active?'('+active+')':'')+'</span> '+icon('down'),'text-link','',`aria-expanded="${open}" aria-controls="filter-grid"`)}
         ${act('clear','Clear all','under')}
       </div>
@@ -126,11 +139,12 @@ function resultBooks(state:BookState){
   const works=distinctWorks(result.map(r=>r.id))
   const header=selection(works<result.length?result.length+' entries including abridgements':'',works,'work','works')
   if(!result.length)return header+`<div class="no-hits"><p>No books match these choices. Try a surname or a shorter title.</p>${act('clear-books','Show all books','under')}</div>`
-  return header+result.map(({id,b})=>{
+  const index=state.az?alphabet(result.map(row=>row.sortTitle),'title'):''
+  return header+index+result.map(({id,b},i)=>{
     const parts=guides[id]
     const last=reader.cursors['books/'+id]
     const resume=last&&parts?.some((_,i)=>last==='read/'+stopId(id,i))
-    return `<article class="index-row index-book">
+    return `<article class="index-row index-book" id="entry-${i}" tabindex="-1">
       <div class="index-who">
         <div class="kicker">${b.genre}</div>
         <h2>${link('books/'+id,arrowTitle(b.title))}</h2>
@@ -160,9 +174,11 @@ export function booksPage(state:BookState=emptyBooks(),interest=0){
       ${searchField('Search books',state.q,'Title, author or translator…')}
       <div class="filter-row">
         <label>Read <select name="genre"><option value="">All kinds</option>${options(['Own words','Life','Testimony','Prayer','Commentary'],state.genre)}</select></label>
-        <label><input type="checkbox" name="full" ${state.full?'checked':''}> Whole-work guides</label>
+        <label>Show <select name="scope"><option value="">All works</option>
+          <option value="guides" ${state.scope==='guides'?'selected':''}>Whole-work guides</option>
+          <option value="here" ${state.scope==='here'?'selected':''}>Read here in full</option></select></label>
         <label><input type="checkbox" name="borrow" ${state.borrow?'checked':''}> Library choices</label>
-        <label><input type="checkbox" name="az" ${state.az?'checked':''}> A–Z by title</label>
+        <label title="Ignore an initial A, An or The"><input type="checkbox" name="az" ${state.az?'checked':''}> A–Z by title</label>
         ${act('clear-books','Clear all','under')}
       </div>
     </form>
@@ -175,14 +191,14 @@ export function filterForm(form:HTMLFormElement){
   if(form.id==='lives-filter'){
     const filters=Object.fromEntries(facets.map(([name])=>[name,String(data.get(name)??'')]))
     const open=!document.getElementById('filter-grid')!.hidden
-    const state={q,discovery:data.has('discovery'),extended:data.has('extended'),filters,open}
+    const state={q,discovery:data.has('discovery'),filters,open}
     const n=Object.values(filters).filter(Boolean).length
     document.getElementById('filter-total')!.textContent=n?'('+n+')':''
     history.replaceState({...history.state,search:state},'')
     results.innerHTML=resultLives(state)
   }
   if(form.id==='book-filter'){
-    const state={q,genre:String(data.get('genre')??''),full:data.has('full'),borrow:data.has('borrow'),az:data.has('az')}
+    const state={q,genre:String(data.get('genre')??''),scope:String(data.get('scope')??'') as BookScope,borrow:data.has('borrow'),az:data.has('az')}
     history.replaceState({...history.state,search:state},'')
     results.innerHTML=resultBooks(state)
   }
@@ -195,7 +211,11 @@ export function searchPanel(q:string) {
   const passages=findPassages(q)
   const show=(title:string,links:string[],more='')=>links.length?`<section><h3 class="kicker">${title}</h3>${links.join('')}${more}</section>`:''
   const readings=found.filter(item=>item.suggestion).map(item=>item.id)
-  const direct=readings.length?readings.map(id=>({id,title:readingLabel(id),by:personFor(id)!.name})):passages
+  // A search for Thérèse should reach her own first reading before
+  // the section headed Thérèse in a letter about Kateri Tekakwitha.
+  const first=found.filter(item=>item.score>=58).map(item=>item.id)
+  const entries=(ids:string[])=>ids.map(id=>({id,title:readingLabel(id),by:personFor(id)!.name}))
+  const direct=readings.length?entries(readings):[...entries(first),...passages.filter(p=>!first.includes(p.id))]
   const matches=findTerms(q)
   const journeys=findPaths(q)
   const topics=show('Paths &amp; practices',[...journeys.map(id=>link('paths/'+id,esc(paths[id].title))),
@@ -209,7 +229,7 @@ export function searchPanel(q:string) {
   const bookGroup=show('Books',works.slice(0,4).map(({id,b})=>link('books/'+id,esc(b.title)+'<small>'+esc(b.by)+'</small>')),
       act('all-books','Search the book index '+icon('arrow'),'under',q))
   const results=readings.length?passageGroup+livesGroup+bookGroup:
-    works[0]?.score===50?bookGroup+livesGroup+passageGroup:
+    works[0]?.score===50&&!first.length?bookGroup+livesGroup+passageGroup:
     passages[0]?.score>=8&&(found[0]?.score??0)<35?passageGroup+livesGroup+bookGroup:
     livesGroup+passageGroup+bookGroup
   return (topicsFirst?topics+results:results+topics)||'<p>Nothing found. Try a shorter search.</p>'
@@ -221,7 +241,7 @@ export function guideLength(id:string) {
   const minutes=parts.reduce((total,part)=>total+part.reading.minutes,0)
   const hours=minutes<240?Math.round(minutes/30)/2:Math.round(minutes/60)
   const total=minutes<90?minutes+' minutes':hours.toString().replace('.5','½')+' hours'
-  const access=[...new Set(parts.map(({reading:r})=>r.local?'Free':sources[r.source].access))].join(' / ')
+  const access=[...new Set(parts.map(({reading:r})=>r.local?'Free here':sources[r.source].access))].join(' / ')
   return parts.length+' sittings · '+access+' · About '+total
 }
 function bookHeading(title:string,subtitleLang?:string) {

@@ -1,6 +1,6 @@
 import {nameFor,visitFor} from '../content/library.ts'
 
-const indexes=new Set(['','about','about/texts','about/plates','paths','lives','lives/companion','books','books/guides','shelf','practices'])
+const indexes=new Set(['','about','about/texts','about/plates','paths','lives','lives/companion','books','books/guides','books/here','shelf','practices'])
 
 // Only a public identifier enters the location. A selected edition or
 // a point in the essay may be linked independently of the personal place.

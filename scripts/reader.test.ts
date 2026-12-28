@@ -35,12 +35,12 @@ test('opening order and search variants',()=>{
   const ids=['antony','moses','therese','juliana','martin','olga','elizabeth','bakhita','mariam','porphyrios','teresa','palamas','macrina','monica']
   assert.deepEqual(evenings,ids)
   for(const [q,id] of [['Moses the Black','moses'],['Therese','therese'],['Iuliania','juliana']]){
-    assert.ok(matches(lives[id],{q,filters:{},discovery:false,extended:false}))
+    assert.ok(matches(lives[id],{q,filters:{},discovery:false}))
   }
   assert.ok(people.every(p=>p.books.every(k=>books[k])&&reading(p.id)))
 })
 test('two witnesses from one Church do not constitute shared veneration',()=>{
-  const query={q:'',filters:{Tradition:'Shared veneration'},discovery:false,extended:false}
+  const query={q:'',filters:{Tradition:'Shared veneration'},discovery:false}
   assert.equal(matches(lives.charbel,query),false)
   assert.equal(matches(lives.mariam,query),false)
   assert.equal(matches(lives.macrina,query),true)
