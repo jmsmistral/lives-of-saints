@@ -50,6 +50,7 @@ import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
 import {taborNotes,crowdNotes} from './tabor-notes.ts'
 import {peaceNotes,heartNotes} from './palamas-notes.ts'
+import {beataNotes,reviewNotes,orderNotes} from './cassiciacum.ts'
 import {martinNotes,toursLetters,gallusNotes} from './tours-notes.ts'
 import {lazarevoNotes} from './lazarevo-notes.ts'
 import {diveyevoNotes} from './diveyevo-notes.ts'
@@ -63,9 +64,11 @@ import type {Reading, Citation} from './model.ts'
 
 // Licensing of specific modern editions used as the basis for a translation.
 const leipzigLicence='https://creativecommons.org/licenses/by-sa/4.0/'
+const beataCredit='Augustine, ed. Pius Knöll. Latin, CSEL 63 (1922). Digitised by Jouve for the University of Leipzig, 2014, via Open Greek and Latin. Corrected against print and redivided here, with a new AI-assisted English working translation. Latin and English under CC BY-SA 4.0. XML in the first note.'
+const beataByline='Working translation from Latin · Knöll, 1922'
 const toursEdition='Translated by Alexander Roberts · 1894'
 const toursCredit='Sulpicius Severus. English tr. Alexander Roberts, NPNF II, XI (1894), via Wikisource. Public domain. Latin ed. Karl Halm, CSEL 1 (1866), digitised by Jouve for the University of Leipzig (2014), via Open Greek and Latin. Both texts corrected and redivided. Latin under CC BY-SA 4.0. Original XML in the first note.'
-export const licences: Record<string,string>={mart:leipzigLicence,martEp:leipzigLicence,gallus:leipzigLicence,lviv:'https://creativecommons.org/licenses/by/4.0/',olympia:olympiaLicence,eutropius:eutropiusLicence,'on-harm':olympiaSources.zcHarm.url+'#page=1','meletius-antioch':meletiusLicence}
+export const licences: Record<string,string>={ordo:leipzigLicence,beata:leipzigLicence,'beata-later':leipzigLicence,mart:leipzigLicence,martEp:leipzigLicence,gallus:leipzigLicence,lviv:'https://creativecommons.org/licenses/by/4.0/',olympia:olympiaLicence,eutropius:eutropiusLicence,'on-harm':olympiaSources.zcHarm.url+'#page=1','meletius-antioch':meletiusLicence}
 
 // A third field on a section is a transcription aligned with the translation.
 export const originals:Record<string,[tag:string,language:string,unit:string|string[],sections?:number[]]>={
@@ -142,7 +145,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'pal-crowd':['grc','Greek','column'],
   'pal-heart':['grc','Greek','column'],
   'pal-peace':['grc','Greek','column'],
-  ostia:['la','Latin','page'],
+  ostia:['la','Latin','page'],beata:['la','Latin','page'],ordo:['la','Latin','page'],'beata-later':['la','Latin','page'],
   mart:['la','Latin','page'],martEp:['la','Latin','page'],gallus:['la','Latin','page'],
   lazarevo:['ru','Russian','page'],
   diveyevo:['ru','Russian','page']
@@ -156,6 +159,7 @@ export const bylines:Record<string,string>={
   'pal-heart':'Working translation from Greek · PG 150, 1865',
   'pal-peace':'Working translation from Greek · PG 151, 1865',
   ostia:'Working translation from Latin · Riese 670, with a different ending',
+  ordo:beataByline,beata:beataByline,'beata-later':beataByline,
   mart:toursEdition,martEp:toursEdition,gallus:toursEdition,
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
@@ -497,6 +501,7 @@ export const credits: Record<string,string>={
   'pal-heart':'Gregory Palamas, On Prayer and Purity of Heart, Patrologia Graeca 150, Paris, 1865, cols. 1117–1121. New AI-assisted working translation and reading transcription from the public-domain Greek. Spelling, word divisions, punctuation and paragraphs normalised. In chapter 2 the two readings of the psalm are preserved.',
   'pal-peace':'Gregory Palamas, Homily I, in Patrologia Graeca 151, Paris, 1865, cols. 9–18. New AI-assisted working translation of the public-domain Greek. Greek transcribed for this reader with normalised spelling, punctuation and paragraph breaks. The note on §3 compares the later text edited by Antonio Rigo, pp. 176–186. Biblical speech follows the preacher’s wording.',
   ostia:'The epitaph for Monica at Ostia, attributed to Bassus. Public-domain Latin in A. Riese, Anthologia Latina I.2, Leipzig, 1870, no. 670, pp. 127–128. Line 6 reads subole here, following the reconstruction in the archaeological park’s guide, p. 101. Couplet spacing added. New AI-assisted English working translation. The fragment is pictured separately below the text.',
+  ordo:'De ordine and Reconsiderations I.3 · '+beataCredit,beata:'De beata vita · '+beataCredit,'beata-later':'Reconsiderations I.2 · '+beataCredit,
   mart:toursCredit,martEp:toursCredit,gallus:toursCredit,
   ter:'Translated by David Lewis · 1904 edition · transcription checked against the print',
   mac:'Tr. W. K. Lowther Clarke, SPCK, 1916, pp. 17–79, via Roger Pearse. Greek from Migne, PG 46 (1863), cols. 960–1000, via Migne Reading Room. Public domain. AI-assisted transcription checked against print.',
@@ -958,6 +963,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   ostia:{0:['Where the stone breaks off',
     'In the photograph find AVGVSTINE. Then look at the short word VOS in the fifth line. With it, the poem turns from one of them to both. The broken stone preserves that word. What follows it in the reading above comes mostly from copies of the poem.\n\nRiese prints subolis in the last line. One could then hear the line as calling Monica the mother of the virtues of her child. With subole, the reading in the archaeological park’s guide, one can hear that she is happier for her child. The stone breaks off long before it can decide the matter. The English takes the second reading. In the second line the Latin has the singular tui … meriti, as in Riese.\n\nThe name Bassus comes from a heading in a manuscript. The park discusses two men of the same name. The discovery of the fragment in 1945 has yet to tell us precisely where her grave was.',
     [['moRiese','Riese · no. 670 and the readings of three manuscripts','page=569'],['moPasc','The six lines in 1912, before the find · p. 184','page=34'],['moGuide','The find and the reconstruction · pp. 100–101','page=100'],['moPhoto','Tineke Meinema · photograph and another transcription']]]},
+  ordo:orderNotes,beata:beataNotes,'beata-later':reviewNotes,
   mart:martinNotes,martEp:toursLetters,gallus:gallusNotes,
   lazarevo:lazarevoNotes,
   diveyevo:diveyevoNotes,

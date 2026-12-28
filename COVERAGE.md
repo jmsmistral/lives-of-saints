@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 126 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 480 | 60 |
-| Whole works with guides | 102 | 8 |
+| Distinct substantial works | 482 | 60 |
+| Whole works with guides | 103 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 136 extended studies
-Books · 481 entries and 103 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 980
+Books · 483 entries and 104 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 991
 
-Source records · 3113
+Source records · 3125
 Credited works of art · 203
-Sections of the studies with marginal sources · 583
-Notes on the source texts · 2745
+Sections of the studies with marginal sources · 585
+Notes on the source texts · 2794
 Terms and practices · 41
-Sittings in the reading guides · 1797
+Sittings in the reading guides · 1812
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -49,6 +49,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - On Divine and Deifying Participation · 12 sittings
 - The Interior Castle, or The Mansions · 59 sittings
 - Life of St. Macrina · 10 sittings
+- On the Happy Life · 15 sittings
 - The Passion of Perpetua and Felicitas · 7 sittings
 - The letter of the churches of Vienne and Lyon · 11 sittings
 - Life of St. Mary of Egypt · 12 sittings

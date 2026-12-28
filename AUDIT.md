@@ -287,3 +287,8 @@ At 1,440 and 1,280 opened all six notes and inspected the study and family histo
 ### The Ostia fragment
 
 - [Edition and evidence](editions/ostia.md). Matched inv. 10732 on the CC0 photograph against the archaeological park’s fig. 44. Read Paschetto p. 184 and Riese no. 670 across the page turn. The reading’s Latin now opens alongside the English by default so that the two fit together on paper, followed by the stone and its credit. Compared both states in A4, eight pages including the study and the opening extract, and inspected the parallel text and the photograph on desktop in light and enlarged dark.
+
+### Cassiciacum
+
+- [Text, editions and decisions](editions/cassiciacum.md). Checked the printed Latin for 49 pairs of texts. The complete birthday dialogue ends at the parting of the guests. Its author’s notice is separate. Compared the reading of p. 106 line 7, p. 114 line 21, p. 162 lines 21–26 and the two forms of address to Zenobius. Confirmed verses in the browser including John 9.31, 35–36, 14.6, 8 and 18.36 and 1 Corinthians 1.24, 13.12–13 and 15.42, 44, 53.
+- In production preview examined both books, all fifteen sittings, extracts and notes in light at 1360 and enlarged dark at 1140. Opened the hymn note, followed it to the recollection in the Confessions and used Back. The open note returned to the same pixel position. Checked seven sets of marginal sources in each theme at 1440 and 1280. Eighteen pages in nine A4 documents including the end of the guide, the qualification about the prayer of a sinner and the credit. Three regression tests cover the epitaph, the boundary of the dialogue and the separate passage lists for works in one printed volume.

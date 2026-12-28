@@ -51,7 +51,8 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
 - [ ] Review the shortest lists in the opening sequence for independent context, the best first book and reliable links.
     - [x] Revisit Juliana, Martin, Olga, Bakhita, Mariam Thresia, Porphyrios, Teresa and Gregory Palamas with reading witnesses, new recommendations and comparison of the selected passages. See AUDIT.md for each addition.
     - [x] [Monica’s epitaph](editions/ostia.md) and the photograph of the actual fragment, Latin and English together on paper.
-    - [ ] Read Monica in Augustine’s earlier dialogues. Compare the public-domain printed Latin of De beata vita with the Leipzig XML and distinguish the later comment on the text. Revisit the reading routes for Elizabeth of Hungary and Moses of Scetis.
+    - [x] [Monica in conversation](editions/cassiciacum.md) · All 36 sections of the birthday dialogue, eleven sections from On Order and two retrospective notices. Check against print, distinguish selected and whole works and test the link to Confessions IX.32 and back.
+    - [ ] Revisit the reading routes for Elizabeth of Hungary and Moses of Scetis.
 - [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
 - [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 
