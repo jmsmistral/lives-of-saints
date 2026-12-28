@@ -35,7 +35,7 @@ export default {
     gold4:s('The Golden Legend · volume IV','Jacobus de Voragine','Caxton, ed. F. S. Ellis, Temple Classics. Fordham University, Medieval Sourcebook. The Life of S. Theodora begins on p. 24 of the printed volume.','https://sourcebooks.fordham.edu/basis/goldenlegend/GoldenLegend-Volume4.asp')
   },
   books:{
-    'mary-of-egypt':{title:'Life of St. Mary of Egypt',by:'Attributed to Sophronios of Jerusalem',genre:'Life',art:'maryKyiv',scope:'Complete narrative · 41 sections · 12 sittings',
+    'mary-of-egypt':{title:'Life of St. Mary of Egypt',by:'Attributed to Sophronios of Jerusalem',genre:'Life',art:'maryKyiv',scope:'Complete narrative · 41 sections',
       note:'The Life starts with someone else entirely. Resist turning straight to the woman in the desert. The monk who goes looking for a teacher will have to hear a story she thinks might make him recoil. The account contains sexual detail, extreme asceticism and wonders. Read the ending before returning to the translator’s discussion of its history.',
       editions:[['kouli','Choose Kouli for the complete narrative and the guide. Open the PDF at p. 70. Her introduction begins five pages earlier.','page=98'],['maryO','For a single continuous web page the OCA retelling is convenient. Its opening omits the writer’s argument about keeping secrets. Use the PDF for section numbers.']]},
     'holy-women':{title:'Holy Women of Byzantium',by:'Edited by Alice-Mary Talbot',genre:'Life',art:'maryKyiv',scope:'Ten translated Lives with individual introductions · read in pairs',

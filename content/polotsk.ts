@@ -56,7 +56,7 @@ export default {
     polotskJohn:s('John 10','Gospel according to John',nab,'https://bible.usccb.org/bible/john/10')
   },
   books:{
-    [work]:{title,by:author,genre:'Life',art:'polotskArt',scope:'Two tellings in English here · nine sittings through the long account and a short Life from Lviv',
+    [work]:{title,by:author,genre:'Life',art:'polotskArt',scope:'Two tellings in English here · the long account and a short Life from Lviv',
       note:'Try the longer one first for the pause before the abbess answers the girl. Stay right to the end, where the writer who offered the listeners a meal blesses the people who served Euphrosyne. Then read A Life for 23 May with an ear for what is missing. The shorter telling even hands the keys to someone else.',
       editions:[
         [ed,'The guide follows this text from the heading on the unnumbered first page to the Amen on p. 22. Plates interrupt the printed numbering. The links count them in.',sap(1)],

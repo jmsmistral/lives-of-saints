@@ -34,7 +34,7 @@ export default {
     [f]:{title:'The Folk Life of John of Rila',by:'Anonymous Bulgarian writer',genre:'Life',art:'rilaGold',scope:'The early anonymous Life · complete in Bulgarian, a scene in English',
       note:'Read even if you already know the later Life. What crosses the distance from the king to the hermit is different here. Look for the gift kept in remembrance and then for the return of the king’s search party after the death.',
       editions:[[n,'Народно житие на Свети Иван Рилски, translation by Kl. Ivanova, pp. 408–412. Commentary and notes continue on pp. 413–414.',p(408)],[l,'For an English account with a translated passage go to p. 423.',p(19)]]},
-    [b]:{title:'The Long Life of John of Rila',by:'Euthymius of Tarnovo',genre:'Life',art:'rilaJohn',scope:'A fourteenth-century Life · the seven sittings follow the monastery’s expanded English telling',
+    [b]:{title:'The Long Life of John of Rila',by:'Euthymius of Tarnovo',genre:'Life',art:'rilaJohn',scope:'A fourteenth-century Life · the monastery’s expanded English telling',
       note:'Use Ivanova for the text by the patriarch. The free English story shares his extraordinary account of the meeting on the mountain, with the correspondence. Its ending takes us well beyond his time. Allow for rough English and an error of date at the very end.',
       editions:[[r,'Read all of the monastery’s version from the opening appeal to the final Amen. It does not name an author or translator.'],[n,'Пространно житие на Свети Иван Рилски, Bulgarian by Kl. Ivanova, pp. 608–615 with notes to p. 617. For the letters go to pp. 612–613.',p(608)]]},
     [w]:{title:roman,by,genre:'Commentary',scope:'Spiritual instructions in the voice of the founder · date and authorship disputed',

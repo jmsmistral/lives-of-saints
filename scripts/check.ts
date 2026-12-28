@@ -287,25 +287,25 @@ const measures: [string,number,number][]=[
   ['Thematic paths',Object.keys(paths).length,10],
   ['Months',year.length,12]
 ]
+const here=Object.keys(guides).filter(k=>guides[k].every(p=>p.reading.local))
+const marginCount=Object.values(margins).flat().filter(a=>a.length).length
+const noteCount=Object.values(textualNotes).reduce((n,r)=>n+Object.keys(r).length,0)
+const short=people.length+Object.keys(extras).length
+const planned=year.reduce((n,_,i)=>n+routes['month-'+(i+1)].steps.length-2,0)
 const report=[
   '# Coverage','',
-  'Calculated from the library with npm run check. Settings are editorial groupings. Commemorations are documented separately within each life. A translation does not count as a second work.','',
+  'Generated from the catalogue by `npm run check`. The first seven rows cover the core collection. Settings describe historical communities. Each life documents present commemorations separately.','',
   '| Measure | Actual | Aim |','| --- | ---: | ---: |',
   ...measures.map(([what,n,target])=>'| '+what+' | '+n+' | '+target+' |'),'',
-  'Additional Oriental Orthodox lives · '+(people.length-core.length),
-  'All lives · '+people.length+' including '+people.filter(p=>p.extended).length+' extended studies',
-  'Books · '+Object.keys(books).length+' entries and '+Object.keys(guides).length+' reading orders. The full account and abridgement of Ioannikios count as a single work.',
-  'Individual readings outside the book guides · '+(people.length+Object.keys(extras).length),
-  '','Source records · '+Object.keys(sources).length+'  ',
-  'Credited works of art · '+Object.keys(art).length+'  ',
-  'Sections of the studies with marginal sources · '+Object.values(margins).flat().filter(a=>a.length).length+'  ',
-  'Notes on the source texts · '+Object.values(textualNotes).reduce((n,r)=>n+Object.keys(r).length,0)+'  ',
-  'Terms and practices · '+Object.keys(terms).length+'  ',
-  'Sittings in the reading guides · '+Object.keys(stops).length,
-  'Year · '+annualWorks.size+' whole works, '+year.reduce((n,_,i)=>n+routes['month-'+(i+1)].steps.length-2,0)+' main sittings and '+2*year.length+' short readings','',
-  '## Reading guides','',
-  ...Object.keys(guides).map(k=>'- '+books[k].title+(books[k].abridges?' (abridgement)':'')+' · '+guides[k].length+' sittings'),
-  '','## Extended studies','',core.filter(p=>p.extended).map(p=>p.name).join(' · '),''
-].join('\n').replace(/ +\n/g,'\n')
+  `**${people.length} lives** including ${people.length-core.length} on the separate [Oriental Orthodox shelf](http://127.0.0.1:4189/#/lives/companion). In all, ${people.filter(p=>p.extended).length} have extended studies and ${people.filter(p=>p.discovery).length} have an individual reason for the less familiar selection.`,'',
+  '## Reading','',
+  `- The [book index](http://127.0.0.1:4189/#/books) has ${Object.keys(books).length} entries. Translations share a work. The full and shorter forms of the Life of Ioannikios have independent reading orders and count as one work.`,
+  `- [${Object.keys(guides).length} reading orders](http://127.0.0.1:4189/#/books/guides) give ${Object.keys(stops).length} sittings. [${distinctWorks(here)} distinct works](http://127.0.0.1:4189/#/books/here) can be read here in full across ${here.length} orders. Others use an external edition for one or more sittings.`,
+  `- ${short} readings outside the book guides include each person’s first passage. An extract can return to a passage in a longer reading.`,
+  `- The [year](http://127.0.0.1:4189/#/paths/year) visits ${annualWorks.size} whole works in ${planned} main sittings and ${2*year.length} shorter visits. Paths reuse readings.`,'',
+  '## Sources and notes','',
+  `${Object.keys(sources).length} source records, ${Object.keys(art).length} [credited illustrations](http://127.0.0.1:4189/#/about/plates), ${marginCount} study sections with marginal sources, ${noteCount} notes on the [texts](http://127.0.0.1:4189/#/about/texts) and ${Object.keys(terms).length} [terms and practices](http://127.0.0.1:4189/#/practices). More than one record can point to the same volume.`,'',
+  'Links above use the [local preview](README.md). For the extent and limits of the checks see [Reading copy checks](AUDIT.md).',''
+].join('\n')
 writeFileSync('COVERAGE.md',report)
-console.log(report.split('## Reading guides')[0])
+console.log(report)
