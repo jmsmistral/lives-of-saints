@@ -79,6 +79,20 @@
   .related{display:inline-grid;vertical-align:top;width:100%;gap:2em}
   .essay+.divider{margin-block:.8em;break-after:avoid}
   .essay .suggestion{break-before:avoid}
+  /* Expanding Sources adds the bibliography to the paper copy. Keep
+     individual records together and leave the essay at reading size. */
+  .essay #evidence[open]{margin-top:4mm;padding:0;border:0}
+  .essay #evidence summary{list-style:none;font:16pt var(--serif);margin-bottom:2mm;break-after:avoid}
+  .essay #evidence .kicker{margin:4.5mm 0 1.2mm;break-after:avoid}
+  .essay #evidence :is(.reference,.book-line){font:11pt/1.25 var(--serif);padding:2.3mm 0;border-bottom-width:.4pt}
+  .essay #evidence :is(.reference,.book-line) h3{font:550 12pt/1.16 var(--serif);margin:0 0 .6mm}
+  .essay #evidence :is(.reference,.book-line) p{font-size:11pt;line-height:1.25;margin:.65mm 0}
+  .essay #evidence :is(.label,.meta,small){font-size:9.5pt;line-height:1.18;margin:0}
+  .essay #evidence .under{font-size:10.5pt}
+  .essay #evidence .icon{display:none}
+  .essay #evidence .pdf-note .sr{position:static;clip-path:none;width:auto;height:auto;margin:0}
+  .essay #evidence>p{font:11pt/1.25 var(--serif);margin:.8mm 0;break-inside:avoid}
+  .essay #evidence>p+p{break-before:avoid}
   .related .paper-reference{font:10pt/1.26 var(--serif);border-top:.5pt solid var(--line);margin-top:.75em;padding-top:.6em}
   .paper-reference .paper-work{margin-bottom:.26em}
   .paper-reference .paper-locator{font:9.5pt/1.28 var(--sans);margin-top:.4em}
