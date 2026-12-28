@@ -79,7 +79,7 @@ const guide:GuidePart[]=[
       'John wants his congregation to give twice. His little drama tests which gift can wait.',
       'Begin at the first assurance that offerings are allowed. Notice when a question is put to you in person. Stop at the word about the prisoner.',
       prison,['towns','A drink of cold water · Matthew 10.42','48010042']),
-    pause:'What is it about the timing that allows the recipient to suspect he is being made fun of? Try substituting an expensive gift you know he would like. Would it help?'},
+    pause:'What is it about the timing that allows the recipient to suspect he is being made fun of? Try substituting an expensive gift you know he would like. Would it help? Then consider [another gift John wants for the altar](#/read/a-gift-alive).'},
   {movement:goods,title:'A defence of the woman',
     reading:part(27,29,'313–314','509–510','§5',4,
       'Somebody has thought of a good objection. Once, when the disciples protested about an expensive gift on just these grounds, Christ took the side of the giver.',

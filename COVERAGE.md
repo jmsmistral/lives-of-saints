@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 125 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 441 | 60 |
-| Whole works with guides | 89 | 8 |
+| Distinct substantial works | 442 | 60 |
+| Whole works with guides | 90 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 135 extended studies
-Books · 442 entries and 90 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 896
+Books · 443 entries and 91 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 898
 
-Source records · 2880
+Source records · 2895
 Credited works of art · 202
 Sections of the studies with marginal sources · 550
-Notes on the source texts · 2480
+Notes on the source texts · 2524
 Terms and practices · 41
-Sittings in the reading guides · 1672
+Sittings in the reading guides · 1678
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -65,6 +65,7 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - Homily 50 on Matthew · 7 sittings
 - Letters to Saint Olympia · 64 sittings
 - No One Can Harm the Man Who Does Not Injure Himself · 17 sittings
+- On Eutropius, the Eunuch, Patrician and Consul · 6 sittings
 - On the Soul and the Resurrection · 58 sittings
 - The Heroic Deeds of Mar Simeon, the Chief of the Anchorites · 61 sittings
 - On Saint Symeon the Stylite · 8 sittings

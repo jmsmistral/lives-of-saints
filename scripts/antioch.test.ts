@@ -145,3 +145,34 @@ test('Four short visits to the enclosure keep the section breaks and the transla
     assert.doesNotMatch(html,/undefined|\]\(#\//)
   }
 })
+
+test('The five sections of the sermon on Eutropius stop before the disputed second sermon',()=>{
+  const work='eutropius',data=rows(work),order=guides[work]
+  assert.equal(order.length,6)
+  let i=0
+  for(const [n,{reading:r}] of order.entries()){
+    const [key,a,b]=r.local!
+    assert.equal(key,work)
+    assert.equal(a,i)
+    assert.equal(r.source,'zyVol')
+    assert.equal(r.anchor,'page='+[261,261,262,262,263,263][n])
+    assert.equal(r.references![0][2],'page='+[9,9,10,10,10,13][n])
+    for(;i<=b;i++){
+      const [label,en,el]=data[i]
+      assert.ok(label.startsWith('§'+(i<11?1:i<18?2:i<27?3:i<36?4:5)))
+      assert.ok(en&&el&&!/[\da-zA-Z]/.test(el))
+      assert.ok(textualNotes[key][i])
+    }
+  }
+  assert.equal(i,44)
+  assert.equal(data.length,i)
+  assert.match(data[3][2]!,/καρπὸς/)
+  assert.match(data[20][2]!,/θυσιαστηρίῳ κόσμος/)
+  assert.match(data[21][2]!,/^Ποῖος κόσμος/)
+  assert.match(data[28][2]!,/συνεσταλμένον/)
+  assert.match(data[38][2]!,/ἕνα ἄνδρα/)
+  assert.match(data.at(-1)![1],/world without end\. Amen\.$/)
+  assert.match(data.at(-1)![2]!,/Ἀμήν\.$/)
+  assert.deepEqual(reading('at-the-altar').local,[work,18,22])
+  assert.deepEqual(reading('a-gift-alive').local,[work,36,39])
+})
