@@ -83,6 +83,7 @@ export const beside:Record<string,[passage:string,reason:string]>={
   'eire-teresa':['teresa-account','Read the writer of the Life on her misgivings about asking someone to set down on paper what has happened in prayer.'],
   'gaucher-therese':['therese-bird','A paragraph in the printed autobiography has changed the direction in which a little bird is moving. A biographer has to decide which text to take as a starting point.'],
   'olga-prayer':['olga','Before addressing Olga in prayer, listen to what she asks her children to leave unsaid. What would it mean to praise her for that very thing?'],
+  'bakhita-dagnino':['bakhita-drawer','Before following Dagnino to the convent door, see what another sister saw when it opened at Schio. Which of the small movements of Bakhita’s hands would you want a biographer to keep?'],
   'bakhita-zanini':['bakhita','Keep one decision in view as the settings change. When the woman who left her with the sisters comes back to Venice, who is entitled to answer for Bakhita?'],
   'mathiyath':['post-box','Abhaya Rose, a sister in the community Mariam founded, takes us into the business of running a school. Which of these small decisions would you want a biographer to follow up?'],
   'city-hesychast':['lamps','Something Porphyrios learns on the mountain happens in the presence of another person. How much of that experience depends on where he lives?'],
