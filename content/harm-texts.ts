@@ -32,7 +32,7 @@ export const harmSources:Sources={
   zxJob19:bible('Job 19','job/19'),
   zxNumbers21:bible('Numbers 21','numbers/21'),
   zxJudah:bible('2 Chronicles 20','2chronicles/20'),
-  zxShoes:bible('Deuteronomy 29','deuteronomy/29'),
+  zxShoes:s('Deuteronomy 29.1–5','New American Bible, Revised Edition','Bible Gateway. Moses recalls the journey through the wilderness.','https://www.biblegateway.com/passage/?search=Deuteronomy%2029%3A1-5&version=NABRE','Free','English','2026-12-28'),
   zxLuke9:bible('Luke 9','luke/9'),
 }
 
