@@ -14,7 +14,7 @@ const sources={
   yrImage:fifth('On the Making of Man','See the letter to Peter on p. 387 and the two chapters on the beginning of life on pp. 419–422.',makingEdition),
   yrBehr:s('On the Human Image of God',nyssen,'Ed. and tr. John Behr, Oxford Early Christian Texts, Oxford University Press, 2023. ISBN 9780192843975. Excerpt at Pageplace with preface and the beginning of the introduction.','https://api.pageplace.de/preview/DT0400.9780192873347_A46571987/preview-9780192873347_A46571987.pdf','Preview','English',day),
   yrLXX:s('Ψαλμὸς 117 · Psalm 117','Septuagint','Greek text at The Septuagint, Greek Orthodox Archdiocese of America. See v. 27.','https://www.septuagint.bible/-/psalmos-117','Free','Greek',day),
-  yrNet:s('Psalms','Septuagint','Tr. Albert Pietersma in A New English Translation of the Septuagint, Oxford University Press. PDF at the University of Pennsylvania, p. 606.','https://ccat.sas.upenn.edu/nets/edition/24-ps-nets.pdf','Free','English',day),
+  yrNet:s('Psalms','Septuagint','Tr. Albert Pietersma in A New English Translation of the Septuagint, Oxford University Press. PDF at the University of Pennsylvania. See pp. 577, 593 and 606.','https://ccat.sas.upenn.edu/nets/edition/24-ps-nets.pdf','Free','English',day),
   yrBooth:s('Sukkot at Home','My Jewish Learning','From building the booth and decorating it to the people invited into it.','https://www.myjewishlearning.com/article/sukkot-at-home/','Free','English',day),
   yrBranch:chapter('Leviticus 23','leviticus/23'),
   yrPriest:chapter('Leviticus 16','leviticus/16'),

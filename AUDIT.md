@@ -190,3 +190,9 @@ Walked from the essay to “Whose hand?”, from there to Lampadia and back to t
 28 December. [Four letters](editions/nyssa.md#four-letters), 4,953 English words in 24 sections with Greek and a note throughout. Compared the two old editions and the different orderings. All 13 additional web destinations returned 200. Also checked the original NPNF and PG pages, the footnotes on the two possible recipients and the modern publisher record. Silvas is a recommendation for borrowing. The passages come from the older translation.
 
 Opened all four letters and the book at 1440 and 1280 with Greek and notes, including larger type on dark. Corrected repeated titles on readings and the loss of paragraph breaks in three introductions to books. Repeated the desktop checks. 14 A4 pages, no empty sheets. Inspected the printed commentary on the neighbours passage beside the words about hatred.
+
+### A place beside God
+
+28 December. [The Life of Moses](editions/nyssa.md#the-life-of-moses), 36 sections with both languages and notes. Checked the scripture identifiers on the chapter pages and the psalm numbering and pages in NETS. Of 17 new destinations, 11 returned HTTP 200. Six USCCB chapters gave 403 on the automated repeat. The individual verse checks had succeeded. Kept those links. Reviewed the Paulist ISBN beside the bibliographical record and used the latter for both translators.
+
+Opened every selection at 1440 and again at 1280 in dark with enlarged type. Expanded the originals and the notes, checking language, width and internal links. Inspected the view of §235 with its textual note and the Greek of the two psalms. 22 A4 pages, none empty. Checked the print of §§235–239. 138 tests.

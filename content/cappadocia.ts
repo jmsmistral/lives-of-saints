@@ -44,9 +44,6 @@ export default {
     'social-justice':{title:'On Social Justice',by:'Basil the Great',genre:'Own words',scope:'Collected homilies · 111 pages',
       note:'Choose this short volume for the shock of direct address. A biographer can tell us about hunger. A preacher has people in the room with the means to relieve it. Listen for the difference between losing property and giving it.',
       editions:[['basSJ','Schroeder’s English volume. An introduction to Basil as a preacher on wealth and poverty.']]},
-    'life-of-moses':{title:'The Life of Moses',by:'Gregory of Nyssa',genre:'Commentary',art:'nyssa',scope:'Spiritual reading of Exodus · 205 pages',
-      note:'The Moses here is the prophet of Exodus. Gregory reads a journey as an education of desire. How is the man who climbs the mountain changed by the encounter? Keep Exodus open, so that you can see what is in the story and what a Christian interpreter draws from it.',
-      editions:[['nyMoses','Look for the Malherbe and Ferguson translation in Classics of Western Spirituality. The bibliographical record gives the translators and edition.']]}
   },
   people:[
     {id:'nonna',name:'Nonna of Nazianzus',aliases:['Nona of Nazianzus','Nonna of Cappadocia','Nonna mother of Gregory','Νόννα'],dates:'died 374',century:4,region:'Asia Minor',place:'Nazianzus, Cappadocia',setting:'Early',states:['Married','Parent','Widow','Householder'],themes:['Dreams','Discernment','Prayer','Family','Care at home','Illness','Grief','Intercession'],art:'nonna',extended:true,discovery:'Her son’s funeral speech for his father has a second subject. Listen for the opinions of the women in a sickroom, including the ones who say nothing at all.',

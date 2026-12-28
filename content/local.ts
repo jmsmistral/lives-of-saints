@@ -11,6 +11,7 @@ import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {antiochNotes} from './antioch.ts'
 import {macNotes,eveningNotes,riverNotes} from './macrina-notes.ts'
+import {mosesNotes} from './nyssa-moses.ts'
 import {ogle,homeNotes,caseNotes,pilgrimNotes,womenNotes} from './nyssa-letters.ts'
 import {resurrectionNotes} from './resurrection-notes.ts'
 import {meletiusNotes} from './meletius.ts'
@@ -84,6 +85,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   'basil-lamp':['grc','Greek','column'],
   'naz-nets':['grc','Greek','page'],
   resurrection:['grc','Greek','column',[0,1,2,3,4,5,6,24,25,26,27,36,42,43,70,72,73,74,81,83,88,93,99,108,115,116,121,122,123,125,126,127,128,129,130,131,158,159,163,164,165,166,167,168,169,171,172,175,183,184,185,186,192,193,194,196,198,204,205,206,207,208,209,210,211,212,213,214]],
+  'nyssa-moses':['grc','Greek','column'],
   'meletius-antioch':['grc','Greek','column'],
   meletius:['grc','Greek','column'],
   'ecclesiastes-iv':['grc','Greek','column'],
@@ -151,6 +153,7 @@ export const bylines:Record<string,string>={
   'nyssa-women':'Translated by William Moore · 1893, reprinted 1917',
   resurrection:'Translated by William Moore · 1893, reprinted 1917',
   'human-image':'Translated by Henry Austin Wilson · 1893, reprinted 1917',
+  'nyssa-moses':'Working translation from Greek for this collection, with AI assistance',
   'meletius-antioch':'Working translation from Greek for this collection, with AI assistance',
   meletius:'Translated by William Moore · 1893, reprinted 1917',
   'ecclesiastes-iv':'Homily IV · Working translation from Greek for this collection, with AI assistance',
@@ -311,6 +314,7 @@ export const credits: Record<string,string>={
   'nyssa-women':fifthEdition+' XVII, pp. 542–545. PG 46, III, cols. 1016–1024.'+nyssaLetters,
   resurrection:fifthEdition+' Dialogue, pp. 430–468, via Wikisource. Shorter paragraphs. Without the editorial outline or printed notes. Greek at selected passages from Migne, Patrologia Graeca 46 (1863), cols. 12–160, with the help of Migne Reading Room. The English and Greek sometimes differ. Both public domain. AI-assisted transcription. Numbers for this guide.',
   'human-image':makingEdition+' On the Making of Man, XXVIII and XXIX, pp. 419–422, via Wikisource. Complete chapters without footnotes. Public domain.',
+  'nyssa-moses':'Gregory of Nyssa, Life of Moses, selections from I and II. Greek from the public-domain printing, PG 44 (1858), with the help of Migne Reading Room. AI-assisted transcription and working English checked against the scan. New headings and paragraph breaks. See the notes at II.96, 98, 235 and 321 for other readings. For a published English translation see Malherbe and Ferguson.',
   'meletius-antioch':'John Chrysostom, In praise of Meletius, CPG 4345. Migne, Patrologia Graeca 50 (Paris, 1862), cols. 515–520. Public domain. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. See §8 for a correction. New English version with AI assistance. Local numbering.',
   meletius:fifthEdition+' Pp. 513–517 via Wikisource. New paragraphs and punctuation adjustments, without the printed notes. Greek from Migne, Patrologia Graeca 46 (1863), cols. 852–864, with the help of Migne Reading Room. Some differences from the English. Both public domain. AI-assisted transcription. Numbers for this guide.',
   'ecclesiastes-iv':'Gregory of Nyssa, Fourth Homily on Ecclesiastes. Public-domain Greek, J. P. Migne, Patrologia Graeca 44 (Paris, 1858), cols. 664–680. Greek with the help of Migne Reading Room, checked against the print. Working translation and transcription with AI assistance. Numbers and paragraph breaks are for this guide. Some spellings, accents and punctuation have been regularised.',
@@ -778,6 +782,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   mac:macNotes,'basil-lamp':eveningNotes,'naz-nets':riverNotes,
   'nyssa-home':homeNotes,'nyssa-case':caseNotes,'nyssa-pilgrim':pilgrimNotes,'nyssa-women':womenNotes,
   resurrection:resurrectionNotes,
+  'nyssa-moses':mosesNotes,
   'meletius-antioch':antiochNotes,
   meletius:meletiusNotes,
   'ecclesiastes-iv':saleNotes,

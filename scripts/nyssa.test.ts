@@ -232,3 +232,33 @@ test('Four whole letters retain both orders, Greek columns and context for the w
   assert.match(html,/Tikhon on the Good Samaritan/)
   assert.match(textualNotes['nyssa-case'][2][1],/Hierius/)
 })
+
+test('Moses keeps the prologue, four passages and their columns without claiming a whole-work guide',()=>{
+  const work='life-of-moses', key='nyssa-moses', data=rows(key)
+  assert.equal(guides[work],undefined)
+  const ids='nyssa-race nyssa-cubit nyssa-examples nyssa-child nyssa-door nyssa-dark nyssa-face nyssa-sand nyssa-back nyssa-friend'.split(' ')
+  let pos=0
+  for(const id of ids){
+    const r=reading(id),[name,a,b]=r.local!
+    assert.equal(name,key)
+    assert.equal(a,pos)
+    assert.equal(passageBooks[id],work)
+    assert.equal(r.source,'yzPrint')
+    assert.equal(r.anchor,'page='+(6+Math.ceil(parseInt(data[a][0].split(' · ')[1])/2)))
+    for(;pos<=b;pos++){
+      const [head,en,gr]=data[pos]
+      assert.match(head,/^II?\.\d+(–\d+)? .+ · \d+(–\d+)?$/)
+      assert.ok(en&&gr&&!/[a-zA-Z]/.test(gr))
+      assert.ok(textualNotes[key][pos])
+    }
+  }
+  assert.equal(pos,36)
+  assert.equal(data.length,pos)
+  for(const [i,s] of [[0,'I.1'],[9,'II.89–90'],[16,'II.162'],[20,'II.231–232'],[33,'II.317–318'],[35,'II.320–321']] as const)assert.equal(data[i][0].split(' ')[0],s)
+  assert.match(data[13][1],/\[the spirited part\]/)
+  assert.match(data[14][1],/\[no\] aid/)
+  assert.match(data[21][2]!,/Οὔτε οὖν πληροῦται/)
+  assert.match(textualNotes[key][21][1],/Οὕτως/)
+  assert.match(data[35][2]!,/πολλῶν δὲ … εὑρεθήσεται/)
+  assert.match(data[35][1],/\[many discoveries\][\s\S]+Amen\.$/)
+})
