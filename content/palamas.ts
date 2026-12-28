@@ -1,0 +1,100 @@
+import {s,webText,pdfDownload,type Batch} from './batch.ts'
+import type {GuidePart,Reading,Source} from './model.ts'
+
+const ref=(...args:Parameters<typeof s>):Source=>({...s(...args),checked:'2026-12-28'})
+const by='Gregory Palamas'
+const documents='Gregory Palamas: The Hesychast Controversy and the Debate with Islam'
+const monograph='Gregory Palamas and the Making of Palamism in the Modern Age'
+const pulpit='Dal pulpito al codice: la genesi dell’omiliario di Gregorio Palamas'
+const prayer='Three Chapters on Prayer and Purity of Heart'
+const homily='On Peace with One Another'
+const initial=(i:number,last:number,span:string,cue:string,minutes:number):Reading=>({
+  source:'pg151',local:['pal-peace',i,last],anchor:'page='+[5,5,6,6,7,7,7,8,8,8,8,9,9][i],span,cue,minutes
+})
+const heartRead=(i:number,cue:string,minutes:number):Reading=>({
+  source:'pg150',work:'pal-heart',local:['pal-heart',i,i],anchor:i===2?'page=588':'page=587',
+  span:'On Prayer · chapter '+(i+1)+' of 3',cue,minutes
+})
+const heartThird=heartRead(2,'Read the third chapter from the two uses of the word mind through to the last three lines at the top of the next page.',3)
+const heart:GuidePart[]=[
+  {title:'Deeper than the depths',movement:'The work of prayer',reading:heartRead(0,'Read chapter 1, pausing where Gregory moves from the virtues to prayer. Stop before the threefold mind.',3),
+    pause:'What will likeness to God prepare a person for? What does it leave undone?'},
+  {title:'Who is keeping watch?',movement:'The work of prayer',reading:heartRead(1,'The second chapter begins at the foot of the first page. Stop after the words of Isaiah on the next page. Read the language of struggle as a monk’s account of his vocation.',4),
+    pause:'Look again for the moment when the person who has striven so hard to stay with God is carried.'},
+  {title:'The door left open',movement:'The work of prayer',reading:heartThird,
+    pause:'He has used three different words for the sources of healing. Is there something that only an action can put right?'}
+]
+const peace:GuidePart[]=[
+  {title:'How many kinds of brother?',movement:'A city at odds',reading:initial(0,1,'Homily I · §§1–2','Read from the first reason for kinship through to the words of Paul about baptism. Pause before Gregory returns to the font in his own words.',3),
+    pause:'Christ has taken hold of us. In which direction would you have expected the movement to go?'},
+  {title:'The riddle of the houses',movement:'A city at odds',reading:initial(2,4,'Homily I · §§3–4','From the one bath of new birth to the two men carrying their beds. The middle of §3, including its brutal detail of violence within the city, drops out of a later form of the sermon.',4),
+    pause:'He began with one Father. How many different things does he mean by a house?'},
+  {title:'The cold lamp',movement:'A bishop arrives',reading:initial(5,7,'Homily I · §§5–7','Read through the appeal to come back. Gregory uses a disturbing analogy between sin and paralysis. Take a moment at the note on the two pools.',4),
+    pause:'When he speaks of a church with no shepherd, where has he put himself in the story?'},
+  {title:'A request for help',movement:'A bishop arrives',reading:initial(8,9,'Homily I · §§8–9','Begin when he announces that he is at last among them. Read until the end of the psalm about what the Lord will say.',3),
+    pause:'Find the first verb for what the people can do for their bishop. Does it fit the way he has spoken to them so far?'},
+  {title:'What Christ leaves in his will',movement:'An inheritance',reading:initial(10,12,'Homily I · §§10–12','From the song of the angels through the warning about judgement and the last question about seeing God. Finish at Amen.',4),
+    pause:'At the end of the sermon, go back to his riddle. Can the answer be the very condition for seeing God?'}
+]
+
+export default {
+  sources:{
+    pg151:ref('Homily I · On Peace with One Another',by,'Patrologia Graeca 151, Paris, J.-P. Migne, 1865, cols. 9–18. Complete sermon in Greek with Latin version. Public-domain scan at the Internet Archive, about 83 MB. English here is a new working translation.','https://archive.org/download/PatrologiaGraeca/Patrologia%20Graeca%20Vol.%20151.pdf','Free','Greek and Latin'),
+    pgRigo:ref(pulpit,'Antonio Rigo','Byzantine Studies 1, Edizioni Ca’ Foscari, Venice, 2026. ISBN 978-88-6969-916-0. Open access, CC BY 4.0. Chapter 6, pp. 165–188, gives both the history and a critical text with the earlier readings below it. Printed page numbers are ten behind the PDF.','https://edizionicafoscari.unive.it/media/pdf/books/978-88-6969-916-0/978-88-6969-916-0_5KwCQzf.pdf','Free','Italian and Greek'),
+    pgConflict:ref('War and Peace in the Hesychast Theology and Pastoral Practice of St Gregory Palamas','Stavros Yangazoglou','Analogia 24, from p. 127. Study of the sermon in relation to Gregory’s teaching on stillness. The account of his arrival here follows a different chronology from Rigo’s.','https://www.analogiajournal.com/wp-content/uploads/2025/12/Yangazoglou.pdf'),
+    pgHebrew:ref('Hebrews 12.14','Letter to the Hebrews','Parallel Greek texts on Bible Hub. Compare Westcott and Hort (1881) and Nestle (1904) at the relative pronoun.','https://biblehub.com/texts/hebrews/12-14.htm','Free','Greek'),
+    pgBerea:ref('Saint Gregory Palamas','Georgios Martzelos','Pemptousia, 14 November 2016. A portrait from the tradition of the Holy Mountain. Compare the chronology of his priesthood with the OCA Life.','https://pemptousia.com/2016/11/saint-gregory-palamas-the-monastery%E2%80%99s-saints/'),
+    pgRussell:ref(monograph,'Norman Russell','Oxford University Press, 2019. ISBN 978-0-19-964464-3. Publisher’s sample via Pageplace, including the discussion of the date of his death on p. 4.','https://api.pageplace.de/preview/DT0400.9780191667497_A36483138/preview-9780191667497_A36483138.pdf','Preview'),
+    pgDossier:ref(documents+': Documents Relating to Gregory Palamas','Philotheos Kokkinos, Gregory Palamas and others','Translated and introduced by Norman Russell. Translated Texts for Byzantinists 8, Liverpool University Press, 2020, xii + 488 pp. ISBN 978-1-78962-153-2. CiNii library record BC08251749.','https://ci.nii.ac.jp/ncid/BC08251749?l=en','Borrow'),
+    pgSchneider:ref('Divine Energies','Christoph Schneider','St Andrews Encyclopaedia of Theology, ed. Brendan N. Wolfe and others, 2024. §§3.3 and 4.3 on the Transfiguration and Gregory’s theology. Section 7 compares several different modern readings.','https://www.saet.ac.uk/Christianity/DivineEnergies'),
+    pgGreis:pdfDownload(ref('Gregory Palamas · review of Norman Russell’s edition','Ralph Greis','Byzantine Review 2 (2020), no. 22, pp. 131–142. The account of the Life is on pp. 134–135, the letter to Bessarion on p. 139 and the comparison of the captivity narratives on pp. 140–141. DOI 10.17879/byzrev-2020-3055. The PDF is openly available but the journal may challenge the browser.','https://ejournals.uni-muenster.de/byzrev/article/download/3055/2990/6770','Uncertain','German')),
+    pgPino:ref('Palamas in English: New Translations from Norman Russell','Tikhon Pino','Pappas Patristic Institute, 30 August 2021. Survey of the texts Russell translated, with a paragraph on each of the four letters. Its account of translations then available predates some editions listed here.','https://www.pappaspatristicinstitute.com/post/palamas-in-english-translations-from-norman-russell-liverpool-up-2020'),
+    pgStudy:ref('A Study of Gregory Palamas','John Meyendorff','Tr. George Lawrence. St Vladimir’s Seminary Press. ISBN 978-0-913-83614-9. A translation of the study first published in French in 1959.','https://svspress.com/a-study-of-gregory-palamas/','Purchase'),
+    pgAthos:ref('St Gregory Palamas as a Hagiorite','Metropolitan Hierotheos Vlachos of Nafpaktos','Pelagia, Birth of the Theotokos Monastery. Third edition, revised translation. ISBN 978-618-5269-64-7. With the contents and extract on the publisher’s page.','https://pelagia.org/en/Product/st-gregory-palamas-as-a-hagiorite-10-30-006.aspx','Purchase'),
+    pgAthosExtract:ref('The Importance of the Teaching of St Gregory Palamas','Metropolitan Hierotheos Vlachos of Nafpaktos','St Gregory Palamas as a Hagiorite. Extract from the opening chapter made available by Pelagia.','https://pelagia.org/images/extracts/stgregory-extract.pdf','Preview'),
+    pgTitus:ref('The Triads',by,'Tr. Alexander R. Titus. St Vladimir’s Seminary Press, Popular Patristics Series, Longer Works 1, 818 pp. Greek alongside the English. ISBN 978-0-88141-726-5.','https://svspress.com/the-triads/','Purchase','English and Greek'),
+    pgNew:ref('The Triads: In Defense of Those Who Practice Sacred Quietude',by,'Tr. Peter A. Chamberas. Newfound Publishing. All nine discourses. Paperback ISBN 978-1-7361167-1-5, hardback 978-1-7361167-6-0.','https://newfoundpublishing.com/product/the-triads/','Purchase'),
+    pgHomilies:ref('The Homilies',by,'Ed. and tr. Christopher Veniamin with the assistance of the Monastery of St John the Baptist, Essex. Mount Thabor, 2009, corrected reprint 2022, xxxvii + 761 pp. ISBN 978-0-9774983-4-5. CiNii library record BD13797578.','https://ci.nii.ac.jp/ncid/BD13797578?l=en','Borrow'),
+    pgPsalm:ref('Psalm 33','The Septuagint','The Septuagint, a joint project of the Greek Orthodox Archdiocese of America and the Hellenic Bible Society. See verse 9. The corresponding psalm in the New American Bible is 34.','https://www.septuagint.bible/-/psalmos-33','Free','Greek'),
+    pg1893:ref('On Prayer and Purity of Heart',by,'Philokalia, Athens, 1893, volume II. Reading text at Katholikon, chapter 28. Compare the two forms of the sentence about the Lord in the middle chapter.','https://katholikon.org/philokalia/vol-2/c28','Free','Greek'),
+    pg150:ref(prayer,by,'Patrologia Graeca 150, Paris, J.-P. Migne, 1865, cols. 1117–1121. Greek with Latin translation. Internet Archive, public-domain scan, about 87 MB.','https://archive.org/download/PatrologiaGraeca/Patrologia%20Graeca%20Vol.%20150.pdf','Free','Greek and Latin'),
+    pgChapters:ref('The One Hundred and Fifty Chapters',by,'Critical edition, translation and study by Robert E. Sinkewicz. Pontifical Institute of Mediaeval Studies, Toronto, 1988. Studies and Texts 83. ISBN 0-88844-083-9. Bibliothèque nationale de France catalogue.','https://catalogue.bnf.fr/ark%3A/12148/cb349944263','Borrow','Greek and English'),
+    pgIV:ref('The Philokalia, Volume IV','Nikodimos of the Holy Mountain and Makarios of Corinth, compilers','Tr. G. E. H. Palmer, Philip Sherrard and Kallistos Ware with others. Faber and Faber, ISBN 978-0-571-19382-0. St Vladimir’s Seminary bookstore.','https://svspress.com/the-philokalia-volume-iv/','Purchase'),
+    pgCross:ref('Philokalia Editions and Contents','Bombaxo','Comparative index. The column headed Faber English Title supplies page ranges for the English volumes. Look for Gregory Palamas in volume IV.','https://www.bombaxo.com/philokalia-editions-and-contents/','Free','English and Greek'),
+  },
+  books:{
+    peace:{title:homily,by,genre:'Own words',scope:'First sermon in Thessalonica · 12 sections',art:'palamas',
+      note:'Keep one question for each half of the sermon. How can people who have killed one another possibly be brothers? What would they lose by ceasing to be brothers? Take special care at §3. When the sermon passed from the pulpit into a book, something very local disappeared from it. [Read the riddle](#/read/pal-city) with the note on the two forms open.',
+      editions:[['pg151','Start here for the earlier form, including the houses and the bloodshed. The divisions follow the printing, with a break in §3 to give the riddle room of its own.','page=5'],['pgRigo','For the later form turn to pp. 176–186. Look below the dividing line on p. 178 for the words that have gone. The English here follows the older printing throughout.','page=186'],['pgHomilies','For a published English translation in its place at the head of the collection, borrow the Veniamin volume. The two sermons on the Transfiguration come later, at XXXIV and XXXV.']]},
+    'pal-documents':{title:documents,by:'Philotheos Kokkinos, Gregory Palamas and others',genre:'Life',scope:'Life, letters, church councils and the captivity · xii + 488 pp.',
+      note:'My first choice for the long Life. Philotheos has a cause to plead. Give him time to persuade you, then let the other documents complicate the story. Where did a monk find the authority to abandon his quiet in order to argue in public? Try the letter to Bessarion, pp. 285–288, before you read the judgements passed on him. Tikhon Pino’s guide below identifies four quite different recipients.',
+      editions:[['pgDossier','Ask for Translated Texts for Byzantinists 8. Russell’s volume brings the extensive Life by Gregory’s supporter together with letters by Gregory, documents for and against his position and accounts of his time as a captive among Muslims. For the chronology take pp. 37–51 first. Then follow one episode across the Life (§§99–101, pp. 157–170) and the letters on pp. 398 and 412. The page references follow Greis’s review.']]},
+    'pal-study':{title:'A Study of Gregory Palamas',by:'John Meyendorff',genre:'Commentary',scope:'Biography and a study of the theology',
+      note:'For the reader who wants to follow Gregory through a long controversy and ask how his account of union with God fits together. This book helped to shape the picture of him familiar to English readers. Put it beside [Norman Russell’s account](#/books/pal-reception) of how that picture was made.',
+      editions:[['pgStudy','Choose the Lawrence translation for the full study. The shorter St Gregory Palamas and Orthodox Spirituality ranges across many centuries of prayer.']]},
+    'pal-athos':{title:'St Gregory Palamas as a Hagiorite',by:'Metropolitan Hierotheos of Nafpaktos',genre:'Life',scope:'The life and teaching of a monk of Athos',
+      note:'A Hagiorite is a monk of the Holy Mountain. Here that word holds an entire interpretation of the man. Read the account of his early life in chapter 2 alongside the first chapter’s claims for his importance today. The writer has strong convictions about his opponents. Hear another voice in [the documents](#/books/pal-documents).',
+      editions:[['pgAthos','Choose the third edition for the revised English translation. The monastery supplies a detailed table of contents.'],['pgAthosExtract','Read the opening pages for the author’s understanding of what is at stake. The extract reaches the dedication of the Mother of God in the Temple.']]},
+    'pal-reception':{title:monograph,by:'Norman Russell',genre:'Commentary',scope:'A history of the modern arguments about Gregory',
+      note:'How did the teaching of a fourteenth-century archbishop become an issue for readers of the last two centuries? Try the opening of the book when a tidy distinction between a mystical East and a rational West begins to sound persuasive. The dates in the footnotes are worth reading too.',
+      editions:[['pgRussell','The free sample includes the introduction. At p. 4, note 13, Russell gives his reason for departing from the traditional year of death. Use the print ISBN for the whole book.']]},
+    'pal-pulpit':{title:pulpit,by:'Antonio Rigo',genre:'Commentary',scope:'A history of the making of the book of sermons',
+      note:'In a street of his own city Gregory can point to the very houses his listeners know. Who will know them when the book travels? Start with the page of the Greek text where the houses disappear, then go back to the account in Italian of the two processions. A fine introduction to the difference between an event and the text that survives it.',
+      editions:[['pgRigo','Open at p. 178. The fuller account of this sermon begins on p. 165. For a way into the manuscript evidence try the description of Athens, National Library of Greece, 237, in chapter 3.','page=188']]},
+    'pal-heart':{title:prayer,by,genre:'Own words',scope:'A short treatise in three parts · about a thousand words',
+      note:'There is a little trap here. If you have just read the second chapter you may want to know how to achieve so intense a state of prayer. Read the last chapter at once. It makes a gift of quite another kind of knowledge. If you have five minutes, [begin with that chapter](#/read/pal-door).',
+      editions:[['pg150','Turn to the bottom half of the page, after the short extract from the defence of the monks. The English here was made from these three chapters.','page=587'],['pgIV','For a published English translation, read Three Texts on Prayer and Purity of Heart on pp. 343–345 in the fourth volume of the Philokalia.'],['pg1893','For a second view of the Greek, try this transcription of the Athens edition. Use the older scan to check doubtful letters.']]},
+    'pal-chapters':{title:'The One Hundred and Fifty Chapters',by,genre:'Own words',scope:'Short theological texts on the created world, the human person and God',
+      note:'A long argument in very small pieces. Resist the temptation to begin and end with the most famous distinction, between divine essence and energies. What kind of creature is able even to ask a question about the one who made it? Keep that question as you pass from the natural world to the human mind.',
+      editions:[['pgChapters','For study choose Sinkewicz. The French library record gives the details of his edition of the Greek with an English translation. Use the ISBN to request it.'],['pgIV','If you already have the English Philokalia, look in volume IV, pp. 346–417. Precede it with the three short texts on prayer.']]},
+  },
+  guides:{peace,'pal-heart':heart},
+  extras:{
+    'pal-door':{person:'palamas',title:'How much has really changed?',note:'Try to imagine that the illumination in this story is quite real. What could go wrong precisely because the light was genuine?',reading:heartThird},
+    'pal-city':{person:'palamas',title:'Who demolished the houses?',note:'Listen for the same answer to two different questions. Find it before opening the note on the two versions. The preacher describes killings and the destruction of homes.',reading:initial(2,3,'Homily I · §3','Read from the one baptism to the comparison between doing harm and doing nothing. Use the note on the first half of the paragraph to hear what a later audience would have heard.',3)},
+    'pal-lamp':{person:'palamas',title:'What the flame needs',note:'Gregory has been speaking about the love of one citizen for another. The little word oil has a surprisingly exact meaning. Stay for the use he makes of the picture when he turns to his own office.',reading:initial(6,6,'Homily I · §6','Take the paragraph from the light in the lamp through to the question about obedience. The bishop is addressing people who have been killing one another.',2)},
+    'pal-sight':{person:'palamas',title:'Peace and the sight of God',note:'A Greek pronoun makes a difference to the prospects of an entire city. Hold the last paragraph against the [sermon on the mountain](#/read/mountain). What, in either place, could make a human being capable of seeing God?',reading:initial(12,12,'Homily I · §12','Read the final paragraph through to Amen. Compare the line about peace with Hebrews in the margin.',2)},
+    'pal-letters':{person:'palamas',title:'A letter in defence of leaving solitude',note:'Tikhon Pino introduces a set of letters. In which of the four would you expect to find Gregory having to answer for his own choice? The full letters are in [Norman Russell’s volume](#/books/pal-documents).',
+      reading:{source:'pgPino',span:'Palamas in English · the four letters',cue:'Begin with the paragraph introducing the four letters. Read the four numbered descriptions, ending with the letter to Anna Palaiologina. This is an introduction to the letters.',minutes:3,anchor:webText('Russell also includes four'),references:[['pgGreis','A second reader on the letter to Bessarion · p. 139','page=9']]}},
+  }
+} satisfies Batch
