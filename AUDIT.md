@@ -226,3 +226,9 @@ Visited all 64 sittings at enlarged type. Opened Greek and notes in every sectio
 [John’s study](editions/antioch.md#reading-the-preacher), the two additional passages on the meals and the synagogue and five book entries. Compared the selection in English to the Greek in print and the linked searchable file. Used Barry, p. 78, for the dates of the exiles. The account of 26 September 2007 gives 406 for the journey already under way in John’s letters in 404.
 
 The check added 17 addresses. Sixteen gave 200. Wipf & Stock gave 429 on the repeat request. Opened the Wilken product with ISBN in Chromium, together with the three Posen Library pages and the Meyer record. All five gave 200 there. Checked the older text and page anchors against the working copies. Reviewed all nine source notes in both desktop themes, 18 views including two life pages and five books, and the same nine routes on paper, 18 A4 pages. Corrected doubled headings in two second readings. Typecheck, production build, 146 tests.
+
+### Olympias and Sergia · 28 December
+
+[Two Greek texts and working translations](editions/olympias.md) with 4,348 and 2,868 English words, counting the titles. Four manuscript views checked in Florence. For the Paris rubric see the print and the catalogue. Of 23 new addresses 18 returned HTTP 200 and five USCCB chapters gave 403 to the script. Checked the 49 distinct verse targets in a desktop browser. The additional Romans 6.3 link in the study also opened on the intended verse.
+
+Checked all 24 sittings, the 58 Greek sections with their notes open, all seven shorter visits, the two books and twelve sources in the study in each of the two desktop settings. 34 print documents, 62 A4 pages. The reading copy includes the authorship question, two different readings of the silver inventory and the uncertainty at the end of Sergia §8. Build and 150 tests pass.

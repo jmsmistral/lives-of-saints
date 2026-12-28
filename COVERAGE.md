@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 126 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 444 | 60 |
-| Whole works with guides | 90 | 8 |
+| Distinct substantial works | 446 | 60 |
+| Whole works with guides | 92 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 136 extended studies
-Books · 445 entries and 91 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 900
+Books · 447 entries and 93 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 907
 
-Source records · 2912
+Source records · 2935
 Credited works of art · 202
-Sections of the studies with marginal sources · 557
-Notes on the source texts · 2524
+Sections of the studies with marginal sources · 561
+Notes on the source texts · 2582
 Terms and practices · 41
-Sittings in the reading guides · 1678
+Sittings in the reading guides · 1702
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -64,6 +64,8 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - On St Meletius of Antioch · 8 sittings
 - Homily 50 on Matthew · 7 sittings
 - Letters to Saint Olympia · 64 sittings
+- The Life of Olympias the Deaconess · 15 sittings
+- The Return of Olympias · 9 sittings
 - No One Can Harm the Man Who Does Not Injure Himself · 17 sittings
 - On Eutropius, the Eunuch, Patrician and Consul · 6 sittings
 - On the Soul and the Resurrection · 58 sittings

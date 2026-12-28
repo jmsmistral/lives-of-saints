@@ -11,6 +11,7 @@ import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {antiochNotes,meletiusLicence} from './antioch.ts'
 import {matthewNotes} from './matthew-50.ts'
+import {lifeOfOlympiasNotes,sergiaNotes} from './olympias-life.ts'
 import {eutropiusNotes,eutropiusLicence} from './eutropius.ts'
 import {harmNotes} from './harm-notes.ts'
 import {olympiaNotes} from './olympia-notes.ts'
@@ -95,6 +96,8 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   eutropius:['grc','Greek','column'],
   'on-harm':['grc','Greek','page'],
   olympia:['grc','Greek','page'],
+  'olympias-life':['grc','Greek','page'],
+  sergia:['grc','Greek','page'],
   'matthew-50':['grc','Greek','column'],
   'meletius-antioch':['grc','Greek','column'],
   meletius:['grc','Greek','column'],
@@ -168,6 +171,8 @@ export const bylines:Record<string,string>={
   eutropius:'Translated by W. R. W. Stephens · 1889',
   'on-harm':'Translated by W. R. W. Stephens · 1889',
   olympia:'Working translation from Greek for this collection, with AI assistance',
+  'olympias-life':'Working translation from Greek for this collection, with AI assistance',
+  sergia:'Working translation from Greek for this collection, with AI assistance',
   'matthew-50':'Translated by George Prevost, revised by M. B. Riddle · 1888',
   'meletius-antioch':'Working translation from Greek for this collection, with AI assistance',
   meletius:'Translated by William Moore · 1893, reprinted 1917',
@@ -333,6 +338,8 @@ export const credits: Record<string,string>={
   'nyssa-moses':'Gregory of Nyssa, Life of Moses, selections from I and II. Greek from the public-domain printing, PG 44 (1858), with the help of Migne Reading Room. AI-assisted transcription and working English checked against the scan. New headings and paragraph breaks. See the notes at II.96, 98, 235 and 321 for other readings. For a published English translation see Malherbe and Ferguson.',
   eutropius:'John Chrysostom on Eutropius, CPG 4392. Tr. W. R. W. Stephens, NPNF I, IX (1889), pp. 249–252, via Wikisource, public domain. See the print for the notes. Greek from Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. Small letters mark our subdivisions. The columns are those of J. P. Migne, Patrologia Graeca 52 (1862), cols. 391–396.',
   'on-harm':'John Chrysostom on harm, CPG 4400. Tr. W. R. W. Stephens, NPNF I, IX (1889), pp. 271–284, via Wikisource, public domain. See the print for the notes. Greek from Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. At the ends of §§6 and 17 we supplement it from J. P. Migne, Patrologia Graeca 52 (1862), cols. 467 and 480. Small letters mark our subdivisions.',
+  'olympias-life':'Anonymous, Life of Olympias, BHG 1374–1375. Greek from H. Delehaye, Analecta Bollandiana 15 (1896), pp. 409–423, public domain. English made for this collection with AI assistance, checked against the print and compared with J. Bousquet’s French of 1906. A working translation without independent scholarly review. See editions/olympias.md.',
+  sergia:'Sergia, Narration concerning St Olympias, BHG 1376. Greek from Analecta Bollandiana 16 (1897), pp. 44–51, public domain. English made for this collection with AI assistance, checked against the print and compared with J. Bousquet’s French of 1907. A working translation without independent scholarly review. See editions/olympias.md.',
   olympia:'John Chrysostom, Letters to Olympias, CPG 4405. Greek and order from Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. Repeated lines on pp. 43–44 given once. Letters 7, 9, 12, 16 and 17 translated by W. R. W. Stephens, NPNF I, IX (1889), pp. 289–303, via Wikisource, public domain. Compare the print for notes and the placement of the greeting. Other English and two supplements in brackets are AI-assisted working translations from Greek. Small letters mark our subdivisions.',
   'matthew-50':'John Chrysostom. Tr. George Prevost, revised by M. B. Riddle. NPNF I, X (1888), pp. 310–314 via Wikisource. See the print for the notes. Greek from Migne, Patrologia Graeca 58 (1862), cols. 503–510 with the help of Migne Reading Room. Public domain. AI-assisted transcription. Adjustments to paragraphing, punctuation and the capital in “hold of him”. Numbers after § as in the English. Further divisions for this guide.',
   'meletius-antioch':'John Chrysostom, In praise of Meletius, CPG 4345. Migne, Patrologia Graeca 50 (Paris, 1862), cols. 515–520. Public domain. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. See §8 for a correction. New English version with AI assistance. Local numbering.',
@@ -809,6 +816,8 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   eutropius:eutropiusNotes,
   'on-harm':harmNotes,
   olympia:olympiaNotes,
+  'olympias-life':lifeOfOlympiasNotes,
+  sergia:sergiaNotes,
   meletius:meletiusNotes,
   'ecclesiastes-iv':saleNotes,
   theology:theologyNotes,'naz-flight':flightNotes,cledonius:cledoniusNotes,'own-life':ownLifeNotes,affairs:affairsNotes,silence:silenceNotes,farewell:farewellNotes,'naz-father':parentsNotes,'naz-will':testamentNotes,'naz-gifts':giftsNotes,'naz-sister':sisterNotes,'naz-brother':brotherNotes,'naz-epigrams':nonnaNotes,'naz-siblings':familyNotes,'naz-law':lawNotes,praise:praiseNotes,
