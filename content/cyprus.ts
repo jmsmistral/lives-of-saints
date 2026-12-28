@@ -12,7 +12,7 @@ export default {
     [cy]:s('Ο Άγιος Νεόφυτος, ο Σεφέρης και η ελληνορθόδοξη παράδοση της Κύπρου','Konstantinos Cholevas','Apostolos Varnavas, official periodical of the Church of Cyprus, 85, January–February 2024. See the first paragraph, PDF p. 121.','https://churchofcyprus.org.cy/wp-content/uploads/2024/03/1.-%CE%91%CE%A0.-%CE%92%CE%91%CE%A1%CE%9D.-%CE%99%CE%91%CE%9D.-%CE%A6%CE%95%CE%92%CE%A1.-2024.pdf','Free','Greek'),
     [life]:s('Ο Ἁγίος Νεόφυτος',monastery,'The monastery’s own account, from his birth in Lefkara to the history of the community.','https://www.stneophytos.org.cy/index.php/agios-neofytos','Free','Greek'),
     neoChronology:s('Σταθμοί ιστορικής διαδρομής',monastery,'Dates in the history of the monastery. See 1183 and 1750.','https://stneophytos.org.cy/index.php/iera-moni/stathmoi-istorikis-diadromis','Free','Greek'),
-    [d]:s('Engleistra of Agios Neophytos','Department of Antiquities, Cyprus','Account of the two retreats and the dating of the paintings by an inscription in his cell.','https://www.culture.gov.cy/dmculture/DA/DA.nsf/All/d9acc92f868ef3aec2257199003296ef?Click=&OpenDocument='),
+    [d]:s('Tala, Engleistra of Saint Neophytos, sanctuary, ceiling of cave, wall painting','Department of Antiquities, Republic of Cyprus','Theodore Apsevdis, 1183. Saint Neophytos with Michael and Gabriel. Open University of Cyprus, BYZART, via the University of Bologna. Record 20.500.14008/27972.','https://historica.unibo.it/entities/publication/c422550d-9c8f-484e-ae97-f533f54c99d8','Free','English','2026-12-28'),
     [gr]:s('The “Ritual Ordinance” of Neophytus','F. E. Warren, ed.','Archaeologia 47, 1882, pp. 1–40, DOI 10.1017/S0261340900011802. Large scan of the volume, about 116 MB. Add ten to a printed page for the file page.','https://archive.org/download/sim_archaeologia-tracts-relating-to-antiquity_1882_47/sim_archaeologia-tracts-relating-to-antiquity_1882_47.pdf','Free','Greek'),
     [t]:s('Testamentary Rule of Neophytos for the Hermitage of the Holy Cross near Ktima in Cyprus',name,tr+', tr., in John Thomas and Angela Constantinides Hero, eds., Byzantine Monastic Foundation Documents IV, Dumbarton Oaks, 2000, no. 45, pp. 1338–73. PDF on the Internet Archive, 22 MB. Add 52 to a printed page.','https://archive.org/download/thomas-hero-byzantine-monastic-foundation-documents/Thomas_Hero_Byzantine%20Monastic%20Foundation%20Documents.pdf'),
     neoCoureas:s('The Foundation Rules of Medieval Cypriot Monasteries','Nicholas Coureas','Makhairas and St Neophytos. Cyprus Research Centre, Nicosia, 2003, ISBN 9963080804. Listed by Moufflon Bookshop.','https://moufflon.com.cy/product/the-foundation-rules-of-medieval-cypriot-monasteries-makhairas-and-st-neophytos/','Purchase'),
@@ -27,7 +27,7 @@ export default {
     neoJohn:s('John 5','Gospel according to John',nab,'https://bible.usccb.org/bible/john/5')
   },
   art:{
-    [k]:{file:'neoS.jpg',size:[531,767],title:'Neophytos between the archangels',maker:'Theodoros Apsevdis',date:'1183',collection:'Detail, Enkleistra of St Neophytos, Cyprus',licence:'Public domain · reproduction by Tzim78 on Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Theodore_Apsevdis_Fresco.png',checked:'2026-12-26',alt:'Neophytos faces us with his hands crossed over his breast. A hand comes to rest on each shoulder. Behind him, two wings open against blue.'}
+    [k]:{file:'neoS.jpg',size:[531,767],title:'Neophytos between the archangels',maker:'Theodoros Apsevdis',date:'1183',collection:'Detail, sanctuary ceiling, Enkleistra of St Neophytos, Tala, Cyprus',licence:'Public domain · reproduction by Tzim78 on Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Theodore_Apsevdis_Fresco.png',checked:'2026-12-26',alt:'Neophytos faces us with his hands crossed over his breast. A hand comes to rest on each shoulder. Behind him, two wings open against blue.'}
   },
   books:{
     [b]:{title:'The Testamentary Rule',by:name,genre:'Own words',art:k,scope:'A life told to the brothers who will inherit a cave, a church and a difficult garden',
@@ -102,7 +102,7 @@ export default {
         'Then there is the face of the woman asking for necessities. He wants alms given at the outer gate. He expressly refuses them to her. Chapter 19 defends the enclosure as a safe harbour. Canon 18 goes further. He fears the looks a woman might cast inside. The brothers’ safety from temptation has become a claim on a hungry stranger.',
         'His last canon makes the love by which God became human the golden key to the rest. Try that key here. James names the sister as well as the brother who lacks food and clothing. Could a community have kept its solitude and made provision for her? We have the recluse’s estimate of the danger. What danger did she run going away empty?'],
       ['How to close a tomb',
-        'In the painted cell, two hands rest on his shoulders. The wings of angels rise on either side of him. He was alive when the work was done. Later he will ask the brothers to paint over the last opening into his tomb. Many visitors, he hopes, will pass without suspecting that anyone lies there.',
+        'On the ceiling of the sanctuary, two hands rest on his shoulders. The wings of angels rise on either side of him. He was alive when the work was done. Later he will ask the brothers to paint over the last opening into his tomb. Many visitors, he hopes, will pass without suspecting that anyone lies there.',
         'He insists that his little body likes quiet. It is a tender way to speak of the flesh after death, still in some sense able to enjoy the gift it enjoyed in life. Then he gathers words from John and Paul. The tombs are within earshot of the Son of God. The dead will get up to meet him.',
         'At the Jordan he went looking for somebody in a hole in the rock. Now he is content to be the one inside, waiting to be found.']
     ],
@@ -119,7 +119,7 @@ export default {
       [t,'Chapter 19, p. 1359, and the account of the gates on p. 1360.',page(1359)],
       [t,'C18 and C20, pp. 1366–67. The questions about an alternative are ours.',page(1366)],
       ['neoJames','James 2.14–17.',at],
-      [d,'For the inscription of 1183 in the old enclosure and the two representations of the saint.'],
+      [d,'For the position of the painting, its date and the two archangels. The photograph in this record shows the sanctuary ceiling. The detail here comes from a separate reproduction.'],
       ['neoChronology','See 1183 for the painter and 1750 for the later opening of the tomb.'],
       [t,'Chapter 24, pp. 1369–70. Read through the prayer and the note of Basil the scribe, 9 May 1214.',page(1369)],
       ['neoJohn','John 5.25–29. Compare 1 Thessalonians 4.16–17.',hear],
