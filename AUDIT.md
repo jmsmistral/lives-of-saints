@@ -1,5 +1,34 @@
 # Reading copy checks
 
+## Release check · 28 December 2026 UTC
+
+For current totals see [coverage](COVERAGE.md). Entries further down record checks at earlier stages of the edition.
+
+### Local copy
+
+- Exported the tracked tree at `9073e6b` to an empty directory outside the project. Installed the locked packages with `npm ci --offline --no-audit --no-fund` from the local package cache, using Node 26.13.1 and npm 12.2.3. No global installs. npm withheld the optional macOS file watcher’s install script. The production build with typecheck and library validation succeeded. All **166 tests passed** in both copies. The generated coverage and entire `dist/` trees matched byte for byte.
+- Vite warns about the size of the main bundle. It includes the catalogue and search data (5.34 MB minified, 1.99 MB gzip in this build). The 178 files of readings load when selected. All 205 local art files decoded and their dimensions matched the credits. The browser does not need the research cache, external accounts or a remote service to display the local edition.
+- The final desktop run visited 57 routes including every opening passage, all seven comparisons, all ten thematic paths, every month, the first and last sittings in Antony, the longest name and the credits. No failed requests or requests off the local origin in that run. Reopened the corrected Neophytos reference from inside the study. Checked 165% type and 200% line spacing in dark quiet reading, reload and a further eight pages at large type. Reviewed screenshots of the fresh and returning openings, the lamp, the two comparisons, a long book and the book index.
+- Tested the three requested aliases, four further scripts or names, all seven filters together, both suggestions for short readings and return by keyboard. Confirmed separate places in the desert path and the year. An intentionally missing image, interrupted text, malformed response and late response after leaving the page were handled. Retrying the first chapter of Antony returned to the same line. In the final run axe-core 4.14.1 reported no violations on 28 light and 37 dark states under the selected WCAG A, AA and best-practice tags. These automated results cannot certify accessibility. Later reviews were desktop only, as requested.
+- On disposable local shelves tested saving and reordering a life, passage and book, private note content, an independent paper bookmark, undo, export, preview, merge twice, explicit replacement and reload. Also restored into a separate browser context with its own reading route. A marked extract did not complete the book. Inspected A4 output for the four-page order for Antony, the twelve-page year and a one-page shortlist. The private test strings were absent from the PDF text.
+
+### External references
+
+The link checker is deliberately separate from the build. It reports any response needing inspection. The cumulative pass examined **3,248 distinct destinations** after stripping fragments and combining addresses shared by records. This includes credits and licences. Of these, 217 redirected. The original pass and additions had 564 review flags. The latest result per active address, including targeted retries, gives 2,705 without a flag and **543 requiring interpretation**.
+
+| Latest check | Addresses | What the result means |
+| --- | ---: | --- |
+| HTTP 403 | 485 | 455 belong to the USCCB Bible. These passages received separate checks in the browser or against the indexed text during preparation. The closing pass opened John 9 and 11, Luke 9 and 23, Revelation 22, 2 Chronicles 20 and 2 Thessalonians 2. The other sites include academic and library services. |
+| Rate limit | 42 | 11 HTTP 429 responses and 31 deferred to respect that limit. Consulted the available records during editing. |
+| DNS or certificate | 9 | All six DNS failures and three certificate failures opened in Chromium. They include four CELT pages, two publications, the Korean journal record and the Lucca and Serbian Church pages. |
+| Response needs a browser | 7 | Three Irish biography records opened in Chromium. The Stafford landing page needed a browser. The Georgian journal title triggered a keyword match. Project MUSE and JSTOR can require verification. Access to a preview can vary. |
+
+No confirmed missing destination remained in this pass. A successful fetch does not establish the quality of an edition. Some links can still require verification, library access, a different network or a local search for the indicated words. For the Polotsk library’s change to HTTP see the note with the edition. In the fragment checks, 3,189 PDF page pointers were checked against file lengths. Viewer controls, unavailable copies and text highlights that could not be inspected automatically are outside that count. See further checks by work below. Counts are for this inspection, without a promise of future availability.
+
+One passage in Deuteronomy still gave a refusal in Chromium. Verified the text against the indexed USCCB chapter and changed the link in the note on Chrysostom to [NABRE, Deuteronomy 29.1–5](https://www.biblegateway.com/passage/?search=Deuteronomy%2029%3A1-5&version=NABRE). Opened it from “Feet and shoes” and checked both the text and the return to the note.
+
+The Cyprus government page for Neophytos returned a block notice in Chromium after an earlier successful retrieval. Changed the reader’s link to the [Department of Antiquities record in BYZART](https://historica.unibo.it/entities/publication/c422550d-9c8f-484e-ae97-f533f54c99d8) and checked that and the monastery history in the browser. The painting shows the archangels in the sanctuary. The painter’s inscription is in the cell. See the [edition note](editions/cyprus.md).
+
 ## External catalogue · 26 December 2026, UTC
 
 This is a dated inspection. Current collection totals are generated in [COVERAGE.md](COVERAGE.md). The network check is separate from the local build. A response code alone cannot establish what an edition contains.

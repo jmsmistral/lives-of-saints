@@ -2,6 +2,12 @@
 
 The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and-Orthodox-Saints-Codex-Prompt.md). Read that first. This checklist tracks work across sessions. Counts must come from the published data. Keep unpublished research out of the catalogue. Local only, no deployment or user accounts.
 
+## Current state · 28 December 2026
+
+All five phases are complete. Start with [the reading desk](http://127.0.0.1:4189/#/) or the [README](README.md). See the [calculated coverage](COVERAGE.md) and [release checks](AUDIT.md). Build, tests and the exported clean copy passed. This is a local repository with no publishing step.
+
+The handover log is historical. Earlier counts, staging paths and temporary research copies mentioned there are superseded by the tracked edition files. The final review used desktop only.
+
 ## 1 · Establish the edition
 
 - [x] Read the whole specification, inspect the folder and tools, initialise Git on main.
@@ -54,8 +60,8 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
     - [x] [Monica in conversation](editions/cassiciacum.md) · All 36 sections of the birthday dialogue, eleven sections from On Order and two retrospective notices. Check against print, distinguish selected and whole works and test the link to Confessions IX.32 and back.
     - [x] [Elizabeth of Hungary](editions/marburg.md#the-earlier-letters-and-the-first-inquiry) · Check the original letter, the first inquiry, two biographies and the route to the four women’s evidence.
     - [x] [Moses of Scetis](AUDIT.md#back-to-the-well) · Check the two narratives and the print edition, open the chapter at XIX and return to the reading.
-- [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
-- [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
+- [x] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
+- [x] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 
 ## Handover log
 
