@@ -48,6 +48,7 @@ import {aldhelmNotes,boddekenNotes,rhymeNotes,sermonNotes} from './scholastica-n
 import {alexandrianNotes,menologionNotes,metaphrastesNotes} from './alexandrian-notes.ts'
 import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
+import {lazarevoNotes} from './lazarevo-notes.ts'
 import {diveyevoNotes} from './diveyevo-notes.ts'
 import {feastNotes,erfurtNotes} from './carthage-notes.ts'
 import {lyonNotes} from './lyon-notes.ts'
@@ -131,6 +132,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   erfurt:['la','Latin','folio'],
   'spiritual-son':['ru','Russian','page'],
   sviatohirsk:['ru','Russian','page'],
+  lazarevo:['ru','Russian','page'],
   diveyevo:['ru','Russian','page']
 }
 
@@ -139,6 +141,7 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
 export const bylines:Record<string,string>={
   'spiritual-son':'Andrei Kovalevsky · new working translation from the Russian · 1882–83',
   sviatohirsk:'Andrei Kovalevsky · working translation from the Russian journal',
+  lazarevo:'Working translation from Russian with AI assistance · St Petersburg, 1860',
   diveyevo:'Chronicle of Diveyevo · translated here from the Russian printing of 1896',
   moktsevai:'The Conversion of Georgia · a shorter Georgian account',
   nune:'History of the Armenians · attributed to Moses of Chorene',
@@ -390,6 +393,7 @@ export const credits: Record<string,string>={
   'gaza-sayings':'Isaac of Thebes 1 and Ammonas 10, Greek alphabetical collection. AI-assisted English and transcription from the Greek of PG 65, Paris, 1864, cols. 240 and 121–124. Word divisions, punctuation and accents normalised. Printed note numbers omitted.',
   'spiritual-son':'Andrei Kovalevsky (1840–1901), Духовник Святогорской Успенской пустыни иеромонах Иоанникий. Душеполезное чтение, 1882 III, pp. 452–483 and 1883 I, pp. 37–68. Both instalments, including the printed notes. Russian transcribed from the public-domain printings. Spacing, paragraph breaks and some punctuation adjusted. Section titles supplied here. New AI-assisted English working translation. Check a difficult reading against the scan.',
   sviatohirsk:'Andrei Kovalevsky, two biographical sketches in Душеполезное чтение. John the Recluse, 1874 I, pp. 310, 331, 400–402. Archimandrite Herman, 1893 I, pp. 192–193. Selected passages from the public-domain printings. Transcribed here, with line breaks, spacing and some punctuation adjusted. New AI-assisted working translation for this reader. The headings give the subject of the sketch.',
+  lazarevo:'Повесть об Ульянии Муромской. Attributed to Druzhina Osoryin. In Памятники старинной русской литературы I, ed. N. Kostomarov, St Petersburg, 1860, pp. 63–67. Public domain. Russian in modern letters with punctuation, paragraphs and numbering supplied. New AI-assisted English working translation. The notes indicate readings taken with the help of M. O. Skripil’s comparison of the copies.',
   diveyevo:'L. M. Chichagov (later Metropolitan Seraphim), compiler. Летопись Серафимо-Дивеевского монастыря. Moscow, 1896, selections from II, III, XI, XII and XVII. Public Domain Mark on the scan at Wikimedia Commons. Russian in modern spelling, punctuation and paragraphs supplied. New AI-assisted English working translation. For the whole Chronicle in English look for Ann Shukman’s translation.',
   feast:'Augustine of Hippo. Sermons 280, 281 and the short form of 282 on the feast of Perpetua and Felicity. Latin from J.-P. Migne, Patrologia Latina 38 (1845), cols. 1281–1286. Public domain. Running titles, summaries, references and notes omitted. Paragraphs supplied. New AI-assisted working translation. Compare Hill for a published English translation.',
   erfurt:'Augustine of Hippo. Erfurt 1, longer form of Sermon 282, from UB Erfurt, Dep. Erf., CA 12° 11, ff. 132v–135r. Public domain. Abbreviations expanded, spelling lightly regularised, punctuation and paragraph breaks supplied. Section numbers and comparison with Clemens Weidmann’s edition of 2008. AI-assisted reading text and working translation. A published English version is available in Cobb, ch. 5.',
@@ -479,6 +483,16 @@ export const credits: Record<string,string>={
 
 // Indexed to the text, so a passage opened on its own gets the same care as a chapter in sequence.
 export const introductions: Record<string,[index:number, note:string][]>={
+  lazarevo:[
+    [0,'The son to whom this Life is attributed was born long after these first events. In a household which owned other people, notice who gets to speak. The aunt’s alarm about the fasting of a child deserves a hearing.'],
+    [4,'The household tells of long vigils and a visit from a saint. Its praise of endurance offers no timetable for prayer or sleep.'],
+    [8,'Famine is followed by an epidemic. Read for the complicated loyalties of the carers. No one needs to go hungry or risk infection to pray for a neighbour.'],
+    [11,'The account moves swiftly from two bereavements to bodily practices which can cause real harm. They belong to this Life. Grief deserves help, food, warmth and rest.'],
+    [14,'An icon in church and a second frightening encounter at home. The teller will speak both of what she told him and of what he witnessed.'],
+    [18,'This second famine includes a brief and distressing account of what people ate to stay alive.'],
+    [23,'The woman giving her last instructions has just received Communion. She speaks of what she thinks God asks of the sick. Illness can make even a word impossible.'],
+    [25,'What follows is a family account of the finding of relics and of visits to a grave. These reports promise no medical result.']
+  ],
   moktsevai:[[0,'These few pages bring us from the deaths of women fleeing a king to the death of Nino.'],[2,'An official uses his sword to frighten the people. Force cannot bring about an act of faith.']],
   nune:[[0,'A word missing from the English changes the story. Read the promise near the end as a promise to worship the God of Nuné. The text printed in 1900 is left as it stands. Healing here belongs to the narrative. A sick person needs care whatever their faith.']],
   nouni:[[2,'This passage remembers a life of prayer, without giving us a timetable to follow.']],
@@ -867,6 +881,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     3:['Two Thursdays','On the first Thursday the Church remembers the Last Supper. On the Thursday after Pascha she rejoices in the Resurrection. The monk is absent from the cave for both. What does the last sentence add to our understanding of his way of keeping the feast? The Russian word for the danger his brothers fear is прелесть. A man could be deceived precisely in his hopes of becoming holy.',[['ioTh','The first Thursday · the supper'],['ioBright','The second · Bright Week'],['ioDirection','Asking for guidance · Orthodox Church in America']]],
     4:['Within a day','At the end of the preceding paragraph Kovalevsky writes 20 October 1850. The same writer in his Life of Ioannikios has the 21st. Compare the two men’s memories of what Arseny was able to give them.',[['ioHerman','20 October · the paragraph before this one','page=224'],['ioSonA','21 October · p. 467','page=467']]]
   },
+  lazarevo:lazarevoNotes,
   diveyevo:diveyevoNotes,
   feast:feastNotes,
   erfurt:erfurtNotes,

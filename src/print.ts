@@ -82,7 +82,7 @@ export function printReference(ref:string|Reading){
 }
 // Where a number locates the exact reading, the question is more useful
 // beside a paper book than repeated directions for navigating the website.
-const numbered=new Set(['life-of-antony','life-of-martin','life-of-teresa','passion','life-of-macrina',
+const numbered=new Set(['life-of-antony','life-of-martin','life-of-teresa','passion','life-of-macrina','yuliania',
   'life-of-benedict','possidius','mary-of-egypt','confessio','zita-lucca','isidore-madrid','confessions','antony-letters','interior-castle'])
 function paperAlternative(book:string,[id,invitation]:[string,string]){
   const stop=stops[id]

@@ -11,29 +11,30 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 126 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 450 | 60 |
-| Whole works with guides | 92 | 8 |
+| Distinct substantial works | 452 | 60 |
+| Whole works with guides | 93 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 136 extended studies
-Books · 451 entries and 93 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 912
+Books · 453 entries and 94 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 920
 
-Source records · 2952
+Source records · 2986
 Credited works of art · 202
-Sections of the studies with marginal sources · 565
-Notes on the source texts · 2582
+Sections of the studies with marginal sources · 569
+Notes on the source texts · 2610
 Terms and practices · 41
-Sittings in the reading guides · 1702
+Sittings in the reading guides · 1711
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
 
 - Life of St Anthony · 22 sittings
 - The Life of the Holy & Righteous Juliana of Lazarevo · 6 sittings
+- The Life of Juliana of Lazarevo · 9 sittings
 - On the Life of St Martin · 9 sittings
 - Matushka Olga Michael of Alaska · 5 sittings
 - The Life of St. Teresa of Jesus · 41 sittings
