@@ -115,9 +115,9 @@
   .reader .original .textual-note{margin:.8em 0 1.1em;padding:0 0 0 .85em;border-left:.7pt solid var(--gold)}
   .reader .original .textual-note summary{list-style:none;margin-bottom:.25em;padding:0;font-size:10pt}
   .reader .original .textual-note p{margin:0;padding:0;border:none;font-size:10.75pt;line-height:1.29}
-  .reader .original .collation{margin:.2em 0 0;gap:.16em .9em}
-  .reader .original .collation a{font-size:9.5pt;padding:0}
-  .reader .original .collation svg{display:none}
+  .reader .collation{margin:.2em 0 0;gap:.16em .9em}
+  .reader .collation a{font-size:9.5pt;padding:0}
+  .reader .collation svg{display:none}
   .reader .original .plate{display:flex;align-items:center;justify-content:center;gap:6mm;max-width:none;margin:4mm 0;break-inside:avoid}
   .reader .original .plate .frame{display:block!important;width:min(45%,calc(var(--ratio) * 51mm));margin:0;padding:1.2mm;flex:none}
   .reader .original .plate .frame span,.reader .original .plate .frame::after,.reader .original .plate a svg{display:none}

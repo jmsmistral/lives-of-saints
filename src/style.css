@@ -267,6 +267,8 @@ details .kicker{margin:2em 0 1em}
 .original .textual-note p{font-size:var(--small);line-height:1.48;color:var(--soft);margin:.3rem 0 .4rem .23rem;padding-left:1em;border-left:1px solid var(--gold)}
 .collation{display:flex;flex-wrap:wrap;gap:.3rem 1.15em;margin-left:1.15em}
 .collation .under{padding:.3em .1em;text-wrap:balance}
+.collation.further{gap:.18rem 1.2rem;margin:.6em 0 0;align-items:baseline}
+.collation.further a{font-size:calc(.94rem * var(--factor));line-height:1.45;text-wrap:pretty}
 .source-end{text-align:center;margin-top:2em}
 .source-end .fleur{margin:0 auto .75rem}
 .source-end .under{display:inline-block;margin:.4em .5em;text-wrap:balance;max-width:calc(100% - 1em)}

@@ -217,6 +217,17 @@ function nextPart(id:string) {
   return `<div class="closing">${next?link('read/'+stopId(book,index+1),'Next · '+esc(next.title)+' '+icon('arrow'),'button'):mark('books/'+book)}
     ${link('books/'+book,'Contents &amp; place','under')}</div>`
 }
+// Sources beside a passage opened elsewhere would otherwise be visible only
+// in the edition dialog. In the local texts the notes sit beside the words.
+function comparisons(r:Reading){
+  if(r.local||!r.references?.length)return ''
+  const links=r.references.map(([id,label,at])=>{
+    const {access}=sources[id]
+    const linkText=esc(label)+(access==='Free'?'':' · '+access)
+    return ext(sourceHref(id,at),linkText,'under')
+  })
+  return `<div class="collation further" role="group" aria-label="For comparison">${links.join('')}</div>`
+}
 export function passage(id:string,visit?:Visit){
   const r=reading(id), p=personFor(id), rec=stops[id], s=sources[r.source], key='read/'+id
   const skip=rec?.part.skip, skipKey=skip&&(visit?.route.steps.find(x=>x.read===skip[0])?.key??'read/'+skip[0])
@@ -251,8 +262,8 @@ export function passage(id:string,visit?:Visit){
     ${local?`<article class="original prose" aria-label="Source text" aria-busy="true"><p class="opening-text" role="status">Opening the text…</p>${goSource(r,'Open the reference edition','under')}</article>`:''}
     ${r.second&&local?'<div class="second-reading">':''}
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,r.second.action?undefined:'Open second text')}</div>`:''}
-    ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}</div>`:''}
-    ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${editorialLine(rec.part.pause)}</p></div>`:''}
+    ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}${comparisons(r)}</div>`:''}
+    ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${editorialLine(rec.part.pause)}</p>${comparisons(r)}</div>`:''}
     ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}
     ${r.second&&local?'</div>':''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div>${visit?'':`<p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`}`:''}

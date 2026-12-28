@@ -255,3 +255,9 @@ For a printed study, expand **Sources and further reading** to include the evide
 [Martin of Tours](editions/tours.md) · 97 pairs of English and Latin passages with a note at each, in 42 sittings. The age at baptism, the conflicting chronology of the trial at Trier and the words of the prayer in III.12 each need a distinction between editions. The last sentence of the letter to Bassula is bracketed in Halm. The new text checks follow the printed page references in both series, including the second set of images of pp. 158–159.
 
 Opened the Amiens reading and every sitting in the three books in Chromium, light at 1,360 and dark with enlarged text at 1,140. Expanded the Latin and notes and measured for overflow. Inspected the dream, the longer prayer and Trier, then all six marginal references at 1,440 and 1,280. Eleven print routes. Replaced generic chapter directions with the questions on the two new printed plans. The final 29 A4 pages included all 23 questions in the Dialogues in three sheets. Reviewed the pages, text extraction and breaks. The link review queue stayed at 565 after 51 additional destinations. Build and all 158 tests passed.
+
+### In Kwethluk
+
+See [the source distinctions and limits](editions/kwethluk.md). All eleven new addresses returned HTTP 200. Confirmed the individual words and verse targets in Galatians 3, Mark 5 and Acts 9 in the desktop browser. The thesis abstract opens, with access to the PDF marked uncertain. No use of uninspected pages.
+
+At 1,440 and 1,280 opened all six notes and inspected the study and family history. At 1,360 and 1,140 checked the first reading, the related visits, books and both new guides throughout, in light and in dark with enlarged type. Checked 13 A4 documents. Brought the supporting references for 43 external readings up to the question itself. Opened all 43 at both desktop settings and printed six including the final reading of Olga’s office.
