@@ -37,7 +37,7 @@ function citation(r:Reading,showCue=false,short=false):string{
   const id=edition(r), s=sources[id]
   const credit=short?'':`<div class="paper-work">${esc(s.by)} · <cite>${esc(s.title)}</cite></div>
     <div class="paper-edition">${esc(imprint(id,r.local?.[0]))}</div>`
-  return `${credit}<div class="paper-locator">${r.local?.[0]==='confessions'&&r.source==='conf9'?'Book IX · ':''}${locator(r.span)} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>
+  return `${credit}<div class="paper-locator">${r.local?.[0]==='confessions'&&r.source==='conf9'?'Book IX · ':''}${locator(r.span,short?'':s.title)} · ${access(id,!!r.local,id===r.source?r.anchor:undefined)}</div>
     ${showCue?'<p>'+esc(r.cue)+'</p>':''}${r.second?citation({...r.second,minutes:0},showCue):''}`
 }
 function label(text:string){

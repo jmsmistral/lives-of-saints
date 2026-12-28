@@ -9,7 +9,17 @@ export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('
 const withArrow=(label:string,dir:'arrow'|'external')=>label.replace(/[^ ]+$/,last=>`<span class="with-arrow">${last} ${icon(dir)}</span>`)
 export const arrowTitle=(text:string)=>withArrow(esc(text).replaceAll(' ·','&nbsp;·'),'arrow')
 // Keep the number with a short label, even when a title wraps.
-export const locator=(s:string)=>esc(s)
+// Keep the full locator on a bookmark or a path step. On a page that
+// already names the work, only the part after that title is needed.
+export function afterTitle(span:string,title:string){
+  if(!title||!span.startsWith(title))return span
+  const tail=span.slice(title.length)
+  if(tail.startsWith(' · '))return tail.slice(3)
+  if(/\d$/.test(title)&&/^[.:]\d+(?:–\d+)?$/.test(tail))
+    return (tail.includes('–')?'Verses ':'Verse ')+tail.slice(1)
+  return span
+}
+export const locator=(s:string,title='')=>esc(afterTitle(s,title))
   .replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
   .replace(/\b(Letters?|Orations?|cols?\.|pp?\.) (?=\d|<span class="range">\d)/g,'$1&nbsp;')
   .replaceAll(' ·','&nbsp;·')
@@ -115,7 +125,7 @@ export function sourceLinks(r:Reading) {
     for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(JSON.stringify(citation),citation)
   }
   const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+citationList(witnesses.values()):''
-  return refEntry([r.source,r.span+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further
+  return refEntry([r.source,afterTitle(r.span,sources[r.source].title)+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further
 }
 export function recognition(p:Person){
   const groups=new Map<string,string[]>()

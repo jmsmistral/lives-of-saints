@@ -11,6 +11,7 @@ import {ownLifeNotes} from './own-life-notes.ts'
 import {farewellNotes} from './farewell-notes.ts'
 import {antiochNotes} from './antioch.ts'
 import {macNotes,eveningNotes,riverNotes} from './macrina-notes.ts'
+import {ogle,homeNotes,caseNotes,pilgrimNotes,womenNotes} from './nyssa-letters.ts'
 import {resurrectionNotes} from './resurrection-notes.ts'
 import {meletiusNotes} from './meletius.ts'
 import {fifthEdition,makingEdition} from './nyssa-texts.ts'
@@ -77,6 +78,8 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   silence:['grc','Greek','column'],
   'own-life':['grc','Greek','column'],affairs:['grc','Greek','column'],
   farewell:['grc','Greek','column',[14,19,22,23,25,26]],
+  'nyssa-home':['grc','Greek','column'],'nyssa-case':['grc','Greek','column'],
+  'nyssa-pilgrim':['grc','Greek','column'],'nyssa-women':['grc','Greek','column'],
   mac:['grc','Greek','column'],
   'basil-lamp':['grc','Greek','column'],
   'naz-nets':['grc','Greek','page'],
@@ -142,6 +145,10 @@ export const bylines:Record<string,string>={
   mac:'Translated by W. K. Lowther Clarke · 1916',
   'basil-lamp':'Basil of Caesarea · translated by Blomfield Jackson · 1895',
   'naz-nets':'Epigrams on Naucratius · English prose by W. R. Paton, 1917',
+  'nyssa-home':'Translated by H. C. Ogle · 1893, reprinted 1917',
+  'nyssa-case':'Translated by H. C. Ogle · 1893, reprinted 1917',
+  'nyssa-pilgrim':'Translated by William Moore · 1893, reprinted 1917',
+  'nyssa-women':'Translated by William Moore · 1893, reprinted 1917',
   resurrection:'Translated by William Moore · 1893, reprinted 1917',
   'human-image':'Translated by Henry Austin Wilson · 1893, reprinted 1917',
   'meletius-antioch':'Working translation from Greek for this collection, with AI assistance',
@@ -278,6 +285,7 @@ export const plates:Record<string,Record<number,string>>={
   debre:{0:'tekleField',3:'tekleBirds'}
 }
 
+const nyssaLetters=' English via Wikisource, without editorial notes. Greek from Migne, PG 46 (1863), via Migne Reading Room. Public domain. AI-assisted transcription checked against print. New headings and paragraph breaks.'
 export const credits: Record<string,string>={
   moktsevai:'Passage relating to Nino in the MS. entitled ‘The Conversion of Georgia’, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 61–64. Public domain. AI-assisted transcription of their whole extract. Brackets, variant names and gaps as in print. Fresh headings and some changes to punctuation and paragraphs. See the scan for notes.',
   nune:'Passage relating to Nino in the Armenian History of Moses of Chorene, in the Wardrops’ Life of St. Nino, Oxford, 1900, pp. 65–66. Public domain. AI-assisted transcription of this English extract, with new headings and paragraphing. Read the note on a discrepancy in the promise on p. 65.',
@@ -297,6 +305,10 @@ export const credits: Record<string,string>={
   affairs:'Gregory of Nazianzus, On His Own Affairs, II.1.1. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 969–1017. Public domain. Working translation and transcription with AI assistance. Line numbers follow the Greek. English line breaks, grouping, titles and minor changes to Greek punctuation and accents are editorial.',
   'own-life':'Gregory of Nazianzus, On His Own Life, II.1.11. Greek from Migne, Patrologia Graeca 37 (Paris, 1862), cols. 1029–1166. Public domain. Working translation and transcription with AI assistance. Lines refer to this Greek printing. English line breaks, groupings, titles and minor changes to Greek punctuation and accents are editorial.',
   farewell:npnfCredit+' Oration XLII, pp. 385–395. The notes flag the wording at §§15 and 20. Greek at §§15, 20, 23, 24, 26–27 from Patrologia Graeca 36 (1858), cols. 476, 481, 485, 488–492. Public domain. Transcribed and collated with AI assistance. Minor changes to punctuation and accents.',
+  'nyssa-home':ogle+' III, pp. 529–530. PG 46, VI, cols. 1033–1036.'+nyssaLetters,
+  'nyssa-case':ogle+' IV, p. 530. PG 46, VII, cols. 1036–1037.'+nyssaLetters,
+  'nyssa-pilgrim':fifthEdition+' On Pilgrimages, pp. 382–383. PG 46, II, cols. 1009–1016.'+nyssaLetters,
+  'nyssa-women':fifthEdition+' XVII, pp. 542–545. PG 46, III, cols. 1016–1024.'+nyssaLetters,
   resurrection:fifthEdition+' Dialogue, pp. 430–468, via Wikisource. Shorter paragraphs. Without the editorial outline or printed notes. Greek at selected passages from Migne, Patrologia Graeca 46 (1863), cols. 12–160, with the help of Migne Reading Room. The English and Greek sometimes differ. Both public domain. AI-assisted transcription. Numbers for this guide.',
   'human-image':makingEdition+' On the Making of Man, XXVIII and XXIX, pp. 419–422, via Wikisource. Complete chapters without footnotes. Public domain.',
   'meletius-antioch':'John Chrysostom, In praise of Meletius, CPG 4345. Migne, Patrologia Graeca 50 (Paris, 1862), cols. 515–520. Public domain. Greek with the help of Δρόμοι της Πίστης, Ψηφιακή Πατρολογία, Cultural Heritage Management Lab, University of the Aegean, © 2006. Free use with attribution. See §8 for a correction. New English version with AI assistance. Local numbering.',
@@ -764,6 +776,7 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
   'naz-caesarius':cGregory,'basil-caesarius':cBasil,
   'naz-letters':nazianzenNotes,'naz-lent':lentNotes,'naz-night':nightNotes,'basil-pontus':pontusNotes,
   mac:macNotes,'basil-lamp':eveningNotes,'naz-nets':riverNotes,
+  'nyssa-home':homeNotes,'nyssa-case':caseNotes,'nyssa-pilgrim':pilgrimNotes,'nyssa-women':womenNotes,
   resurrection:resurrectionNotes,
   'meletius-antioch':antiochNotes,
   meletius:meletiusNotes,

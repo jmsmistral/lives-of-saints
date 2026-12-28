@@ -27,7 +27,7 @@ const sources={
   yrRaise:s('I believe in the resurrection of the body','Catholic Church','Catechism of the Catholic Church, article 11, §§988–991. Vatican English text.','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_11.index.html','Free','English',day),
   yrEver:s('Eternal Life','Thomas Hopko','The Orthodox Faith, I, Doctrine and Scripture. The Symbol of Faith. Orthodox Church in America.','https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/the-symbol-of-faith/eternal-life','Free','English',day),
   yrFurnace:chapter('Malachi 3','malachi/3'),
-  yrContents:s('Contents of Volume V','Philip Schaff and Henry Wace, eds.','Nicene and Post-Nicene Fathers, second series. 1917 reprint. See parts III and V, and note 1 at the foot. PDF, about 72 MB.','https://archive.org/download/selectlibraryofn05scha/selectlibraryofn05scha.pdf','Free','English',day),
+  yrContents:s('Contents of Volume V','Philip Schaff and Henry Wace, eds.','Nicene and Post-Nicene Fathers, second series. 1917 reprint. See parts III, V and VI, and note 1 at the foot. PDF, about 72 MB.','https://archive.org/download/selectlibraryofn05scha/selectlibraryofn05scha.pdf','Free','English',day),
   yrDialogue:fifth(title,'The dialogue is on pp. 430–468, after two pages outlining the argument.'),
   yrWiki:s(title,nyssen,'Tr. William Moore. Wikisource, NPNF second series, V, with the printed notes. A few misreadings. Compare with the scan.','https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers%3A_Series_II/Volume_V/Philosophical_Works/_On_the_Soul_and_the_Resurrection/On_the_Soul_and_the_Resurrection','Free','English',day),
   yrG:pg46('Περὶ ψυχῆς καὶ ἀναστάσεως · On the Soul and the Resurrection','Cols. 12–160.'),

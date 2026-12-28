@@ -2,7 +2,7 @@ import {books,distinctWorks,extras,guides,lives,people,personFor,reading,selecti
 import {beside} from '../content/companions.ts'
 import {interests,questions} from '../content/finding.ts'
 import {reader} from './store.ts'
-import {act,arrowTitle,divider,editorialLine,esc,ext,link,mark,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
+import {act,arrowTitle,divider,editorialLine,esc,ext,link,mark,reflection,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
@@ -136,7 +136,7 @@ function resultBooks(state:BookState){
         <h2>${link('books/'+id,arrowTitle(b.title))}</h2>
         <div class="meta">${esc(b.by)}</div>
       </div>
-      <div><p>${editorialLine(state.borrow?b.borrow??'':b.note)}</p>
+      <div>${reflection((state.borrow?b.borrow??'':b.note).split(/\n\n+/))}
         <div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
         <div class="choice">${parts?
           link(resume?last:'read/'+stopId(id,0),resume?'Resume':'First sitting','under')+'<small>'+esc(guideLength(id))+'</small>':
@@ -288,7 +288,7 @@ export function bookPage(id:string){
       ${smallAction('copy','Copy book link','copy',key)}
     </div>
     ${marker?`<p class="personal private">${esc(marker)}</p>`:''}
-    <p class="prose">${editorialLine(b.note)}</p>
+    <div class="prose">${reflection(b.note.split(/\n\n+/))}</div>
     ${versions.map(k=>`<p class="meta">${b.abridges?'For the full text':'For the abridgement'} · ${link('books/'+k,arrowTitle(books[k].title.split(' · ')[0]),'under')} · ${esc(guideLength(k))}</p>`).join('')}
     ${companion(id)}
     ${readingOrder(id,last)}

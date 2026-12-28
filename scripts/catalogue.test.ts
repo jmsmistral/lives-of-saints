@@ -181,3 +181,14 @@ test('Reading orders and pauses render editorial links and give each sitting its
   }
   assert.match(bookPage('kartli'),/href="#\/read\/kartli-8"[^>]*>the two hosts/)
 })
+
+test('Book notes keep paragraph breaks and a neighbouring title need only appear once',()=>{
+  const notes=bookPage('nyssa-letters').match(/<div class="prose">([\s\S]+?)<\/div>/)?.[1]??''
+  assert.equal(notes.match(/<p>/g)?.length,3)
+  assert.match(notes,/href="#\/read\/nyssa-pilgrim"/)
+  const top=passage('nyssa-pilgrim').match(/class="local-head">([\s\S]+?)<\/p>/)?.[1]??''
+  assert.equal(top.match(/On Pilgrimages/g)?.length,1)
+  assert.match(top,/382–383/)
+  assert.match(passage('king'),/Verses [^<]*<span class="range">35–40/)
+  assert.equal(reading('king').span,'Matthew 25:35–40')
+})

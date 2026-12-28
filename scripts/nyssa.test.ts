@@ -209,3 +209,26 @@ test('At the bedside the printing and the Greek can be compared from either shor
   assert.match(poems,/epigrams-347.jpg/)
   assert.match(poems,/class="stanza"/)
 })
+
+test('Four whole letters retain both orders, Greek columns and context for the words about hatred',()=>{
+  for(const [id,count,page] of [['nyssa-home',3,549],['nyssa-case',3,550],['nyssa-pilgrim',6,402],['nyssa-women',12,562]] as const){
+    const r=reading(id), data=rows(id)
+    assert.equal(passageBooks[id],'nyssa-letters')
+    assert.deepEqual(r.local,[id,0,count-1])
+    assert.equal(data.length,count)
+    assert.equal(r.anchor,'page='+page)
+    for(const [i,[head,en,gr]] of data.entries()){
+      assert.match(head,/ · 10\d\d(–10\d\d)?$/)
+      assert.ok(gr&&en&&!/[a-zA-Z]/.test(gr))
+      assert.ok(textualNotes[id][i])
+    }
+  }
+  const r=reading('nyssa-women'), html=readingHtml(r,rows('nyssa-women'))
+  assert.match(r.lead!,/hatred of Jews/)
+  assert.match(html,/τοὺς Ἰουδαίους/)
+  assert.match(html.replace(/<[^>]*>/g,''),/Matthew 5\.43–44/)
+  assert.ok(html.includes(sources.philMatthew.url+'#48005043'))
+  assert.match(html,/Nostra aetate/)
+  assert.match(html,/Tikhon on the Good Samaritan/)
+  assert.match(textualNotes['nyssa-case'][2][1],/Hierius/)
+})

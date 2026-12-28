@@ -46,7 +46,7 @@ export function front(p:Person,resuming=false) {
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
       <div class="reading-ticket">${printEdition(r)}
-        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span)}</span></div>
+        <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span,s.title)}</span></div>
         <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
         <div class="actions">
           ${resuming?link(key,'Resume reading '+icon('arrow'),'button'):r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
@@ -110,7 +110,7 @@ function reopenReading(last:string,id:string,visit?:Visit){
         <p class="subtitle">${esc(subtitle)}</p>
         <div class="return-prompt">${reflection([prompt])}</div>
         <div class="reading-ticket">${printEdition(r)}
-          <div class="rubric">${icon('book')}<span>${esc(b?.by??s.by)} · ${locatorLine} · ${locator(r.span)}</span></div>
+          <div class="rubric">${icon('book')}<span>${esc(b?.by??s.by)} · ${locatorLine} · ${locator(r.span,stop?'':s.title)}</span></div>
           <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
           <div class="actions">${link(last,'Resume reading '+icon('arrow'),'button')}${save('read/'+id)}${note('read/'+id)}</div>
           <div class="more">${back}${!r.local?goSource(r,'Open passage','under'):''}</div>
@@ -189,7 +189,7 @@ export function together(id:string) {
       const p=personFor(read)!, r=reading(read), s=sources[r.source]
       return `<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
       <p class="prose">${esc(moment)}</p>
-      <div class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${locator(r.span)}</div>
+      <div class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${locator(r.span,s.title)}</div>
       ${printEdition(r)}<div class="actions">${link((path?key+'/':'read/')+read,'Reopen passage','under')}${act('reading-source','Source','under',read)}${note('read/'+read)}</div>
       </article>`
     }).join('')}</div>
@@ -229,15 +229,16 @@ export function passage(id:string,visit?:Visit){
   const parent=rec?link('books/'+rec.book,esc(bookTitle).replaceAll(' ·','&nbsp;·'))+
     '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,(signed?'By ':'')+esc(p.name)):''
   const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
+  const besideTitle=rec&&bookTitle===s.title?'':s.title
   const citation=rec&&bookTitle===s.title?esc(rec.part.movement):`<cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>`
   const introduction=lead?`<p class="before-text">${editorialLine(lead)}</p>`:''
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
     ${titlePage(parent,esc(title))}
-    ${local?`<div class="local-head"><p>${signed?'':esc(s.by)+'&nbsp;· '}${citation}&nbsp;· ${locator(r.span)}</p>
+    ${local?`<div class="local-head"><p>${signed?'':esc(s.by)+'&nbsp;· '}${citation}&nbsp;· ${locator(r.span,besideTitle)}</p>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div></div>
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· ${citation}</div>
-      <div class="locator">${locator(r.span)}</div>
+      <div class="locator">${locator(r.span,besideTitle)}</div>
       <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div>
       ${introduction}<p>${esc(r.cue)}</p>
       ${skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
