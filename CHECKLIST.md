@@ -48,12 +48,12 @@ The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and
 - [x] [Olga of Kwethluk](editions/kwethluk.md) · six readings, five further books, the Church Life in six sittings and the feast in eight. Check interviews, calendar, two printings of the paper, scope of the thesis record and desktop comparison links.
 - [x] [Gregory in Thessalonica](editions/palamas.md) · Read the full sermon on peace in the earlier form, compare both versions and read three chapters on prayer with the Greek and notes. Expanded to eleven works, including the contemporary Life and sixteen paired passages.
 - [x] [The mountain and two processions](editions/palamas.md#the-city-and-the-mountain) · Full Transfiguration sermon, two passages from Philotheos and the whole of On Divine and Deifying Participation in Anderson’s English, with a guide. Twelve works for Gregory in all.
-- [ ] Review the shortest lists in the opening sequence for independent context, the best first book and reliable links.
+- [x] Review the shortest lists in the opening sequence for independent context, the best first book and reliable links.
     - [x] Revisit Juliana, Martin, Olga, Bakhita, Mariam Thresia, Porphyrios, Teresa and Gregory Palamas with reading witnesses, new recommendations and comparison of the selected passages. See AUDIT.md for each addition.
     - [x] [Monica’s epitaph](editions/ostia.md) and the photograph of the actual fragment, Latin and English together on paper.
     - [x] [Monica in conversation](editions/cassiciacum.md) · All 36 sections of the birthday dialogue, eleven sections from On Order and two retrospective notices. Check against print, distinguish selected and whole works and test the link to Confessions IX.32 and back.
     - [x] [Elizabeth of Hungary](editions/marburg.md#the-earlier-letters-and-the-first-inquiry) · Check the original letter, the first inquiry, two biographies and the route to the four women’s evidence.
-    - [ ] Check Moses of Scetis against the two narratives and the best first edition.
+    - [x] [Moses of Scetis](AUDIT.md#back-to-the-well) · Check the two narratives and the print edition, open the chapter at XIX and return to the reading.
 - [ ] Exercise all reader tests in the specification, including search variants and difficulty, notes/restore, external returns, finishing an extract, switching routes, long names, missing art, large type, keyboard, reduced motion, dark and print. Inspect remaining desktop captures.
 - [ ] Run typecheck, tests and production build. Write calculated coverage, credits and README. Record remaining limits precisely. Save local Git checkpoints and leave a working local reading route.
 

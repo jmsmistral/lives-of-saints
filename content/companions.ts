@@ -42,6 +42,7 @@ export const companionForBook:Record<string,string>={
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
   'marburg-commission':'marburg-coin',
+  'lausiac-history':'moses-river',
   'basil-letters':'basil-elias',
   'nyssa-song':'olympias-request',
   olympia:'maruthas',
