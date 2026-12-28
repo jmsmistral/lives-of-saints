@@ -200,3 +200,9 @@ Opened every selection at 1440 and again at 1280 in dark with enlarged type. Exp
 ### Basil and the wrong letter
 
 Four letters, 2,324 words in English. [The Greek columns and the English pages](editions/cappadocia.md#the-two-gregories). Seven new web destinations returned HTTP 200. Checked the verses in Sirach, Isaiah, John, Philippians and Matthew in a browser. At 1440 and 1280 the notes and all Greek sections fit. Inspected the “to you” note on screen. Eight A4 pages. The closing panel on the shorter of the letters shares a final sheet with the edition credit. Its action originally repeated the heading of the panel. Changed the action to name the life, checked the result on Basil, Gregory and Macrina and followed the link on both desktop sizes. 139 tests.
+
+### Gregory’s garden and Olympias’s commission
+
+28 December. Gregory’s first reading is now the complete bilingual section in the arbour. Rechecked the p46, p47 and p49 anchors and δρομεύς at col. 980 B. The new study leads to the sources of the dialogue, the letters, Moses, the sermons and the dispute with Basil. Five new destinations returned HTTP 200, including the complete bilingual volume of sermons from SBL. Checked the publication details and openings for Gray and Meredith separately from recommendations to borrow the books.
+
+Opened all 13 sets of marginal notes on the two lives at both desktop sizes. Followed the two readings added from Norris and checked PDF locators 15, 20, 57 and 67 in the links. Reviewed the paper layout of both studies, four readings and three books. 14 A4 pages.

@@ -36,6 +36,7 @@ export const companionForBook:Record<string,string>={
 // Other collections start with the first life or extract linked to them.
 export const openWith:Record<string,string>={
   'basil-letters':'basil-elias',
+  'nyssa-song':'olympias-request',
   'nazianzen-letters':'naz-promise',
   'spiritual-son':'io-honey',
   diveyevo:'alexandra-price',
@@ -58,6 +59,7 @@ export const openWith:Record<string,string>={
 // A book may be available only in a library or through a publisher.
 // These passages come from other works. Keep them distinct from extracts.
 export const beside:Record<string,[passage:string,reason:string]>={
+  'nyssa-meredith':['nyssa-career','The life according to Richard Norris. See how far a dispute about one word for God could affect a bishop’s address, livelihood and friends.'],
   'holy-fools':['fed-corinth','Listen for the change from the apostles to Paul alone. Does he seem to expect any of his friends in Corinth to intend to make themselves ridiculous?'],
   'sviatohirsk-paterikon':['io-nikita','A monk asks to be remembered with two people. Start here, then follow the link to the library record if you want to look for the longer Life in the monastery’s collection.'],
   'diveyevo-martha':['martha-stones','One neighbour’s name and a number lead back to a particular notebook. Before reading another Life based on the monastery papers, ask which part of this story you would trust the neighbour to know at first hand.'],

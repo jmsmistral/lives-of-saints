@@ -262,3 +262,20 @@ test('Moses keeps the prologue, four passages and their columns without claiming
   assert.match(data[35][2]!,/πολλῶν δὲ … εὑρεθήσεται/)
   assert.match(data[35][1],/\[many discoveries\][\s\S]+Amen\.$/)
 })
+
+test('The report in the garden and the request from Olympias lead to the right witnesses',()=>{
+  const garden=reading('gregory-nyssa'),preface=reading('olympias-request')
+  assert.equal(passageBooks['gregory-nyssa'],'life-of-macrina')
+  assert.deepEqual(garden.local,['mac',17,17])
+  assert.equal(garden.anchor,'p46')
+  const [,en,gr]=rows('mac')[17]
+  assert.match(en,/trailing vines[\s\S]+all but uttering[\s\S]+these trifles\.$/)
+  assert.match(gr!,/δρομεὺς/)
+  assert.equal(passageBooks['olympias-request'],'nyssa-song')
+  assert.equal(passageBooks['nyssa-career'],'nyssa-song')
+  assert.equal(sources.zaSong.url,sources.zaIntro.url)
+  assert.equal(reading('nyssa-career').anchor,'page=15')
+  assert.equal(preface.anchor,'page=57')
+  assert.equal(preface.second?.anchor,'page=67')
+  assert.equal(preface.second?.source,'zaSong')
+})
