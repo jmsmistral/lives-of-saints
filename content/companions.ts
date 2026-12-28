@@ -93,7 +93,6 @@ export const beside:Record<string,[passage:string,reason:string]>={
   'bakhita-zanini':['bakhita','Keep one decision in view as the settings change. When the woman who left her with the sisters comes back to Venice, who is entitled to answer for Bakhita?'],
   'mathiyath':['post-box','Abhaya Rose, a sister in the community Mariam founded, takes us into the business of running a school. Which of these small decisions would you want a biographer to follow up?'],
   'city-hesychast':['lamps','Something Porphyrios learns on the mountain happens in the presence of another person. How much of that experience depends on where he lives?'],
-  'pal-documents':['pal-letters','See which four letters Norman Russell chose and why a letter of only a few lines can matter to the story of a public figure.'],
   'pal-study':['pal-city','The defence of the monks is only part of his public life. Hear him take sides about a matter that went through the streets of his city.'],
   'pal-chapters':['pal-sight','One word in this sermon raises a question that will follow you through the Chapters. How much of God can we see?'],
   'triads':['mountain','Before tackling the argument, ask whose eyes could see the light and what had to happen to them. Gregory is speaking to worshippers here.'],

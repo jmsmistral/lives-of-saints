@@ -11,23 +11,23 @@ Calculated from the library with npm run check. Settings are editorial groupings
 | Less familiar lives | 73 | 60 |
 | Extended studies | 126 | 36 |
 | Less familiar extended studies | 73 | 18 |
-| Distinct substantial works | 470 | 60 |
-| Whole works with guides | 99 | 8 |
+| Distinct substantial works | 471 | 60 |
+| Whole works with guides | 101 | 8 |
 | Opening readings | 14 | 14 |
 | Thematic paths | 10 | 10 |
 | Months | 12 | 12 |
 
 Additional Oriental Orthodox lives · 10
 All lives · 136 including 136 extended studies
-Books · 471 entries and 100 reading orders. The full account and abridgement of Ioannikios count as a single work.
-Individual readings outside the book guides · 950
+Books · 472 entries and 102 reading orders. The full account and abridgement of Ioannikios count as a single work.
+Individual readings outside the book guides · 959
 
-Source records · 3069
+Source records · 3084
 Credited works of art · 202
 Sections of the studies with marginal sources · 576
-Notes on the source texts · 2723
+Notes on the source texts · 2744
 Terms and practices · 41
-Sittings in the reading guides · 1766
+Sittings in the reading guides · 1786
 Year · 11 whole works, 194 main sittings and 24 short readings
 
 ## Reading guides
@@ -44,6 +44,8 @@ Year · 11 whole works, 194 main sittings and 24 short readings
 - The Life of St. Teresa of Jesus · 41 sittings
 - On Peace with One Another · 5 sittings
 - Three Chapters on Prayer and Purity of Heart · 3 sittings
+- Sermon on the Transfiguration · 8 sittings
+- On Divine and Deifying Participation · 12 sittings
 - The Interior Castle, or The Mansions · 59 sittings
 - Life of St. Macrina · 10 sittings
 - The Passion of Perpetua and Felicitas · 7 sittings

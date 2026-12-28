@@ -48,6 +48,7 @@ import {aldhelmNotes,boddekenNotes,rhymeNotes,sermonNotes} from './scholastica-n
 import {alexandrianNotes,menologionNotes,metaphrastesNotes} from './alexandrian-notes.ts'
 import {gazaNotes,correspondenceNotes,twoEldersNotes} from './gaza-notes.ts'
 import {sonIntroductions,sonNotes} from './spiritual-son-notes.ts'
+import {taborNotes,crowdNotes} from './tabor-notes.ts'
 import {peaceNotes,heartNotes} from './palamas-notes.ts'
 import {martinNotes,toursLetters,gallusNotes} from './tours-notes.ts'
 import {lazarevoNotes} from './lazarevo-notes.ts'
@@ -137,6 +138,8 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
   erfurt:['la','Latin','folio'],
   'spiritual-son':['ru','Russian','page'],
   sviatohirsk:['ru','Russian','page'],
+  'pal-tabor':['grc','Greek','column'],
+  'pal-crowd':['grc','Greek','column'],
   'pal-heart':['grc','Greek','column'],
   'pal-peace':['grc','Greek','column'],
   mart:['la','Latin','page'],martEp:['la','Latin','page'],gallus:['la','Latin','page'],
@@ -147,6 +150,8 @@ export const originals:Record<string,[tag:string,language:string,unit:string|str
 // A short attribution at the start of the reading. Longer credits and
 // transcription notes travel with the edition and are also printed.
 export const bylines:Record<string,string>={
+  'pal-tabor':'Working translation from Greek · PG 151 and Jerusalem, 1857',
+  'pal-crowd':'Philotheos · working translation from Greek',
   'pal-heart':'Working translation from Greek · PG 150, 1865',
   'pal-peace':'Working translation from Greek · PG 151, 1865',
   mart:toursEdition,martEp:toursEdition,gallus:toursEdition,
@@ -484,6 +489,8 @@ export const credits: Record<string,string>={
   poss:'Translated by H. T. Weiskotten · 1919',
   ben:'Translated by P. W. · 1911 edition',
   ell:'Translated by H. Ellershaw · 1892',
+  'pal-tabor':'Gregory Palamas, Homily XXXIV, On the Transfiguration, in Patrologia Graeca 151, Paris, 1865, cols. 424–436. AI-assisted working translation and Greek reading text from public-domain print, with broken lines at the top of col. 436 supplied from the Jerusalem printing of 1857, p. 194. The 19 divisions are editorial. Punctuation, spelling and paragraph breaks normalised. The wording of scriptural and patristic passages follows the preacher.',
+  'pal-crowd':'Philotheos Kokkinos, Encomium of Gregory Palamas, Patrologia Graeca 151, Paris, 1865, cols. 617–618. Two adjacent extracts. New AI-assisted working translation of the public-domain Greek with reading text, using the Jerusalem edition of 1857, p. νεʹ, to supply words at the damaged left edge of the scan. Capitalisation, punctuation and paragraph breaks normalised. The hymns follow Philotheos.',
   'pal-heart':'Gregory Palamas, On Prayer and Purity of Heart, Patrologia Graeca 150, Paris, 1865, cols. 1117–1121. New AI-assisted working translation and reading transcription from the public-domain Greek. Spelling, word divisions, punctuation and paragraphs normalised. In chapter 2 the two readings of the psalm are preserved.',
   'pal-peace':'Gregory Palamas, Homily I, in Patrologia Graeca 151, Paris, 1865, cols. 9–18. New AI-assisted working translation of the public-domain Greek. Greek transcribed for this reader with normalised spelling, punctuation and paragraph breaks. The note on §3 compares the later text edited by Antonio Rigo, pp. 176–186. Biblical speech follows the preacher’s wording.',
   mart:toursCredit,martEp:toursCredit,gallus:toursCredit,
@@ -783,6 +790,18 @@ export const introductions: Record<string,[index:number, note:string][]>={
     [14,'Once the door opens, look for the people in sorrow and the people who have fallen out.']
   ],
   mac:[[20,'After the prayer, watch what her brother can still make out as the light changes.'],[22,'At the last offices, open “Whose hand?” for a word the translation changes.']],
+  'pal-tabor':[
+    [0,'A preacher addresses a congregation on the feast of the Transfiguration. He speaks harshly about other teachers. The first two images concern the mouths of mothers and the teeth of snakes.'],
+    [1,'Gregory’s violent language about the danger of listening to other teachers belongs to a particular controversy.'],
+    [5,'A thought can be distressing precisely because you do not want it. Leave the judgement of the disciples’ hearts with the preacher.'],
+    [7,'Gregory thinks a gift made to three disciples can tell us about the world to come. This is no test for judging an unusual experience of our own.'],
+    [12,'He is arguing against a view of the light as created. The people he criticises do not get to describe their position here.'],
+    [18,'Gregory ends with a severe warning about exclusion and a prayer in which he includes himself.']
+  ],
+  'pal-crowd':[
+    [0,'The archbishop has at last been able to enter Thessalonica. Philotheos, his supporter and biographer, takes up the story.'],
+    [1,'In this speech of praise Philotheos describes a humiliating public submission. Take care over whose idea of peace we are being shown.']
+  ],
   'pal-heart':[
     [0,'He is asking what it would mean to share in God’s own life. His hard words about the passions are no reason for a distracted person to stay away from prayer.'],
     [1,'Gregory is speaking as a monk. Read his description of great effort in that setting. Leave methods of prayer to the care of a spiritual guide.'],
@@ -928,6 +947,8 @@ export const textualNotes:Record<string,Record<number,[string,string,Citation[]?
     3:['Two Thursdays','On the first Thursday the Church remembers the Last Supper. On the Thursday after Pascha she rejoices in the Resurrection. The monk is absent from the cave for both. What does the last sentence add to our understanding of his way of keeping the feast? The Russian word for the danger his brothers fear is прелесть. A man could be deceived precisely in his hopes of becoming holy.',[['ioTh','The first Thursday · the supper'],['ioBright','The second · Bright Week'],['ioDirection','Asking for guidance · Orthodox Church in America']]],
     4:['Within a day','At the end of the preceding paragraph Kovalevsky writes 20 October 1850. The same writer in his Life of Ioannikios has the 21st. Compare the two men’s memories of what Arseny was able to give them.',[['ioHerman','20 October · the paragraph before this one','page=224'],['ioSonA','21 October · p. 467','page=467']]]
   },
+  'pal-tabor':taborNotes,
+  'pal-crowd':crowdNotes,
   'pal-heart':heartNotes,
   'pal-peace':peaceNotes,
   mart:martinNotes,martEp:toursLetters,gallus:gallusNotes,

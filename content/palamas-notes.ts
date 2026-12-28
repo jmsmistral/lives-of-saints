@@ -66,7 +66,7 @@ export const heartNotes:Notes={
     [['pg150','Opening chapter · col. 1117','page=587'],text('philMatthew','Mourning, mercy and purity of heart · Matthew 5.4–8','48005004')]],
   1:['What does the mind taste?',
     'One and the same mind is keeping watch, receiving that care and praying. The threefold life Gregory wants it to share belongs to the Father, the Son and the Holy Spirit. It takes almost the whole paragraph to reach his warning about how briefly even a practised person can sustain such attention.\n\nThere is a surprise in the printing. The mind knows that the Lord is good, χρηστός. Then in the very next line we read that the Lord is Christ, Χριστός. The Greek psalm has the first word. The Latin across the page has suavis, sweet. The Greek of the Philokalia linked here has the same change as Migne. Whether it came from Gregory, a copyist or a printer is a different question. We have kept both words.',
-    [['pg150','The psalm in Greek and Latin · cols. 1119–1120','page=588'],['pgPsalm','Greek Psalm 33.9'],
+    [['pg150','Where chapter 2 begins · foot of col. 1117','page=587'],['pg150','The psalm in Greek and Latin · cols. 1119–1120','page=588'],['pgPsalm','Greek Psalm 33.9'],
      text('syPs34','Psalm 34.9 in English','23034009'),['pg1893','Compare the second chapter in the Philokalia'],
      text('anIsaiah','Those who wait · Isaiah 40.31','29040031')]],
   2:['A moment and a lifetime',
