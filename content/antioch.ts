@@ -15,6 +15,7 @@ const sources={
   yaSeeing:chapter('1 Peter 1','1peter/1')
 }
 
+export const meletiusLicence=sources.yaMatia.url+'#page=1'
 const stone:Citation=['yaSaint','In the carriage · ii, col. 517','page=112']
 const hearing:Citation=['yaRecord','The English edition and Kelly’s date']
 const election:Citation=['yaTheodoret','Two sets of hopes for one new bishop · II.27',webText('The Arian faction imagined that Meletius')]

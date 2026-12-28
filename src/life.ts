@@ -1,9 +1,9 @@
 import {companionForBook} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
-import {credits, bylines, plates, beforeText, licences, originals, textualNotes} from '../content/local.ts'
+import {credits, bylines, readingByline, plates, beforeText, licences, originals, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
 import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, people, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
-import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
+import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, licenceLink, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
 import {icon, flourish, compass} from './icons.ts'
 import {printEdition,printReference} from './print.ts'
 import {pathEnd,pathNav,resumeLine} from './journeys.ts'
@@ -346,7 +346,7 @@ export function readingHtml(r:Reading,text:ReadingSection[]){
   const src=sources[key+'Original']??sources[r.source]
   const selected=text.slice(from,to+1)
   if(selected.length!==to-from+1||selected.some(([head,body])=>!head||!body))throw new Error('Incomplete reading')
-  return `<header class="source-heading"><h2 class="kicker">Source text</h2><small class="byline">${esc(bylines[key]||credits[key])}${licences[key]?' '+ext(licences[key], 'Licence','under'):''}</small></header>`+
+  return `<header class="source-heading"><h2 class="kicker">Source text</h2><small class="byline">${esc(readingByline(r))}${licences[key]?' · '+licenceLink(key):''}</small></header>`+
     selected.map(([title,body,parallel],i)=>{
       const [head,location]=parallel?title.split(' · '):[title,'']
       const n=i+from

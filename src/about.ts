@@ -1,7 +1,7 @@
 import {art,books,extras,guides,lives,nameFor,origin,paths,people,personFor,reading,sources,sourceHref,stops,year} from '../content/library.ts'
-import {credits,licences,plates} from '../content/local.ts'
+import {credits,plates} from '../content/local.ts'
 import {icon} from './icons.ts'
-import {act,arrowTitle,date,divider,esc,ext,link,picture,titlePage} from './shared.ts'
+import {act,arrowTitle,date,divider,esc,ext,licenceLink,link,picture,titlePage} from './shared.ts'
 import {normal} from './find.ts'
 import {privacy} from './store.ts'
 
@@ -120,7 +120,7 @@ function texts():Credit[]{
       html:`<article class="credit">
         <h2>${link('read/'+first,arrowTitle(title))}</h2>
         <div class="meta">${esc(attribution)}</div>
-        <p>${esc(credit)}${licences[file]?' '+ext(licences[file],'Licence','under'):''}</p>
+        <p>${esc(credit)} ${licenceLink(file)}</p>
         <div class="meta">${ext(sourceHref(key,key===r.source?r.anchor:undefined),esc(origin(key)),'under')} · ${esc(s.language)} · Checked ${date(s.checked)}</div>
         <div class="credit-context">${works.map(id=>link('books/'+id,'Whole work · '+guides[id].length+' sittings','under')).join('')}${act('reading-source','Edition &amp; directions','under',first,'aria-haspopup="dialog"')}</div>
       </article>`}

@@ -9,6 +9,7 @@ export const companionForBook:Record<string,string>={
   'soul-and-resurrection':'macrina',
   'meletius-antioch':'chrysostom',
   'matthew-50':'chrysostom',
+  olympia:'olympias',
   'praise-of-basil':'gregory-nazianzus',
   'theological-orations':'gregory-nazianzus',
   'theological-letters':'gregory-nazianzus',
@@ -38,6 +39,7 @@ export const companionForBook:Record<string,string>={
 export const openWith:Record<string,string>={
   'basil-letters':'basil-elias',
   'nyssa-song':'olympias-request',
+  olympia:'maruthas',
   'nazianzen-letters':'naz-promise',
   'spiritual-son':'io-honey',
   diveyevo:'alexandra-price',

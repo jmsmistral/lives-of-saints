@@ -210,3 +210,9 @@ Opened all 13 sets of marginal notes on the two lives at both desktop sizes. Fol
 ### The two outstretched hands
 
 28 December. [Homily 50](editions/antioch.md#homily-50-on-matthew). 3,701 words with Greek and notes in 29 sections. All five new source links returned 200. Visited the Bible chapters in a browser, including Matthew 9.13, and compared the two sets of section numbers and the odd pagination in PG 58 directly with the scans. Checked the seven sittings, two extra visits and John’s first reading with enlarged Greek in the dark theme and standard type in the light theme. Inspected the note on the speaker and the Greek passage about silver. 20 A4 pages in ten files. On the sixth sitting the credit and the question have a short page to themselves.
+
+### The correspondence with Olympias
+
+28 December. [The three orders and the variants](editions/antioch.md#letters-to-olympias). 17 letters, 39,215 words in English, 556 passages. Rechecked all 294 distinct verse targets across 131 USCCB chapters in a desktop browser. Of 99 new addresses, 72 returned 200, 26 USCCB chapters returned 403 to the automated checker. The University of Divinity repository supplied the PDF of Mayer’s chapter on the first visit (HTTP 200, read pp. 211–225). Later requests met a name lookup failure and a refused connection. The link is to the checked PDF. If the repository is unavailable, see *Men and Women in the Early Christian Centuries*, Early Christian Studies 18, especially pp. 221–223.
+
+Visited all 64 sittings at enlarged type. Opened Greek and notes in every section. Checked the order and absence of overflow. Also checked the nine short visits and the end in both desktop settings. Separated the licence for the Greek text from the credit for Stephens. Checked the eight marginal notes of the revised study in both appearances. Printed two sittings, two short readings, the study and the book. 26 A4 pages.

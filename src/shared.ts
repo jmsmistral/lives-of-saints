@@ -1,6 +1,6 @@
 import {art, books, extras, lives, nameFor, origin, pairs, reading, sources, sourceHref} from '../content/library.ts'
 import type {Person, Reading, Citation} from '../content/model.ts'
-import {credits, licences, textualNotes} from '../content/local.ts'
+import {credits, licences, originals, textualNotes} from '../content/local.ts'
 import {flourish, icon} from './icons.ts'
 import {reader} from './store.ts'
 
@@ -115,9 +115,13 @@ export function citationList(refs:Iterable<Citation>){
   }
   return [...groups].map(([id,entries])=>entries.length===1?refEntry(entries[0]):refEntry([id,''],undefined,entries)).join('')
 }
+export function licenceLink(key:string){
+  return licences[key]?ext(licences[key],originals[key]?.[0]==='grc'?'Greek text licence':'Licence','under'):''
+}
+
 export function sourceLinks(r:Reading) {
   const key=r.local?.[0]
-  const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])}${licences[key]?' '+ext(licences[key],'Licence','under'):''}</p></div>`:''
+  const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])} ${licenceLink(key)}</p></div>`:''
   const witnesses=new Map<string,Citation>()
   for(const ref of r.references??[])witnesses.set(JSON.stringify(ref),ref)
   if(r.local){
