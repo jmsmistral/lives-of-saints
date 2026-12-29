@@ -5,10 +5,6 @@
 }
 .catalogue-heading h1{margin:0 0 .25em}
 .catalogue-heading>p{font-size:var(--body);max-width:23rem;margin:0;align-self:center;line-height:1.35;color:var(--soft)}
-.five-minutes{align-self:center}
-.five-minutes .kicker{margin-bottom:.92em}
-.five-minutes .text-link{font-size:var(--small);color:var(--wine);margin-right:1.65em;line-height:1.55}
-.five-minutes .text-link:last-child{margin-right:0}
 .index form[role=search]{margin-bottom:1.85em}
 .filter-row label{min-height:36px;display:flex;gap:6px;align-items:center}
 .filter-row :is(button,label){min-height:36px}
@@ -41,7 +37,7 @@
 .pick{position:relative;display:block;min-width:0}
 .picked{
   display:flex;align-items:center;justify-content:space-between;gap:.38rem;width:100%;min-height:43px;
-  background:var(--sheet);padding:.5em .72em;border:1px solid var(--line);border-radius:3px;
+  background:var(--tint);padding:.5em .72em;border-radius:3px;
   overflow-wrap:anywhere;line-height:1.3
 }
 .picked svg{flex-shrink:0}
@@ -49,7 +45,8 @@
 #filter-grid .pick select,.borrow .pick select{
   position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer
 }
-.pick:focus-within .picked{outline:2px solid var(--wine);outline-offset:3px}
+.pick:focus-within .picked{box-shadow:0 2px var(--wine)}
+@media(forced-colors:active){.pick:focus-within .picked{outline:2px solid Highlight}}
 #filter-grid{align-items:start}
 #filter-grid .outline{align-self:end}
 #filter-grid .outline{min-height:42px}
@@ -60,6 +57,8 @@
 .index .index-row .choice>*{margin:0}
 .no-hits{padding:1em 0;font-size:var(--small)}
 .index-return{display:block;margin:2.4rem auto 0}
+label[for="quick"]{display:block;margin-bottom:.65em;color:var(--soft);font-size:1.25rem;text-wrap:pretty}
+#matches>p{margin-top:1em;color:var(--soft)}
 #matches a{display:block;margin:0;padding:.65rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;line-height:1.23}
 #matches a small{display:block;margin-top:.15em}
 #matches .under{margin:.85rem 0}
@@ -97,9 +96,6 @@
   #filter-grid .picked{padding-inline:.42em}
   #filter-grid .outline{padding-inline:.4em}
   .picked{gap:.2em}
-  .five-minutes{margin-top:1.2em}
-  .five-minutes .kicker{font-size:.75rem;margin-bottom:.23rem}
-  .five-minutes .text-link{margin-right:1.2rem;line-height:1.85}
   .borrow .one{display:flow-root}
   .borrow .one .mini{float:right;margin:0 0 .9em 1em;width:25%}
   .borrow{margin-bottom:1.1rem}
@@ -114,9 +110,8 @@
 @media(max-width:370px){
   .index .filter-row{gap:.15rem .36rem}
   .index .filter-row label{font-size:.96rem;gap:1px}
-  .five-minutes .text-link{margin-right:.8rem}
 }
-@media print{.five-minutes,.index-return,.borrow,#matches{display:none}}
+@media print{.index-return,.borrow,#matches{display:none}}
 
 .beside{margin-top:2rem;padding:.2rem 0 .2rem clamp(1rem,2vw,1.7rem);border-left:2px solid var(--gold)}
 .beside>h2{margin:.27em 0;font-size:calc(1.85rem * var(--factor))}

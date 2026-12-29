@@ -487,5 +487,5 @@ test('The two Gregories in Basil’s letters, the two directions for the message
   assert.match(data[8][2]!,/εἰπεῖν ἡμῖν/)
   assert.match(textualNotes[key][8][1],/nobis/)
   assert.match(data[11][1],/responsibility lies with the consecrators/)
-  assert.match(passage('basil'),/href="#\/lives\/basil\/after"[^>]*>After reading/)
+  assert.match(passage('basil'),/href="#\/lives\/basil\/after"[^>]*>Post-passage reflection/)
 })

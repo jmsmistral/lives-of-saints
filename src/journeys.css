@@ -27,15 +27,13 @@
 .path-body h2{margin:0 0 .3em}
 .path-reading{display:grid;grid-template-columns:2.4rem 1fr;gap:1.85rem;border-bottom:1px solid var(--line);padding:1.8rem 0}
 .path-reading .kicker{flex-wrap:wrap}
-.path-reading .kicker span{font:500 .93rem var(--sans);letter-spacing:0;text-transform:none;color:var(--wine);margin-left:auto}
+.path-reading .kicker .reading-status{font:500 .93rem var(--sans);letter-spacing:0;text-transform:none;color:var(--wine);margin-left:auto}
 .path-reading .path-number{margin:.03em 0}
 .path-reading h3{margin:.2em 0}
 .path-reading .meta{margin-top:.83rem}
 .path-pair{display:inline-block;margin-top:1em;text-wrap:pretty}
 .path-end .path-pair{margin:0 auto 1.1rem}
 .path-pair .icon{margin-right:.25em}
-.path-reading[aria-current]{border-bottom:1px solid var(--gold)}
-.path-reading[aria-current] .path-number{color:var(--wine)}
 .difficulty{padding:2.4rem 0 2rem 4.25rem;border-bottom:1px solid var(--line)}
 .difficulty h3{font:italic 400 calc(1.67rem * var(--factor))/1.2 var(--serif);color:var(--red)}
 .longer{padding:.6em 0 1.3em;border-bottom:1px solid var(--line)}
@@ -113,7 +111,7 @@
   .path-end .button{flex-basis:100%}
 }
 @media print{
-  .route-nav,.route-hint,.path-tools,.see-life,.route-cue,.returning{display:none}
+  .route-nav,.route-hint,.path-tools,.see-life,.route-cue{display:none}
   .path-head,.path-body,.thresholds{display:block;margin-top:0}
   .difficulty,.path-reading,.longer{break-inside:avoid;padding-block:.6em}
   .path-head h1{font-size:25pt}
@@ -142,7 +140,6 @@
 .month-part li .meta{display:block;margin-top:.26em}
 .month-part li .meta:last-child{font-size:.96rem}
 .month-part li b{color:var(--wine);font-weight:550}
-.month-part a[aria-current]{border-color:var(--gold)}
 .month #short>.meta{margin:.75em 0 .2em}
 .month #short .path-reading{display:block}
 .month #short .path-number{display:none}

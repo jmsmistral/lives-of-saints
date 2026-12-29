@@ -1,8 +1,8 @@
 import {books,distinctWorks,extras,guides,lives,people,personFor,reading,selections,sourceHref,sources,stopId,stops,terms,paths} from '../content/library.ts'
 import {beside} from '../content/companions.ts'
-import {interests,questions} from '../content/finding.ts'
+import {interests} from '../content/finding.ts'
 import {reader} from './store.ts'
-import {act,arrowTitle,divider,editorialLine,esc,ext,link,mark,reflection,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,titlePage} from './shared.ts'
+import {act,arrowTitle,divider,editorialLine,esc,ext,lifeDates,link,mark,reflection,passageList,personLink,picture,readingMeta,readLine,refEntry,save,saveEdition,smallAction,status,titlePage} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 import {findTerms} from './practices.ts'
@@ -31,9 +31,6 @@ function alphabet(sorted:string[],by:'name'|'title'){
   const letters=Array.from(initials,([letter,i])=>act('jump',esc(letter),'initial','entry-'+i)).join('')
   return `<nav class="alphabet" aria-label="Jump by ${by}">${act('jump','Skip to entries','skip','entry-0')}${letters}${act('jump',icon('up'),'up-index','search','aria-label="Return to search" title="Return to search"')}</nav>`
 }
-export function invitation(topic:string):SearchState{
-  return {...emptyLives(),discovery:true,filters:{Practice:topic,Length:'5 min or less',Access:'English'}}
-}
 function resultLives(state:SearchState){
   const result=findLives(state)
   const names=Object.values(state.filters).filter(Boolean)
@@ -50,11 +47,11 @@ function resultLives(state:SearchState){
     return `<article class="index-row" id="entry-${i}" tabindex="-1">
       <div class="index-who">${p.community?`<div class="label">${link('lives/companion',esc(p.community))}</div>`:''}
         <h2>${personLink(p.id)}</h2>
-        ${alias?`<div class="alias">${esc(alias)}</div>`:''}
-        <div class="meta">${esc(p.place)} · ${esc(p.dates)}</div></div>
+        <div class="meta">${lifeDates(p)} · ${esc(p.place)}</div>
+        ${alias?`<div class="alias">${esc(alias)}</div>`:''}</div>
       <div><p>${esc(suggestion?.invitation??(state.discovery?p.discovery:p.scene))}</p>
         <div class="choice">${link('read/'+id,esc(suggestion?readingLabel(id):p.title),'under')}
-          <span class="meta">${r.minutes} min · ${access}${language}</span></div></div>
+          <span class="meta">${r.minutes} min · ${access}${language}</span>${status('read/'+id)}</div></div>
       ${save('lives/'+p.id)}</article>`
   }).join('')+(result.length>5?returnToSearch:'')
 }
@@ -69,8 +66,6 @@ export function livesPage(state:SearchState=emptyLives()){
       <div><h1>Lives</h1>
         ${link('lives/companion','Oriental Orthodox shelf '+icon('arrow'),'under')}
       </div>
-      <div class="five-minutes"><div class="kicker">Five minutes with someone new</div>
-        ${Object.keys(questions).map(k=>act('suggest',arrowTitle(k),'text-link',k)).join('')}</div>
     </header>
     <form id="lives-filter" role="search">
       ${searchField('Search lives',state.q,'Name, place, work, question…')}
@@ -95,8 +90,8 @@ export function companions(){
       <h2 class="kicker">${esc(church)}</h2>
       ${other.filter(p=>p.community===church).map(p=>`<article>
         ${p.art?picture(p.art,true):''}
-        <div><h3>${link('lives/'+p.id,esc(p.name))}</h3><div class="meta">${esc(p.place)} · ${esc(p.dates)}</div>
-        <p>${esc(p.scene)}</p>${link('read/'+p.id,esc(p.title)+' · '+p.reading.minutes+' min '+icon('arrow'),'under')}</div>
+        <div><h3>${link('lives/'+p.id,esc(p.name))}</h3><div class="meta">${lifeDates(p)} · ${esc(p.place)}</div>
+        <p>${esc(p.scene)}</p>${link('read/'+p.id,esc(p.title)+' · '+p.reading.minutes+' min '+icon('arrow'),'under')} ${status('read/'+p.id)}</div>
       </article>`).join('')}
       </section>`).join('')}
     <aside class="band"><h2>About this shelf</h2>
@@ -112,7 +107,7 @@ function openingChoice(id:string,inIndex=false){
   if(key){
     const besideBook=beside[id]?.[0]===key
     const title=(besideBook?'Read alongside · ':'')+readingLabel(key)
-    return `${link('read/'+key,arrowTitle(title),'under')}<span class="duration">${readingMeta(reading(key))}</span>`
+    return `${link('read/'+key,arrowTitle(title),'under')}<span class="duration">${readingMeta(reading(key))}${status('read/'+key)}</span>`
   }
   const [source,,at]=books[id].editions[0]
   const {access,language}=sources[source]
@@ -142,18 +137,17 @@ function resultBooks(state:BookState){
   const index=state.az?alphabet(result.map(row=>row.sortTitle),'title'):''
   return header+index+result.map(({id,b},i)=>{
     const parts=guides[id]
-    const last=reader.cursors['books/'+id]
-    const resume=last&&parts?.some((_,i)=>last==='read/'+stopId(id,i))
     return `<article class="index-row index-book" id="entry-${i}" tabindex="-1">
       <div class="index-who">
         <div class="kicker">${b.genre}</div>
         <h2>${link('books/'+id,arrowTitle(b.title))}</h2>
         <div class="meta">${esc(b.by)}</div>
+        ${status('books/'+id)}
       </div>
       <div>${reflection((state.borrow?b.borrow??'':b.note).split(/\n\n+/))}
         <div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
         <div class="choice">${parts?
-          link(resume?last:'read/'+stopId(id,0),resume?'Resume':'First sitting','under')+'<small>'+esc(guideLength(id))+'</small>':
+          link('read/'+stopId(id,0),'First sitting','under')+'<small>'+esc(guideLength(id))+'</small>':
           openingChoice(id,true)}</div>
       </div>
       ${save('books/'+id)}
@@ -163,7 +157,7 @@ function resultBooks(state:BookState){
 export function booksPage(state:BookState=emptyBooks(),interest=0){
   return `<div class="wrap index">
     <header class="catalogue-heading">
-      <div><h1>Books</h1>${link('shelf','Print a shortlist from My shelf '+icon('arrow'),'under')}</div>
+      <div><h1>Books</h1>${link('shelf','Print a shortlist from My Shelf '+icon('arrow'),'under')}</div>
       <p>Read a Life, hear the saint’s own voice or stay with a whole book.</p>
     </header>
     <details class="borrow"><summary>If I can borrow only one book</summary>
@@ -204,8 +198,7 @@ export function filterForm(form:HTMLFormElement){
   }
 }
 export function searchPanel(q:string) {
-  if(!normal(q))return `<p>Search a name, place, title or question. Try “Iuliania”, “the lamp” or “prayer at work”.</p>
-    ${link('practices','Practices &amp; terms '+icon('arrow'))}`
+  if(!normal(q))return ''
   const found=findLives({...emptyLives(),q})
   const works=findBooks({...emptyBooks(),q},true)
   const passages=findPassages(q)
@@ -223,7 +216,7 @@ export function searchPanel(q:string) {
   const directTerm=matches.some(id=>[terms[id].term,...terms[id].aliases??[]].some(word=>normal(word).replace(/^the /,'')===normal(q).replace(/^the /,'')))
   const topicsFirst=!readings.length&&(directTerm||journeys.some(id=>[paths[id].title,paths[id].question].some(sentence=>normal(sentence)===normal(q))))
   const livesGroup=show('Lives',found.slice(0,4).map(({p,alias})=>
-    link('lives/'+p.id,esc(p.name)+`<small>${esc(alias||p.place)}</small>`)),
+    link('lives/'+p.id,esc(p.name)+`<small>${lifeDates(p)} · ${esc(alias||p.place)}</small>`)),
     act('all-lives','Matching lives &amp; filters '+icon('arrow'),'under',q))
   const passageGroup=show('Passages',direct.slice(0,4).map(({id,title,by})=>link('read/'+id,esc(title)+`<small>${esc(by)} · ${reading(id).minutes} min</small>`)))
   const bookGroup=show('Books',works.slice(0,4).map(({id,b})=>link('books/'+id,esc(b.title)+'<small>'+esc(b.by)+'</small>')),
@@ -249,7 +242,7 @@ function bookHeading(title:string,subtitleLang?:string) {
   const other=subtitle.join(' · ')
   return esc(main)+(other?`<span class="sr"> · </span><i${subtitleLang?' lang="'+esc(subtitleLang)+'"':''}>${esc(other)}</i>`:'')
 }
-function readingOrder(id:string,last:string) {
+function readingOrder(id:string) {
   const parts=guides[id]
   if(!parts)return ''
   const groups=parts.flatMap(({movement},i)=>movement!==parts[i-1]?.movement?[{movement,i}]:[])
@@ -258,11 +251,11 @@ function readingOrder(id:string,last:string) {
     ${groups.length>1?`<details class="movements"><summary>Find a section</summary>${groups.map(({movement,i})=>
         act('jump',esc(movement),'under','sitting-'+(i+1))).join('')}</details>`:''}
     ${parts.map((part,i)=>{
-      const partId=stopId(id,i),active=last==='read/'+partId
+      const partId=stopId(id,i)
       return `${part.movement!==parts[i-1]?.movement?`<h3 class="kicker">${esc(part.movement)}</h3>`:''}
-        <section class="toc-row" id="sitting-${i+1}" tabindex="-1"${active?' aria-current="step"':''}>
+        <section class="toc-row" id="sitting-${i+1}" tabindex="-1">
           <span class="toc-number">${i+1}</span>${readLine(partId,part.pause,part.title)}
-          ${active?'<small>Your place</small>':reader.items['read/'+partId]?.read?'<small>Read</small>':''}
+          ${status('read/'+partId)}
         </section>`
     }).join('')}
     <div class="actions">${mark('books/'+id)}${act('jump','Reading order '+icon('up'),'under','contents')}</div>
@@ -275,27 +268,23 @@ function companion(id:string){
   return `<section class="beside" id="companion" tabindex="-1">
     <div class="kicker">To read alongside</div>
     <h2>${link('read/'+key,arrowTitle(readingLabel(key)))}</h2>
-    <div class="duration">${readingMeta(r)}</div>
+    <div class="duration">${readingMeta(r)}${status('read/'+key)}</div>
     <p class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite></p>
     <p>${esc(reason)}</p></section>`
 }
 export function bookPage(id:string){
   const b=books[id], parts=guides[id], key='books/'+id
-  const cursor=reader.cursors[key]
-  const current=cursor?parts?.findIndex((_,i)=>cursor==='read/'+stopId(id,i))??-1:-1
-  const last=current<0?'':cursor
   const marker=reader.items[key]?.marker
   const related=people.filter(p=>p.books.includes(id))
   const groups=Object.entries(selections[id]??{})
   const count=groups.reduce((total,[,ids])=>total+ids.length,0)
-  const passages=parts||count>1?groups.map(([person,ids])=>passageList(ids,lives[person].name)).join(''):''
+  const passages=parts||count>1?groups.map(([person,ids])=>passageList(ids,lives[person])).join(''):''
   const versions=b.abridges?[b.abridges]:Object.keys(books).filter(k=>books[k].abridges===id)
   const editions=b.editions.length>1?'Choosing an edition':'The edition'
   const nav=`<nav aria-label="In this book" class="book-jumps">
     ${parts?act('jump','Contents','under','contents'):''}
     ${passages?act('jump',count+(count===1?' passage':' passages'),'under','passages'):''}
     ${beside[id]?act('jump','Read alongside','under','companion'):''}
-    ${last?act('jump','Your place','under','sitting-'+(current+1)):''}
     ${act('jump',b.editions.length>1?'Editions':'Edition','under','editions')}
     ${act('jump','Lives','under','with-this-book')}
   </nav>`
@@ -303,7 +292,7 @@ export function bookPage(id:string){
     <div class="book-info">${b.art?picture(b.art,true):''}<div><div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
     ${parts?`<div class="locator">${esc(guideLength(id))}</div>`:`<div class="book-choice">${openingChoice(id)}</div>`}</div></div>
     <div class="actions">
-      ${parts?link(last||'read/'+stopId(id,0),(last?'Resume · '+(current+1)+' of '+parts.length:'Begin reading')+' '+icon('arrow'),'button'):''}
+      ${parts?link('read/'+stopId(id,0),'Begin reading '+icon('arrow'),'button'):''}
       ${save(key)}${act('marker','Paper bookmark','tool',key)}${act('note',reader.items[key]?.note?'My book note':'Book note','tool',key)}
       ${smallAction('copy','Copy book link','copy',key)}
     </div>
@@ -311,7 +300,7 @@ export function bookPage(id:string){
     <div class="prose">${reflection(b.note.split(/\n\n+/))}</div>
     ${versions.map(k=>`<p class="meta">${b.abridges?'For the full text':'For the abridgement'} · ${link('books/'+k,arrowTitle(books[k].title.split(' · ')[0]),'under')} · ${esc(guideLength(k))}</p>`).join('')}
     ${companion(id)}
-    ${readingOrder(id,last)}
+    ${readingOrder(id)}
     ${passages?`<section id="passages" tabindex="-1"><h2>Related passages</h2>${passages}</section>`:''}
     ${divider}<h2 id="editions" tabindex="-1">${editions}</h2>
     ${b.borrow?`<p class="prose">${editorialLine(b.borrow??'')}</p>`:''}

@@ -73,7 +73,8 @@
   .kicker,.original .source-heading,.textual-note summary,.parallel-text summary{break-after:avoid}
   .divider,.together{margin-block:1.25em}
   .compare .parallel{gap:2.4em}
-  .compare .parallel h2{margin-block:0 .75em}
+  .compare .parallel h2{margin-block:0}
+  .opening .life-dates,.compare .parallel .life-dates{font-size:10pt}
   .compare .parallel .meta,.compare .reader-imprint{font-size:10pt}
   .compare .parallel .meta{margin-top:1em}
   .related{display:inline-grid;vertical-align:top;width:100%;gap:2em}

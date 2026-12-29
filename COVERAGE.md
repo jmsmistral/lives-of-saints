@@ -28,6 +28,6 @@ Generated from the catalogue by `npm run check`. The first seven rows cover the 
 
 ## Sources and notes
 
-3137 source records, 205 [credited illustrations](http://127.0.0.1:4189/#/about/plates), 585 study sections with marginal sources, 2810 notes on the [texts](http://127.0.0.1:4189/#/about/texts) and 41 [terms and practices](http://127.0.0.1:4189/#/practices). More than one record can point to the same volume.
+3140 source records, 205 [credited illustrations](http://127.0.0.1:4189/#/about/plates), 585 study sections with marginal sources, 2810 notes on the [texts](http://127.0.0.1:4189/#/about/texts) and 41 [terms and practices](http://127.0.0.1:4189/#/practices). More than one record can point to the same volume.
 
 Links above use the [local preview](README.md). For the extent and limits of the checks see [Reading copy checks](AUDIT.md).

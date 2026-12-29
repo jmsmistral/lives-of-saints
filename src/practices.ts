@@ -1,7 +1,7 @@
 import {art, books, extras, lives, personFor, reading, readingTitle, stops, terms} from '../content/library.ts'
 import {chapters,headwords} from '../content/practices.ts'
 import type {Person} from '../content/model.ts'
-import {act,arrowTitle,esc,link,locator,picture,readingMeta,reflection,citationList,roman,sourceLinks,titlePage,tools} from './shared.ts'
+import {act,arrowTitle,esc,link,locator,picture,readingMeta,status,reflection,citationList,roman,sourceLinks,titlePage,tools} from './shared.ts'
 import {icon} from './icons.ts'
 import {normal} from './find.ts'
 
@@ -43,7 +43,7 @@ export function relatedTerms(id:string){
   }
   return [...results]
 }
-export const lookupButton=(readingId:string)=>act('lookup','Practices &amp; terms','under',readingId,'aria-haspopup="dialog"')
+export const lookupButton=(readingId:string)=>act('lookup','Practices &amp; Terms','under',readingId,'aria-haspopup="dialog"')
 const button=(key:string)=>act('term',esc(terms[key].term),'under',key,'aria-haspopup="dialog"')
 export function termsFor(p:Person) {
   const links=relatedTerms(p.id).slice(0,5)
@@ -56,7 +56,7 @@ const fullLink=(key:string)=>link('practices/'+key,termName(key))
 export function practiceIndex(value=''){
   const html=termResults(value)
   return `<div class="wrap vocabulary">
-    ${titlePage('A companion to the readings','Practices &amp; terms','Begin with a word, or with the person who taught us to listen for it.')}
+    ${titlePage('A companion to the readings','Practices &amp; Terms','Begin with a word, or with the person who taught us to listen for it.')}
     ${searchField('practice-search',value)}
     <div id="practice-results" aria-live="polite">${html}</div>
     <div id="chapters" ${html?'hidden':''}>${chapters.map(({title,art,keys,lead,reading},i)=>`<section id="chapter-${i}" class="word-chapter">
@@ -101,7 +101,7 @@ function passages(id:string){
     const label=personFor(key)?.name??books[stops[key].book].title
     const title=extras[key]?.title??lives[key]?.title??stops[key].part.title
     return `<div>${link('read/'+key,`<strong>${esc(label)}</strong> ${arrowTitle(title)}`)}
-      <div class="meta">${locator(r.span)}</div><div class="duration">${readingMeta(r)}</div></div>`
+      <div class="meta">${locator(r.span)}</div><div class="duration">${readingMeta(r)}${status('read/'+key)}</div></div>`
   }).join('')}</div>`
 }
 function explanation(id:string){
@@ -125,7 +125,7 @@ export function practicePage(id:string){
   const t=terms[id], key='practices/'+id
   const first=t.readings.map(k=>personFor(k)?.art).find(k=>k&&art[k])
   return `<div class="wrap word-page">
-    ${titlePage(link('practices','Practices &amp; terms'),esc(t.term),esc(t.context))}
+    ${titlePage(link('practices','Practices &amp; Terms'),esc(t.term),esc(t.context))}
     <div class="word-spread">
       <article id="definition">${explanation(id)}${act('jump','Go to the passages '+icon('down'),'under jump-words','word-readings')}${tools(key)}${termSources(id)}${related(id)}</article>
       <aside>${first?picture(first,true):''}<h2 id="word-readings" tabindex="-1" class="kicker">The passages</h2>${passages(id)}</aside>

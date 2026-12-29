@@ -2,18 +2,18 @@ import {companionForBook} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
 import {credits, bylines, readingByline, plates, beforeText, licences, originals, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
-import {art, books, comparison, evenings, extras, guides, lives, nameFor, pairs, paths, people, personFor, reading, routes, sourceHref, sources, stopId, stops, visitFor, passageBooks, type Visit} from '../content/library.ts'
-import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, licenceLink, link, locator, mark, note, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, titlePage, tools} from './shared.ts'
+import {books, comparison, evenings, extras, guides, lives, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, passageBooks, type Visit} from '../content/library.ts'
+import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, licenceLink, lifeDates, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, status, titlePage, tools} from './shared.ts'
 import {icon, flourish, compass} from './icons.ts'
 import {printEdition,printReference} from './print.ts'
-import {pathEnd,pathNav,resumeLine} from './journeys.ts'
+import {pathEnd,pathNav} from './journeys.ts'
 import {reader} from './store.ts'
 import {termsFor,lookupButton} from './practices.ts'
 
 function firstLine(p:Person) {
   const n=evenings.indexOf(p.id)
   if(p.community)return `<div class="kicker">${link('lives/companion','Companion shelf')} <i></i><span>${esc(p.community)}</span></div>`
-  if(n<0)return `<div class="kicker">${link('lives','Lives')} <i></i><span>${esc(p.place).replaceAll(' ·','&nbsp;·')}&nbsp;· ${esc(p.dates).replaceAll(' ·','&nbsp;·').replace(/\b([cd])\. /g,'$1.&nbsp;')}</span></div>`
+  if(n<0)return `<div class="kicker">${link('lives','Lives')} <i></i><span>${esc(p.place).replaceAll(' ·','&nbsp;·')}</span></div>`
   return `<div class="kicker">${link('paths/first-evenings','The first evenings')} <i></i> ${roman(n+1)} of ${roman(evenings.length)}</div>`
 }
 export function nextEvening(id:string){
@@ -33,28 +33,30 @@ function longer(p:Person){
   if(b.genre==='Life'&&subject&&subject!==p.id)kind='The Life of '+esc(lives[subject].name)
   return link('books/'+book,kind+' · '+guides[book].length+' sittings '+icon('arrow'),'under')
 }
-export function front(p:Person,resuming=false) {
+export function front(p:Person) {
   const {id,reading:r}=p, s=sources[r.source], key='read/'+id
   const idx=evenings.indexOf(id)
   const altName=id==='antony'?'Athanasius':s.by
   const next=evenings[idx+1]
   return `<section class="spread ${p.art?'':'unillustrated'}">
     <div class="opening">
-      ${resuming?`<div class="kicker">Your place <i></i> ${link('lives/'+id,'The life')}</div>`:firstLine(p)}
+      ${firstLine(p)}
       <h1 class="${p.name.length>20?'long-name':''}">${esc(p.name)}</h1>
+      ${lifeDates(p)}
       <p class="subtitle">${esc(p.title)}</p>
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
-      <div class="reading-ticket">${printEdition(r)}
+      <div class="reading-ticket" data-reading="${esc(id)}">${printEdition(r)}
         <div class="rubric">${icon('book')}<span>${esc(altName)}, <cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>&nbsp;· ${locator(r.span,s.title)}</span></div>
-        <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
+        <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${status(key)}</div>
         <div class="actions">
-          ${resuming?link(key,'Resume reading '+icon('arrow'),'button'):r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
+          ${r.local?link(key,'Read the passage '+icon('arrow'),'button'):goSource(r,'Read the passage')}
           ${save(key)}${note(key)}
         </div>
         ${!r.local?`<p class="directions">${esc(r.cue)}</p>`:''}
         <div class="more">
-          ${!r.local?(resuming?goSource(r,'Open passage','under'):link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under')):''}
+          ${act('after','Post-passage reflection '+icon('down'),'under')}
+          ${!r.local?link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under'):''}
           ${r.second?goSource(r.second,'Second text','under'):''}
           ${longer(p)}
         </div>
@@ -71,7 +73,7 @@ function related(id:string) {
     <article>${b.art?picture(b.art,true):''}<div><div class="kicker">${guides[book]?'Read the whole book':'Further reading'}</div>
       <h2>${link('books/'+book,arrowTitle(b.title))}</h2><p>${esc(why)}</p>${printReference(book)}</div></article>
     <article>${person.art?picture(person.art,true):''}<div><div class="kicker">${person.discovery?'A life to discover':'Another life'}</div>
-      <h2>${personLink(other)}</h2><p>${esc(reason)}</p>${printReference(person.reading)}</div></article></div>`
+      <h2>${personLink(other)}</h2>${lifeDates(person)}<p>${esc(reason)}</p>${printReference(person.reading)}</div></article></div>`
 }
 function furtherPassages(p:Person){
   const focus=p.deeper[2]
@@ -79,72 +81,30 @@ function furtherPassages(p:Person){
   refs.sort(([a],[b])=>Number(b===focus)-Number(a===focus))
   return passageList(refs.map(([id])=>id),'Read a little further')
 }
-function lifeForBook(id:string){
-  return lives[companionForBook[id]]??people.find(p=>p.books.includes(id))
-}
-const firstOrder=()=>`<div class="closing">${link('paths/first-evenings','All the first evenings '+icon('arrow'),'under')}</div>`
-
-// A return to a book or a path should carry the particular sitting, including
-// its own question and illustration. The text keeps the passage note, while
-// the destination remembers which visit to it we were reading.
-function reopenReading(last:string,id:string,visit?:Visit){
-  const stop=stops[id]
-  const b=stop?books[stop.book]:undefined
-  const p=personFor(id)??lifeForBook(stop.book)!
-  const alternative=lives[p.next[0]]
-  const r=reading(id),s=sources[r.source]
-  const illustration=b?.art??p.art
-  const title=b?b.title.split(' · ')[0]:p.name
-  const subtitle=stop?.part.title??extras[id]?.title??p.title
-  const prompt=visit?.step.why??stop?.part.pause??extras[id]?.note??p.question
-  const back=visit?link('paths/'+visit.route.id,esc(visit.route.title),'under'):stop?link('books/'+stop.book,'Reading order','under'):link('lives/'+p.id,'The life','under')
-  const index=stop?'Sitting '+(stop.index+1)+' of '+guides[stop.book].length:
-    visit?(visit.step.kind==='return'?'A return':'Reading '+(visit.i+1)+' of '+visit.route.steps.length):'A passage'
-  const locatorLine=stop?esc(stop.part.movement):'<cite>'+esc(s.title)+'</cite>'
-  const next=visit?visit.route.steps[visit.i+1]?.key:stop&&guides[stop.book][stop.index+1]?'read/'+stopId(stop.book,stop.index+1):undefined
-  return `<div class="wrap">
-    <section class="spread return-spread ${illustration?'':'unillustrated'}">
-      <div class="opening returning">
-        <div class="kicker">Your place <i></i> ${index}</div>
-        <h1 class="${title.length>20?'long-name':''}">${esc(title)}</h1>
-        <p class="subtitle">${esc(subtitle)}</p>
-        <div class="return-prompt">${reflection([prompt])}</div>
-        <div class="reading-ticket">${printEdition(r)}
-          <div class="rubric">${icon('book')}<span>${esc(b?.by??s.by)} · ${locatorLine} · ${locator(r.span,stop?'':s.title)}</span></div>
-          <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}</div>
-          <div class="actions">${link(last,'Resume reading '+icon('arrow'),'button')}${save('read/'+id)}${note('read/'+id)}</div>
-          <div class="more">${back}${!r.local?goSource(r,'Open passage','under'):''}</div>
-        </div>
-      </div>
-      ${illustration?picture(illustration):''}
-    </section>
-    <div class="below-actions">
-      ${stop?link('lives/'+p.id,'Explore the life · '+esc(p.name),'under'):link('lives/'+p.id+'/after','After reading '+icon('arrow'),'under')}
-      ${next?link(next,'Next · '+arrowTitle(nameFor(next)!.split(' · ').at(-1)!),'under'):''}
-    </div>
-    ${divider}
-    <div class="related">
-      <article>${p.art&&p.art!==illustration?picture(p.art,true):''}<div><div class="kicker">Inside the life</div>
-        <h2>${personLink(p.id)}</h2><p>${esc(p.scene)}</p></div></article>
-      <article>${alternative.art?picture(alternative.art,true):''}<div><div class="kicker">${alternative.discovery?'A life to discover':'Another life'}</div>
-        <h2>${personLink(alternative.id)}</h2><p>${esc(p.next[1])}</p></div></article>
-    </div>
-    ${firstOrder()}</div>`
-}
 export function home(){
-  const last=reader.last
-  const v=visitFor(last)
-  const [type,id]=last.split('/')
-  const read=v?.step.read??(type==='read'?id:'')
-  if(read&&reading(read)&&(v||Object.hasOwn(stops,read)||Object.hasOwn(extras,read)))return reopenReading(last,read,v)
-  const p=(type==='books'?lifeForBook(id):personFor(id))??lives.antony
-  const title=nameFor(last)
-  const resuming=last==='read/'+p.id
-  return `<div class="wrap">${!resuming&&last&&title?`<div class="resume"><div><span class="kicker">Your place</span>${link(last,esc(title))}</div>${link(last,'Resume '+icon('arrow'),'outline')}</div>`:''}
-    ${front(p,resuming)}
-    <div class="below-actions">${link('lives/'+p.id+'/after','Explore the life '+icon('arrow'),'text-link')}${pairLink(p.id)}</div>
-    ${divider}${related(p.id)}
-    ${firstOrder()}</div>`
+  const here=(key:string,title:string)=>link(key,title,'passage-link')
+  return `<article class="wrap home">
+    <header>
+      <h1>In the Company <i>of</i> Saints</h1>
+      <p>A library of Catholic and Orthodox lives, letters and prayers. Read the saints’ own words alongside the memories of others. What did a life with God look like to the people who shared a house, a meal or a day’s work with them?</p>
+    </header>
+    ${divider}
+    <div class="guide">
+      <section>
+        <h2>How to read a life</h2>
+        <p>Begin with ${here('paths/first-evenings','The first evenings')}. Fourteen lives are arranged in pairs. Each pair shares a question. Take one life at a time.</p>
+        <p>Choose a name to open the life, then select <i>Read the passage</i>. If the text opens in another tab, return to the life when you finish.</p>
+        <p>Follow <i>Post-passage reflection</i> when you’ve finished the passage. The small numbers in the essay lead to its sources. Once you’ve read both lives, choose <i>Read together</i> to see the two scenes side by side.</p>
+      </section>
+      <section>
+        <h2>Finding your way</h2>
+        <p>In ${here('paths','Paths')}, follow one question or plan ${here('paths/year','a year of reading')}. Search ${here('lives','Lives')} by name, place or occupation, or choose <i>Less familiar lives</i>.</p>
+        <p>Use ${here('books','Books')} to compare editions or read a whole work in sittings. Look up unfamiliar words and ways of prayer in ${here('practices','Practices')}. ${here('about','About')} explains how the lives were chosen.</p>
+        <p>In ${here('shelf','My Shelf')}, the <i>Reading Tracker</i> lists each passage you open as <i>Started</i>. Choose <i>Mark as completed</i> at the end. Saved titles, notes and bookmarks stay in this browser.</p>
+      </section>
+    </div>
+    <p class="guide-tools">Use the magnifying glass to search the library and <i>Aa</i> to adjust the type, switch themes or read quietly.</p>
+  </article>`
 }
 function reference(p:Person,i:number,heading:string) {
   const sections=margins[p.id]
@@ -155,15 +115,15 @@ function reference(p:Person,i:number,heading:string) {
 export function life(p:Person){
   const key='lives/'+p.id, r='read/'+p.id
   return `<div class="wrap">${front(p)}
-    <div class="below-actions">${act('after','After reading '+icon('down'))}${pairLink(p.id)}${nextEvening(p.id)}</div>
+    ${pairFor(p.id)?`<div class="below-actions">${pairLink(p.id)}${nextEvening(p.id)}</div>`:''}
     ${divider}
     <div id="after" tabindex="-1" class="essay">
       <aside aria-label="The life">
-        <div class="marginal"><div class="kicker">The life</div><strong>${esc(p.name)}</strong><div>${p.dates} · ${esc(p.place)}</div>${recognition(p)}${save(key)}${note(key)}</div>
+        <div class="marginal"><div class="kicker">The life</div><strong>${esc(p.name)}</strong><div>${lifeDates(p)} · ${esc(p.place)}</div>${recognition(p)}${save(key)}${note(key)}</div>
         ${termsFor(p)}
       </aside>
       <article class="prose">
-        <div class="kicker">After reading · Editor’s reflection</div>
+        <div class="kicker">Post-passage reflection</div>
         ${p.sections.map(([head,...pp],i)=>`<section id="section-${i}"><h2>${esc(head)}${reference(p,i,head)}</h2>${reflection(pp)}</section>`).join('')}
         <div class="suggestion"><span class="kicker">For this evening · A suggestion</span>${reflection([p.response])}</div>
         ${furtherPassages(p)}
@@ -188,9 +148,10 @@ export function together(id:string) {
     <div class="parallel">${pair.passages.map(([read,moment])=>{
       const p=personFor(read)!, r=reading(read), s=sources[r.source]
       return `<article>${p.art?picture(p.art,true):flourish}<h2>${link('lives/'+p.id,esc(p.name))}</h2>
+      ${lifeDates(p)}
       <p class="prose">${esc(moment)}</p>
       <div class="meta">${esc(s.by)} · <cite>${esc(s.title)}</cite> · ${locator(r.span,s.title)}</div>
-      ${printEdition(r)}<div class="actions">${link((path?key+'/':'read/')+read,'Reopen passage','under')}${act('reading-source','Source','under',read)}${note('read/'+read)}</div>
+      ${printEdition(r)}<div class="actions">${link((path?key+'/':'read/')+read,'Reopen passage','under')}${act('reading-source','Source','under',read)}${note('read/'+read)}${status('read/'+read)}</div>
       </article>`
     }).join('')}</div>
     ${divider}
@@ -201,10 +162,10 @@ export function together(id:string) {
     </div>`
 }
 export function firstEvenings(){
-  return `<div class="narrow">${titlePage(link('paths','Paths')+' · The first evenings','Learning to notice','Read across each pair, in your own time. After the second sitting, bring the two scenes together. All the texts are free.',resumeLine('first-evenings'))}
+  return `<div class="narrow">${titlePage(link('paths','Paths')+' · The first evenings','Learning to notice','Choose a name to open the life or a source title to go straight to the passage. Follow <i>Post-passage reflection</i> when you’ve finished reading. After both lives, choose <i>Read together</i> to compare them. All the texts are free.')}
     ${pairs.map((pair,i)=>`<section class="pair-row" id="pair-${i+1}"><div class="kicker">Pair ${roman(i+1)}</div><h2>${pair.theme}</h2>
       <p>${esc(pair.question)}</p>
-      ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3><p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+locator(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min</span></div>`}).join('')}
+      ${pair.people.map(id=>{const p=lives[id];return `<div class="evening"><span class="number">${roman(evenings.indexOf(id)+1)}</span><div><h3>${personLink(id)}</h3>${lifeDates(p)}<p>${esc(p.title)}</p>${link('read/'+id,esc(sources[p.reading.source].title)+' · '+locator(p.reading.span),'under')}</div><span class="meta">${p.reading.minutes} min${status('read/'+id)}</span></div>`}).join('')}
       ${pairLink(pair.people[0])}</section>`).join('')}
     <div class="closing">${tools('paths/first-evenings')}${act('print',icon('print')+' Print order','under')}</div>
     ${extras.return?`<div class="closing">${link('read/return','One last visit to Antony '+icon('arrow'),'button')}</div>`:''}
@@ -215,7 +176,7 @@ function nextPart(id:string) {
   if(!rec) return ''
   const {book,index}=rec, next=guides[book][index+1]
   return `<div class="closing">${next?link('read/'+stopId(book,index+1),'Next · '+esc(next.title)+' '+icon('arrow'),'button'):mark('books/'+book)}
-    ${link('books/'+book,'Contents &amp; place','under')}</div>`
+    ${link('books/'+book,'Contents','under')}</div>`
 }
 // Sources beside a passage opened elsewhere would otherwise be visible only
 // in the edition dialog. In the local texts the notes sit beside the words.
@@ -236,22 +197,26 @@ export function passage(id:string,visit?:Visit){
   const whole=guides[book]?.some(x=>x.reading.source===r.source)
   const volume=rec&&books[rec.book]
   const bookTitle=volume&&(volume.subtitleLang?volume.title.split(' · ')[0]:volume.title)
-  const signed=r.local&&!rec&&p?.name===s.by
+  const evening=evenings.includes(id)&&!visit
+  const sequence=evening?link('paths/first-evenings','The First Evenings','text-link evening-series'):''
+  const signed=r.local&&!rec&&!evening&&p?.name===s.by
   const parent=rec?link('books/'+rec.book,esc(bookTitle).replaceAll(' ·','&nbsp;·'))+
-    '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,(signed?'By ':'')+esc(p.name)):''
-  const lifeLabel=p&&extras[id]?'Read about '+esc(p.name):'After reading'
+    '<span class="sitting">'+(rec.index+1)+' of '+guides[rec.book].length+'</span>':p?link('lives/'+p.id,(signed?'By ':'')+esc(p.name))+lifeDates(p):''
+  const lifeLabel=p&&extras[id]?'Read about '+esc(p.name):'Post-passage reflection'
   const local=r.local, lead=beforeText(r), firstNote=reader.items['read/antony']?.note
   const besideTitle=rec&&bookTitle===s.title?'':s.title
   const citation=rec&&bookTitle===s.title?esc(rec.part.movement):`<cite>${esc(s.title).replaceAll(' ·','&nbsp;·')}</cite>`
+  const directions=`<div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}${status(key)}</div>`
+  const reflectionGuide=p&&!extras[id]?`<div class="reading-guide">${local?'A reflection follows the passage.':'Return here for the reflection.'} ${link('lives/'+p.id+'/after',lifeLabel+' '+icon('arrow'),'under')}</div>`:''
   const introduction=lead?`<p class="before-text">${editorialLine(lead)}</p>`:''
   return `<div class="narrow reader">
     ${visit?pathNav(visit):''}
-    ${titlePage(parent,esc(title))}
+    ${titlePage(sequence+parent,esc(title))}
     ${local?`<div class="local-head"><p>${signed?'':esc(s.by)+'&nbsp;· '}${citation}&nbsp;· ${locator(r.span,besideTitle)}</p>
-      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div></div>
+      ${directions}${reflectionGuide}</div>
       <div class="rail">${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>`:`<div class="band"><div>${esc(s.by)}&nbsp;· ${citation}</div>
       <div class="locator">${locator(r.span,besideTitle)}</div>
-      <div class="duration">${readingMeta(r)}${act('reading-source','Edition &amp; directions','under',id)}${lookupButton(id)}</div>
+      ${directions}${reflectionGuide}
       ${introduction}<p>${esc(r.cue)}</p>
       ${skip&&skipKey?`<p>${link(skipKey,esc(skip[1]),'under')}</p>`:''}
       <div class="actions">${!local?goSource(r):''}${save(key)}${note(key)}${smallAction('copy','Copy passage link','copy',key)}</div>
@@ -264,12 +229,12 @@ export function passage(id:string,visit?:Visit){
     ${r.second?`<div class="band"><div>${esc(sources[r.second.source].by)} · ${locator(r.second.span)}</div><p>${esc(r.second.cue)}</p>${printEdition({...r.second,minutes:0})}${goSource(r.second,r.second.action?undefined:'Open second text')}</div>`:''}
     ${!local&&p?`<div class="prompt"><div class="kicker">As you read</div>${reflection([extras[id]?.note||p.question])}${comparisons(r)}</div>`:''}
     ${rec?`<div class="suggestion"><span class="kicker">A place to pause</span><p>${editorialLine(rec.part.pause)}</p>${comparisons(r)}</div>`:''}
-    ${extras[id]&&local?`<div class="suggestion"><span class="kicker">After reading</span>${reflection([extras[id].note])}</div>`:''}
+    ${extras[id]&&local?`<div class="suggestion"><span class="kicker">Post-passage reflection</span>${reflection([extras[id].note])}</div>`:''}
     ${r.second&&local?'</div>':''}
     ${id==='return'?`<div class="private">${firstNote?`<details><summary>Your first note</summary><p class="personal">${esc(firstNote)}</p></details>`:act('note','Revisit your first note','under','read/antony')}</div>${visit?'':`<p>${link('books','Choose a whole Life '+icon('arrow'))}</p>`}`:''}
     <div class="actions finish">${mark(key)}${note(key)}${book&&!rec?link('books/'+book,(whole?'The whole work':guides[book]?'Related guide':'Related book')+' '+icon('arrow'),'under'):''}</div>
     ${visit?pathEnd(visit):''}
-    ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',extras[id]?lifeLabel:esc(p.name)+' · After reading','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after',lifeLabel+' '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
+    ${visit?`<div class="closing see-life">${p?link('lives/'+p.id+'/after',extras[id]?lifeLabel:esc(p.name)+' · Post-passage reflection','under'):rec?link('books/'+rec.book,'The book','under'):''}${p?pairLink(p.id):''}</div>`:p?`<div class="closing">${link('lives/'+p.id+'/after',lifeLabel+' '+icon('arrow'),'button')}${pairLink(p.id)}${id==='return'?'':nextEvening(p.id)}</div>`:nextPart(id)}
     ${local?`<div class="reading-tools" role="group" aria-label="Reading tools" hidden>
       ${note(key)}
       ${act('reading-source','Edition','tool',id,'aria-haspopup="dialog"')}
@@ -386,7 +351,7 @@ export async function loadText(r:Reading,request:AbortController) {
   }catch{
     if(!node.isConnected)return
     node.classList.add('unavailable')
-    node.innerHTML=`<p role="alert">The reading copy could not be opened. Your place is still kept.</p>
+    node.innerHTML=`<p role="alert">The reading copy could not be opened. Your reading position is unchanged.</p>
       <p class="directions">${esc(r.cue)}</p>
       <div class="actions">${act('retry','Try again','outline')}${goSource(r,'Open the reference edition','under')}</div>`
   }finally{

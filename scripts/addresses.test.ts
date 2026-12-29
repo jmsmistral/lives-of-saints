@@ -13,6 +13,7 @@ test('Follow every internal link from the contents, studies, guides, practices a
   const check=(key:string,html:string)=>{
     assert.notEqual(route(key).section,'missing',key)
     assert.equal((html.match(/<h1\b/g)??[]).length,1,'Heading on '+key)
+    assert.doesNotMatch(html,/\bResume\b|\bYour place\b|Five minutes with someone new/,key)
     assert.doesNotMatch(html,/(?:href|src)="[^"]*undefined|>undefined<|#\/#\//)
     for(const [,href] of html.matchAll(/href="#\/([^"]*)"/g)){
       assert.notEqual(route(href).section,'missing',key+' → '+href)

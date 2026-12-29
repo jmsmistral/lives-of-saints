@@ -48,7 +48,7 @@ export default {
       editions:[[e,'For the full story. The translation begins on file p. 10. The printed numbers in the hundreds belong to the book. The page numbers in square brackets follow the edition of the Greek.','page=10'],[g,'Search for VITA S. THOMAÏDIS. The second work, the Laudatio by Constantine Akropolites, is a separate retelling.',webText('VITA S. THOMAÏDIS')],['thomPrint','For §6 check the last line on p. 235, right column, then turn the page. The local selections are translated from this printing.','page=247'],[h,'For a reader learning Greek. See pp. 400–471, with the translation facing the Greek in columns. Page 417 puts two different readings of the psalm side by side.','page=461']]},
     [c]:{title:study,by:'Paul Halsall',genre:'Commentary',scope:'A doctoral study · choose Appendix II, especially pp. 390–399',
       note:'How much weight can an argument from silence bear? The translator reconsiders the date, addresses the possibility of dependence on another married woman’s Life and prints the two women’s stories in a table of comparisons. A more demanding way of reading the first pages of the Life. Try it after the closing prayer for the emperor.',
-      editions:[[h,'Appendix II begins on file p. 431. The comparative table follows printed p. 394. Resume the argument on p. 395.','page=431']]}
+      editions:[[h,'Appendix II begins on file p. 431. The comparative table follows printed p. 394. The argument continues on p. 395.','page=431']]}
   },
   guides:{[b]:guide},
   extras:{

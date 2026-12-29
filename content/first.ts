@@ -1,4 +1,5 @@
 import {source as s, type Sources, type Book, type Person, type Pair, type Art} from './model.ts'
+import {pdfDownload} from './batch.ts'
 
 const wiki = 'https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_IV/Life_of_Antony'
 const oca = 'Orthodox Church in America'
@@ -12,6 +13,8 @@ export const sources: Sources = {
   anoca: s('Venerable and God-bearing Father Anthony the Great', oca, 'Lives of the Saints, 17 January', 'https://www.oca.org/saints/lives/2026/01/17/100216-venerable-and-god-bearing-father-anthony-the-great'),
   anusc: s('Memorial of Saint Anthony, Abbot', 'US Conference of Catholic Bishops', 'Lectionary, 17 January 2025', 'https://bible.usccb.org/bible/readings/011725.cfm'),
   well: s('Venerable Moses the Ethiopian of Scete', oca, 'Lives of the Saints, 28 August. Short calendar Life.', 'https://www.oca.org/saints/lives/2026/08/28/102414-venerable-moses-the-ethiopian-of-scete'),
+  mosDates: s('Saint Moses the Black', 'Holy Trinity Orthodox Church, Rahway', 'Parish life of the saint, 28 August.', 'https://www.orthodoxrahway.org/saints/saint-moses-the-black/', 'Free', 'English', '2026-12-29'),
+  mosRegnault: pdfDownload(s('Moses the Black, Saint', 'Lucien Regnault', 'The Coptic Encyclopedia, 1681a–1681b. Claremont Colleges Digital Library. PDF.', 'https://ccdl.claremont.edu/digital/api/collection/cce/id/1396/download', 'Free', 'English', '2026-12-29')),
   laus: s('The Lausiac History', 'Palladius of Helenopolis', 'Tr. W. K. Lowther Clarke, SPCK, 1918. Roger Pearse’s transcription.', 'https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm'),
   lausWort:s('The Lausiac History','Palladius of Aspuna','Ed. and tr. John Wortley. Cistercian Studies 252. Cistercian Publications, Liturgical Press, 2015. Paperback, 176 pp. ISBN 9780879072520.','https://litpress.org/Products/CS252P/The-Lausiac-History','Purchase','English','2026-12-28'),
   lausWortSample:s('The Lausiac History · opening pages','Palladius of Aspuna','John Wortley’s translation from G. J. M. Bartelink’s edition. Publisher’s sample. Contents, introduction, note on the text and translation through printed p. 9.','https://litpress.org/Products/GetSample/CS252P/9780879072520','Preview','English','2026-12-28'),
@@ -109,7 +112,7 @@ export const people: Person[] = [
   },
   {
     id:'moses', name:'Moses of Scetis', aliases:['Moses the Black','Moses the Ethiopian','Moses the Robber','Moses of Scete','Abba Moses','Murin'],
-    place:'Scetis, Egypt', dates:'4th century', century:4, setting:'Early', region:'North Africa', states:['Monastic','Priest','Convert'],themes:['Repentance','Manual labour','Confession','Mercy','Prayer','Discernment','Fasting'],
+    place:'Scetis, Egypt', dates:'c. 330–c. 405', century:4, setting:'Early', region:'North Africa', states:['Monastic','Priest','Convert'],themes:['Repentance','Manual labour','Confession','Mercy','Prayer','Discernment','Fasting'],
     recognition:[['Eastern Orthodox','well','Orthodox Church in America · 28 August'],['Catholic','mci','Byzantine Catholic Church of Pittsburgh · 28 August']],
     discovery:'The story usually told about a robber changing his life leaves out the long interval when he could change his conduct more readily than his dreams.',
     art:'nile', extended:true, title:'The distance to the well',
@@ -135,7 +138,9 @@ export const people: Person[] = [
        'It would be a pity if this were our last sight of him in council. In [the story of the basket](#/read/moses-basket), the priest is waiting for him. Nobody can begin without him. What he carries on his back changes what the council is able to say to another man.']
     ],
     response:'Notice one burdensome errand that somebody quietly repeats. Ask whether it would help if you took a turn. Let their answer settle the matter.',
-    evidence:[['well','Water, injury, recovery and Communion. Also the accounts of enslavement, ordination and abuse.'],['laus','XIX, especially 1–4 and 8–11. The river, the distances, the finder and the disagreement with Isidore.','C19'],['lausIntro','Biographical notice of Palladius and the dedication to Lausus.'],['sayingsOriginal','Moses 2–4, the basket and the two tests. Read from the foot of col. 281 into col. 284.','page=146'],['mosHar','Harland and Kotrosits distinguish the accounts of the bandit and of his mistreatment and give references to research on race in these texts.',':~:text=On%20the%20other%20hand%2C%20further%20materials%20that%20claim%20to%20know']],
+    evidence:[['well','Water, injury, recovery and Communion. Also the accounts of enslavement, ordination and abuse.'],['laus','XIX, especially 1–4 and 8–11. The river, the distances, the finder and the disagreement with Isidore.','C19'],['lausIntro','Biographical notice of Palladius and the dedication to Lausus.'],['sayingsOriginal','Moses 2–4, the basket and the two tests. Read from the foot of col. 281 into col. 284.','page=146'],['mosHar','Harland and Kotrosits distinguish the accounts of the bandit and of his mistreatment and give references to research on race in these texts.',':~:text=On%20the%20other%20hand%2C%20further%20materials%20that%20claim%20to%20know'],
+      ['mosDates','The parish Life gives 330–405. Both years are approximate. The Orthodox Church in America gives his age as seventy-five.'],
+      ['mosRegnault','Regnault places the death of Moses in 407. The accounts differ on the year.']],
     books:['lausiac-history','sayings'], deeper:['lausiac-history','Open chapter XIX. Follow the two crossings of the Nile before returning to the well. Notice who has to be carried in each half of the chapter.','moses-river'],
     next:['antony','Antony starts a garden because bringing bread up a mountain is hard on the people who love him.']
   }

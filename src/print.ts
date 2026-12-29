@@ -161,7 +161,7 @@ export function printOrder(path:string,order:string[]=[],references:Record<strin
   if(step)return ''
   if(type==='shelf'){
     const titles=order.filter(k=>nameFor(k))
-    return heading('My shelf','Reading list')+(titles.length?titles.map((k,i)=>listEntry(k,i,references[k])).join(''):'<p>No saved titles in this edition.</p>')
+    return heading('My Shelf','Reading list')+(titles.length?titles.map((k,i)=>listEntry(k,i,references[k])).join(''):'<p>No saved titles in this edition.</p>')
   }
   if(type==='books'&&Object.hasOwn(books,id))return bookOrder(id)
   if(type!=='paths')return ''

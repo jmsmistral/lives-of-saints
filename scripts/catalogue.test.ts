@@ -7,7 +7,7 @@ import {beside} from '../content/companions.ts'
 import {printOrder} from '../src/print.ts'
 import {esc} from '../src/shared.ts'
 import {passage} from '../src/life.ts'
-import {bookPage, booksPage, livesPage, invitation, searchPanel} from '../src/catalogue.ts'
+import {bookPage, booksPage, livesPage, searchPanel} from '../src/catalogue.ts'
 import {normal} from '../src/find.ts'
 
 test('Every displayed name and variant, across scripts, leads back to the person',()=>{
@@ -45,12 +45,15 @@ test('Place, question, occupation and subject searches have actual reading links
   }
   assert.ok(!searchPanel('"<b onfocus=foo>').includes('<b onfocus'))
 })
+test('Clearing library search leaves the results area empty',()=>{
+  for(const query of ['', '   ', '…'])assert.equal(searchPanel(query),'')
+})
 test('Combined filters use the selected reading, including its own duration, language and access',()=>{
   for(const [key,values] of facets){
     for(const v of values)assert.ok(findLives({...emptyLives(),filters:{[key]:v}}).length,v)
   }
   for(const [topic,options] of Object.entries(questions)){
-    const short=findLives(invitation(topic))
+    const short=findLives({...emptyLives(),discovery:true,filters:{Practice:topic,Length:'5 min or less',Access:'English'}})
     assert.ok(short.length>=4)
     for(const {id,p} of short){
       const r=reading(id)

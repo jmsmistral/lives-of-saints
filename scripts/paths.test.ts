@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,parseBackup,mergeBackups} from '../src/state.ts'
-import {comparison, nameFor, pairs, paths, routes, stops, visitFor, year} from '../content/library.ts'
+import {comparison, nameFor, pairs, paths, personFor, routes, stops, visitFor, year} from '../content/library.ts'
 import {passage, together} from '../src/life.ts'
 import {pathPage, yearPage, monthPage} from '../src/journeys.ts'
 
@@ -54,12 +54,17 @@ test('a reading address cannot introduce markup, query parameters or a personal 
   assert.equal(visitFor('paths/desert/unpublished'),undefined)
 })
 
-test('each comparison leads to the two source passages and keeps their own notes',()=>{
+test('each comparison shows the dates of both lives and keeps the passages and notes distinct',()=>{
   const ids=[...pairs.map(x=>x.id),...Object.keys(paths).filter(k=>paths[k].together)]
   for(const id of ids){
     const pair=comparison(id)!, html=together(id)
     assert.equal(pair.theme,nameFor('together/'+id))
     assert.equal(pair.passages.length,2)
+    const headings=[...html.matchAll(/<h2><a [^>]*href="#\/lives\/([^"]+)">[^<]+<\/a><\/h2>\s*<span class="life-dates">([^<]+)<\/span>/g)]
+    assert.deepEqual(headings.map(([,who,dates])=>[who,dates.replaceAll('&nbsp;',' ')]),pair.passages.map(([read])=>{
+      const p=personFor(read)!
+      return [p.id,p.dates]
+    }),id)
     for(const [read] of pair.passages){
       const target=paths[id]?'paths/'+id+'/'+read:'read/'+read
       assert.ok(html.includes('href="#/'+target+'"'),target)

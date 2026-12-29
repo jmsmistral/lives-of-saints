@@ -1,4 +1,13 @@
-.colophon .narrow{width:100%;max-width:648px}
+.edition-body{max-width:648px;margin-inline:auto}
+@media screen and (min-width:821px){
+  .edition-body{display:grid;grid-template-columns:minmax(0,1fr) 29%;column-gap:8%;max-width:1030px}
+  .edition-body .prose h2:first-child{margin-top:0}
+  .edition-body>.plate{grid-column:2;grid-row:1;align-self:start}
+  .edition-body>.registers,.edition-body>.edition-details{grid-column:1}
+}
+@media screen and (min-width:821px) and (min-height:600px){
+  .edition-body>.plate{position:sticky;top:7vh}
+}
 .edition-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,41%);gap:8%;max-width:1030px;align-items:center;margin:clamp(3rem,6.4vw,6rem) auto 0}
 .edition-opening h1{margin:.28em 0 .44em;line-height:1.05}
 .edition-opening .text-link,.registers .text-link{font-size:var(--small);color:var(--red)}

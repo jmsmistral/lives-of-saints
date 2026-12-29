@@ -24,7 +24,7 @@ const guide:GuidePart[]=stops.map(([span,end,minutes,title,pause])=>{
   position=end+1
   return {title,pause,movement:end<=8?'A calling in Africa':end<=18?'A divided church':end<=26?'Under one roof':'The siege and the letter',
     reading:{source:'possOriginal',minutes,span,local:['poss',start,end],anchor:start?'C'+(start>=30&&start<=33?30:start===34?31:start):'Preface',
-      cue:'Weiskotten’s translation · '+span+'. '+(start===32?'Resume with the numbered question about flight.':start===33?'Resume where he raises another question. Include the unnumbered farewell.':end===34?'Continue through the final prayer.':'Stop before '+stops[stops.findIndex(row=>row[1]===end)+1][0].split(/[–·]/)[0].trim()+(end===31?' §6':end===32?' §11':'')+'.')}}
+      cue:'Weiskotten’s translation · '+span+'. '+(start===32?'Begin with the numbered question about flight.':start===33?'Start where he raises another question. Include the unnumbered farewell.':end===34?'Continue through the final prayer.':'Stop before '+stops[stops.findIndex(row=>row[1]===end)+1][0].split(/[–·]/)[0].trim()+(end===31?' §6':end===32?' §11':'')+'.')}}
 })
 
 const pilkington='Tr. J. G. Pilkington, Nicene and Post-Nicene Fathers, first series, vol. 1. Wikisource transcription compared with the 1886 printing. '

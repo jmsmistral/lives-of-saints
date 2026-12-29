@@ -71,10 +71,20 @@ export function note(key:string){
   const label=key.startsWith('paths/')?(reader.items[key]?.note?'My path note':'Path note'):(reader.items[key]?.note?'My note':'Note')
   return act('note',icon('note')+label,'tool',key,`aria-label="${label} · ${esc(nameFor(key)||key)}"`)
 }
+export function statusText(key:string){
+  const read=reader.items[key]?.read
+  return read===undefined?'':read?'Completed':'Started'
+}
+export function status(key:string){
+  return `<span class="private reading-status" data-status="${esc(key)}">${statusText(key)}</span>`
+}
 export function mark(key:string){
   const done=!!reader.items[key]?.read
   const book=key.startsWith('books/')
-  return act('mark', (done?icon('check'):'')+(book?(done?'Whole book read':'Mark whole book read'):(done?'Read':'Mark passage read')),'outline',key,`aria-pressed="${done}"`)
+  const label=book?(done?'Whole book completed':'Mark whole book as completed'):(done?'Completed':'Mark as completed')
+  const undo=done?' · Move back to Started':''
+  return act('mark',(done?icon('check'):'')+label,'outline',key,
+    `aria-pressed="${done}" aria-label="${label}${undo} · ${esc(nameFor(key)||key)}"${done?' title="Move back to Started"':''}`)
 }
 export const tools=(key:string,withRead=false)=>`<div class="actions">${withRead?mark(key):''}${save(key)}${note(key)}${smallAction('copy','Copy link','copy',key)}</div>`
 export function titlePage(kicker:string,title:string,description='',extras=''){
@@ -159,8 +169,9 @@ export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)
   return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,arrowTitle(label||nameFor('read/'+id)||id))}</h3>${reason?`<p>${editorialLine(reason)}</p>`:''}</div>`
 }
-export function passageList(ids:string[],label:string,limit=4) {
+export function passageList(ids:string[],heading:string|Person,limit=4) {
   if(!ids.length)return ''
+  const label=typeof heading==='string'?heading:heading.name
   const local=ids.every(id=>reading(id).local)
   const rows=ids.map(id=>{
     const r=reading(id)
@@ -168,18 +179,22 @@ export function passageList(ids:string[],label:string,limit=4) {
     const where=num?`<span class="saying-n">${num}</span>`:''
     const title=arrowTitle((extras[id]??lives[id]).title)
     return `<div class="passage-row">${link('read/'+id,where+'<span>'+title+'</span>')}
-      <div class="duration">${local?r.minutes+' min':readingMeta(r)}</div>
+      <div class="duration">${local?r.minutes+' min':readingMeta(r)}${status('read/'+id)}</div>
     </div>`
   })
   const extra=rows.length-limit
   return `<nav class="more-passages" aria-label="${esc(label)}">
-    <div class="passage-heading"><div class="kicker">${esc(label)}</div>${local?'<small>Free to read here</small>':''}</div>
+    <div class="passage-heading"><div><div class="kicker">${esc(label)}</div>${typeof heading==='string'?'':lifeDates(heading)}</div>${local?'<small>Free to read here</small>':''}</div>
     ${rows.slice(0,limit).join('')}
     ${extra>0?`<details><summary>${extra} more ${extra===1?'passage':'passages'}</summary>${rows.slice(limit).join('')}</details>`:''}
   </nav>`
 }
 export function personLink(id:string,copy?:string) {
   return link('lives/'+id,arrowTitle(copy||lives[id].name))
+}
+export function lifeDates(p:Person) {
+  const dates=esc(p.dates).replaceAll(' ·','&nbsp;·').replace(/\b([cd])\. /g,'$1.&nbsp;')
+  return `<span class="life-dates">${dates}</span>`
 }
 export function pairLink(id:string){
   const pair=pairFor(id)

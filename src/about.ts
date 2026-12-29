@@ -7,7 +7,7 @@ import {privacy} from './store.ts'
 
 const inline=(route:string,text:string)=>link(route,text,'passage-link')
 const heading=(title:string)=>link('about','About this edition')+' <i></i> '+title
-const type=[['cormorant-garamond','Cormorant Garamond'],['eb-garamond','EB Garamond'],['source-sans-3','Source Sans 3']]
+const type=[['cormorant-garamond','Cormorant Garamond'],['eb-garamond','EB Garamond'],['source-sans-3','Source Sans 3'],['source-sans-3-pdf','Source Sans 3 (PDF)'],['noto-serif-cjk','Noto Serif JP and KR (PDF)']]
 
 export function about(){
   return `<article class="wrap colophon">
@@ -24,7 +24,7 @@ export function about(){
       ${picture('tatevClass')}
     </div>
     ${divider}
-    <div class="narrow">
+    <div class="edition-body">
       <div class="prose">
         <h2>Whose company?</h2>
         <p>These lives have been chosen for the conversations they make possible. Put ${inline('lives/martin','Martin’s cloak')} beside ${inline('lives/olga','Olga’s sewing')}. What might it mean for Christ to receive a piece of clothing? What if, in a few months, he needs another?</p>
@@ -38,10 +38,11 @@ export function about(){
         <p>Read the passage before the essay if you can. The small numbers in the essay lead back to witnesses. A dream remembered by the dreamer, a miracle recounted long afterwards and a Church’s judgement about a life each deserve their own hearing.</p>
         <p>Every suggestion for the evening is optional. Accounts of bodily austerity can be hard to read. You can pass them by. Take questions about a personal rule or the sacraments to someone you trust in your Church. Your safety, your health and the people who depend on you matter.</p>
       </div>
+      ${picture('martin')}
       <nav class="registers" aria-label="Credits">
         ${link('about/texts',arrowTitle('Texts & translations'))}
         ${link('about/plates',arrowTitle('The illustrations'))}
-        ${link('practices',arrowTitle('Practices & terms'))}
+        ${link('practices',arrowTitle('Practices & Terms'))}
       </nav>
       <div class="edition-details">
         <details><summary>Access, editions and reading times</summary>
@@ -55,8 +56,8 @@ export function about(){
           <p>The typefaces are stored with the edition under the SIL Open Font Licence. The cross, the bee, the other ornaments and the diagram in the note to ${link('read/gaza-circle','Dorotheos’s circle','under')} were drawn for this guide. Choose any illustration to see its credit.</p>
         </details>
         <details><summary>A private copy</summary>
-          <p>${privacy}</p><p>The guide has no accounts or tracking. A copied reading link contains the public location only. External libraries have their own privacy policies. A backup includes your notes in plain text. Keep it somewhere private.</p>
-          ${link('shelf',arrowTitle('Go to My shelf'))}
+          <p>${privacy}</p><p>There are no accounts. Your Reading Tracker stays in this browser. A copied reading link contains the public location only. External libraries have their own privacy policies. A backup includes your notes in plain text. Keep it somewhere private.</p>
+          ${link('shelf',arrowTitle('Go to My Shelf'))}
         </details>
       </div>
     </div></article>`

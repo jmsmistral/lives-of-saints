@@ -38,6 +38,11 @@ test('Each local text credit leads to the associated source text',()=>{
   assert.ok(register('plates').includes(sourceHref('geClergy2','bd')))
   assert.ok(register('texts','<script>').includes('&lt;script&gt;'))
 })
+test('About pairs its opening and the essay on the selection with credited illustrations',()=>{
+  const [opening,essay]=about().split('<div class="edition-body">')
+  assert.ok(opening.includes(picture('tatevClass')))
+  assert.ok(essay.includes(picture('martin')))
+})
 test('About links the selection to the cited texts',()=>{
   const page=about()
   for(const [,key] of page.matchAll(/href="#\/([^"]+)"/g)){

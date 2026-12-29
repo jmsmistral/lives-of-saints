@@ -15,18 +15,18 @@ import './print.css'
 import {marginEntry,lookup,practiceIndex,practicePage,termResults} from './practices.ts'
 import {printOrder} from './print.ts'
 import {margins} from '../content/margins.ts'
-import {art, books, comparison, evenings, lives, nameFor, pairs, paths, reading, stops, routes as itineraries, terms} from '../content/library.ts'
-import {act, artCredit, esc, evidence, link, mark, note, citationList, save, saveEdition, smallAction, sourceLinks, titlePage} from './shared.ts'
+import {art, books, comparison, evenings, lives, nameFor, paths, reading, stops, routes as itineraries, terms} from '../content/library.ts'
+import {act, artCredit, esc, evidence, link, mark, note, citationList, save, saveEdition, smallAction, sourceLinks, statusText, titlePage} from './shared.ts'
 import {flourish, icon} from './icons.ts'
 import {route} from './route.ts'
 import {currentPlace,identifyParagraphs,returnToPlace} from './place.ts'
-import {maxText,move,type Position} from './state.ts'
-import {item, listenToShelf, prefs, privacy, reader, storageIssue, write} from './store.ts'
+import {maxText,move,startReading,stopTracking,toggleCompleted,type Position} from './state.ts'
+import {item, listenToShelf, prefs, privacy, reader, resetShelf, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
 import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
-import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel, invitation, oneBook} from './catalogue.ts'
+import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel, oneBook} from './catalogue.ts'
 import {emptyLives, emptyBooks} from './indices.ts'
-import {exportShelf, forgetPreview, importPanel, preview, restore, shelf, shelfContents} from './shelf.ts'
+import {exportShelf, exportTracker, exportTrackerPdf, forgetPreview, importPanel, preview, resetPanel, restore, shelf, shelfContents} from './shelf.ts'
 
 const main=document.querySelector('main')!
 const modal=document.querySelector('dialog')!
@@ -45,9 +45,10 @@ const brand='In the Company of Saints'
 let textRequest:AbortController|undefined
 let settingsPlace:Position|undefined
 let current='', displayed='', rendering=false, ticket=0, timer=0, alertTimer=0
-const routes:Record<string,string>={'':'Read',paths:'Paths',lives:'Lives',books:'Books',shelf:'My shelf'}
-function layout(section:string){
-  const tab=section==='read'?'':section==='together'?'paths':section
+const routes:Record<string,string>={'':'Home',paths:'Paths',lives:'Lives',books:'Books',practices:'Practices',about:'About',shelf:'My Shelf'}
+function layout(section:string,id:string){
+  const tab=section==='together'?'paths':section!=='read'?section:
+    Object.hasOwn(stops,id)?'books':evenings.includes(id)||id==='return'?'paths':'lives'
   header.innerHTML=`<header class="mast">
     ${link('','<img src="./mark.svg" alt=""><span>In the Company <i>of</i> Saints</span>','brand')}
     <nav aria-label="Main">${Object.entries(routes).map(([key,label])=>`<a href="#/${key}" ${tab===key?'aria-current="page"':''}>${key==='shelf'?icon('save'):''}${label}</a>`).join('')}</nav>
@@ -55,7 +56,7 @@ function layout(section:string){
       ${act('settings','Aa','settings-button','','aria-label="Reading settings" title="Reading settings"')}
     </div></header>
     <div class="quiet-bar">${act('quiet','Leave quiet reading','under')} ${act('settings','Aa','settings-button','','aria-label="Reading settings"')}</div>`
-  footer.innerHTML=`<span>${flourish} ${brand}</span>${link('paths/first-evenings','The first evenings')}${link('practices','Practices &amp; terms')}${link('about','About this edition')}${link('shelf','My shelf')}`
+  footer.innerHTML=`<span>${flourish} ${brand}</span>${link('paths/first-evenings','The first evenings')}${link('practices','Practices &amp; Terms')}${link('about','About this edition')}${link('shelf','My Shelf')}`
 }
 function toast(message:string){
   clearTimeout(alertTimer)
@@ -169,6 +170,7 @@ function remember(){
     if(displayed===location.hash)history.replaceState({...history.state,indexY:Math.max(0,scrollY)},'')
     return
   }
+  if(!scrollY&&!reader.positions[current])return
   reader.positions[current]=currentPlace(main,reader.positions[current])
   write()
 }
@@ -202,13 +204,17 @@ function page(section:string,id:string) {
   if(section==='paths'&&itineraries[id]?.month)return monthPage(id)
   if(section==='paths'&&Object.hasOwn(paths,id))return pathPage(id)
   if(section==='together'&&comparison(id))return together(id)
-  return `<div class="narrow">${titlePage('This edition','Page not found')}${link('','Return to the first reading')}</div>`
+  return `<div class="narrow">${titlePage('This edition','Page not found')}${link('','Return home')}</div>`
 }
 async function draw(refresh=false){
   clearTimeout(timer)
   settingsPlace=undefined
   if(modal.open)modal.close()
-  if(!refresh&&current&&nameFor(current))remember()
+  if(!refresh){
+    if(current&&nameFor(current))remember()
+    clearTimeout(alertTimer)
+    notice.textContent=storageIssue
+  }
   displayed=location.hash
   const y=scrollY
   const prior=refresh&&document.activeElement instanceof HTMLElement?document.activeElement:null
@@ -220,20 +226,10 @@ async function draw(refresh=false){
   const destination=route(path)
   const {section,id,target,visit,read}=destination
   current=destination.current
-  if(!refresh&&current&&nameFor(current)){
-    reader.last=current
-    if(visit){
-      reader.cursors['paths/'+id]=current
-      if(visit.route.month)reader.cursors['paths/year']=current
-    }
-    if(read&&Object.hasOwn(stops,read))reader.cursors['books/'+stops[read].book]='read/'+read
-    if((['lives','read'].includes(section)&&(evenings.includes(id)||id==='return'))||(section==='together'&&pairs.some(p=>p.id===id)))reader.cursors['paths/first-evenings']=current
-    write()
-  }
   prefs()
-  layout(section)
+  layout(section,id)
   main.innerHTML=visit?passage(read,visit):page(section,id)
-  document.title=(main.querySelector('h1')?.textContent||routes[section]||'Reading')+' · '+brand
+  document.title=section?(main.querySelector('h1')?.textContent||routes[section]||'Reading')+' · '+brand:brand
   if(!refresh){
     main.focus({preventScroll:true})
     window.scrollTo(0,0)
@@ -243,6 +239,12 @@ async function draw(refresh=false){
     await loadText(reading(read),textRequest)
   }
   if(turn!==ticket)return
+  // A failed or superseded request never opened a passage for the reader.
+  if(!refresh&&read&&!main.querySelector('.original.unavailable')){
+    startReading(reader,read,visit?.step.key)
+    write()
+    updateStatus('read/'+read)
+  }
   if(current&&nameFor(current))identifyParagraphs(main)
   reopen()
   await document.fonts.ready
@@ -277,8 +279,14 @@ async function draw(refresh=false){
   }
   rendering=false
 }
+function updateStatus(key:string){
+  for(const el of document.querySelectorAll<HTMLElement>('[data-status]')){
+    if(el.dataset.status===key)el.textContent=statusText(key)
+  }
+}
 function updateEntry(key:string){
   if(location.hash==='#/shelf'){void draw(true);return}
+  updateStatus(key)
   document.querySelectorAll<HTMLButtonElement>('button[data-key]').forEach(el=>{
     if(el.dataset.key!==key)return
     // Retain the focused button. Read its label and state from the same
@@ -304,6 +312,24 @@ function updateEntry(key:string){
 // Keep the previous entry intact, including the filter, disclosures and focus.
 let erased='',shelfChanged=false
 const trail:{content:Node[],focus:HTMLElement,y:number}[]=[]
+async function showClearedShelf(){
+  // A second tab may still have an editor, search or backup preview open.
+  // Redraw without recording the old position or starting the passage again.
+  settingsPlace=undefined
+  erased=''
+  shelfChanged=false
+  trail.length=0
+  forgetPreview()
+  if(modal.open)modal.close()
+  modal.replaceChildren()
+  paper.replaceChildren()
+  history.replaceState(null,'')
+  main.replaceChildren()
+  window.scrollTo(0,0)
+  await draw(true)
+  main.focus({preventScroll:true})
+  toast('All reader data cleared')
+}
 modal.addEventListener('close',()=>{
   trail.length=0
   if(settingsPlace){
@@ -365,7 +391,12 @@ document.addEventListener('click',async e=>{
   if(anchor){
     if(anchor.classList.contains('skip')){e.preventDefault();main.focus();return}
     if(anchor.target==='_blank'){
-      if(anchor.closest('.opening:not(.returning)')){reader.last='read/'+(document.querySelector('.opening [data-action=reading-source]')?.getAttribute('data-key')||'antony');write()}
+      const reading=anchor.closest<HTMLElement>('[data-reading]')?.dataset.reading
+      if(reading){
+        startReading(reader,reading)
+        write()
+        updateEntry('read/'+reading)
+      }
       return
     }
     if(modal.open)modal.close()
@@ -435,10 +466,24 @@ document.addEventListener('click',async e=>{
         if(i<0)reader.order.push(key)
         if(btn.dataset.edition)item(key).edition=btn.dataset.edition
       }else reader.order.splice(i,1)
-      if(write())toast(!adding?'Removed from My shelf':action==='edition'?'Reference saved to My shelf':'Saved to My shelf')
+      if(write())toast(!adding?'Removed from My Shelf':action==='edition'?'Reference saved to My Shelf':'Saved to My Shelf')
       updateEntry(key);break
     }
-    case 'mark':item(key).read=!item(key).read;write();updateEntry(key);break
+    case 'mark':case 'untrack':{
+      const removing=action==='untrack'
+      if(removing)stopTracking(reader,key)
+      else toggleCompleted(item(key))
+      if(write())toast(removing?'Removed from Reading Tracker':statusText(key)+' · Reading Tracker')
+      if(btn.closest('.tracker')){
+        // The row can move to the other group or leave the filtered list.
+        await draw(true)
+        const target=main.querySelector<HTMLElement>(`.tracker [data-action="mark"][data-key="${key}"]`)
+          ??document.getElementById('tracker-title')??document.getElementById('shelf-search')
+        target?.focus({preventScroll:true})
+        target?.scrollIntoView({block:'nearest'})
+      }else updateEntry(key)
+      break
+    }
     case 'up':case 'down':{
       move(reader.order,key,action==='up'?-1:1)
       write()
@@ -451,6 +496,21 @@ document.addEventListener('click',async e=>{
     }
     case 'print':window.print();break
     case 'export':exportShelf();break
+    case 'export-tracker':exportTracker();break
+    case 'export-pdf':{
+      btn.disabled=true
+      btn.setAttribute('aria-busy','true')
+      btn.textContent='PDF…'
+      try{await exportTrackerPdf()}
+      catch{toast('The PDF could not be prepared. Try again or choose CSV.')}
+      finally{btn.disabled=false;btn.removeAttribute('aria-busy');btn.textContent='PDF'}
+      break
+    }
+    case 'reset':showModal('Reset all data?',resetPanel(),'private');break
+    case 'confirm-reset':
+      if(resetShelf())await showClearedShelf()
+      else document.getElementById('reset-error')!.textContent=storageIssue
+      break
     case 'import':showModal('Import a backup',importPanel(),'private');break
     case 'merge':case 'replace':if(restore(action==='replace')){modal.close();await draw(true);toast('Shelf restored')}break
     case 'copy':{
@@ -459,16 +519,20 @@ document.addEventListener('click',async e=>{
       catch{showModal('Copy link',`<input autofocus readonly aria-label="Link" value="${esc(share)}">`);modal.querySelector('input')!.select()}
       break
     }
-    case 'search':showModal('Search the library',`<input autofocus type="search" id="quick" placeholder="Name, place, question…" aria-label="Search the library"><div id="matches" aria-live="polite">${searchPanel('')}</div>`);break
-    case 'all-lives':case 'all-books':case 'suggest':{
+    case 'search':
+      showModal('Search the library',`
+        <label for="quick">Begin with a name, a place, a title or a question.</label>
+        <div class="search-field">${icon('search')}<input autofocus type="search" id="quick" autocomplete="off" placeholder="Try “Macrina” or “prayer at work”"></div>
+        <div id="matches" aria-live="polite"></div>`)
+      break
+    case 'all-lives':case 'all-books':{
       if(modal.open)modal.close()
       remember()
       const inBooks=action==='all-books'
-      const search=action==='suggest'?invitation(key):{...(inBooks?emptyBooks():emptyLives()),q:key}
+      const search={...(inBooks?emptyBooks():emptyLives()),q:key}
       history.pushState({search},'',inBooks?'#/books':'#/lives')
       await draw()
-      if(action==='suggest')document.getElementById('results')?.focus({preventScroll:true})
-      else document.getElementById('search')?.focus({preventScroll:true})
+      document.getElementById('search')?.focus({preventScroll:true})
       break
     }
     case 'clear':case 'clear-books':{
@@ -497,7 +561,7 @@ document.addEventListener('click',async e=>{
       }
       break
     }
-    case 'lookup':showModal('Practices &amp; terms',lookup(key),'lexicon');break
+    case 'lookup':showModal('Practices &amp; Terms',lookup(key),'lexicon');break
     case 'term':{
       const previous=modal.open?modal.querySelector('h2')?.textContent:''
       if(previous)trail.push({content:[...modal.childNodes],focus:btn,y:modal.scrollTop})
@@ -595,7 +659,8 @@ window.addEventListener('scroll',()=>{
   clearTimeout(timer)
   timer=window.setTimeout(remember,180)
 },{passive:true})
-listenToShelf(previous=>{
+listenToShelf((previous,reset)=>{
+  if(reset){void showClearedShelf();return}
   prefs()
   const field=modal.querySelector<HTMLTextAreaElement>('#edit')
   const reviewing=modal.querySelector<HTMLElement>('#preview')
@@ -624,6 +689,7 @@ listenToShelf(previous=>{
     return
   }
   const keys=new Set([...main.querySelectorAll<HTMLElement>('[data-action=save],[data-action=edition],[data-action=note],[data-action=mark]')].map(el=>el.dataset.key!))
+  for(const el of document.querySelectorAll<HTMLElement>('[data-status]'))keys.add(el.dataset.status!)
   for(const key of keys){
     if(previous.order.includes(key)!==reader.order.includes(key)||JSON.stringify(previous.items[key])!==JSON.stringify(reader.items[key]))updateEntry(key)
   }

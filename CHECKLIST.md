@@ -2,7 +2,58 @@
 
 The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and-Orthodox-Saints-Codex-Prompt.md). Read that first. This checklist tracks work across sessions. Counts must come from the published data. Keep unpublished research out of the catalogue. Local only, no deployment or user accounts.
 
-## Current state · 28 December 2026
+## Reading progress, tracker exports and passage headings · 29 December 2026
+
+- [x] Count completed readings across the current catalogue, including guided sittings and books without guides. Check repeated visits, whole books, filters, reset and new additions.
+- [x] Keep CSV and add a direct PDF download with the reader’s typefaces, titles, saints, dates, status and links. Check protection of private notes and bookmarks.
+- [x] Give the sequence, saint and dates separate lines. Put the Post-passage reflection link below the details and update the directions through the site.
+- [x] Verify desktop layouts, exported files, tests and production build. Update the guide and leave the local preview running.
+
+The current edition has 3,200 readings. These comprise 1,000 individual passages, 1,818 sittings in 105 guided books and 382 books without guides. The 105 whole-book controls for guides cover the same sittings. A test adding a life confirmed that the total grows and the percentage adjusts.
+
+Verification · All 181 tests and the production build passed. Isolated desktop Chromium checks covered the fourteen First Evenings, the reflection link, light and dark themes, enlarged type, accessibility, progress from 0% to 100%, downloads during a search and recovery from a missing font. A synthetic export of all 3,305 possible tracker entries retained each title, saint and recorded date or period. All 5,646 reading and book links in the PDF matched the catalogue. The build retains the existing catalogue size warning.
+
+## About this edition · 29 December 2026
+
+- [x] Add [About](http://127.0.0.1:4189/#/about) to the main navigation and Home guide. Keep the tab selected in the text and illustration credits.
+- [x] Keep the Armenian miniature beside the opening and place El Greco’s [Saint Martin and the Beggar](https://www.nga.gov/artworks/1164-saint-martin-and-beggar) to the right of the essay on choosing the lives.
+- [x] Check desktop layouts from 1024 to 1920 px, enlarged type, dark mode, keyboard navigation, the artwork viewer and its credits. The accessibility checks, all 176 tests and the production build passed.
+
+## Library search · 29 December 2026
+
+- [x] Remove the Practices & Terms shortcut from the empty dialog. Put a persistent label above the field and examples inside it. Keep matching articles available in results.
+- [x] Check focus, results, clearing, no matches and the light and dark desktop layouts. The accessibility checks, all 175 tests and the production build passed.
+
+## Dates beneath the names · 29 December 2026
+
+- [x] Check the dates for the opening pair and document uncertain years. The source notes for Moses of Scetis and Martin of Tours now distinguish the different accounts.
+- [x] Show the dates beneath the names in [Read Together](http://127.0.0.1:4189/#/together/learning-to-see), individual lives, passages, First Evenings, reading paths, grouped book passages, search results and saved lives. Keep the recorded period when the years are unknown.
+- [x] Verify the dates on all 136 lives and their opening passages. Check all 17 comparisons on desktop in light and dark themes at 100% and 165% type size, including alignment when names wrap.
+
+Verification · 174 tests and the production build passed. Desktop Chromium checks included screenshots, the printed comparison and an isolated sample shelf. All three new source links opened. The build retains the existing catalogue size warning.
+
+## Shelf cleanup and tracker export · 29 December 2026
+
+- [x] Add a full Reading Tracker CSV download and preserve the separate shelf backup.
+- [x] Add a confirmed, site-specific reset and check cancellation, privacy, other tabs, reading settings and fresh starts.
+- [x] Test on desktop with sample records, then clear existing reader data in the local browser and record the verification boundary.
+
+The one-time cleanup cleared the reader’s saved records in the default browser profile at `http://127.0.0.1:4189` and verified the result in browser storage. Display preferences were retained. The temporary cleanup page was removed. The permanent **Reset all data** control also restores default preferences and requires confirmation.
+
+Verification · 173 tests and the production build passed. Isolated desktop Chromium checks covered a filtered CSV download, separate JSON backup, cancellation, two tabs including an open note, preservation of unrelated browser storage, a fresh start, denied writes and an unreadable shelf. Automated accessibility checks found no violations on the shelf, dialog or cleared view.
+
+## Desktop feedback · 29 December 2026
+
+- [x] Replace Read with a guide to the site, add Practices to the main navigation and clarify the route from First Evenings to After reading.
+- [x] Remove the return prompts throughout the reader. Separate Started and Completed readings from saved titles, preserve notes, places, book records and backups, and check the same passage on different paths.
+- [x] Remove the two highlighted suggestions from Lives and the borders on fields. Retain search, filters and visible keyboard focus.
+- [x] Review the desktop screens and reading workflow, run tests and a production build, update the reader’s guide and check the local preview.
+
+[Home](http://127.0.0.1:4189/#/) is now a guide only. Opening a passage or a sitting starts it. Completion is explicit and reversible. [My Shelf](http://127.0.0.1:4189/#/shelf) groups Started and Completed readings separately from saved titles. The same passage has one status and a separate position on each path. The [README](README.md) describes the controls and older backups.
+
+Verification on 29 December · 171 tests passed. The production build passed with the existing bundle size warning. Desktop Chromium checks covered the header at 1024–1680 px, large type, light and dark themes, search fields and screenshots of Home, Lives, First Evenings, the reader, Practices and My Shelf. An isolated sample shelf passed navigation, retry after a failed text load, keyboard controls, cross-tab updates, export, merge, replacement and private print checks. The external reading click used a local test response. Automated accessibility checks reported no violations in 21 desktop views and states.
+
+## Release · 28 December 2026
 
 All five phases are complete. Start with [the reading desk](http://127.0.0.1:4189/#/) or the [README](README.md). See the [calculated coverage](COVERAGE.md) and [release checks](AUDIT.md). Build, tests and the exported clean copy passed. This is a local repository with no publishing step.
 

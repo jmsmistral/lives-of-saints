@@ -1,20 +1,65 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {books,extras,guides,lives,people,reading,routes,stops} from '../content/library.ts'
+import {books,evenings,extras,guides,lives,people,reading,routes,stops} from '../content/library.ts'
 import {companionForBook} from '../content/companions.ts'
-import {home,passage,readingHtml} from '../src/life.ts'
+import {firstEvenings,front,home,life,passage,readingHtml} from '../src/life.ts'
 import {route} from '../src/route.ts'
 import {reader} from '../src/store.ts'
-import {initial,parseBackup} from '../src/state.ts'
+import {shelfContents} from '../src/shelf.ts'
+import {initial,parseBackup,startReading} from '../src/state.ts'
 import {printOrder} from '../src/print.ts'
-import {esc,note,save,saveEdition} from '../src/shared.ts'
+import {note,save,saveEdition} from '../src/shared.ts'
 
 const plain=(html:string)=>html.replace(/<[^>]*>/g,'').replaceAll('&nbsp;',' ')
 
-test('The first spread offers the passage first and the complete Life on the same page',()=>{
-  assert.equal(reader.last,'')
-  const opening=home()
+test('Home is a stable guide, including for a returning reader',()=>{
+  const guide=home()
+  for(const key of ['paths','paths/first-evenings','lives','books','practices','about','shelf']){
+    assert.ok(guide.includes('href="#/'+key+'"'),key)
+  }
+  for(const cue of ['Catholic and Orthodox','Post-passage reflection','Read together','Reading Tracker','Started','Mark as completed']){
+    assert.ok(plain(guide).includes(cue),cue)
+  }
+  assert.doesNotMatch(guide,/reading-ticket|Your place|data-action=|href="#\/(read|lives|books)\//)
+  try{
+    reader.last='paths/desert/again'
+    reader.cursors['paths/desert']=reader.last
+    reader.items['read/antony']={read:true,note:'A private note'}
+    assert.equal(home(),guide)
+  }finally{Object.assign(reader,initial())}
+})
+test('Each life opens with its dates beneath the name, including uncertain dates and companion lives',()=>{
+  for(const p of people){
+    const page=front(p).replaceAll('&nbsp;',' ')
+    assert.ok(p.dates.trim(),p.name)
+    assert.equal(page.match(/<\/h1>\s*<span class="life-dates">([^<]+)<\/span>/)?.[1],p.dates,p.name)
+    assert.ok(!page.slice(0,page.indexOf('<h1')).includes(p.dates),p.name)
+    const header=passage(p.id).split('<h1>')[0]
+    assert.equal(header.match(/<span class="life-dates">([^<]+)<\/span>/)?.[1].replaceAll('&nbsp;',' '),p.dates,p.name)
+  }
+  const dates=[...firstEvenings().matchAll(/<\/h3>\s*<span class="life-dates">([^<]+)<\/span>/g)]
+  assert.deepEqual(dates.map(match=>plain(match[1])),evenings.map(id=>lives[id].dates))
+})
+test('Both routes through the first evenings point to the reflections and the life still offers the whole work',()=>{
+  const intro=firstEvenings()
+  assert.match(intro,/Post-passage reflection/)
+  assert.match(intro,/Read together/)
+  for(const id of evenings){
+    const page=life(lives[id])
+    assert.ok(intro.includes('href="#/lives/'+id+'"')&&intro.includes('href="#/read/'+id+'"'))
+    assert.match(page,/data-action="after"/)
+    assert.match(page,/id="after"/)
+    const scene=passage(id)
+    const head=scene.split('<h1>')[0]
+    assert.ok(head.includes('href="#/paths/first-evenings">The First Evenings</a><a class="text-link" href="#/lives/'+id+'">'+lives[id].name+'</a><span class="life-dates">'),id)
+    const details=scene.indexOf('class="duration"'),guide=scene.indexOf('class="reading-guide"')
+    assert.ok(details>0&&details<guide&&guide<scene.indexOf('Post-passage reflection'),id)
+    const reflection='href="#/lives/'+id+'/after"'
+    assert.ok(scene.includes(reflection)&&scene.indexOf(reflection)<scene.indexOf('class="actions finish"'))
+    assert.ok(scene.lastIndexOf(reflection)>scene.indexOf('class="actions finish"'))
+  }
+  const opening=life(lives.antony)
   const first=opening.indexOf('href="#/read/antony"')
   assert.ok(first>0&&first<opening.indexOf('href="#/books/life-of-antony"'))
   for(const cue of ['Antony of Egypt','The whole Life','§§3–4','Free in this edition','Moses of Scetis'])assert.ok(plain(opening).includes(cue),cue)
@@ -24,23 +69,21 @@ test('The first spread offers the passage first and the complete Life on the sam
   }
   for(const [work,id] of Object.entries(companionForBook))assert.ok(guides[work]&&lives[id].books.includes(work))
 })
-test('Read can resume every book, sitting, passage and path visit',()=>{
-  const readingKeys=[...Object.keys(lives),...Object.keys(extras),...Object.keys(stops)].map(id=>'read/'+id)
+test('Every reading, book and path visit has a working link in the Reading Tracker',()=>{
+  const readings=[...Object.keys(lives),...Object.keys(extras),...Object.keys(stops)].map(id=>'read/'+id)
   const visits=Object.values(routes).flatMap(v=>v.steps.map(s=>s.key))
   try{
-    for(const k of [...readingKeys,...visits,...Object.keys(books).map(key=>'books/'+key)]){
-      reader.last=k
-      const html=home()
+    for(const k of [...readings,...visits,...Object.keys(books).map(key=>'books/'+key)]){
+      const {read,visit}=route(k)
+      if(read)startReading(reader,read,visit?.step.key)
+      else reader.items[k]={read:true}
+      const html=shelfContents()
       assert.ok(html.includes('href="#/'+k+'"'),k)
-      const read=route(k).read
-      if(read)assert.ok(html.includes('data-key="read/'+read+'"'),k)
-      if(stops[read])assert.ok(html.includes(esc(stops[read].part.title)),k)
+      assert.ok(html.includes(read?'>Started<':'>Completed<'),k)
       assert.doesNotMatch(html,/undefined|\]\(#\//)
-      for(const [,href] of html.matchAll(/href="#\/([^"]*)"/g)){
-        assert.notEqual(route(href).section,'missing',k+' → '+href)
-      }
+      reader.items={}
     }
-  }finally{reader.last=''}
+  }finally{Object.assign(reader,initial())}
 })
 test('Every local selection renders its credited range and notes',()=>{
   const files=new Map<string,[string,string][]>()

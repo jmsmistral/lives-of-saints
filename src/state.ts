@@ -1,6 +1,11 @@
 export const maxText={note:60_000,marker:500}
 export const maxState=5_000_000
-export type Item = {note?: string, marker?: string, edition?:string, read?: boolean}
+// A saved title or a note alone has no reading status. Keep the original
+// completion flag so a passage can be started (false) or completed (true).
+export type Item = {
+  note?:string, marker?:string, edition?:string, read?:boolean,
+  via?:string, updated?:number
+}
 export type Position = {y:number, at?:string, offset?:number, letter?:number}
 export type Reader = {
   version: 1
@@ -15,6 +20,29 @@ export type Reader = {
 export function initial(): Reader {
   return {version:1, order:[], items:{}, positions:{}, last:'', cursors:{},
     prefs:{size:100, leading:160, dark:false, quiet:false}}
+}
+
+export function startReading(data:Reader,id:string,via?:string,updated=Date.now()){
+  const key='read/'+id
+  const entry=data.items[key]??={}
+  entry.read??=false
+  if(via)entry.via=via
+  else delete entry.via
+  entry.updated=updated
+}
+
+export function toggleCompleted(entry:Item){
+  entry.read=!entry.read
+  entry.updated=Date.now()
+}
+
+export function stopTracking(data:Reader,key:string){
+  const entry=data.items[key]
+  if(!entry)return
+  delete entry.read
+  delete entry.via
+  delete entry.updated
+  if(!Object.keys(entry).length)delete data.items[key]
 }
 
 function valid(test:unknown,why = 'Invalid data'): asserts test {
@@ -59,7 +87,7 @@ export function parseBackup(json:string): Reader {
   dict(v.items)
   for(const [id,it] of Object.entries(v.items)){
     ref(id)
-    dict(it,['note','marker','read','edition'])
+    dict(it,['note','marker','read','edition','via','updated'])
     if(it.edition!==undefined){
       str(it.edition,100)
       valid(id.startsWith('books/')&&/^[A-Za-z0-9_-]+$/.test(it.edition),'Invalid book reference')
@@ -67,6 +95,14 @@ export function parseBackup(json:string): Reader {
     if(it.note!==undefined) str(it.note,maxText.note)
     if(it.marker!==undefined) str(it.marker,maxText.marker)
     if(it.read!==undefined) valid(typeof it.read==='boolean')
+    if(it.updated!==undefined){
+      valid(it.read!==undefined)
+      range(it.updated,0,Number.MAX_SAFE_INTEGER)
+    }
+    if(it.via!==undefined){
+      place(it.via)
+      valid(id.startsWith('read/')&&it.read!==undefined&&it.via.startsWith('paths/')&&it.via.split('/').length===3,'Invalid reading path')
+    }
   }
   dict(v.positions)
   for(const [id,pos] of Object.entries(v.positions)){
@@ -120,6 +156,8 @@ export function mergeBackups(here:Reader,there:Reader): Reader {
       if(item[k])entry[k]=combine(mine[k]??'',item[k],k)
     }
     if(mine.read||item.read)entry.read=true
+    // An existing reading opened directly keeps its own place on merge.
+    if(mine.read!==undefined&&!mine.via)delete entry.via
     combined.items[id]=entry
   }
   return parseBackup(JSON.stringify(combined))

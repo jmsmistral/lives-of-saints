@@ -38,7 +38,8 @@ test('Text, illustration and licence files are accounted for',()=>{
   const images=Object.values(art)
   assert.deepEqual(files('art'),images.map(a=>a.file).sort())
   assert.deepEqual(files('text'),Object.keys(credits).map(k=>k+'.json').sort())
-  assert.deepEqual(files('licences'),['cormorant-garamond.txt','eb-garamond.txt','source-sans-3.txt'])
+  assert.deepEqual(files('licences'),['cormorant-garamond.txt','eb-garamond.txt','noto-serif-cjk.txt','source-sans-3-pdf.txt','source-sans-3.txt'])
+  assert.deepEqual(files('fonts/tracker'),['CormorantGaramond-Reader.ttf','EBGaramond-Reader.ttf','SourceSans3-Regular.ttf'])
   for(const a of images){
     assert.ok(a.title&&a.maker&&a.date&&a.alt&&a.collection&&a.licence,a.file)
     assert.ok(a.size.every(n=>Number.isSafeInteger(n)&&n>0),a.file)
