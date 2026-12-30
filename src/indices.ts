@@ -1,4 +1,4 @@
-import {books,extras,guides,lives,paths,people,personFor,reading,sources,stops} from '../content/library.ts'
+import {bookLives,books,extras,guides,lives,paths,people,personFor,reading,sources,stops} from '../content/library.ts'
 import {additionalStates,questions,subjectsByWord} from '../content/finding.ts'
 import type {Person} from '../content/model.ts'
 import {normal,query,rank,type Query} from './find.ts'
@@ -126,7 +126,7 @@ const filters=(p:Person)=>({
 })
 export type SearchState={q:string, filters:Record<string,string>,discovery:boolean,open?:boolean}
 export type BookScope=''|'guides'|'here'
-export type BookState={q:string,genre:string,scope:BookScope,borrow:boolean,az:boolean}
+export type BookState={q:string,genre:string,scope:BookScope,borrow:boolean,az:boolean,saint?:string}
 export const emptyLives=():SearchState=>({q:'',filters:{},discovery:false})
 export const emptyBooks=(scope:BookScope=''):BookState=>({q:'',genre:'',scope,borrow:false,az:false})
 const byName=new Intl.Collator('en',{sensitivity:'base',numeric:true,ignorePunctuation:true})
@@ -230,7 +230,7 @@ export function findLives(state:SearchState){
 
 function bookIndex(){
   return Object.entries(books).map(([id,b])=>{
-    const persons=people.filter(p=>p.books.includes(id))
+    const persons=bookLives[id]??[]
     const title=query(b.title).phrase
     const sortTitle=normal(b.title).replace(/^(?:the|an?) /,'')
     const precedence=normal(b.title+' '+b.by)
@@ -244,12 +244,14 @@ function bookIndex(){
 let library:ReturnType<typeof bookIndex>|undefined
 export function findBooks(state:BookState,quick=false){
   const input=query(state.q)
+  const saint=state.saint&&Object.hasOwn(lives,state.saint)?lives[state.saint]:undefined
   const list=library??=bookIndex()
   const result=[]
   for(const {id,b,title,sortTitle,precedence,names,detail,recommended} of list){
+    if(state.saint&&!saint?.books.includes(id))continue
     if(state.scope&&!guides[id]||state.genre&&b.genre!==state.genre||state.borrow&&!b.borrow)continue
     if(state.scope==='here'&&!guides[id].every(part=>part.reading.local))continue
-    let score=0
+    let score=!input.phrase&&saint?.deeper[0]===id?1:0
     if(input.phrase){
       const high=rank(precedence,input),name=rank(names,input)
       if(input.phrase===title)score=50

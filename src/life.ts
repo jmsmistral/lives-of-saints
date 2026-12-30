@@ -2,7 +2,7 @@ import {companionForBook} from '../content/companions.ts'
 import {margins} from '../content/margins.ts'
 import {credits, bylines, readingByline, plates, beforeText, licences, originals, textualNotes} from '../content/local.ts'
 import type {Person, Reading} from '../content/model.ts'
-import {books, comparison, evenings, extras, guides, lives, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, passageBooks, type Visit} from '../content/library.ts'
+import {books, comparison, distinctWorks, evenings, extras, guides, lives, pairs, paths, personFor, reading, routes, sourceHref, sources, stopId, stops, passageBooks, type Visit} from '../content/library.ts'
 import {act, arrowTitle, divider, editorialLine, esc, evidence, ext, goSource, licenceLink, lifeDates, link, locator, mark, note, pairFor, pairLink, paras, passageList, reflection, personLink, picture, readingMeta, recognition, roman, save, smallAction, sourceLinks, status, titlePage, tools} from './shared.ts'
 import {icon, flourish, compass} from './icons.ts'
 import {printEdition,printReference} from './print.ts'
@@ -22,11 +22,16 @@ export function nextEvening(id:string){
   if(ix===evenings.length-1)return extras.return?link('read/return','Return to Antony '+icon('arrow'),'under'):''
   return personLink(evenings[ix+1],'Next · '+lives[evenings[ix+1]].name)
 }
-function longer(p:Person){
+function relatedBooks(p:Person){
+  const count=distinctWorks(p.books)
+  if(!count)return ''
+  return link('books/saint/'+p.id,count+(count===1?' related book':' related books'),'under related-books')
+}
+function wholeWork(p:Person){
   const short=passageBooks[p.id]
   const book=guides[short]?short:p.deeper[0]
   const b=books[book]
-  if(!guides[book])return link('books/'+book,'A book to follow '+icon('arrow'),'under')
+  if(!guides[book])return ''
   const subject=companionForBook[book]
   let kind=book===short?(b.genre==='Life'?'The whole Life':'The whole work'):'Whole-book guide'
   if(book==='brigit')kind='The whole sermon'
@@ -38,11 +43,16 @@ export function front(p:Person) {
   const idx=evenings.indexOf(id)
   const altName=id==='antony'?'Athanasius':s.by
   const next=evenings[idx+1]
+  const more=[
+    !r.local?link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under'):'',
+    r.second?goSource(r.second,'Second text','under'):'',
+    wholeWork(p)
+  ].join('')
   return `<section class="spread ${p.art?'':'unillustrated'}">
     <div class="opening">
       ${firstLine(p)}
       <h1 class="${p.name.length>20?'long-name':''}">${esc(p.name)}</h1>
-      ${lifeDates(p)}
+      <div class="life-context">${lifeDates(p)}${relatedBooks(p)}</div>
       <p class="subtitle">${esc(p.title)}</p>
       <div class="scene">${id==='antony'?'<img class="bee" src="./bee.svg" alt="">':''}<p>${esc(p.scene)}</p></div>
       <p class="question">${esc(p.question)}</p>
@@ -54,12 +64,7 @@ export function front(p:Person) {
           ${save(key)}${note(key)}
         </div>
         ${!r.local?`<p class="directions">${esc(r.cue)}</p>`:''}
-        <div class="more">
-          ${act('after','Post-passage reflection '+icon('down'),'under')}
-          ${!r.local?link(key,r.second?'Both texts &amp; reading guide':'Reading guide','under'):''}
-          ${r.second?goSource(r.second,'Second text','under'):''}
-          ${longer(p)}
-        </div>
+        ${more?'<div class="more">'+more+'</div>':''}
       </div>
     </div>
     ${p.art?picture(p.art):''}
@@ -70,7 +75,7 @@ function related(id:string) {
   const p=lives[id], [book,why]=p.deeper,[other,reason]=p.next
   const b=books[book], person=lives[other]
   return `<div class="related">
-    <article>${b.art?picture(b.art,true):''}<div><div class="kicker">${guides[book]?'Read the whole book':'Further reading'}</div>
+    <article>${b.art?picture(b.art,true):''}<div><div class="kicker">${guides[book]?'Read the whole book':'Recommended book'}</div>
       <h2>${link('books/'+book,arrowTitle(b.title))}</h2><p>${esc(why)}</p>${printReference(book)}</div></article>
     <article>${person.art?picture(person.art,true):''}<div><div class="kicker">${person.discovery?'A life to discover':'Another life'}</div>
       <h2>${personLink(other)}</h2>${lifeDates(person)}<p>${esc(reason)}</p>${printReference(person.reading)}</div></article></div>`
@@ -79,7 +84,7 @@ function furtherPassages(p:Person){
   const focus=p.deeper[2]
   const refs=Object.entries(extras).filter(([key,r])=>r.person===p.id&&key!=='return')
   refs.sort(([a],[b])=>Number(b===focus)-Number(a===focus))
-  return passageList(refs.map(([id])=>id),'Read a little further')
+  return passageList(refs.map(([id])=>id),'Further reading',refs.length)
 }
 export function home(){
   const here=(key:string,title:string)=>link(key,title,'passage-link')
@@ -93,13 +98,13 @@ export function home(){
       <section>
         <h2>How to read a life</h2>
         <p>Begin with ${here('paths/first-evenings','The first evenings')}. Fourteen lives are arranged in pairs. Each pair shares a question. Take one life at a time.</p>
-        <p>Choose a name to open the life, then select <i>Read the passage</i>. If the text opens in another tab, return to the life when you finish.</p>
-        <p>Follow <i>Post-passage reflection</i> when you’ve finished the passage. The small numbers in the essay lead to its sources. Once you’ve read both lives, choose <i>Read together</i> to see the two scenes side by side.</p>
+        <p>Choose a name to open the life, then select <i>Read the passage</i>. Follow <i>Post-passage reflection</i> at the end. If the text opens in another tab, return to the life and scroll down to the reflection.</p>
+        <p>The small numbers in the essay lead to its sources. Look below the reflection for <i>Further reading</i>. Once you’ve read both lives, choose <i>Read together</i> to see the two scenes side by side.</p>
       </section>
       <section>
         <h2>Finding your way</h2>
         <p>In ${here('paths','Paths')}, follow one question or plan ${here('paths/year','a year of reading')}. Search ${here('lives','Lives')} by name, place or occupation, or choose <i>Less familiar lives</i>.</p>
-        <p>Use ${here('books','Books')} to compare editions or read a whole work in sittings. Look up unfamiliar words and ways of prayer in ${here('practices','Practices')}. ${here('about','About')} explains how the lives were chosen.</p>
+        <p>The count beside a saint’s dates opens their list in ${here('books','Books')}. There you can compare editions or read a whole work in sittings. Look up unfamiliar words and ways of prayer in ${here('practices','Practices')}. ${here('about','About')} explains how the lives were chosen.</p>
         <p>In ${here('shelf','My Shelf')}, the <i>Reading Tracker</i> lists each passage you open as <i>Started</i>. Choose <i>Mark as completed</i> at the end. Saved titles, notes and bookmarks stay in this browser.</p>
       </section>
     </div>

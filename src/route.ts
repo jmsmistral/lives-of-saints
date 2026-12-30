@@ -1,4 +1,4 @@
-import {nameFor,visitFor} from '../content/library.ts'
+import {lives,nameFor,visitFor} from '../content/library.ts'
 
 const indexes=new Set(['','about','about/texts','about/plates','paths','lives','lives/companion','books','books/guides','books/here','shelf','practices'])
 
@@ -7,6 +7,9 @@ const indexes=new Set(['','about','about/texts','about/plates','paths','lives','
 export function route(path:string){
   const [section='',id='',target='']=path.split('/')
   const valid=/^[a-z]+(?:\/[A-Za-z0-9][A-Za-z0-9-]*){0,2}$/.test(path)
+  if(valid&&section==='books'&&id==='saint'&&Object.hasOwn(lives,target)){
+    return {section,id,target,current:'',read:'',visit:undefined}
+  }
   const visit=valid&&section==='paths'&&target?visitFor(path):undefined
   const anchor=section==='lives'&&target==='after'||section==='books'&&target==='editions'
   const current=visit?.step.key??(id?section+'/'+id:'')

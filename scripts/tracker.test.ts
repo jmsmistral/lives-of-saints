@@ -4,13 +4,22 @@ import {readFileSync} from 'node:fs'
 import {books,extras,guides,lives,nameFor,reading,stops} from '../content/library.ts'
 import {initial,startReading,stopTracking,toggleCompleted} from '../src/state.ts'
 import {reader} from '../src/store.ts'
-import {shelfContents,trackerReport} from '../src/shelf.ts'
+import {progressHelp,shelfContents,trackerReport} from '../src/shelf.ts'
 import {readingProgress} from '../src/tracker.ts'
 import {trackerPdf} from '../src/tracker-pdf.ts'
 
 const readings=[...Object.keys(lives),...Object.keys(extras),...Object.keys(stops)].map(id=>'read/'+id)
 const volumes=Object.keys(books).map(id=>'books/'+id)
 const units=[...readings,...volumes.filter(k=>!guides[k.slice(6)])]
+
+test('The shelf keeps the count visible and offers an information dialog for the explanation',()=>{
+  const html=shelfContents()
+  assert.ok(html.includes('0 of '+units.length.toLocaleString('en-GB')+' readings completed'))
+  assert.match(html,/data-action="progress-info"[^>]*aria-haspopup="dialog"[^>]*aria-label="How reading progress is counted"/)
+  assert.doesNotMatch(html,/Each passage counts once|<details id="progress-count"/)
+  assert.match(progressHelp.body,/Each passage counts once/)
+  assert.match(progressHelp.body,/Only completed readings count/)
+})
 
 test('Progress counts completed readings once, independently of the path, notes and shelf search',()=>{
   try{

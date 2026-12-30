@@ -1,13 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {books, extras, guides, lives, paths, people, personFor, reading, selections, sourceHref, sources, stops} from '../content/library.ts'
+import {books, distinctWorks, extras, guides, lives, paths, people, personFor, reading, selections, sourceHref, sources, stops} from '../content/library.ts'
 import {additionalStates, interests, questions, subjectsByWord} from '../content/finding.ts'
 import {emptyBooks, emptyLives, facets, findBooks, findLives, findPassages, findPaths} from '../src/indices.ts'
 import {beside} from '../content/companions.ts'
 import {printOrder} from '../src/print.ts'
 import {esc} from '../src/shared.ts'
-import {passage} from '../src/life.ts'
-import {bookPage, booksPage, livesPage, searchPanel} from '../src/catalogue.ts'
+import {front,passage} from '../src/life.ts'
+import {bookPage, booksPage, bookSaintsPanel, livesPage, searchPanel} from '../src/catalogue.ts'
+import {route} from '../src/route.ts'
 import {normal} from '../src/find.ts'
 
 test('Every displayed name and variant, across scripts, leads back to the person',()=>{
@@ -92,6 +93,49 @@ test('Works and recommended editions are distinct entries',()=>{
     const b=books[work]
     assert.ok(b.borrow&&b.editions.some(([id])=>id===edition),interest)
     assert.ok(sources[edition].checked&&sources[edition].url.startsWith('https:'),interest)
+  }
+})
+
+test('The link beside each life opens precisely its own books with the recommended work first',()=>{
+  for(const p of people){
+    const key='books/saint/'+p.id
+    const count=distinctWorks(p.books)
+    const label=count+(count===1?' related book':' related books')
+    assert.ok(front(p).includes('href="#/'+key+'">'+label+'</a>'),p.name)
+    const dest=route(key)
+    assert.equal(dest.section,'books')
+    assert.equal(dest.current,'')
+    assert.equal(dest.target,p.id)
+    const state={...emptyBooks(),saint:dest.target}
+    const ids=findBooks(state).map(r=>r.id)
+    assert.equal(ids[0],p.deeper[0],p.name)
+    assert.deepEqual(ids.sort(),[...p.books].sort(),p.name)
+    const html=booksPage(state)
+    assert.ok(html.includes('href="#/books"')&&html.includes('href="#/lives/'+p.id+'"'))
+    assert.ok(html.includes('data-saint="'+p.id+'"'))
+    assert.doesNotMatch(html,/id="chosen-book"/)
+  }
+  const abraam={...emptyBooks(),saint:'abraam'}
+  assert.deepEqual(findBooks({...emptyBooks(),q:'Fayoum'}).map(r=>r.id).sort(),[...lives.abraam.books].sort())
+  assert.deepEqual(findBooks({...abraam,scope:'guides'}).map(r=>r.id),['abraam-friend'])
+  assert.deepEqual(findBooks({...abraam,genre:'Testimony',q:'Leeder'}).map(r=>r.id),['modern-sons'])
+  assert.deepEqual(findBooks({...abraam,q:'Confessions'}),[])
+  assert.match(booksPage({...emptyBooks(),saint:'moses'}),/href="#\/read\/moses-roof"/)
+  assert.match(booksPage({...emptyBooks(),saint:'ioannikios'}),/entries including abridgements/)
+})
+
+test('Each Books entry opens a list of all associated lives with the recorded dates',()=>{
+  const rows=booksPage().split('<article class="index-row index-book"').slice(1)
+  for(const [i,{id}] of findBooks(emptyBooks()).entries()){
+    const saints=people.filter(p=>p.books.includes(id))
+    const row=rows[i]
+    assert.ok(row.includes('data-action="book-saints" data-key="'+id+'" aria-haspopup="dialog"'),id)
+    assert.ok(row.includes(saints.length===1?'Related saint · '+esc(saints[0].name):saints.length+' related saints'),id)
+    const panel=bookSaintsPanel(id)
+    assert.ok(panel.body.includes(esc(books[id].title)),id)
+    assert.ok(panel.body.includes('data-book="'+id+'"'),id)
+    assert.deepEqual([...panel.body.matchAll(/href="#\/lives\/([^"]+)"/g)].map(m=>m[1]),saints.map(p=>p.id),id)
+    assert.deepEqual([...panel.body.matchAll(/class="life-dates">([^<]+)</g)].map(m=>m[1].replaceAll('&nbsp;',' ')),saints.map(p=>p.dates),id)
   }
 })
 

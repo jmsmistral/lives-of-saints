@@ -1,4 +1,4 @@
-import {books,distinctWorks,extras,guides,lives,people,personFor,reading,selections,sourceHref,sources,stopId,stops,terms,paths} from '../content/library.ts'
+import {bookLives,books,distinctWorks,extras,guides,lives,people,personFor,reading,selections,sourceHref,sources,stopId,stops,terms,paths} from '../content/library.ts'
 import {beside} from '../content/companions.ts'
 import {interests} from '../content/finding.ts'
 import {reader} from './store.ts'
@@ -102,8 +102,9 @@ export function companions(){
 
 // Put the cost and language of the reading next to its own link. A letter
 // available online may also be in a two-volume set available for purchase.
-function openingChoice(id:string,inIndex=false){
-  const key=Object.values(selections[id]??{})[0]?.[0]??(inIndex?beside[id]?.[0]:undefined)
+function openingChoice(id:string,index?:BookState){
+  const selected=index?.saint?selections[id]?.[index.saint]?.[0]:undefined
+  const key=selected??Object.values(selections[id]??{})[0]?.[0]??(index?beside[id]?.[0]:undefined)
   if(key){
     const besideBook=beside[id]?.[0]===key
     const title=(besideBook?'Read alongside · ':'')+readingLabel(key)
@@ -116,6 +117,21 @@ function openingChoice(id:string,inIndex=false){
     <small>${esc(language)} · ${access==='Uncertain'?'Access uncertain':access}</small>`
 }
 
+function relatedSaints(id:string){
+  const saints=bookLives[id]
+  if(!saints?.length)return ''
+  const label=saints.length===1?'Related saint · '+saints[0].name:saints.length+' related saints'
+  return act('book-saints',esc(label)+' '+icon('info'),'book-saints',id,
+    `aria-haspopup="dialog" aria-label="${esc(label)} · ${esc(books[id].title)}"`)
+}
+export function bookSaintsPanel(id:string){
+  const saints=bookLives[id],book=books[id]
+  return {
+    title:saints.length===1?'Related saint':'Related saints',
+    body:`<p class="saints-book"><cite>${esc(book.title)}</cite> · ${esc(book.by)}</p>
+      <ul class="saint-list" data-book="${esc(id)}">${saints.map(p=>`<li>${link('lives/'+p.id,'<span>'+arrowTitle(p.name)+'</span>'+lifeDates(p))}</li>`).join('')}</ul>`
+  }
+}
 export function oneBook(i:number) {
   const [,key,source]=interests[i]??interests[0]
   const b=books[key],s=sources[source]
@@ -123,6 +139,7 @@ export function oneBook(i:number) {
   return `<article class="one">
     ${b.art?picture(b.art,true):''}<div><h2>${link('books/'+key,arrowTitle(b.title))}</h2>
     <div class="meta">${esc(b.by)}</div>
+    ${relatedSaints(key)}
     <p>${editorialLine(b.borrow??'')}</p>
     <div class="meta">${esc(s.title)} · ${esc(s.edition)}</div>
     <div class="actions">${ext(url,s.access==='Free'?'Open the text':'View this edition','under')}
@@ -133,7 +150,7 @@ function resultBooks(state:BookState){
   const result=findBooks(state)
   const works=distinctWorks(result.map(r=>r.id))
   const header=selection(works<result.length?result.length+' entries including abridgements':'',works,'work','works')
-  if(!result.length)return header+`<div class="no-hits"><p>No books match these choices. Try a surname or a shorter title.</p>${act('clear-books','Show all books','under')}</div>`
+  if(!result.length)return header+`<div class="no-hits"><p>No books match these choices. Try a surname or a shorter title.</p>${act('clear-books',state.saint?'Show all related books':'Show all books','under')}</div>`
   const index=state.az?alphabet(result.map(row=>row.sortTitle),'title'):''
   return header+index+result.map(({id,b},i)=>{
     const parts=guides[id]
@@ -142,30 +159,35 @@ function resultBooks(state:BookState){
         <div class="kicker">${b.genre}</div>
         <h2>${link('books/'+id,arrowTitle(b.title))}</h2>
         <div class="meta">${esc(b.by)}</div>
+        ${relatedSaints(id)}
         ${status('books/'+id)}
       </div>
       <div>${reflection((state.borrow?b.borrow??'':b.note).split(/\n\n+/))}
         <div class="meta">${esc(parts?b.scope.split(' · about ')[0]:b.scope)}</div>
         <div class="choice">${parts?
           link('read/'+stopId(id,0),'First sitting','under')+'<small>'+esc(guideLength(id))+'</small>':
-          openingChoice(id,true)}</div>
+          openingChoice(id,state)}</div>
       </div>
       ${save('books/'+id)}
     </article>`
   }).join('')+(result.length>5?returnToSearch:'')
 }
 export function booksPage(state:BookState=emptyBooks(),interest=0){
+  const saint=state.saint?lives[state.saint]:undefined
   return `<div class="wrap index">
-    <header class="catalogue-heading">
+    ${saint?`<header class="catalogue-heading saint-books">
+      <div><h1>Books</h1><div class="books-for">Related to ${personLink(saint.id)}</div></div>
+      ${link('books',icon('back')+' All books','under')}
+    </header>`:`<header class="catalogue-heading">
       <div><h1>Books</h1>${link('shelf','Print a shortlist from My Shelf '+icon('arrow'),'under')}</div>
       <p>Read a Life, hear the saint’s own voice or stay with a whole book.</p>
     </header>
     <details class="borrow"><summary>If I can borrow only one book</summary>
       ${wrapSelect('What would you like to read?',`<select id="interest">${interests.map(([label],i)=>`<option value="${i}" ${interest===i?'selected':''}>${esc(label)}</option>`).join('')}</select>`,(interests[interest]??interests[0])[0])}
       <div id="chosen-book">${oneBook(interest)}</div>
-    </details>
-    <form id="book-filter" role="search">
-      ${searchField('Search books',state.q,'Title, author or translator…')}
+    </details>`}
+    <form id="book-filter" role="search"${saint?' data-saint="'+saint.id+'"':''}>
+      ${searchField('Search books',state.q,saint?'Search within these books…':'Saint, title, author or translator…')}
       <div class="filter-row">
         <label>Read <select name="genre"><option value="">All kinds</option>${options(['Own words','Life','Testimony','Prayer','Commentary'],state.genre)}</select></label>
         <label>Show <select name="scope"><option value="">All works</option>
@@ -173,7 +195,7 @@ export function booksPage(state:BookState=emptyBooks(),interest=0){
           <option value="here" ${state.scope==='here'?'selected':''}>Read here in full</option></select></label>
         <label><input type="checkbox" name="borrow" ${state.borrow?'checked':''}> Library choices</label>
         <label title="Ignore an initial A, An or The"><input type="checkbox" name="az" ${state.az?'checked':''}> A–Z by title</label>
-        ${act('clear-books','Clear all','under')}
+        ${act('clear-books',saint?'Clear filters':'Clear all','under')}
       </div>
     </form>
     <div id="results" tabindex="-1">${resultBooks(state)}</div>
@@ -192,7 +214,7 @@ export function filterForm(form:HTMLFormElement){
     results.innerHTML=resultLives(state)
   }
   if(form.id==='book-filter'){
-    const state={q,genre:String(data.get('genre')??''),scope:String(data.get('scope')??'') as BookScope,borrow:data.has('borrow'),az:data.has('az')}
+    const state={q,saint:form.dataset.saint,genre:String(data.get('genre')??''),scope:String(data.get('scope')??'') as BookScope,borrow:data.has('borrow'),az:data.has('az')}
     history.replaceState({...history.state,search:state},'')
     results.innerHTML=resultBooks(state)
   }
@@ -275,7 +297,7 @@ function companion(id:string){
 export function bookPage(id:string){
   const b=books[id], parts=guides[id], key='books/'+id
   const marker=reader.items[key]?.marker
-  const related=people.filter(p=>p.books.includes(id))
+  const related=bookLives[id]
   const groups=Object.entries(selections[id]??{})
   const count=groups.reduce((total,[,ids])=>total+ids.length,0)
   const passages=parts||count>1?groups.map(([person,ids])=>passageList(ids,lives[person])).join(''):''

@@ -198,6 +198,11 @@ export const paths: Record<string,Path> = questions
 export {terms}
 export const year: Month[] = months
 export const lives: Record<string,Person> = Object.fromEntries(people.map(p=>[p.id,p]))
+// A book may belong to several lives, including people other than its author.
+export const bookLives: Record<string,Person[]> = {}
+for(const person of people){
+  for(const id of person.books)(bookLives[id]??=[]).push(person)
+}
 export const evenings = pairs.flatMap(p=>p.people)
 export const stops: Record<string, {book:string, index:number, part:GuidePart}> = {}
 export const stopId = (book:string,index:number) => book+'-'+(index+1)

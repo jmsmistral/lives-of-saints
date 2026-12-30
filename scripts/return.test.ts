@@ -10,6 +10,7 @@ import {shelfContents} from '../src/shelf.ts'
 import {initial,parseBackup,startReading} from '../src/state.ts'
 import {printOrder} from '../src/print.ts'
 import {note,save,saveEdition} from '../src/shared.ts'
+import {icon} from '../src/icons.ts'
 
 const plain=(html:string)=>html.replace(/<[^>]*>/g,'').replaceAll('&nbsp;',' ')
 
@@ -33,7 +34,7 @@ test('Each life opens with its dates beneath the name, including uncertain dates
   for(const p of people){
     const page=front(p).replaceAll('&nbsp;',' ')
     assert.ok(p.dates.trim(),p.name)
-    assert.equal(page.match(/<\/h1>\s*<span class="life-dates">([^<]+)<\/span>/)?.[1],p.dates,p.name)
+    assert.equal(page.match(/<\/h1>\s*<div class="life-context"><span class="life-dates">([^<]+)<\/span>/)?.[1],p.dates,p.name)
     assert.ok(!page.slice(0,page.indexOf('<h1')).includes(p.dates),p.name)
     const header=passage(p.id).split('<h1>')[0]
     assert.equal(header.match(/<span class="life-dates">([^<]+)<\/span>/)?.[1].replaceAll('&nbsp;',' '),p.dates,p.name)
@@ -41,14 +42,39 @@ test('Each life opens with its dates beneath the name, including uncertain dates
   const dates=[...firstEvenings().matchAll(/<\/h3>\s*<span class="life-dates">([^<]+)<\/span>/g)]
   assert.deepEqual(dates.map(match=>plain(match[1])),evenings.map(id=>lives[id].dates))
 })
-test('Both routes through the first evenings point to the reflections and the life still offers the whole work',()=>{
+test('Further reading lists every additional passage on each life without a disclosure',()=>{
+  for(const p of people){
+    const readings=Object.keys(extras).filter(k=>k!=='return'&&extras[k].person===p.id)
+    const html=life(p)
+    assert.doesNotMatch(html,/>(?:Read a little further|A book to follow)\s*</,p.id)
+    const list=html.match(/<nav class="more-passages" aria-label="Further reading">[\s\S]*?<\/nav>/)?.[0]??''
+    if(!readings.length){assert.equal(list,'',p.id);continue}
+    assert.match(list,/>Further reading</)
+    assert.doesNotMatch(list,/<details|<summary|<[^>]+\shidden\b/)
+    assert.doesNotMatch(list,/i-arrow|i-external/,p.id)
+    const links=[...list.matchAll(/href="#\/read\/([^"]+)"/g)].map(m=>m[1])
+    assert.equal(links.length,readings.length,p.id)
+    if(p.deeper[2])assert.equal(links[0],p.deeper[2],p.id)
+    assert.deepEqual(links.sort(),readings.sort(),p.id)
+    for(const id of readings)assert.ok(list.includes('data-status="read/'+id+'"'),id)
+  }
+})
+test('Forward links use the diagonal arrow while the life keeps its reading and essay',()=>{
+  assert.equal(icon('arrow').replace('i-arrow','i-external'),icon('external'))
+  for(const p of people){
+    const opening=front(p)
+    assert.match(opening,/Read the passage/,p.name)
+    assert.doesNotMatch(opening,/data-action="after"|Post-passage reflection/,p.name)
+    assert.match(life(p),/id="after"[\s\S]*?Post-passage reflection/,p.name)
+  }
+})
+test('First Evenings passages link to the reflections and the life still offers the whole work',()=>{
   const intro=firstEvenings()
   assert.match(intro,/Post-passage reflection/)
   assert.match(intro,/Read together/)
   for(const id of evenings){
     const page=life(lives[id])
     assert.ok(intro.includes('href="#/lives/'+id+'"')&&intro.includes('href="#/read/'+id+'"'))
-    assert.match(page,/data-action="after"/)
     assert.match(page,/id="after"/)
     const scene=passage(id)
     const head=scene.split('<h1>')[0]

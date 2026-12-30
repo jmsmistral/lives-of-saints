@@ -97,14 +97,16 @@ h3{font-size:1.7rem}
 .spread.unillustrated{display:block;max-width:680px}
 .opening{padding:.6em 0 1.5em}
 .opening h1{margin:.34em 0 .09em}
-:is(h1,h2,h3,.kicker)+.life-dates,.kicker .life-dates,.long-choice .life-dates{
+:is(h1,h2,h3,.kicker)+.life-dates,.kicker .life-dates,.long-choice .life-dates,.life-context .life-dates{
   display:block;font:480 calc(1rem * var(--factor))/1.35 var(--sans);color:var(--muted);
   letter-spacing:.025em;text-transform:none;text-wrap:balance;break-before:avoid
 }
 .kicker .life-dates{flex-basis:100%}
 .kicker+.life-dates,.long-choice .life-dates{margin-top:.2em}
 .opening .life-dates,.parallel .life-dates{font-size:calc(1.1rem * var(--factor))}
-.opening .life-dates{margin:.4em 0 .6em}
+.life-context{display:flex;align-items:baseline;flex-wrap:wrap;gap:.28rem 1.3rem;margin:.45rem 0 .68rem}
+.related-books{white-space:nowrap}
+@media print{.related-books{display:none}}
 .subtitle{font:italic 400 calc(clamp(1.76rem,2.35vw,2.12rem)*var(--factor))/1.2 var(--serif);color:var(--red);margin:0 0 1.05em;letter-spacing:-.015em;text-wrap:balance}
 .scene,.question{font-size:calc(clamp(1.32rem,1.66vw,1.55rem)*var(--factor));line-height:calc(var(--leading) - .17);position:relative}
 .scene p:first-letter{font-family:var(--display);color:var(--wine);font-size:3.08em;float:left;line-height:.82;padding:.06em .08em 0 0;font-weight:500}
@@ -139,11 +141,13 @@ h3{font-size:1.7rem}
 .tool[aria-pressed=true]{color:var(--wine)}
 .button,.outline{min-height:48px;padding:.63em 1.28em;border-radius:3px;line-height:1.2}
 .button{background:var(--solid);color:#fffaf0;gap:1.2em;min-height:52px;font-size:1.075rem}
+a.button{font-size:1rem;min-height:44px;padding:.5em 1em;gap:.8em}
 .button:hover{color:white;background:#67251e}
 .button .icon{width:1.26em;height:1.26em}
+a.button .icon{width:1.12em;height:1.12em}
 .outline{border:1px solid var(--line);color:var(--red)}
 .outline:hover,.outline[aria-pressed=true]{border-color:var(--gold);background:var(--tint)}
-.more{display:flex;gap:1em;margin-top:.9rem}
+.more{display:flex;flex-wrap:wrap;gap:.48em 1em;margin-top:.9rem}
 .plate{width:100%;justify-self:center;max-width:426px;position:relative}
 .plate .frame{margin-inline:auto;width:min(100%,var(--native),calc(16px + var(--ratio) * clamp(414px,61vh,568px)))}
 .frame{display:block;position:relative;width:100%;padding:7px;border:1px solid var(--gold);background:var(--paper)}
@@ -177,7 +181,8 @@ figcaption{max-width:365px;text-align:center;margin:.95rem auto 0;text-wrap:bala
 .related p,.line-item p,.book-line p,.index-row p,.narrow>p:not(.meta,.prose){font-size:var(--small);line-height:var(--leading);color:var(--soft);margin:.45em 0}
 .closing{justify-content:center;margin:2.75em 0;color:var(--wine)}
 .essay{display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;gap:4.2%;align-items:start;scroll-margin-top:3rem}
-.marginal{border-top:1px solid var(--line);padding:1em 0;font:400 1.04rem/1.45 var(--sans);color:var(--soft)}
+.marginal{padding-bottom:1em;font:400 1.04rem/1.45 var(--sans);color:var(--soft)}
+.marginal+.marginal{padding-top:1em}
 .marginal .kicker{margin-bottom:1rem}
 .marginal strong,.marginal cite{font:500 1.35rem/1.17 var(--serif);display:block;margin-bottom:.35em}
 .marginal cite{font-style:italic}

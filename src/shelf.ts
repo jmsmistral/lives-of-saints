@@ -62,16 +62,19 @@ function trackedRow(key:string){
     ${smallAction('untrack','Remove from Reading Tracker · '+title,'close',key)}
   </li>`
 }
+export const progressHelp={
+  title:'How reading progress is counted',
+  body:`<p>Each passage counts once, even if you read it on several paths. A book with a reading order counts by sitting. Marking the whole book complete covers all its sittings. Other books count once each.</p>
+    <p>Only completed readings count. The total changes as the library grows.</p>`
+}
 function progressLine(){
   const {completed,total,label}=readingProgress(reader.items)
   return `<div class="reading-progress">
     <div><label for="library-progress">Overall reading progress</label><span>${esc(label)}</span></div>
     <progress id="library-progress" value="${completed}" max="${total}">${esc(label)}</progress>
-    <details id="progress-count">
-      <summary>${completed.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} readings completed</summary>
-      <p>Each passage counts once, even if you read it on several paths. A book with a reading order counts by sitting. Marking the whole book complete covers all its sittings. Other books count once each.</p>
-      <p>Only completed readings count. The total changes as the library grows.</p>
-    </details>
+    <div class="progress-count">${completed.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} readings completed
+      ${act('progress-info',icon('info'),'progress-info','','aria-haspopup="dialog" aria-label="'+progressHelp.title+'"')}
+    </div>
   </div>`
 }
 function tracker(keys:string[],filtered:boolean){

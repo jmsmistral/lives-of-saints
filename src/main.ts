@@ -24,9 +24,9 @@ import {maxText,move,startReading,stopTracking,toggleCompleted,type Position} fr
 import {item, listenToShelf, prefs, privacy, reader, resetShelf, storageIssue, write} from './store.ts'
 import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
 import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
-import {booksPage, bookPage, livesPage, companions, filterForm, searchPanel, oneBook} from './catalogue.ts'
+import {booksPage, bookPage, bookSaintsPanel, livesPage, companions, filterForm, searchPanel, oneBook} from './catalogue.ts'
 import {emptyLives, emptyBooks} from './indices.ts'
-import {exportShelf, exportTracker, exportTrackerPdf, forgetPreview, importPanel, preview, resetPanel, restore, shelf, shelfContents} from './shelf.ts'
+import {exportShelf, exportTracker, exportTrackerPdf, forgetPreview, importPanel, preview, progressHelp, resetPanel, restore, shelf, shelfContents} from './shelf.ts'
 
 const main=document.querySelector('main')!
 const modal=document.querySelector('dialog')!
@@ -179,13 +179,13 @@ function applyPreferences(place=settingsPlace){
   if(place)returnToPlace(main,place)
   write()
 }
-function after(target='after'){
+function focusSection(target:string){
   const el=document.getElementById(target)
   el?.focus({preventScroll:true})
   el?.scrollIntoView()
 }
 
-function page(section:string,id:string) {
+function page(section:string,id:string,target:string) {
   if(!section)return home()
   if(section==='about'&&!id)return about()
   if(section==='about'&&(id==='texts'||id==='plates'))return register(id,history.state?.credit??'')
@@ -196,6 +196,7 @@ function page(section:string,id:string) {
   if(section==='lives'&&id==='companion')return companions()
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
   if(section==='read'&&reading(id))return passage(id)
+  if(section==='books'&&id==='saint')return booksPage({...emptyBooks(),...history.state?.search,saint:target})
   if(section==='books'&&(id===''||id==='guides'||id==='here'))return booksPage(history.state?.search??emptyBooks(id),history.state?.interest)
   if(section==='books'&&Object.hasOwn(books,id))return bookPage(id)
   if(section==='paths'&&!id)return pathsPage()
@@ -228,8 +229,9 @@ async function draw(refresh=false){
   current=destination.current
   prefs()
   layout(section,id)
-  main.innerHTML=visit?passage(read,visit):page(section,id)
-  document.title=section?(main.querySelector('h1')?.textContent||routes[section]||'Reading')+' · '+brand:brand
+  main.innerHTML=visit?passage(read,visit):page(section,id,target)
+  const title=section==='books'&&id==='saint'?'Books · '+lives[target].name:main.querySelector('h1')?.textContent
+  document.title=section?(title||routes[section]||'Reading')+' · '+brand:brand
   if(!refresh){
     main.focus({preventScroll:true})
     window.scrollTo(0,0)
@@ -262,17 +264,18 @@ async function draw(refresh=false){
   else if((target==='after'||target==='editions')&&!visit&&history.state?.placed!==current){
     // A fresh link should land at the essay. Back and Reload should return
     // to the paragraph the visitor reached after following that link.
-    after(target)
+    focusSection(target)
     history.replaceState({...history.state,placed:current},'')
   }
   else if(current&&nameFor(current)&&!main.querySelector('.original.unavailable'))returnToPlace(main,reader.positions[current])
   else{
     if(history.state?.indexY)window.scrollTo(0,history.state.indexY)
     if(history.state?.from){
-      const prior=Array.from(main.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')).find(a=>{
-        if(a.hash!==history.state.from)return false
-        const {top,bottom}=a.getBoundingClientRect()
-        return top>=0&&bottom<=innerHeight&&!a.closest('details:not([open])')
+      const prior=Array.from(main.querySelectorAll<HTMLAnchorElement|HTMLButtonElement>('a[href^="#/"],button.book-saints')).find(el=>{
+        const key=el instanceof HTMLAnchorElement?el.hash:el.dataset.key
+        if(key!==history.state.from)return false
+        const {top,bottom}=el.getBoundingClientRect()
+        return top>=0&&bottom<=innerHeight&&!el.closest('details:not([open])')
       })
       prior?.focus({preventScroll:true})
     }
@@ -353,7 +356,7 @@ modal.addEventListener('close',()=>{
 })
 function updateCatalogue(form:HTMLFormElement){
   filterForm(form)
-  if(form.id==='book-filter'){
+  if(form.id==='book-filter'&&!form.dataset.saint){
     const scope=history.state.search.scope
     const hash=scope?'#/books/'+scope:'#/books'
     if(hash!==location.hash){
@@ -402,8 +405,10 @@ document.addEventListener('click',async e=>{
     if(modal.open)modal.close()
     if(anchor.hash&&anchor.hash!==location.hash){
       remember()
-      if(main.contains(anchor)&&(!current||!nameFor(current))){
-        history.replaceState({...history.state,from:anchor.hash},'')
+      // A link from a book’s dialog returns to the button in the catalogue.
+      const book=anchor.closest<HTMLElement>('.saint-list')?.dataset.book
+      if((book||main.contains(anchor))&&(!current||!nameFor(current))){
+        history.replaceState({...history.state,from:book||anchor.hash},'')
       }
     }
     if(anchor.hash===location.hash){e.preventDefault();window.scrollTo(0,0)}
@@ -420,7 +425,6 @@ document.addEventListener('click',async e=>{
     case 'hide-tools':hideReadingTools();break
     case 'close':modal.close();break
     case 'retry':await draw();break
-    case 'after':after();break
     case 'jump':{
       const focus=document.getElementById(key)
       if(focus){
@@ -496,6 +500,12 @@ document.addEventListener('click',async e=>{
     }
     case 'print':window.print();break
     case 'export':exportShelf();break
+    case 'progress-info':showModal(progressHelp.title,progressHelp.body);break
+    case 'book-saints':{
+      const {title,body}=bookSaintsPanel(key)
+      showModal(title,body)
+      break
+    }
     case 'export-tracker':exportTracker();break
     case 'export-pdf':{
       btn.disabled=true

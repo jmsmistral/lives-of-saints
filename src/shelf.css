@@ -22,9 +22,9 @@
 .reading-progress progress::-webkit-progress-bar{background:var(--line)}
 .reading-progress progress::-webkit-progress-value{background:var(--wine)}
 .reading-progress progress::-moz-progress-bar{background:var(--wine)}
-.reading-progress #progress-count summary{display:list-item;width:fit-content;border:0;padding:.1rem 0;color:var(--muted);font-size:.95rem}
-.reading-progress #progress-count summary:hover{color:var(--wine)}
-.reading-progress #progress-count p{font:450 1rem/1.5 var(--sans);color:var(--soft);margin:.6rem 0}
+.progress-count{display:flex;align-items:center;gap:.1rem;color:var(--muted);font:500 .95rem/1.4 var(--sans)}
+.progress-info{display:grid;place-items:center;width:1.875rem;height:1.875rem;border-radius:50%;color:var(--red)}
+.progress-info:hover,.progress-info:focus-visible{background:var(--tint)}
 .tracker h2,.shelf-more>h2{font-size:2rem}
 .tracker>p,.shelf-more>p{margin:.55rem 0 1.15rem}
 .tracker ul{padding:0;margin:0;list-style:none}

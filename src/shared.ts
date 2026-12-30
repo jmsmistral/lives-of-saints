@@ -152,7 +152,7 @@ export function recognition(p:Person){
 export function evidence(p:Person){
   const refs=[...p.evidence]
   for(const [,src,detail,anchor] of p.recognition) if(!refs.some(([ref,,at])=>ref===src&&(!anchor||anchor===at)))refs.push([src,detail,anchor])
-  return `<h3 class="kicker">Evidence for this life</h3>${citationList(refs)}<h3 class="kicker">Further reading</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
+  return `<h3 class="kicker">Evidence for this life</h3>${citationList(refs)}<h3 class="kicker">Related books</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
 }
 export function bookLine(id:string,reason?:string) {
   const b=books[id]
@@ -171,20 +171,22 @@ export function readLine(id:string,reason:string,label?:string){
 }
 export function passageList(ids:string[],heading:string|Person,limit=4) {
   if(!ids.length)return ''
-  const label=typeof heading==='string'?heading:heading.name
+  const onLife=typeof heading==='string'
+  const label=onLife?heading:heading.name
+  const formatTitle=onLife?esc:arrowTitle
   const local=ids.every(id=>reading(id).local)
   const rows=ids.map(id=>{
     const r=reading(id)
     const num=r.source==='sayingsOriginal'?r.span.match(/\d+(?:–\d+)?/)?.[0]:undefined
     const where=num?`<span class="saying-n">${num}</span>`:''
-    const title=arrowTitle((extras[id]??lives[id]).title)
+    const title=formatTitle((extras[id]??lives[id]).title)
     return `<div class="passage-row">${link('read/'+id,where+'<span>'+title+'</span>')}
       <div class="duration">${local?r.minutes+' min':readingMeta(r)}${status('read/'+id)}</div>
     </div>`
   })
   const extra=rows.length-limit
   return `<nav class="more-passages" aria-label="${esc(label)}">
-    <div class="passage-heading"><div><div class="kicker">${esc(label)}</div>${typeof heading==='string'?'':lifeDates(heading)}</div>${local?'<small>Free to read here</small>':''}</div>
+    <div class="passage-heading"><div><div class="kicker">${esc(label)}</div>${onLife?'':lifeDates(heading)}</div>${local?'<small>Free to read here</small>':''}</div>
     ${rows.slice(0,limit).join('')}
     ${extra>0?`<details><summary>${extra} more ${extra===1?'passage':'passages'}</summary>${rows.slice(limit).join('')}</details>`:''}
   </nav>`

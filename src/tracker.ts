@@ -1,4 +1,4 @@
-import {books,comparison,extras,guides,lives,people,personFor,selections,stopId,stops} from '../content/library.ts'
+import {bookLives,books,comparison,extras,guides,lives,personFor,selections,stopId,stops} from '../content/library.ts'
 import {companionForBook} from '../content/companions.ts'
 import type {Reader} from './state.ts'
 
@@ -25,7 +25,7 @@ export function readingProgress(items:Reader['items']){
 // without guides belong to several lives. Keep those associations together.
 function bookPeople(book:string){
   const companion=companionForBook[book]
-  return companion?[lives[companion]]:people.filter(p=>p.books.includes(book))
+  return companion?[lives[companion]]:bookLives[book]??[]
 }
 export function readingDetails(key:string){
   const [type,id]=key.split('/')

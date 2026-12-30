@@ -2,6 +2,25 @@
 
 The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and-Orthodox-Saints-Codex-Prompt.md). Read that first. This checklist tracks work across sessions. Counts must come from the published data. Keep unpublished research out of the catalogue. Local only, no deployment or user accounts.
 
+## Finding passages and books by saint · 30 December 2026
+
+- [x] Show every Further reading passage on each life without a disclosure control. Keep the editorial order, access information and reading status.
+- [x] Link each life to its exact set of related books. Preserve the individual whole-work guides and make it easy to return to the full catalogue.
+- [x] Show the related saint or count on each book entry and open the complete list of linked lives with their dates in a dialog.
+- [x] Remove arrows from the related book count and Further reading links on life pages. Keep the arrows on the main reading action and on book pages.
+- [x] Test all book associations, desktop layouts, search, filters, history, keyboard navigation and the production build.
+
+Verification · All 186 tests and the production build passed. The tests covered 863 additional passages on 133 lives and 607 associations between 136 lives and 487 book entries. Of these entries, 82 relate to several saints. Desktop Chromium checks covered Gregory’s nine passages, the three Fayoum books, the six saints in the Sayings, filters, Back, keyboard focus and enlarged type in dark mode. Automated accessibility checks found no violations on the filtered Books page, the dialog or Gregory’s life.
+
+## Link arrows, reading controls and progress help · 30 December 2026
+
+- [x] Match the diagonal arrow on “Open passage” wherever a link has a forward arrow. Keep the existing link destinations and tab behaviour.
+- [x] Keep the completed count visible on My Shelf and move the explanation into a dialog opened by a small information button.
+- [x] Reduce the size of filled reading links and remove the reflection shortcut and side rules on life pages. Preserve the essay and direct links to it.
+- [x] Verify desktop screenshots, keyboard access, reading links, the tests and the production build.
+
+Verification · All 183 tests and the production build passed. Desktop Chromium checks covered 1,056 link arrows, the reading and reflection on Gregory of Tatev, and the progress dialog on empty and filtered shelves. Screenshots included light and dark themes and enlarged type. The dialog preserved the shelf filter and keyboard focus. Automated accessibility checks on the shelf, dialog and reflection found no violations. The existing catalogue size warning remains.
+
 ## Reading progress, tracker exports and passage headings · 29 December 2026
 
 - [x] Count completed readings across the current catalogue, including guided sittings and books without guides. Check repeated visits, whole books, filters, reset and new additions.
