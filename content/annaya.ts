@@ -17,7 +17,7 @@ export default {
     chaAnn:s('Life of Saint Charbel','Monastery of St Maron, Annaya','Brief English account and chronology. For the beatification the body and the timeline disagree. The December date in the timeline agrees with the Vatican.','https://saintcharbel.com/saint-charbel-biography/'),
     chaP:s('Canonisation de Charbel Makhlouf','Paul VI','9 October 1977. Listen for the change of scale from the mountain to the whole Church.','https://www.vatican.va/content/paul-vi/fr/homilies/1977/documents/hf_p-vi_hom_19771009.html','Free','French'),
     chaJP:s('To the Maronite Community','John Paul II','10 February 2000. The Maronite celebration of the Jubilee in Rome.','https://www.vatican.va/content/john-paul-ii/en/speeches/2000/jan-mar/documents/hf_jp-ii_spe_20000210_maronite-church.html'),
-    chaHist:s(history,historian,'In Middle Eastern and European Christianity, 16th–20th Century, Edinburgh University Press, 2023, ch. 10, pp. 245–63. Cambridge Core, opening summary online.','https://www.cambridge.org/core/books/abs/middle-eastern-and-european-christianity-16th20th-century/saint-charbel-makhlouf-or-the-consecration-of-maronite-identity/6E162ED236542FE44A694A80EB6E74CE','Preview'),
+    chaHist:s(history,historian,'In Middle Eastern and European Christianity, 16th–20th Century, Edinburgh University Press, 2023, chapter 10, pp. 245–63. Cambridge Core, opening summary online.','https://www.cambridge.org/core/books/abs/middle-eastern-and-european-christianity-16th20th-century/saint-charbel-makhlouf-or-the-consecration-of-maronite-identity/6E162ED236542FE44A694A80EB6E74CE','Preview'),
     chaHistNote:journalViewer(s('Ruptures and Continuities · Lebanon’s Art Galleries in the 1980s','Monique Bellan','Manazir, 2025. For chapter authorship and further context, see notes 35–37 on file page 10.','https://bop.unibe.ch/manazir/article/download/11601/15949/61762','Free','English','2026-12-27'))
   },
   art:{
@@ -47,7 +47,7 @@ export default {
   },
   people:[
     {id:'charbel',name:'Charbel Makhlouf',aliases:['Sharbel','Sharbal Makhlūf','Charbel of Lebanon','Yousef Antoun Makhlouf','شربل مخلوف'],dates:'1828–1898',century:19,region:'Lebanon',place:'Annaya, Mount Lebanon · Maronite Church',setting:'Catholic',states:['Hermit','Monk','Priest','Carer','Farm worker'],themes:['Care of the sick','Solitude','Fasting','Manual labour','Love of neighbour','The Eucharist','Obedience','Illness','Detachment','Family','Silence'],art:'chaW',extended:true,
-      recognition:[['Catholic','chaP','Maronite monk · canonised by Paul VI on 9 October 1977'],['Catholic','chaJP','John Paul II to the Maronite community · §3']],
+      recognition:[['Catholic','chaP','Maronite monk · canonised by Paul VI on 9 October 1977'],['Catholic','chaJP','John Paul II to the Maronite community · Paragraph 3']],
       title:'The back of his habit',
       scene:'One morning at St Maron’s, as Charbel came out of another monk’s cell to go and say Mass, Ephrem Nakad stopped him. He had seen something on the back of Charbel’s habit that Charbel himself could hardly have seen.',
       question:'In a house full of brothers, who can still be left with nobody to care for him?',

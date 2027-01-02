@@ -15,7 +15,7 @@ const citations:Entries=[
    text('nzTested','Children and brothers · Hebrews 2.14–18','66002014'),
    text('anCor12','One body · 1 Corinthians 12.12–13, 26–27','54012012')],
   ['Where the sermon changes',
-   'There is another way through this paragraph. Stop after hatred drives love out. The text in the Athens manuscript goes on to say that hatred undid our union with God, tore the members apart and made them enemies. The hearers were worse off than the paralysed men in the Gospel. Go straight from there to §4. The whole riddle about the city has gone.',
+   'There is another way through this paragraph. Stop after hatred drives love out. The text in the Athens manuscript goes on to say that hatred undid our union with God, tore the members apart and made them enemies. The hearers were worse off than the paralysed men in the Gospel. Go straight from there to section 4. The whole riddle about the city has gone.',
    rigo(178,'Later form, lines 46–54. Earlier account in the apparatus'),
    text('perStature','The bond of peace · Ephesians 4.3–6','57004003')],
   ['A sermon Gregory shortened',

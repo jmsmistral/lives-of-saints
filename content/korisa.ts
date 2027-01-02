@@ -63,7 +63,7 @@ export default {
     'peter-burial':{person:a,title:'A night like a year',note:'In this story angels can sing the office for the dead. What do the men who were sent away still want to do, and say, for themselves?',reading:burial}
   },
   people:[{
-    id:a,name:'Peter of Koriša',aliases:['Petar Koriški','Peter of Korisha','Peter of Korisa','Peter of Corisha','Петар Коришки','Петр Коришский'],dates:'12th–13th century?',century:13,place:'Hvosno and the mountain above Koriša, near Prizren',region:'Balkans',setting:'Eastern Orthodox',states:['Monk','Hermit'],themes:['Family','Solitude','Discernment','The body','Fasting','Psalms','Spiritual warfare','Silence','Relics','Pride','Resurrection'],extended:true,art:'petarCliff',
+    id:a,name:'Peter of Koriša',aliases:['Petar Koriški','Peter of Korisha','Peter of Korisa','Peter of Corisha','Петар Коришки','Петр Коришский'],dates:'12th–13th centuries (uncertain)',century:13,place:'Hvosno and the mountain above Koriša, near Prizren',region:'Balkans',setting:'Eastern Orthodox',states:['Monk','Hermit'],themes:['Family','Solitude','Discernment','The body','Fasting','Psalms','Spiritual warfare','Silence','Relics','Pride','Resurrection'],extended:true,art:'petarCliff',
     recognition:[['Eastern Orthodox','korisaJune','Serbian Orthodox Church · patronal feast at Crna Reka, celebrated on 18 June 2021']],
     discovery:'A Serbian hermit whose medieval biographer gives the person who most wanted him to stay a formidable case of her own.',
     title:'Only do not leave me',

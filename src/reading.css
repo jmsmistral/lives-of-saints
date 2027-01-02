@@ -48,3 +48,45 @@
   .reading-tools{column-gap:.22rem}
   .reading-tools .tool{padding-inline:.15rem}
 }
+.portrait .opening{padding-block:0}
+.portrait .spread{align-items:start}
+.portrait .plate{margin-top:3rem}
+.portrait .scene{font-size:var(--body);line-height:calc(var(--leading) - .08);margin-top:1.35em}
+.portrait .scene p+p::first-letter{all:unset}
+.portrait-tools{gap:1.6rem;margin-top:1.2rem}
+.portrait-reading{border-top:1px solid var(--line);padding-top:1.35rem;margin-top:1.15rem}
+.portrait-reading h2{font-size:calc(1.95rem * var(--factor));margin:.33em 0 .2em;text-wrap:pretty}
+.portrait-reading .duration{margin:0 0 .55em}
+.portrait .right-margin .under{display:block;text-align:left;margin:1.05em 0}
+.portrait .feast-days .kicker,.portrait .prose .kicker,.reader .study h2.kicker,.reader .retelling h2.kicker,.reading-context .kicker{font-size:.82rem;margin:0 0 .9rem}
+.portrait :is(#further,#evidence,#life-books),.reader #after{scroll-margin-top:3.25rem}
+.quiet .portrait .feast-days{display:block}
+.quiet .portrait .right-margin{display:none}
+.portrait .book-line{padding:1em 0}
+.portrait .book-line:first-of-type{padding-top:.22em}
+.portrait .book-line:last-child{border:0}
+.portrait .discovery,.portrait #further{margin-bottom:2.6rem}
+.portrait #evidence{margin-top:2rem}
+.portrait #evidence .reference:first-of-type{padding-top:.3rem}
+.portrait #evidence h3.kicker{margin-top:2rem}
+.reading-context,.study .bridge{font:400 var(--body)/var(--leading) var(--serif);color:var(--soft);text-wrap:pretty}
+.reading-context{margin:2.1rem 0 1.2rem}
+.reader .study h3{margin:1.2em 0 .55em;font-size:calc(2rem * var(--factor));text-wrap:pretty}
+.reader .study .bridge p+p{color:var(--red)}
+.reader .study .bridge{margin-bottom:1.75em}
+.reader .retelling{margin-top:1.65rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.reader .edition{border-bottom:0}
+.reader .related{display:block}
+.reader .related article{margin:2rem 0}
+.reader .see-life{flex-wrap:wrap}
+@media print{
+  .portrait .right-margin,.portrait-tools,.reading-guide{display:none}
+  .portrait .essay aside[aria-label="Commemorations"],.portrait .feast-days{display:block!important}
+  .portrait .feast-days .entry-meta{display:block;margin:.4em 0}
+  .portrait .feast-days .entry-meta a{margin-left:.7em}
+  .portrait .icon,.reader .edition .under{display:none}
+  .reader .reading-context,.reader .study h3,.portrait #evidence .reference h3{break-after:avoid}
+  .reader .study h3{font-size:15pt}
+  .portrait .feast-days,.portrait .book-line{break-inside:avoid}
+  .portrait .reading-status,.portrait .duration{display:none}
+}

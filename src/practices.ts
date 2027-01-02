@@ -62,7 +62,8 @@ export function practiceIndex(value=''){
     <div id="chapters" ${html?'hidden':''}>${chapters.map(({title,art,keys,lead,reading},i)=>`<section id="chapter-${i}" class="word-chapter">
       ${picture(art,true)}
       <div class="chapter-head"><span class="chapter-n">${roman(i+1)}</span><h2>${esc(title)}</h2>
-        <p>${esc(lead)}</p>${link('read/'+reading,esc(personFor(reading)!.name)+' '+icon('arrow'),'under')}</div>
+        <p>${esc(lead)}</p>${link('lives/'+personFor(reading)!.id,esc(personFor(reading)!.name),'under')}
+        ${link('read/'+reading,arrowTitle(extras[reading]?.title??lives[reading].title),'text-link practice-passage')}</div>
       <ul>${keys.map(k=>`<li>${fullLink(k)}</li>`).join('')}</ul></section>`).join('')}
     </div>
     <div class="closing">${link('paths','Read by question '+icon('arrow'),'under')}</div>
@@ -98,9 +99,10 @@ function termSources(id:string){
 function passages(id:string){
   return `<div class="word-passages">${terms[id].readings.map(key=>{
     const r=reading(key)
-    const label=personFor(key)?.name??books[stops[key].book].title
+    const person=personFor(key)
+    const label=person?link('lives/'+person.id,esc(person.name)):link('books/'+stops[key].book,esc(books[stops[key].book].title))
     const title=extras[key]?.title??lives[key]?.title??stops[key].part.title
-    return `<div>${link('read/'+key,`<strong>${esc(label)}</strong> ${arrowTitle(title)}`)}
+    return `<div><strong>${label}</strong>${link('read/'+key,arrowTitle(title))}
       <div class="meta">${locator(r.span)}</div><div class="duration">${readingMeta(r)}${status('read/'+key)}</div></div>`
   }).join('')}</div>`
 }

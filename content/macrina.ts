@@ -109,7 +109,7 @@ export default {
       person:'basil',title:'Who wrote the words for evening?',
       reading:{work:'basil-spirit',source:'nzBSpirit',local:['basil-lamp',0,0],span:'On the Holy Spirit · XXIX.73, last paragraph · p. 46',minutes:2,anchor:'page=134',
         lead:'Basil has been accused of praying in a novel way when he gives glory to the Father with the Son and the Holy Spirit. Hear whose testimony he calls on when he has finished quoting the learned.',
-        cue:'On the right of p. 46 begin “I will now adduce”. Stop at the end of the paragraph before §74.',
+        cue:'On the right of p. 46 begin “I will now adduce”. Stop at the end of the paragraph before section 74.',
         references:[lamp,['ymBasil','For the thanksgiving read down to the end of the first paragraph in col. 205','page=107'],col(985,'The same pair of words in the Life of his sister')]},
       note:'Imagine being asked to give the origin of a form of words you have known for as long as you can remember. Which can you speak of with greater confidence, who first put those words together, or who is entitled to be praised in them? Read what happens [on his sister’s last evening](#/read/mac-hands).'
     },

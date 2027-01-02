@@ -18,7 +18,7 @@ function unit(html:string,cl=''){
 function access(id:string,local=false,anchor?:string){
   const s=sources[id]
   const page=s.pdf===s.url&&anchor?.match(/^page=(\d+)$/)?.[1]
-  return `<span class="paper-access">${local?'Free here':s.access} · <a href="${esc(sourceHref(id,anchor))}">${esc(origin(id))}</a>${page?' · PDF p. '+page:''}${!local&&s.language!=='English'?' · '+esc(s.language):''}</span>`
+  return `<span class="paper-access">${local?'In this edition':s.access} · <a href="${esc(sourceHref(id,anchor))}">${esc(origin(id))}</a>${page?' · PDF p. '+page:''}${!local&&s.language!=='English'?' · '+esc(s.language):''}</span>`
 }
 function imprint(id:string,file?:string){
   if(imprints[id])return imprints[id]
@@ -50,13 +50,13 @@ function paperPassage(id:string,rubric='',reason=''){
 }
 function monthOrder(i:number){
   const m=year[i], book=books[m.main], first=guides[m.main][m.plan[0][0]-1].reading
-  const name='Month '+roman(i+1)+' · '+seasons[Math.floor(i/3)]
+  const name='Month '+roman(i+1)+' · '+seasons[Math.floor(i/3)].title
   return `<section class="folio-month">
     ${heading(name,m.question)}
     ${unit(`<h2>${esc(book.title)}</h2><div>${esc(book.by)}</div>
       <div class="paper-edition">${esc(m.edition)}</div>${access(edition(first),!!first.local)}`,'main-work')}
     ${m.plan.map(([,,aim,span],j)=>unit(`<h3><i>${roman(j+1)}</i> ${locator(span)}</h3><p>${esc(aim)}</p>`,'part')).join('')}
-    ${paperPassage(m.companion[0],'Companion')}
+    ${paperPassage(m.companion[0],'Companion',m.pairing)}
     ${paperPassage(m.revisit[0],'Return')}
     <p class="handoff">${esc(m.forward)}</p></section>`
 }
@@ -125,7 +125,7 @@ function bookOrder(id:string){
     }).join(''):paperReadings(id))
 }
 function firstOrder(){
-  return heading('The first evenings','Learning to notice')+
+  return heading('Reading order',nameFor('paths/first-evenings')!)+
     pairs.map((p,i)=>`<section class="paper-pair">
       <h2>${roman(i+1)} · ${esc(p.theme)}</h2>
       ${p.people.map((id,j)=>paperPassage(id,String(i*2+j+1))).join('')}

@@ -7,6 +7,7 @@
 .word-chapter .chapter-n{color:var(--gold);font:500 1.55rem/1 var(--display)}
 .word-chapter h2{font-size:calc(2.12rem * var(--factor));margin:.35rem 0}
 .chapter-head p{font-size:var(--small);line-height:1.4;margin:.68rem 0;color:var(--soft)}
+.chapter-head .practice-passage{display:block;font:italic var(--small)/1.35 var(--serif);margin-top:.45em;color:var(--wine)}
 .chapter-head .icon{font-size:.9em}
 .word-chapter ul{padding:0;margin:.25em 0 0;list-style:none;columns:2;column-gap:1.6rem}
 .word-chapter li{break-inside:avoid}
@@ -33,7 +34,7 @@
 .word-passages>div{padding:1.15rem 0;border-bottom:1px solid var(--line)}
 .word-passages .text-link{display:block;line-height:1.18;font-size:var(--small);font-style:italic;margin-bottom:.4rem;color:var(--soft)}
 .word-passages .text-link:hover{color:var(--wine)}
-.word-passages .text-link strong{display:block;font-style:normal;font-weight:500;color:var(--ink);margin-bottom:.2rem}
+.word-passages strong .text-link{display:block;font-style:normal;font-weight:500;color:var(--ink);margin-bottom:.2rem}
 .word-passages .duration,.word-passages .meta{font-size:.95rem;margin-top:.25rem}
 .lexicon{width:min(92%,676px)}
 .lexicon .modal-heading{margin-bottom:1.25rem}
@@ -83,8 +84,8 @@
   .word-page .prose p{margin-bottom:.75em}
   .word-passages>div{break-inside:avoid;padding:2.6mm 0;line-height:1.2}
   .word-passages .text-link{font-size:11.5pt;margin-bottom:1mm}
-  .word-passages .text-link strong,.word-passages .meta,.word-passages .duration{display:inline}
-  .word-passages .text-link strong::after,.word-passages .meta::after{content:" · "}
+  .word-passages strong .text-link,.word-passages .meta,.word-passages .duration{display:inline}
+  .word-passages strong .text-link::after,.word-passages .meta::after{content:" · "}
   .word-passages .duration,.word-passages .meta{font-size:9.7pt}
   .word-passages .icon{display:none}
 }

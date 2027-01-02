@@ -11,7 +11,7 @@ type Notes=Record<number,[string,string,Citation[]]>
 
 // Keyed by paragraph in this copy. The six numbered sections between 21 and 28 belong to other copies.
 export const mandraNotes:Notes={
-  0:['An invitation to listen','We are about to hear what Antony can grasp. Who was he? Later in this story an “I” climbs the pillar. We have good reason to hesitate before treating the whole as one disciple’s testimony. Charles Kuper dates the Life in its developed form to the later sixth or early seventh century. Symeon died in 459. Keep an eye on the church mentioned in §32.',
+  0:['An invitation to listen','We are about to hear what Antony can grasp. Who was he? Later in this story an “I” climbs the pillar. We have good reason to hesitate before treating the whole as one disciple’s testimony. Charles Kuper dates the Life in its developed form to the later sixth or early seventh century. Symeon died in 459. Keep an eye on the church mentioned in section 32.',
     [paris(20,'Title and name'),['syPna','Kuper · pp. 82–84','page=4'],['syHV','Boero · p. 321 and note 3','page=3']]],
   1:['The pleasure comes first','The Apostle here means a reading in church, usually from a letter. No verse is given. For the kind of restraint the boy is asking about, enkrateia, think of Paul watching an athlete in training. [Theodoret](#/read/symeon-snow) remembers a different reading, the Gospel, and says the source of that information is Symeon.',
     [monk(1,'2'),['abraamRace','1 Corinthians 9.24–25','54009024']]],
@@ -31,10 +31,10 @@ export const mandraNotes:Notes={
     [monk(5,'6'),paris(32,'A hiding place · lines 1–6')]],
   9:['The last day','An abbot who doubted where his novice came from is given a glimpse of how the two of them might stand at the judgement. The Life presents the dream as a rebuke to one man. Fright is a precarious basis for decisions concerning other people.',
     [paris(32,'The question and the judgement'),['syPna','The question in the dream · strophe 10, p. 90','page=12']]],
-  10:['Who falls at whose feet?','Compare the opening of §4 with the last sentence here. Each of these two men now knows what the monastery floor looks like at the other man’s feet. In [the earlier telling](#/read/symeon-order) the rescuers bring a rope. Here we have five men dangling from ropes themselves.',
+  10:['Who falls at whose feet?','Compare the opening of section 4 with the last sentence here. Each of these two men now knows what the monastery floor looks like at the other man’s feet. In [the earlier telling](#/read/symeon-order) the rescuers bring a rope. Here we have five men dangling from ropes themselves.',
     [paris(22,'The arrival'),paris(34,'The return'),monk(5,'6')]],
-  11:['How tall?','Theodoret gives a succession of heights up to thirty-six cubits. Here the sequence is four, thirty and, in §17, forty. In §28 the author claims forty-seven years on pillars. Do not build a chronology by adding up the stops. Read for what people near him can no longer do, and what they now have to do for him.',
-    [monk(8,'12'),paris(42,'Another height'),paris(64,'The total · §28')]],
+  11:['How tall?','Theodoret gives a succession of heights up to thirty-six cubits. Here the sequence is four, thirty and, in section 17, forty. In section 28 the author claims forty-seven years on pillars. Do not build a chronology by adding up the stops. Read for what people near him can no longer do, and what they now have to do for him.',
+    [monk(8,'12'),paris(42,'Another height'),paris(64,'The total · Section 28')]],
   12:['A dangerous offer','The same speaker who warns against lying offers his name even to someone compelled to swear falsely. Compare the plain yes and no of the Sermon on the Mount. [The Latin version](#/read/symeon-weep) makes no such offer. Read back to this moment after the men have met the doe.',
     [['philMatthew','Matthew 5.33–37','48005033'],lat(37,'The instruction · lines 7–14')]],
   13:['Which hand?','The mother longs for the blessing of his hands. Symeon asks God to stir his own right hand. The prayer calls on the one who gave David strength and brought Lazarus out after four days. This time he asks for peace for the dead. Read [the other Greek prayer](#/read/symeon-torch), then [the Latin](#/read/symeon-weep). Which version would you least like to lose?',
@@ -58,7 +58,7 @@ export const mandraNotes:Notes={
   22:['A kiss and a hair','“Gave him love” is the expression. The kiss is my understanding of the greeting, in the light of a very old Christian usage. The bishops are free to offer it. Nobody may remove anything, however little. How would the bishop who reached for the beard hear someone say “blessing” now?',
     [['sy1Peter','1 Peter 5.14','68005014'],paris(70,'The greeting and the promise'),['syEvI','Compare the request of an emperor · I.13',webText('The emperor also demanded possession of the body')]]],
   23:['The one word he knew','Until now we have heard one voice say Amen three times. Here the word belongs to singing and the narrator can distinguish it from everything else sung. The visitor’s height and the narrator’s fear may make us ready to call him an angel. Compare the other Greek version on this point. The text here calls him a man.',
-    [paris(72,'The last line before §31'),vat(71,'The opening words of §30')]],
+    [paris(72,'The last line before section 31'),vat(71,'The opening words of section 30')]],
   24:['Left unspoken','There are two bodies on this road whose treatment matters. The narrative has just spent a good many lines on respect for one of them. Here we should grant at least as much attention to the woman. Speechlessness in this story has been made to mean something particular about one crime. We have no right to read guilt into deafness or loss of speech.',
     [paris(70,'The promise of the bishops'),paris(74,'What happened at the tomb')]],
   25:['A building out of time?','The name Cassianus matters because the first evidence we have for that church in Antioch comes from 513, decades after Symeon died. That alone would not prove it was new then. Read Boero on the name and Kuper on the larger problem. Another account to read at this point is [the city’s request in Evagrius](#/read/symeon-wall).',

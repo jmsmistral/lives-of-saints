@@ -9,7 +9,7 @@ function scan(n:number,url:string){
 function passage(start:number,end:number,minutes:number,cue:string):Reading{
   const a=start===1?387:start<9?388:start<18?389:390
   const b=end<8?388:end<17?389:390
-  const span=(start===end?'§'+start:'§§'+start+'–'+end)+(a===b?' · p. '+a:' · pp. '+a+'–'+b)
+  const span=(start===end?'Section '+start:'Sections '+start+'–'+end)+(a===b?' · p. '+a:' · pp. '+a+'–'+b)
   return {source:'dos'+a,local:['infirmary',start-1,end-1],span,minutes,cue}
 }
 const teaching='The work of care'

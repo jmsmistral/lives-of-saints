@@ -17,7 +17,7 @@ const spirit='basil-spirit'
 const days='six-days'
 export const correspondence='basil-letters'
 const sources={
-  nzAwake:eighth('Letter 223 · Against Eustathius of Sebasteia','For §§2–3 see pp. 263–264.'),
+  nzAwake:eighth('Letter 223 · Against Eustathius of Sebasteia','For sections 2–3 see pp. 263–264.'),
   nzEus:s('Letter 223 · Against Eustathius of Sebasteia',basil,html,'https://www.newadvent.org/fathers/3202223.htm','Free','English',day),
   nzGarment:s('Letter 223',basil,basWS,'https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers:_Series_II/Volume_VIII/The_Letters/Letter_223','Free','English',day),
   nzBOrbs:eighth(hex+' · the first homily','I.7, pp. 55–56.'),
@@ -52,7 +52,7 @@ export default {
         ['nzBLetter','Basil’s letter to the governor. Begin below the end of Letter 93 on the right.','page=267'],
         ['basLetter','Open just the letter on a single page.'],
         ['nzEPG','The letter begins in the left column under ΕΠΙΣΤΟΛΗ ϞΔ.','page=249'],
-        ['nzEus','Read the self-defence in Letter 223. Compare what Basil says in §2 about education with Gregory’s enthusiasm for Athens.',webText('Much time had I spent in vanity')],
+        ['nzEus','Read the self-defence in Letter 223. Compare what Basil says in section 2 about education with Gregory’s enthusiasm for Athens.',webText('Much time had I spent in vanity')],
         ['zaKin','Jackson’s Letters 58–60. Two Gregories and a letter Basil dared to show his friends.','page=247'],
         ['zaKin','Letter 225 before the deposition of Gregory of Nyssa.','page=355'],
         ['zaKinGreek','In Greek begin with the complaint against a brother, half way down the right column.','page=210'],
@@ -118,8 +118,8 @@ export const makerNotes:Notes={
 export const lightNotes:Notes={
   0:['How much light?','The awkward “shared without loss of ceasing to be entire” is what the 1895 edition prints. The Greek is more direct. The Spirit is shared out without suffering change, and partaken of whole. Listen for the two successive uses of “whole” just before it. There is a difference in how much a person can receive. There is no piece missing from God.',
     [['nzBPG','Near the foot of col. 108 · ὅλον ἑκάστῳ','page=58'],['nzBSpirit','English wording · p. 15','page=103'],['scilLove','Romans 12.3, the measure of faith','53012003'],['anJohn15','John 15.26, the Spirit of truth','51015026']]],
-  1:['Two images','First a royal portrait needs cleaning. Then the Spirit lets a person see an image and, through the image, the beauty of the original. Try hearing the second image as the Son in whom we come to know the Father. The translator changes from “It” to “He”. In Greek the word for spirit, pneuma, is neuter. Neither English pronoun tells us by itself what Basil thinks the Spirit can do.\n\nThe Greek here stops with the English. The following line in Migne, about answering opponents, begins §24 in Jackson.',
-    [['nzImage','Colossians 1.15–16','59001015'],['nzBPG','The two images and the last sentence · col. 109','page=59'],['nzBSpirit','Chapter X and §24 begin here','page=104']]]
+  1:['Two images','First a royal portrait needs cleaning. Then the Spirit lets a person see an image and, through the image, the beauty of the original. Try hearing the second image as the Son in whom we come to know the Father. The translator changes from “It” to “He”. In Greek the word for spirit, pneuma, is neuter. Neither English pronoun tells us by itself what Basil thinks the Spirit can do.\n\nThe Greek here stops with the English. The following line in Migne, about answering opponents, begins section 24 in Jackson.',
+    [['nzImage','Colossians 1.15–16','59001015'],['nzBPG','The two images and the last sentence · col. 109','page=59'],['nzBSpirit','Chapter X and section 24 begin here','page=104']]]
 }
 export const eliasNotes:Notes={
   0:['More than one kind of care','Jackson prints “physicians, doctors”. In the Greek there are people to nurse the sick, people to treat them, animals to carry loads and people to see travellers on their way. The first two groups are distinguished by what they do. Whether they were paid and how far this resembles a modern hospital are further questions. Basil says they are still gathering material. The flourishing city of [Gregory’s memorial](#/read/basil-city) is a view from much later on.',

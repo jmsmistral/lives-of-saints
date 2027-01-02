@@ -26,7 +26,7 @@ import {firstEvenings, home, life, loadText, passage, together} from './life.ts'
 import {pathsPage, pathPage, yearPage, monthPage} from './journeys.ts'
 import {booksPage, bookPage, bookSaintsPanel, livesPage, companions, filterForm, searchPanel, oneBook} from './catalogue.ts'
 import {emptyLives, emptyBooks} from './indices.ts'
-import {exportShelf, exportTracker, exportTrackerPdf, forgetPreview, importPanel, preview, progressHelp, resetPanel, restore, shelf, shelfContents} from './shelf.ts'
+import {exportShelf, exportTracker, exportTrackerPdf, forgetPreview, importPanel, preview, privacyHelp, progressHelp, resetPanel, restore, shelf, shelfContents} from './shelf.ts'
 
 const main=document.querySelector('main')!
 const modal=document.querySelector('dialog')!
@@ -36,7 +36,7 @@ const footer=document.querySelector('footer')!
 const paper=document.querySelector('#paper')!
 window.addEventListener('beforeprint',()=>{
   const path=location.hash.replace(/^#\/?/,'')
-  const order=path==='shelf'?reader.order:[]
+  const order=route(path).section==='shelf'?reader.order:[]
   const references=Object.fromEntries(order.map(k=>[k,reader.items[k]?.edition]))
   paper.innerHTML=printOrder(path,order,references)
 })
@@ -191,7 +191,7 @@ function page(section:string,id:string,target:string) {
   if(section==='about'&&(id==='texts'||id==='plates'))return register(id,history.state?.credit??'')
   if(section==='practices'&&!id)return practiceIndex(history.state?.word)
   if(section==='practices'&&Object.hasOwn(terms,id))return practicePage(id)
-  if(section==='shelf'&&!id)return shelf(main.querySelector<HTMLInputElement>('#shelf-search')?.value)
+  if(section==='shelf')return shelf(main.querySelector<HTMLInputElement>('#shelf-search')?.value,id)
   if(section==='lives'&&!id)return livesPage(history.state?.search)
   if(section==='lives'&&id==='companion')return companions()
   if(section==='lives'&&Object.hasOwn(lives,id))return life(lives[id])
@@ -216,6 +216,7 @@ async function draw(refresh=false){
     clearTimeout(alertTimer)
     notice.textContent=storageIssue
   }
+  const fromShelf=displayed.startsWith('#/shelf')
   displayed=location.hash
   const y=scrollY
   const prior=refresh&&document.activeElement instanceof HTMLElement?document.activeElement:null
@@ -226,14 +227,21 @@ async function draw(refresh=false){
   const path=location.hash.replace(/^#\/?/,'')
   const destination=route(path)
   const {section,id,target,visit,read}=destination
+  if(section==='read'&&target==='after'&&path.startsWith('lives/')){
+    displayed='#/read/'+id+'/after'
+    history.replaceState(history.state,'',displayed)
+  }
+  const switchingShelf=section==='shelf'&&document.activeElement?.closest('.shelf-tabs')
   current=destination.current
   prefs()
   layout(section,id)
   main.innerHTML=visit?passage(read,visit):page(section,id,target)
-  const title=section==='books'&&id==='saint'?'Books · '+lives[target].name:main.querySelector('h1')?.textContent
+  const title=section==='books'&&id==='saint'?'Books · '+lives[target].name:
+    section==='shelf'?main.querySelector('#shelf-section-title')?.textContent+' · My Shelf':main.querySelector('h1')?.textContent
   document.title=section?(title||routes[section]||'Reading')+' · '+brand:brand
   if(!refresh){
-    main.focus({preventScroll:true})
+    const focus=switchingShelf?main.querySelector<HTMLElement>('.shelf-tabs [aria-current]'):main
+    focus?.focus({preventScroll:true})
     window.scrollTo(0,0)
   }
   if(read&&reading(read)?.local){
@@ -253,11 +261,12 @@ async function draw(refresh=false){
   if(turn!==ticket)return
   if(refresh){
     window.scrollTo(0,y)
-    if(prior){
+    if(prior&&prior!==document.body){
       const focused=prior.id?document.getElementById(prior.id):prior.dataset.action?
         Array.from(main.querySelectorAll<HTMLButtonElement>('button[data-action]')).find(el=>
           el.dataset.key===prior.dataset.key&&el.dataset.action===prior.dataset.action):undefined
-      focused?.focus({preventScroll:true})
+      const target=focused??main.querySelector<HTMLElement>('.shelf-tabs [aria-current]')
+      target?.focus({preventScroll:true})
       if(focused instanceof HTMLInputElement&&selection!==null)focused.setSelectionRange(selection,selection)
     }
   }
@@ -266,6 +275,12 @@ async function draw(refresh=false){
     // to the paragraph the visitor reached after following that link.
     focusSection(target)
     history.replaceState({...history.state,placed:current},'')
+  }
+  else if(section==='lives'&&Object.hasOwn(lives,id)&&history.state?.portrait!==id){
+    // A name opens the portrait from its beginning. Preserve the reader’s
+    // place when coming back through history, a reload or My Shelf.
+    history.replaceState({...history.state,portrait:id},'')
+    if(fromShelf)returnToPlace(main,reader.positions[current])
   }
   else if(current&&nameFor(current)&&!main.querySelector('.original.unavailable'))returnToPlace(main,reader.positions[current])
   else{
@@ -288,7 +303,7 @@ function updateStatus(key:string){
   }
 }
 function updateEntry(key:string){
-  if(location.hash==='#/shelf'){void draw(true);return}
+  if(main.querySelector('#shelf-contents')){void draw(true);return}
   updateStatus(key)
   document.querySelectorAll<HTMLButtonElement>('button[data-key]').forEach(el=>{
     if(el.dataset.key!==key)return
@@ -393,15 +408,7 @@ document.addEventListener('click',async e=>{
   const anchor=e.target.closest('a')
   if(anchor){
     if(anchor.classList.contains('skip')){e.preventDefault();main.focus();return}
-    if(anchor.target==='_blank'){
-      const reading=anchor.closest<HTMLElement>('[data-reading]')?.dataset.reading
-      if(reading){
-        startReading(reader,reading)
-        write()
-        updateEntry('read/'+reading)
-      }
-      return
-    }
+    if(anchor.target==='_blank')return
     if(modal.open)modal.close()
     if(anchor.hash&&anchor.hash!==location.hash){
       remember()
@@ -425,14 +432,7 @@ document.addEventListener('click',async e=>{
     case 'hide-tools':hideReadingTools();break
     case 'close':modal.close();break
     case 'retry':await draw();break
-    case 'jump':{
-      const focus=document.getElementById(key)
-      if(focus){
-        focus.focus({preventScroll:true})
-        focus.scrollIntoView({block:'start'})
-      }
-      break
-    }
+    case 'jump':focusSection(key);break
     case 'art':illustration(key);break
     case 'margin':{
       const p=lives[key], index=Number(btn.dataset.section)
@@ -482,7 +482,7 @@ document.addEventListener('click',async e=>{
         // The row can move to the other group or leave the filtered list.
         await draw(true)
         const target=main.querySelector<HTMLElement>(`.tracker [data-action="mark"][data-key="${key}"]`)
-          ??document.getElementById('tracker-title')??document.getElementById('shelf-search')
+          ??main.querySelector<HTMLElement>('.shelf-tabs [aria-current]')
         target?.focus({preventScroll:true})
         target?.scrollIntoView({block:'nearest'})
       }else updateEntry(key)
@@ -500,6 +500,7 @@ document.addEventListener('click',async e=>{
     }
     case 'print':window.print();break
     case 'export':exportShelf();break
+    case 'shelf-privacy':showModal(esc(privacyHelp.title),privacyHelp.body);break
     case 'progress-info':showModal(progressHelp.title,progressHelp.body);break
     case 'book-saints':{
       const {title,body}=bookSaintsPanel(key)
@@ -618,7 +619,11 @@ document.addEventListener('input',e=>{
       break
     }
     case 'quick':document.querySelector('#matches')!.innerHTML=searchPanel(target.value);break
-    case 'shelf-search':document.getElementById('shelf-contents')!.innerHTML=shelfContents(target.value);break
+    case 'shelf-search':{
+      const contents=document.getElementById('shelf-contents')!
+      contents.innerHTML=shelfContents(target.value,contents.dataset.view)
+      break
+    }
     case 'file':void preview(target.files?.[0]);break
     case 'edit':{
       const key=target.dataset.key!
@@ -693,7 +698,7 @@ listenToShelf((previous,reset)=>{
   }
   const refreshedMarker=current.startsWith('books/')&&previous.items[current]?.marker!==reader.items[current]?.marker
   const firstNote=current==='read/return'&&previous.items['read/antony']?.note!==reader.items['read/antony']?.note
-  if(location.hash==='#/shelf'||refreshedMarker||firstNote){
+  if(main.querySelector('#shelf-contents')||refreshedMarker||firstNote){
     if(modal.open)shelfChanged=true
     else void draw(true)
     return

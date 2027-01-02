@@ -34,7 +34,7 @@ test('the thirteen books offer a continuous sequence and three witnesses at ever
     const [roman,start]=text[from][0].split('.')
     const [last,end]=text[to][0].split('.')
     assert.equal(roman,last)
-    assert.equal(r.span,start===end?'§'+start:'§§'+start+'–'+end)
+    assert.equal(r.span,start===end?'Paragraph '+start:'Paragraphs '+start+'–'+end)
     const n=books.indexOf(roman)+1
     const ch=sources[r.source].url.split('/Book_'+roman+'/Chapter_')[1]
     assert.match(ch,/^\d+$/)

@@ -13,7 +13,7 @@ export const prayer: Record<string,Term>={
       'At Macrina’s death her brother recognises the time for thanksgiving by the lamp. He cannot give us her words. A familiar prayer might be a kindness at a bedside where it is welcome and no answer can be expected.'
     ],
     readings:['neo-wood','thomais-psalm','mac-hands','antony-hands'],
-    sources:[['prHours','The four hours, the place of the Third Hour and the prayers after the evening meal.'],['prRoman','§§1174–1178, especially 1175 on participation.',webText('The Liturgy of the Hours is intended')],['prPsalms','First two paragraphs on numbering and the use of the Psalter.'],['thomPsalter','Verse 9, on giving to the poor.'],['thomGreekPs','Psalm 111 in Greek, verse 9.'],['macOriginal','Earlier in the Life, the place of the Psalms in her childhood.','p22']],
+    sources:[['prHours','The four hours, the place of the Third Hour and the prayers after the evening meal.'],['prRoman','Paragraphs 1174–1178, especially 1175 on participation.',webText('The Liturgy of the Hours is intended')],['prPsalms','First two paragraphs on numbering and the use of the Psalter.'],['thomPsalter','Verse 9, on giving to the poor.'],['thomGreekPs','Psalm 111 in Greek, verse 9.'],['macOriginal','Earlier in the Life, the place of the Psalms in her childhood.','p22']],
     related:['troparion','intercession','dying'],themes:['Psalms']
   },
   'jesus-prayer':{
@@ -27,7 +27,7 @@ export const prayer: Record<string,Term>={
       'One could ask for mercy before answering a difficult letter. If the task at hand calls for undivided attention, give it. For a personal rule of prayer, speak with a priest or a trusted guide in your Church.'
     ],
     readings:['dos-prayer','vysha-warmth','valamo-begin'],
-    sources:[['prJesus','The invocation, Luke 18:9–14, the three uses and the warning about direction.'],['dos389','§§14–15 on the right, in the Latin version behind the English reading.']],
+    sources:[['prJesus','The invocation, Luke 18:9–14, the three uses and the warning about direction.'],['dos389','Sections 14–15 on the right, in the Latin version behind the English reading.']],
     related:['silence','watchfulness','elder'],themes:['Jesus Prayer']
   },
   silence:{
@@ -93,7 +93,7 @@ export const prayer: Record<string,Term>={
       'Before adopting this vocabulary for the Christians on trial at Scilli, look in their box of books. There is good reason to read them beside Paul. We cannot tell which of his letters they have with them or how they read them.'
     ],
     readings:['scilli-paul','speratus'],
-    sources:[['prLectio','§87, from the question about the text itself to action in charity.','_ftnref296'],['scilLove','Verses 13–21, particularly the qualification in verse 18.','53012014'],['scilBox','On the wording and limits of §12 of the hearing.']],
+    sources:[['prLectio','Paragraph 87, from the question about the text itself to action in charity.','_ftnref296'],['scilLove','Verses 13–21, particularly the qualification in verse 18.','53012014'],['scilBox','On the wording and limits of section 12 of the hearing.']],
     related:['spiritual-reading','contemplation','hospitality']
   },
   contemplation:{
@@ -106,7 +106,7 @@ export const prayer: Record<string,Term>={
       'Teresa uses “mental prayer” broadly here. Take care with the vocabulary when she goes on to describe particular states of prayer. If you would like to follow Clare’s invitation, stay with the child in the manger. You can answer a person who has made himself dependent on others without forming a clear image or feeling anything extraordinary.'
     ],
     readings:['mirror','teresa','risen'],
-    sources:[['clFourth','At the turn from p. 1 to p. 2.'],['prCont','§§2709–2715 on friendship, the choice of a time and God’s initiative.'],['terOriginal','VIII.6–10 in Lewis, including the hourglass.','l8.6']],
+    sources:[['clFourth','At the turn from p. 1 to p. 2.'],['prCont','Paragraphs 2709–2715 on friendship, the choice of a time and God’s initiative.'],['terOriginal','VIII.6–10 in Lewis, including the hourglass.','l8.6']],
     related:['dryness','silence','theosis'],themes:['Contemplation','Union with God']
   },
   dryness:{
@@ -120,7 +120,7 @@ export const prayer: Record<string,Term>={
       'Someone who has lost the ability to pray as before might be able to join in a familiar response at church, or simply ask another person to pray. Bring a troubling change to someone trustworthy. Spiritual guidance leaves room for rest, company and medical care.'
     ],
     readings:['senses','therese-night','trial','vysha-cold'],
-    sources:[['juanD','Book I, chapter IX, pp. 34–40. Notice the qualification on p. 35.','page=66'],['prDry','§§2729–2733. The discussion of dryness allows for more than one explanation.'],['trust','§§25–27 with the manuscript references.',webText('Therese experienced faith most powerfully')]],
+    sources:[['juanD','Book I, chapter IX, pp. 34–40. Notice the qualification on p. 35.','page=66'],['prDry','Paragraphs 2729–2733. The discussion of dryness allows for more than one explanation.'],['trust','Paragraphs 25–27 with the manuscript references.',webText('Therese experienced faith most powerfully')]],
     related:['contemplation','discernment','intercession'],themes:['Spiritual dryness']
   }
 }

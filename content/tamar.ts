@@ -28,7 +28,7 @@ export default {
       editions:[[e,'In the 2014 English edition go to p. 287. The other account begins on p. 227. See the foreword, p. 7, on Javakhishvili’s attribution of the second history.'],[c,'Start on p. 118. The four English passages are separated by Georgian text, glosses and editorial introductions.','page=119'],['tamarOriginal','Complete Georgian text, 1944.'],['tamarIndex','If the scan is too heavy, choose the smaller file. Check any doubtful words against the first.']]},
     [a]:{title:portrait,by:icon,genre:'Commentary',art:'tamarHeir',scope:'A study of the surviving royal portraits and their claims',
       note:'To see succession take shape, look at the north wall of one church after another. At Vardzia Tamar is the heir. At Kintsvisi her son is there too. Read the conclusion about whose interests each painting might serve.',
-      editions:[['tamarPortrait','File p. 180. Compare figures 1 and 3 with §§2 and 4. The glossary on p. 178 helps with the names of the garments.','page=180']]}
+      editions:[['tamarPortrait','File p. 180. Compare figures 1 and 3 with sections 2 and 4. The glossary on p. 178 helps with the names of the garments.','page=180']]}
   },
   guides:{[b]:[
     ...sequence(e,'A disputed inheritance',[
@@ -50,7 +50,7 @@ export default {
     'tamar-maid':{person:t,title:'A better claim to the throne',note:'The court historian knows what she did with her needle. Centuries later a feast-day account also knows a woman who had already done the same kind of work. How is a queen to catch up?',reading:{source:'tamarO',span:'The throne and the belt',anchor:webText('Once, exhausted from her prayers'),cue:'Read from the queen falling asleep at her work to the offering of the belt at Gelati. Stop before Vardzia.',minutes:3}}
   },
   people:[{
-    id:t,name:'Tamar of Georgia',aliases:['Tamara','Queen Tamar','King Tamar','T’amar Bagrationi','თამარ მეფე','Thamar'],dates:'Sole ruler from 1184 · died early 13th century',century:12,setting:'Eastern Orthodox',place:'Georgia · Tbilisi, Vardzia and Gelati',region:'Caucasus',
+    id:t,name:'Tamar of Georgia',aliases:['Tamara','Queen Tamar','King Tamar','T’amar Bagrationi','თამარ მეფე','Thamar'],dates:'Died early 13th century · sole ruler from 1184',century:12,setting:'Eastern Orthodox',place:'Georgia · Tbilisi, Vardzia and Gelati',region:'Caucasus',
     states:['Ruler','Married','Mother'],themes:['Power','Justice','Work','Almsgiving','War','Death','Intercession'],art:'tamarCourt',extended:true,
     recognition:[['Eastern Orthodox','tamarCalendar','Georgian Orthodox Church · the first commemoration on 1 May, 14 May civil in this calendar. The name is თამარისა.'],['Eastern Orthodox','tamarO','1 May and the Sunday of the Myrrh-bearing Women.']],
     title:'A grain of barley',scene:'The reckoning is over. A tenth of all that comes into the kingdom has gone to the poor. Now, we are told, Tamar can be alone for a little while. She begins to sew.',
@@ -77,7 +77,7 @@ export default {
       ['tamarOriginal','p. 35, lines 19–25, especially თჳსთა ჴელთასა and თჳსითა ჴელითა, the second in the singular. A distaff holds the fibre for spinning.','page=40'],
       [c,'pp. 132–133, across the page turn. Compare the rendering of the second hand and the phrase about being alone in the 1944 text.','page=133'],
       ['tamarStudy','Search for “barleycorn”. Metreveli quotes Vivian and makes a comparison with David the Builder. This reading of two accounts is an interpretation. No ledger survives in the story.',webText('The giving away of property earned')],
-      ['tamarPortrait','§§1–2, and figure 1 for the wider scene. The image here shows only the royal pair and the angel. See §4 for her son.','page=180'],
+      ['tamarPortrait','Sections 1–2, and figure 1 for the wider scene. The image here shows only the royal pair and the angel. See section 4 for her son.','page=180'],
       [e,'Foreword p. 7 on the attribution to Basili. For the marriages see pp. 289–290 and for the children pp. 291–292. The writer has good reason to show the ruler exercising better judgement than the court.'],
       [c,'pp. 116–118. The speech in its setting in the Life, pp. 288–289, is a literary witness. We have no transcript of the meeting.','page=117'],
       ['tamarO','First four paragraphs after the birth. For the dates I follow the regnal sequence rather than calculating a precise age from the feast-day Life.'],

@@ -97,7 +97,7 @@ h3{font-size:1.7rem}
 .spread.unillustrated{display:block;max-width:680px}
 .opening{padding:.6em 0 1.5em}
 .opening h1{margin:.34em 0 .09em}
-:is(h1,h2,h3,.kicker)+.life-dates,.kicker .life-dates,.long-choice .life-dates,.life-context .life-dates{
+:is(h1,h2,h3,.kicker)+.life-dates,.kicker .life-dates,.long-choice .life-dates,.month-saints .life-dates,.life-context .life-dates{
   display:block;font:480 calc(1rem * var(--factor))/1.35 var(--sans);color:var(--muted);
   letter-spacing:.025em;text-transform:none;text-wrap:balance;break-before:avoid
 }
@@ -130,9 +130,7 @@ h3{font-size:1.7rem}
 .evening .reading-status{display:block;margin-top:.24em;text-align:right}
 .reader .evening-series{flex-basis:100%}
 .evening-series+.text-link{font:520 calc(1.6rem * var(--factor))/1.15 var(--serif);letter-spacing:-.012em;text-transform:none;color:var(--ink);margin-top:.1em}
-.reading-guide{text-align:center;color:var(--soft);font:italic var(--small)/1.4 var(--serif);margin-top:1rem;text-wrap:balance}
-.band .reading-guide{text-align:left;margin-bottom:1rem}
-.reading-guide .under{margin-left:.5em;white-space:nowrap}
+.reading-guide{display:flex;justify-content:center;flex-wrap:wrap;gap:.45em 1.5em;text-align:center;color:var(--soft);font:italic var(--small)/1.4 var(--serif);margin-top:1rem;text-wrap:balance}
 @media print{.reading-guide{display:none}}
 .reading-ticket .duration{margin-left:calc(2.3rem * var(--factor))}
 .actions,.closing,.below-actions,.filter-row{flex-wrap:wrap;gap:.8rem 1.65rem;margin-top:1.5rem}
@@ -210,11 +208,27 @@ figcaption{max-width:365px;text-align:center;margin:.95rem auto 0;text-wrap:bala
 .passage-row,.passage-heading{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:space-between;align-items:baseline}
 .passage-heading{margin-bottom:.45rem}
 .passage-row .text-link{font-size:var(--small);font-style:italic;color:var(--wine);display:flex;align-items:baseline;gap:1em;min-width:0;flex:1 1 auto;padding:.32rem 0}
-.passage-row .text-link:has(>.saying-n){flex-basis:70%}
-.passage-row .text-link>span:last-child{min-width:0}
-.saying-n{flex:0 0 3.35rem;color:var(--muted);font:450 .96rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
-.passage-row .text-link:hover>span:last-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
-.more-passages .duration{margin:0}
+.passage-row .text-link>span:not(.passage-number){min-width:0}
+.passage-number{color:var(--muted);font:450 .96rem/1.4 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+#passages .passage-number{flex:0 0 3.35rem}
+.passage-row .text-link:hover>span:not(.passage-number){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.more-passages .duration{margin:0;column-gap:0}
+.passage-row .reading-status{margin-left:1rem}
+.passage-source{display:flex;align-items:center;gap:1em;font:530 var(--small)/1.3 var(--serif);color:var(--soft);margin:1.2rem 0 .25rem;text-wrap:pretty}
+.passage-source:after{content:"";flex:1;min-width:2rem;height:1px;background:var(--line)}
+.passage-heading+.passage-source{margin-top:.6rem}
+.essay .passage-row .text-link{justify-content:space-between}
+@media(min-width:701px){
+  /* Size the time, access and status columns once for the whole list. */
+  .essay .more-passages{display:grid;grid-template-columns:minmax(0,1fr) max-content fit-content(31%) max-content}
+  .essay .passage-heading,.passage-source,.essay .passage-row{grid-column:1/-1}
+  .essay .passage-row{display:grid;grid-template-columns:subgrid;gap:0;padding-block:.32rem}
+  .essay .passage-row .text-link{margin-right:1.6rem;padding:0}
+  .essay .passage-row .duration{display:contents;text-align:right;font-variant-numeric:tabular-nums}
+  .essay .passage-access{position:relative;padding-left:1.15em;text-align:left}
+  .essay .passage-access:before{position:absolute;left:0}
+  .essay .passage-row .reading-status{grid-column:-2}
+}
 .more-passages details{border:none;padding:.4em 0 0}
 .more-passages summary{font-size:1rem;padding:.35rem 0}
 .more-passages details[open] summary{margin-bottom:.12rem}
@@ -262,6 +276,7 @@ details .kicker{margin:2em 0 1em}
 .stanza span{--indent:min(1.4em,6.4vw);display:block;padding-left:var(--indent);text-indent:calc(-1 * var(--indent));text-wrap:pretty}
 .stanza span+span{margin-left:min(.72em,3.25vw)}
 .original section h3{position:absolute;right:calc(100% + 1.4rem);top:.21rem;font:500 1.15rem/1.25 var(--serif);color:var(--wine);width:112px;text-align:right;text-wrap:balance}
+.original section h3 .division{display:block;color:var(--muted);font:500 .92rem/1.4 var(--sans)}
 .original section h3.inset{position:static;width:auto;color:var(--red);text-align:left;font:italic 500 calc(1.48rem * var(--factor))/1.2 var(--serif);margin:1.75em 0 .67em}
 .original section:first-of-type h3.inset{margin-top:0}
 .original :is(.textual-note,.parallel-text){border:0;padding:0 0 .2rem;margin:-.35rem 0 1.2rem}
@@ -315,10 +330,15 @@ details .kicker{margin:2em 0 1em}
 .together{text-align:center;max-width:740px;margin:auto;font-size:var(--small)}
 .together h2{font:italic 400 calc(1.87rem * var(--factor))/1.3 var(--serif);color:var(--red);margin:1em 0}
 .evening{display:flex;gap:1rem;align-items:baseline;padding:1.2em 0;border:0}
-.evening .meta{margin-left:auto;white-space:nowrap}
-.evening .number{color:var(--gold);min-width:2.3rem}
+.evening>.meta{margin-left:auto;white-space:nowrap;text-align:right}
+.evening .number{color:var(--gold);min-width:max(2.3rem,1.85em)}
 .evening .life-dates{margin-top:.22em}
-.evening p{margin:.2em 0}
+.evening-passage{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.6rem;margin:.5em 0 .28em}
+.evening-passage .meta{font-weight:520;color:var(--soft)}
+.evening-passage .meta::after{content:"";display:inline-block;width:1.3rem;height:1px;margin-left:.6rem;vertical-align:middle;background:var(--gold)}
+.reading-citation b{color:var(--soft);font-weight:550}
+.reading-citation cite{font:italic 1.1em var(--serif);letter-spacing:0;color:var(--soft)}
+.reading-citation>span{display:inline-block;max-width:100%;text-wrap:pretty}
 .pair-row{font-size:var(--small)}
 .pair-row h2,.line-item h3,.book-line .meta{margin-top:.3em}
 .pair-row .outline{margin-top:1em}

@@ -39,7 +39,7 @@ const evidence={
   scAlbEnd:leaf('492','f. CCXLIVv','His et huiusmodi just below the first two lines. The ending mentions many signs. After Amen see the next lesson from Matthew.'),
   scTrec:source('Scolastica, santa','Amalia Galdi','Dizionario Biografico degli Italiani 91, 2018. Treccani. See the paragraphs on the night office, the works of Alberic and the later tradition. Access to the full article can vary. The century of death in the second paragraph appears to be a slip.','https://www.treccani.it/enciclopedia/santa-scolastica_%28Dizionario-Biografico%29/','Free','Italian'),
   scEncy:source('Схоластика','Православная энциклопедия · Orthodox Encyclopedia','Vol. 67, pp. 210–212, posted 25 November 2026. The two poems and BHL 7522 and 7523 are discussed together. See also Почитание on the difference between Western and Eastern observance.','https://www.pravenc.ru/text/2903079.html?reader=1','Free','Russian'),
-  scOp:source('Poesia e politica delle reliquie a Montecassino nell’XI sec. · Due carmi per santa Scolastica (BHL 7519–20)','Adriano Russo','Mélanges de l’École française de Rome, Moyen Âge 134.2 (2022), pp. 333–356. Online text with numbered paragraphs and notes. See §§21 and 63–64 on the sermon, §§68–78 on the poem in Vat. lat. 1202. OpenEdition may ask for a browser check.','https://journals.openedition.org/mefrm/11099','Free','Italian'),
+  scOp:source('Poesia e politica delle reliquie a Montecassino nell’XI sec. · Due carmi per santa Scolastica (BHL 7519–20)','Adriano Russo','Mélanges de l’École française de Rome, Moyen Âge 134.2 (2022), pp. 333–356. Online text with numbered paragraphs and notes. See sections 21 and 63–64 on the sermon, sections 68–78 on the poem in Vat. lat. 1202. OpenEdition may ask for a browser check.','https://journals.openedition.org/mefrm/11099','Free','Italian'),
   scPapers:source('Scholastica · BHL 7514 onwards',legend,'The list for the saint. See BHL 7519, 7520 and 7520a. The last number accounts for the six lines beginning Dulcis adesto.','https://legendiers-latins.irht.cnrs.fr/39059','Free','French and Latin'),
   scStrecker:source('Äbtissin Hathawiga von Essen · Epitaph for the abbess of Essen','Karl Strecker, ed., with Norbert Fickermann',mgh+', Poetae Latini medii aevi 5.1–2, Die Ottonenzeit (1937–1939), no. 42, pp. 303–304. See the Greek capitals at the end of line 14, then Unguibus at line 25 on the next page.','https://www.dmgh.de/mgh_poetae_5_12/','Free','Latin, Greek and German'),
   scMeter:source('S. Scholastica · Die Ottonenzeit','Gabriel Silagi, ed., with Bernhard Bischoff',mgh+', Poetae Latini medii aevi 5.3 (1979), pp. 596–600. Read the notes below the first seventeen lines for the argument that one man wrote both poems. Use the page box at the top.','https://www.dmgh.de/mgh_poetae_5_3/','Free','Latin and German'),
@@ -66,8 +66,8 @@ const evidence={
   scFrD:source(study,'Roberta Franchi',journal+' Full text. Take 426 from the printed page to find it in the PDF.','https://hrcak.srce.hr/en/file/447870','Free','Italian'),
   scFranchi:source(study,'Roberta Franchi',journal+' Journal record and English abstract.','https://hrcak.srce.hr/en/clanak/447871','Free','English and Italian'),
   scStan:source('St Scholastica','Stanbrook Abbey','English Benedictine nuns on their patron. Includes the prayer for her feast and some care over the tradition of twins.','https://www.stanbrookabbey.org.uk/st-scholastica/'),
-  scPsAug:source('In Psalmum 70 · Sermo 1','Augustine of Hippo','Augustinus.it. The reading negotiationes at §17, and at §19 an alternative that might give a schoolteacher as much pause as a merchant.','https://www.augustinus.it/latino/esposizioni_salmi/esposizione_salmo_088_testo.htm','Free',latin),
-  scPsEnglish:source('Exposition on Psalm 71','Augustine of Hippo','Tr. J. E. Tweed, Nicene and Post-Nicene Fathers I.8 (1888), revised for New Advent. See §§15–17. The Latin numbers these paragraphs 17–19.','https://www.newadvent.org/fathers/1801071.htm'),
+  scPsAug:source('In Psalmum 70 · Sermo 1','Augustine of Hippo','Augustinus.it. The reading negotiationes at section 17, and at section 19 an alternative that might give a schoolteacher as much pause as a merchant.','https://www.augustinus.it/latino/esposizioni_salmi/esposizione_salmo_088_testo.htm','Free',latin),
+  scPsEnglish:source('Exposition on Psalm 71','Augustine of Hippo','Tr. J. E. Tweed, Nicene and Post-Nicene Fathers I.8 (1888), revised for New Advent. See sections 15–17. The Latin numbers these paragraphs 17–19.','https://www.newadvent.org/fathers/1801071.htm'),
   scOne:source('Job 14','Septuagint','LXX2012, British and International English, eBible.org. Compare verses 4 and 5.','https://ebible.org/eng-uk-lxx2012/JOB14.htm'),
   scOriens:source('Zacharias 6','Latin Vulgate','DRBO. See the word Oriens in verse 12.','https://www.drbo.org/lvb/chapter/43006.htm','Free',latin),
   scMatt13:bible('Matthew 13','matthew/13'),
@@ -113,7 +113,7 @@ const sermon='bertarius'
 const columns=['477','477–478','478','478–479','479','479–480','480–481','481','481','481–482','482','482–483','483–484','484','484','484–485','485','485','486','486','486–487','487','487–488','488']
 function preach(first:number,last:number,minutes:number,cue:string,lead:string):Reading{
   const start=Number(columns[first-1].slice(0,3)), end=Number(columns[last-1].slice(-3))
-  const section=first===last?'§'+first:'§§'+first+'–'+last
+  const section=first===last?'Section '+first:'Sections '+first+'–'+last
   return {source:'sc1563',work:sermon,minutes,span:section+(start===end?' · col. '+start:' · cols. '+start+'–'+end),
     anchor:'page='+(5+Math.floor((start-477)/2)),local:[sermon,first-1,last-1],cue,lead}
 }
@@ -167,7 +167,7 @@ const vigil='II · To whom are you leaving us?'
 const entry='In monte Cassino celeberrime'
 const companion='Cumque die altero eadem venerabilis fæmina ad cellam propriam reuersa'
 function later(first:number,last:number,address:string,minutes:number,cue:string,lead:string):Reading{
-  const section=first===last?'§'+first:'§§'+first+'–'+last
+  const section=first===last?'Section '+first:'Sections '+first+'–'+last
   return {source:'scHerl',work:bod,minutes,span:'Alia vita · '+section,anchor:webText(address),cue,lead,local:[bod,first-1,last-1],
     references:[['scParis',first<7?'The later printing, p. 403':'The later printing, p. 404',first<7?'page=449':'page=450']]}
 }
@@ -185,7 +185,7 @@ const houseGuide:GuidePart[]=[
       'We hear that God sends her illness to test her. That explanation belongs to this writer. It would be a cruelty to impose it on anyone facing illness. Listen for what Scholastica actually seeks out in another person.'),
     pause:'Try reading the exchange again, leaving out everything the author has told you about her illness. Would you still hear urgency in the request?'},
   {movement:vigil,title:'A step recalled in a lament',
-    reading:later(7,9,companion,5,'From the two journeys home to the Amen at the end of §9, just before the Annotata.',
+    reading:later(7,9,companion,5,'From the two journeys home to the Amen at the end of section 9, just before the Annotata.',
       'Listen for when the hands of the sisters enter the story. Watch for two different directions in which prayer can move between this woman and the people who love her.'),
     pause:'At the start of this Life a brother had the title of teacher. At the end it belongs to his sister. When did each need the other’s prayers?'}
 ]
@@ -233,7 +233,7 @@ const books:Batch['books']={
       ['scMeter','Compare the Latin here. Use pages 596 and 598 as your starting points.','page/596/mode/1up'],
       ['scMGH','For a print copy of the volume, part 3.'],
       ['scEcho','Read the first poem in an eleventh-century book. Advance five images, to reach the last word.'],
-      ['scOp','A new account of the two poems, and a reason why one might replace the other in a costly new book. See especially §§14–19 and 72–78.'],
+      ['scOp','A new account of the two poems, and a reason why one might replace the other in a costly new book. See especially sections 14–19 and 72–78.'],
       ['scPapers','Look beside the numbers for the name Alberic and for six extra lines.']
     ]},
   [bod]:{title:secondLife,by:witness,genre:'Life',scope:'Complete in nine sections · Latin BHL 7523',
@@ -252,11 +252,11 @@ const books:Batch['books']={
     ]},
   [sermon]:{title:homily,by:preacher,genre:'Prayer',art:'scholastica',scope:'Complete homily · twenty-four short sections, with Latin',
     note:'For anyone who has ever been tempted to answer a book back. Someone argues with Benedict, mistrusts the entire merchant class and makes a case for the sanctity of a left hand. Between arguments one of the loveliest readings of a friendship takes shape. Begin at the beginning, when a buyer sets out to find something worth parting with his life for.',
-    borrow:'The story begins again at §7 in this reading. If your copy starts with the feast and the sister, you may have a shorter form. For work on the Latin look for Lentini’s 1947 edition in Benedictina, listed by the Bavarian Academy. The text here follows the much older printing in Bede.',
+    borrow:'The story begins again at section 7 in this reading. If your copy starts with the feast and the sister, you may have a shorter form. For work on the Latin look for Lentini’s 1947 edition in Benedictina, listed by the Bavarian Academy. The text here follows the much older printing in Bede.',
     editions:[
       ['sc1563','The text used here. Begin at col. 477 with In natale sanctae Scolasticae. Finish with Amen in col. 488, just before the verses of a pilgrim.','page=5'],
       ['scBaselP','The Basel volume and the other books in the set.'],
-      ['scOp','Against the conventional attribution to Bertarius. See §§21, 63–64 and notes 24, 66 and 69. Russo places the preacher in a German setting. Where the sermon was written is a separate question.',webText('Per giunta, un altro elemento potrebbe concorrere')],
+      ['scOp','Against the conventional attribution to Bertarius. See sections 21, 63–64 and notes 24, 66 and 69. Russo places the preacher in a German setting. Where the sermon was written is a separate question.',webText('Per giunta, un altro elemento potrebbe concorrere')],
       ['scBer','The attribution to Bertarius and a guide to the editions. The print in Patrologia Latina 126 by itself will cost you the opening.'],
       ['scBertTV','A whole opening letter from Monte Cassino. For the first sentence advance to the following image.'],
       ['scVIt','What else was read in the same book? Look for the leaves after the end on 231r.'],

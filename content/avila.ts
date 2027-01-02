@@ -108,34 +108,34 @@ export default {
   },
   extras:{
     'teresa-thirteen':{person:'teresa',title:'If there are only thirteen of you',reading:{
-      source:'avWay',span:'IV · §§4–5 · pp. 25–26',anchor:'page=67',minutes:4,local:['way',0,1],
-      cue:'Begin with the objection that it could hardly be wrong to love someone too much. Stop just before §6. Her chief example of the harm done in a family comes from the first book of the Bible.'},
+      source:'avWay',span:'IV · Paragraphs 4–5 · pp. 25–26',anchor:'page=67',minutes:4,local:['way',0,1],
+      cue:'Begin with the objection that it could hardly be wrong to love someone too much. Stop just before paragraph 6. Her chief example of the harm done in a family comes from the first book of the Bible.'},
       note:'Imagine twelve other people in the room as you read. Who would be very glad for Teresa to be as severe as she is? Who would have reason to fear her severity? Read what she tells [a woman she loves](#/read/teresa-jugs).'},
     'teresa-chess':{person:'teresa',title:'A king who wants to lose',reading:{
-      source:'avWay',span:'XVI · §1 · pp. 88–89',anchor:'page=130',minutes:4,local:['way',2,2],
+      source:'avWay',span:'XVI · Paragraph 1 · pp. 88–89',anchor:'page=130',minutes:4,local:['way',2,2],
       cue:'Read the first paragraph only, ending with detachment. The opening of chapter XVI in this edition comes from the earlier of the two versions.',
       references:[['avCamino','The two versions and the women for whom Teresa wrote.'],['avChess','The Spanish of the game, under Ajedrez.']]},
       note:'Put a finger over the word “would” after “neither could”. What kind of God could I hope to capture by being sufficiently humble? Now put back the little word. Whose wish have I been trying to fulfil?'},
     'teresa-pause':{person:'teresa',title:'Pausing in the middle of a Hail Mary',reading:{
-      source:'avWay',span:'XVII · §3 · p. 98',anchor:'page=140',minutes:2,local:['way',3,3],
+      source:'avWay',span:'XVII · Paragraph 3 · p. 98',anchor:'page=140',minutes:2,local:['way',3,3],
       cue:'One paragraph. The Ave Maria is the Hail Mary and the Paternoster the Our Father. Find the wish in brackets before looking at Teresa’s explanation.'},
       note:'This nun has spent years saying her prayers. What would have to be true about the listener for Teresa to be able to say that nothing essential has been withheld from her?'},
     'teresa-glance':{person:'teresa',title:'Which of the two is waiting?',reading:{
-      source:'avWay',span:'XXVI · §§1–4 · pp. 148–151',anchor:'page=190',minutes:7,local:['way',4,7],
-      cue:'Read to the end of §4, before the prayer addressed to the Prince. The last paragraph contains a painful marriage custom and a graphic description of the Passion. There is a good place to rest at the end of §3.'},
+      source:'avWay',span:'XXVI · Paragraphs 1–4 · pp. 148–151',anchor:'page=190',minutes:7,local:['way',4,7],
+      cue:'Read to the end of paragraph 4, before the prayer addressed to the Prince. The last paragraph contains a painful marriage custom and a graphic description of the Passion. There is a good place to rest at the end of paragraph 3.'},
       note:'Look for a place where a person who is glad could begin. Now look for a place for someone so sad that it would be hard even to smile for another person. Which of the friends is to do the adjusting? Try [the garden again](#/read/teresa-garden) in the book she wrote much later.'},
     'teresa-pans':{person:'teresa',title:'A blessing on the interruption',reading:{
-      source:'avFound',span:'V · §§7–8 · pp. 42–43',anchor:'page=122',minutes:4,local:['foundations',0,1],
+      source:'avFound',span:'V · Paragraphs 7–8 · pp. 42–43',anchor:'page=122',minutes:4,local:['foundations',0,1],
       cue:'Read from the man Teresa has just been talking to until the end of the sentence about the kitchen. The subject is the obedience of a religious. Leave his long hours in the story.'},
       note:'A person who could remember no day of his own found time each day to pray. Who is free to move about the kitchen in the last sentence? Look from the table at the front of [this much later painting](#/art/avila-kitchen) to the scene at the back. Where might the cook expect some help?'},
     'teresa-deeds':{person:'teresa',title:'Two ways to be glad about a contract',reading:{
-      source:'avFound',span:'XXV · §§4–6 · pp. 230–233',anchor:'page=310',minutes:6,local:['foundations',2,4],
-      cue:'In Seville the sisters need a house. Begin at the prayer in §4. Follow the two purchases all the way to the frightened walk in the dark. Stop before Mass.'},
+      source:'avFound',span:'XXV · Paragraphs 4–6 · pp. 230–233',anchor:'page=310',minutes:6,local:['foundations',2,4],
+      cue:'In Seville the sisters need a house. Begin at the prayer in paragraph 4. Follow the two purchases all the way to the frightened walk in the dark. Stop before Mass.'},
       note:'In one business transaction the difficulty in getting a signature is a mercy. In the other it is the impossibility of going back on a signature. Could I have told those two mercies apart in advance? Meet [the prioress in her own book](#/books/hour-of-recreation).'},
     'teresa-post':{person:'teresa',title:'How should I address the postmaster?',reading:{
       source:'avL2',span:'CXI · 7 September 1576 · pp. 30–31',anchor:'page=42',minutes:3,local:['toledo',0,0],
       cue:'Toledo to Seville. Read from the request to keep writing when their Father cannot, down to the question of Figueredo’s dignity. The letter continues.',
-      references:[['av120','§3 into §4. Note 3 identifies Father Gracián. See note 6 for the form of address.']]},
+      references:[['av120','Paragraph 3 into paragraph 4. Note 3 identifies Father Gracián. See note 6 for the form of address.']]},
       note:'Count the occasions in two paragraphs on which love for an absent person is going to make work for somebody else. How much does María have to do for Teresa to be able to write that it is she who longs for María?'},
     'teresa-melons':{person:'teresa',title:'Two melons for Diego',reading:{
       source:'avL2',span:'CLIX · late 1576 · pp. 188–189',anchor:'page=200',minutes:3,local:['toledo',1,1],
@@ -152,12 +152,12 @@ export default {
     'teresa-isabel':{person:'teresa',title:'The secretary would like a picture',reading:{
       source:'avL3',span:'CCXXI · Good Friday, 1578 · pp. 67–69',anchor:'page=79',minutes:5,local:['seville',1,2],
       cue:'Begin at the injured arm. Teresa is dictating now. Go past the signature and finish at the very top of p. 69. Look back for an earlier interruption by the other woman.',
-      references:[['av237','28 March. Compare §§5–9, especially the change of person in §6 and notes 12–17.'],['avIsabelA','The second manuscript image.']]},
+      references:[['av237','28 March. Compare paragraphs 5–9, especially the change of person in paragraph 6 and notes 12–17.'],['avIsabelA','The second manuscript image.']]},
       note:'The sister who writes down what Teresa wants is free to say exactly how good a picture she wants for herself. What does she expect to happen the second or the twentieth time she looks at it? For the fate of the flask see [the letter in June](#/read/teresa-jugs).'},
     'teresa-jugs':{person:'teresa',title:'No more little jugs, thank you',reading:{
       source:'avL3',span:'CCXXXIII · 4 June 1578 · pp. 104–105',anchor:'page=116',minutes:4,local:['seville',3,3],
       cue:'From the salutation through the first three sentences about María’s health. Stop with the short admission that nature suffers. Teresa will go on to the difficulties in the community.',
-      references:[['av248','From the greeting into §4. See the opening note on Teresa writing in her own hand again.']]},
+      references:[['av248','From the greeting into paragraph 4. See the opening note on Teresa writing in her own hand again.']]},
       note:'Keep track of the things she especially wants to be given and the things she hopes María will keep. Something sweet can go on quite a journey through a house of women who have taken a vow of poverty.'},
     'teresa-doorway':{person:'teresa',title:'What made the girl follow?',reading:{
       source:'avMariaEn',span:'Second Recreation · first two extracts',anchor:'texto-1',action:'Read María’s account',minutes:4,

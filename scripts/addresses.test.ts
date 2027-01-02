@@ -8,6 +8,7 @@ import {firstEvenings,home,life,passage,together} from '../src/life.ts'
 import {pathsPage,yearPage,monthPage,pathPage} from '../src/journeys.ts'
 import {practiceIndex,practicePage} from '../src/practices.ts'
 import {emptyBooks} from '../src/indices.ts'
+import {shelf} from '../src/shelf.ts'
 
 test('Follow every internal link from the contents, studies, guides, practices and year',()=>{
   const linked=new Set<string>()
@@ -25,6 +26,9 @@ test('Follow every internal link from the contents, studies, guides, practices a
   check('lives',livesPage())
   check('lives/companion',companions())
   check('books',booksPage())
+  check('shelf',shelf())
+  check('shelf/saved',shelf('','saved'))
+  check('shelf/notes',shelf('','notes'))
   check('paths',pathsPage())
   check('paths/first-evenings',firstEvenings())
   check('paths/year',yearPage())
@@ -60,6 +64,10 @@ test('Unrecognised locations do not replace a place or open an unrelated work',(
     assert.equal(route(key).section,'missing',key)
     assert.equal(route(key).current,'')
   }
-  assert.equal(route('lives/macrina/after').current,'lives/macrina')
+  assert.equal(route('lives/macrina').read,'')
+  for(const path of ['lives/macrina/after','read/macrina/after']){
+    assert.deepEqual(route(path),{section:'read',id:'macrina',read:'macrina',current:'read/macrina',target:'after',visit:undefined})
+  }
+  assert.equal(route('read/unknown/after').section,'missing')
   assert.equal(route('books/narekWine/editions').current,'books/narekWine')
 })

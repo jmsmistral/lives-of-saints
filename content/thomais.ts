@@ -18,11 +18,11 @@ const sections:[string,number,number,number,number,number,string,string,string][
   ['The convent',25,26,321,322,4,'An enemy and an emperor','Begin with the husband’s suffering in miracle fourteen.','Stephen receives mercy. Foreign rulers come off rather differently in the prayer for Romanos. Which needs the more explaining? End by hearing the author’s little request for himself.']
 ]
 const guide:GuidePart[]=sections.map(([movement,start,end,page,last,minutes,title,cue,pause])=>({
-  movement,title,pause,reading:{source:e,anchor:'page='+(page-287),minutes,span:'§§'+start+'–'+end+' · pp. '+page+'–'+last,
-    cue:cue+' Open file page '+(page-287)+'. '+(end===26?'Continue to Amen.':'Stop before §'+(end+1)+' on p. '+last+'.')}
+  movement,title,pause,reading:{source:e,anchor:'page='+(page-287),minutes,span:'Sections '+start+'–'+end+' · pp. '+page+'–'+last,
+    cue:cue+' Open file page '+(page-287)+'. '+(end===26?'Continue to Amen.':'Stop before section '+(end+1)+' on p. '+last+'.')}
 }))
 const local=(n:number,span:string,fragment:string,cue:string,minutes=2):Reading=>({source:g,span,anchor:webText(fragment),cue,minutes,local:['thomais',n,n]})
-const loom=local(0,'end of §6 · at the loom','Thomaïs aetate','In the Greek, start at the exclamation about nobility of mind after the proverb on vice. Continue to the end of §6. In the full English translation the passage crosses pp. 303–304.')
+const loom=local(0,'end of section 6 · at the loom','Thomaïs aetate','In the Greek, start at the exclamation about nobility of mind after the proverb on vice. Continue to the end of section 6. In the full English translation the passage crosses pp. 303–304.')
 export default {
   art:{
     thomPort:{file:'thomPort.jpg',size:[1600,1200],title:'Mytilene harbour, Lesbos',maker:'Renaudaki',date:'1 July 2007',alt:'A view across the water towards the dome of Agios Therapon above the harbour front.',collection:'Wikimedia Commons',licence:'CC BY-SA 3.0 · resized and recompressed, same licence',licenceUrl:'https://creativecommons.org/licenses/by-sa/3.0/',url:'https://commons.wikimedia.org/wiki/File:Port_Mytilene.jpg',checked:'2026-12-26'}
@@ -44,8 +44,8 @@ export default {
   },
   books:{
     [b]:{title,by,genre:'Life',art:'thomPort',scope:'All 26 sections · a complete English translation with notes, four shorter readings translated here',
-      note:'Start with her hands. Then let Halsall take you back to the story of her parents, before you come to her own marriage. The cruelties are hard to read and some of the praise is harder. You can go from §7 to §22 and listen to the nuns. The new translation of the passage at the loom lets a small difference from the English of 1996 stand. See the two columns on p. 417 of the thesis.',
-      editions:[[e,'For the full story. The translation begins on file p. 10. The printed numbers in the hundreds belong to the book. The page numbers in square brackets follow the edition of the Greek.','page=10'],[g,'Search for VITA S. THOMAÏDIS. The second work, the Laudatio by Constantine Akropolites, is a separate retelling.',webText('VITA S. THOMAÏDIS')],['thomPrint','For §6 check the last line on p. 235, right column, then turn the page. The local selections are translated from this printing.','page=247'],[h,'For a reader learning Greek. See pp. 400–471, with the translation facing the Greek in columns. Page 417 puts two different readings of the psalm side by side.','page=461']]},
+      note:'Start with her hands. Then let Halsall take you back to the story of her parents, before you come to her own marriage. The cruelties are hard to read and some of the praise is harder. You can go from section 7 to section 22 and listen to the nuns. The new translation of the passage at the loom lets a small difference from the English of 1996 stand. See the two columns on p. 417 of the thesis.',
+      editions:[[e,'For the full story. The translation begins on file p. 10. The printed numbers in the hundreds belong to the book. The page numbers in square brackets follow the edition of the Greek.','page=10'],[g,'Search for VITA S. THOMAÏDIS. The second work, the Laudatio by Constantine Akropolites, is a separate retelling.',webText('VITA S. THOMAÏDIS')],['thomPrint','For section 6 check the last line on p. 235, right column, then turn the page. The local selections are translated from this printing.','page=247'],[h,'For a reader learning Greek. See pp. 400–471, with the translation facing the Greek in columns. Page 417 puts two different readings of the psalm side by side.','page=461']]},
     [c]:{title:study,by:'Paul Halsall',genre:'Commentary',scope:'A doctoral study · choose Appendix II, especially pp. 390–399',
       note:'How much weight can an argument from silence bear? The translator reconsiders the date, addresses the possibility of dependence on another married woman’s Life and prints the two women’s stories in a table of comparisons. A more demanding way of reading the first pages of the Life. Try it after the closing prayer for the emperor.',
       editions:[[h,'Appendix II begins on file p. 431. The comparative table follows printed p. 394. The argument continues on p. 395.','page=431']]}
@@ -53,11 +53,11 @@ export default {
   guides:{[b]:guide},
   extras:{
     'thomais-accounts':{person:a,title:'What had been spent?',note:'Set the market in this account against the gate at Amiens in the Life of Martin. Here the narrator barely waits until he has said who is sleeping rough before he corrects himself.',
-      reading:local(1,'§15 · the seafarer returns','A coniuge aspere tractata','From the account of how Stephen made his living until the end of §15, including his violence. In Halsall, pp. 314–315.')},
+      reading:local(1,'Section 15 · the seafarer returns','A coniuge aspere tractata','From the account of how Stephen made his living until the end of section 15, including his violence. In Halsall, pp. 314–315.')},
     'thomais-book':{person:a,title:'A book in safe keeping',note:'Whose loss calls her back into the story? Thomaïs is said to make quite a sharp distinction between being dead to someone and being dead.',
-      reading:local(2,'§22 · the whole episode','Amissa possessoribus restituit','From the name of the monastery to the promise to tell one more story. In Halsall, p. 319.')},
+      reading:local(2,'Section 22 · the whole episode','Amissa possessoribus restituit','From the name of the monastery to the promise to tell one more story. In Halsall, p. 319.')},
     'thomais-hem':{person:a,title:'The hem of the cloth',note:'The author has told of years of abuse. He is determined to tell us both that her husband paid for what he did and that he found help at her grave. Which is the harder thing to hear? You owe no one an answer.',
-      reading:local(3,'§25 · the last miracle','Ipsum coniugem a daemone liberat','Read to the end of §25, before the prayer for the emperor. Halsall p. 321. The cures are claims of this anonymous account.')},
+      reading:local(3,'Section 25 · the last miracle','Ipsum coniugem a daemone liberat','Read to the end of section 25, before the prayer for the emperor. Halsall p. 321. The cures are claims of this anonymous account.')},
     'thomais-psalm':{person:a,title:'One word in a psalm',note:'Look near the top left for the word αὐτῆς, “her”, just after δικαιοσύνη. On the right, spot the English possessive in italics. Which voice do you hear in the words of a psalm when you know the person singing?',
       reading:{source:h,span:'Appendix II · p. 417 · top left and middle right',minutes:2,anchor:'page=461',cue:'Open file page 461, a large PDF. Look for the two lines in the left column beginning with Ἐσκόρπισεν and δικαιοσύνη. The psalm begins halfway down the English column.',
         second:{source:'thomPsalter',span:'Psalm 112 · verses 5 and 9',cue:'Compare the lender and the person who distributes gifts. This is Psalm 111 in the Greek Bible.',anchor:'23112005'+webText('It is good for the man gracious in lending')}}},
@@ -66,7 +66,7 @@ export default {
         second:{source:'thomPastoral',span:'Scripture and Church Teachings',cue:'From the misuse of Ephesians to the paragraph about remaining in danger. Here the writers are the Catholic bishops of the United States.',anchor:webText('Men who abuse often use Ephesians')}}}
   },
   people:[{
-    id:a,name:'Thomaïs of Lesbos',aliases:['Thomais of Mytilene','Thomaïs of Lesvos','Thomaïs Lesbia','Θωμαΐς η εκ Λέσβου','Thomaida','Thomaïs of Constantinople'],place:'Lesbos and Constantinople',dates:'Probably 10th century',century:10,setting:'Eastern Orthodox',region:'Byzantium',states:['Married','Weaver','Laywoman'],themes:['Manual labour','Psalms','Almsgiving','Domestic violence','Intercession','The body in prayer'],extended:true,art:'thomPort',
+    id:a,name:'Thomaïs of Lesbos',aliases:['Thomais of Mytilene','Thomaïs of Lesvos','Thomaïs Lesbia','Θωμαΐς η εκ Λέσβου','Thomaida','Thomaïs of Constantinople'],place:'Lesbos and Constantinople',dates:'10th century (probable)',century:10,setting:'Eastern Orthodox',region:'Byzantium',states:['Married','Weaver','Laywoman'],themes:['Manual labour','Psalms','Almsgiving','Domestic violence','Intercession','The body in prayer'],extended:true,art:'thomPort',
     recognition:[['Eastern Orthodox','thomMemorial','Metropolis of Mytilene · feast at her church on 3 January 2024'],['Eastern Orthodox','thomService','Local commemoration on 3 January · hymn from Lesbos']],
     discovery:'A married Byzantine woman is remembered by the turn of a psalm on her lips, a book mislaid by some nuns and an extraordinary prayer at her tomb.',
     title:'What her hands made',scene:'In Constantinople, Thomaïs makes a length of cloth. Before the sentence is over, hungry people have eaten their fill. What happened in between?',
@@ -80,7 +80,7 @@ export default {
         'Her husband Stephen earns their living at sea. Her father dies and her mother enters a convent. In the Life the two women come to spend their nights doing much the same thing. Kale prays in a narrow cell. Her daughter walks singing through the city to the church of the Mother of God at Blachernai. When she lies down in supplication there, she asks for mercy for the whole world.',
         'She needs mercy at home. When Stephen comes ashore he goes through the accounts. Where did the money go? We are told of food for orphans and good clothes for people in rags. Perhaps she sold some cloth, as her translator suggests. The author can speak of what she gives as her own and also show us a husband keeping a close watch on every expenditure.'],
       ['The right to give','Stephen beats her and tries to stop her going to church. In one astonishing passage the biographer sets her beside Paul. The apostle went on preaching in spite of opposition. The weaver goes on giving to the poor. Consider what this says about who can make the Gospel heard in a city.',
-        'I find it much harder to read the passage in which he makes jewels of her injuries. The author wants the highest honour for someone whose labour is despised. His language risks making the cruelty itself precious. Read §15 again. If Christ is the person in need of shelter or nursing, why would the beaten woman herself be an exception?',
+        'I find it much harder to read the passage in which he makes jewels of her injuries. The author wants the highest honour for someone whose labour is despised. His language risks making the cruelty itself precious. Read section 15 again. If Christ is the person in need of shelter or nursing, why would the beaten woman herself be an exception?',
         'The Life speaks of thirteen years of violence, then of her death at thirty-eight. A modern account says her husband killed her. The older text in front of us gives no description of a fatal blow. The reported ages and the duration of the marriage do not add up neatly. Neither the praise nor the uncertainty lessens Stephen’s responsibility.'],
       ['A prayer at the grave','She asks to be buried outside the church until God shows where her body should lie. The writer says that the nuns bring her inside after a cure. They have reason to remember her. One night, the story goes, she comes back to tell them where to find a missing book.',
         'The last petitioner in the series of miracles is Stephen. The writer believes him tormented by a demon. At the tomb of the woman he injured he finds relief. There is no interview with her, no account of a reconciliation and no report of what he did next. Does the communion of the saints extend so far that an enemy can find help among the dead without recovering any power over the person he harmed?',
@@ -90,13 +90,13 @@ export default {
     ],
     response:'Read the one sentence about the cloth and the food again. In a piece of work familiar to you, whose ordinary, skilful movements would be lost in a sentence that short?',
     evidence:[
-      [e,'§§3–7 on her parents, consent under pressure and the loom, especially notes 49, 53 and 58. The suggestion of a sale is an inference.','page=15'],
-      ['thomPrint','§6, pp. 235–236. Read the last word group in the right column before the notes. Compare the two occurrences of προσήρειδεν on the next page.','page=247'],
+      [e,'Sections 3–7 on her parents, consent under pressure and the loom, especially notes 49, 53 and 58. The suggestion of a sale is an inference.','page=15'],
+      ['thomPrint','Section 6, pp. 235–236. Read the last word group in the right column before the notes. Compare the two occurrences of προσήρειδεν on the next page.','page=247'],
       [h,'p. 417, note 70, Greek αὐτῆς in the second line. The English opposite follows the wording of the psalm.','page=461'],
       ['thomGreekPs','Psalm 111.5, 9. The Greek of verse 9 has αὐτοῦ.'],['thomLetter','2 Corinthians 9.9 repeats the masculine.'],['thomPsalter','Compare Psalm 112.5, 9 in English.'],
-      [e,'§§8–10 on the crown, beatings, Paul, the night walk and intercession. See the translator’s caution in note 78.','page=18'],
-      [e,'§§15–17 on the accounts, the allusion to Matthew 25.35–40, the length of the marriage, death, burial and the first cure after death. The author is giving praise at a feast, not keeping a diary.','page=27'],
-      [e,'§§22, 25–26 on the convent, the book, Stephen’s relief and the emperor. The writer says the wonders have continued for twelve years. This need not date the death.','page=32'],
+      [e,'Sections 8–10 on the crown, beatings, Paul, the night walk and intercession. See the translator’s caution in note 78.','page=18'],
+      [e,'Sections 15–17 on the accounts, the allusion to Matthew 25.35–40, the length of the marriage, death, burial and the first cure after death. The author is giving praise at a feast, not keeping a diary.','page=27'],
+      [e,'Sections 22, 25–26 on the convent, the book, Stephen’s relief and the emperor. The writer says the wonders have continued for twelve years. This need not date the death.','page=32'],
       [h,'Appendix II, pp. 396–399. On p. 397 Halsall corrects the impression given by his earlier introduction, pp. 292 and 294. He finds her in a manuscript of the Constantinopolitan synaxarion dated 1063. That does not date the whole Life.','page=441'],
       ['thomRecord','No. 28277. The editors adopt the tenth-century dating. Compare Halsall’s more cautious account. For later confusion with Thomaïs of Alexandria see the 1996 introduction, p. 295.'],
       ['thomService','After the account of her burial see the date, the attribution of the service and the hymn under Απολυτίκιον.'],
@@ -104,7 +104,7 @@ export default {
       ['thomMemorial','Opening report of the service and the metropolitan’s words, followed by the later account of her death.'],
       ['thomAid','Provisions for relocation, PDF p. 9.','page=9'],['thomPastoral','On the misuse of Scripture to oblige a victim to stay.']
     ],
-    books:[b,c,'holy-women'],deeper:[b,'Follow the money in §15. At the market the writer begins by identifying a man who needs help, then thinks again about his name.','thomais-accounts'],
+    books:[b,c,'holy-women'],deeper:[b,'Follow the money in section 15. At the market the writer begins by identifying a man who needs help, then thinks again about his name.','thomais-accounts'],
     next:['martin','A soldier parts with some of his clothing at a city gate. For him the name of the person he met will come in a dream.']
   }]
 } satisfies Batch

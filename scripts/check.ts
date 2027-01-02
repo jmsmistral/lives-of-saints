@@ -1,14 +1,22 @@
 import {readFileSync,existsSync,writeFileSync} from 'node:fs'
 import {art, books, distinctWorks, cites, passageBooks, selections, evenings, extras, guides, lives, pairs, paths, people, personFor, reading, routes, sources, visitFor, stops, terms, year} from '../content/library.ts'
 import {chapters,headwords} from '../content/practices.ts'
+import {seasons} from '../content/months.ts'
 import {imprints} from '../content/imprints.ts'
 import {beside,openWith} from '../content/companions.ts'
+import {portraits} from '../content/portraits.ts'
 import {margins} from '../content/margins.ts'
 import {beforeText,credits,bylines,plates,introductions,licences,originals,textualNotes} from '../content/local.ts'
 import type {Reading} from '../content/model.ts'
 
 const errors:string[]=[],used=new Set<string>(),referenced=new Set<string>(),pictures=new Set<string>()
 function expect(pass:unknown,msg:string){if(!pass)errors.push(msg)}
+// Compact labels are confined to the source files, where the reader expands them.
+for(const [group,entries] of Object.entries({people,books,sources,guides,extras,pairs,paths,year,seasons,terms,art,portraits,margins,imprints,credits,bylines,introductions,textualNotes})){
+  for(const [id,entry] of Object.entries(entries)){
+    expect(!JSON.stringify(entry).includes('§'),group+' '+id+' needs a written reference unit')
+  }
+}
 function uniq(ids:string[],type:string) {
   const set=new Set<string>()
   for(const id of ids){expect(!set.has(id),'Duplicate '+type+' '+id);set.add(id)}
@@ -18,7 +26,7 @@ function checkProse(text:string,where:string){
   for(const [,key] of text.matchAll(/\]\(#\/([^)]+)\)/g)){
     const read=/^read\/([a-z0-9-]+)$/.exec(key)
     if(key.startsWith('art/'))pictures.add(key.slice(4))
-    else if(/^lives\/[a-z0-9-]+(?:\/after)?$/.test(key))expect(lives[key.split('/')[1]],where+' unknown life '+key)
+    else if(/^(?:lives\/[a-z0-9-]+|read\/[a-z0-9-]+\/after)$/.test(key))expect(lives[key.split('/')[1]],where+' unknown life '+key)
     else if(/^books\/[a-z0-9-]+$/.test(key))expect(books[key.slice(6)],where+' unknown book '+key)
     else if(/^practices\/[a-z0-9-]+$/.test(key))expect(terms[key.slice(10)],where+' unknown practice '+key)
     else expect(read?reading(read[1]):visitFor(key),where+' unknown internal link '+key)
@@ -78,6 +86,10 @@ uniq(people.map(p=>p.response),'response')
 uniq(Object.values(books).map(b=>b.title+' · '+b.by),'work')
 for(const p of people){
   const id=p.id
+  const portrait=portraits[id]
+  expect(portrait?.opening&&portrait.legacy&&portrait.before&&portrait.bridge,id+' needs a portrait and both reading introductions')
+  expect(Boolean(portrait?.retelling)!==Boolean(p.reading.local),id+' needs either a local passage or an editorial retelling')
+  for(const copy of Object.values(portrait??{}))checkProse(copy,id)
   expect(margins[id],id+' missing study notes in content/margins.ts')
   expect(/^[a-z0-9-]+$/.test(id),id+' unstable ID')
   expect(p.recognition.length&&p.sections.length&&p.scene&&p.evidence.length&&p.question&&p.response,id+' incomplete life')
@@ -231,11 +243,20 @@ for(const [id,p] of Object.entries(paths)){
 const annualWorks=new Set<string>()
 pictures.add('yearIcon')
 expect(year.length===12,'Expected twelve months')
+expect(seasons.length*3===year.length,'Each theme must cover three months')
+for(const {title,intro,question,scripture:[id,label]} of seasons){
+  source(id,title)
+  expect(intro&&question&&label,title+' needs a meditation, a question and a Scripture reference')
+  checkProse(intro,title)
+  checkProse(question,title)
+}
 uniq(year.map(m=>m.question),'monthly question')
+uniq(year.map(m=>m.pairing),'monthly pairing')
 for(const [i,m] of year.entries()){
   const id='month-'+(i+1), route=routes[id]
   expect(guides[m.main],'Missing year guide '+m.main)
   checkProse(m.opening,id)
+  expect(m.pairing.trim(),id+' missing relationship between the two short readings')
   pictures.add(m.art??books[m.main].art!)
   expect(m.companion.every(Boolean)&&m.revisit.every(Boolean)&&m.edition&&m.opening&&m.forward&&m.plan.length===4,id+' incomplete plan')
   expect(!annualWorks.has(m.main)||year[i-1].main===m.main,id+' repeated book')

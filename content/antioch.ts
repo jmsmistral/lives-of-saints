@@ -33,7 +33,7 @@ const n3='Where he died'
 const n4='Where he is now'
 function part(a:number,b:number,section:string,col:string,page:number,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
   return {work,source:'yaSaint',anchor:'page='+page,local:[work,a-1,b-1],lead,cue,minutes,references,
-    span:'§§'+a+'–'+b+' · '+section+' · '+(col.includes('–')?'cols. ':'col. ')+col}
+    span:'Sections '+a+'–'+b+' · '+section+' · '+(col.includes('–')?'cols. ':'col. ')+col}
 }
 const guide:GuidePart[]=[
   {movement:n1,title:'A crowd round a coffin',

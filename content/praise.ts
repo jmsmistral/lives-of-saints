@@ -6,7 +6,7 @@ const work='praise-of-basil'
 const title='Funeral Oration on the Great St Basil'
 const sources={
   nzOr43:seventh(title,'Pp. 395–422.'),
-  nzTr43:s('Oration 43 · '+title,speaker,'Wikisource contributors, after the 1894 English translation. A few slips, including the number of gates at Thebes in §63.',ws+'Orations_of_Gregory_Nazianzen/Oration_43','Free','English',day),
+  nzTr43:s('Oration 43 · '+title,speaker,'Wikisource contributors, after the 1894 English translation. A few slips, including the number of gates at Thebes in section 63.',ws+'Orations_of_Gregory_Nazianzen/Oration_43','Free','English',day),
   nzGr43:grec('Εἰς τὸν μέγαν Βασίλειον · On the great Basil','Oration XLIII, cols. 493–605.'),
   nzBernardi:s('Discours 42–43',speaker,'Introduction, critical text, translation and notes by Jean Bernardi. Sources Chrétiennes 384, Paris, Cerf, 1992. ISBN 9782204045957.','https://www.editionsducerf.fr/librairie/sc-384-discours-42-43/','Purchase','Greek and French',day),
   nzGain:s('Grégoire de Nazianze, Discours 42–43','Benoît Gain','Review of the edition by Jean Bernardi. Revue des Sciences Religieuses 67.3 (1993), p. 114. Persée.','https://www.persee.fr/doc/rscir_0035-2217_1993_num_67_3_3239_t1_0114_0000_1','Free','French',day),
@@ -34,17 +34,17 @@ const last='The company of the dead'
 
 function passage(a:number,b:number,pages:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading {
   return {source:'nzOr43',work,local:['praise',a-1,b-1],anchor:'page='+(74+parseInt(pages)),
-    span:(a===b?'§'+a:'§§'+a+'–'+b)+(pages.includes('–')?' · pp. ':' · p. ')+pages,minutes,lead,cue,references}
+    span:(a===b?'Section '+a:'Sections '+a+'–'+b)+(pages.includes('–')?' · pp. ':' · p. ')+pages,minutes,lead,cue,references}
 }
 export const twoStudents:Reading={
-  ...passage(15,21,'400–402',10,'Before the two young men share a house, one of them makes sure the other escapes a public humiliation. Watch the hands of the spectators at the races. Gregory thinks they can tell us something about the students.','Begin in Athens. Read through the visit to the baths in §16. Pick up the story at §19, in a shared house, and stop after the two roads in §21. Gregory is speaking after Basil’s death.',
-    ['nzGr43','The friends under one roof · §19, col. 520','page=278']),
-  span:'§§15–16 and 19–21 · pp. 400–402',
-  intervening:[16,17,'The intervening quarrel · §§17–18. Gregory disparages Armenians as a people.']
+  ...passage(15,21,'400–402',10,'Before the two young men share a house, one of them makes sure the other escapes a public humiliation. Watch the hands of the spectators at the races. Gregory thinks they can tell us something about the students.','Begin in Athens. Read through the visit to the baths in section 16. Pick up the story at section 19, in a shared house, and stop after the two roads in section 21. Gregory is speaking after Basil’s death.',
+    ['nzGr43','The friends under one roof · Section 19, col. 520','page=278']),
+  span:'Sections 15–16 and 19–21 · pp. 400–402',
+  intervening:[16,17,'The intervening quarrel · Sections 17–18. Gregory disparages Armenians as a people.']
 }
 export const famine:Reading=passage(34,35,'406–407',4,'Begin with “There was a famine” in the second paragraph, or take in the list of duties of a priest first. Look for the moment a question about the power of prayer becomes a question about the price of food.',
-  'Start at “There was a famine” in §34. Keep the inland city in mind. Read to the two sorts of relief at the end of §35, just before Gregory makes Basil a second Joseph.',
-  ['nazFun','Another copy, open at the famine',webText('There was a famine')],['nzGr43','The serving of the food · §35, col. 544','page=290'])
+  'Start at “There was a famine” in section 34. Keep the inland city in mind. Read to the two sorts of relief at the end of section 35, just before Gregory makes Basil a second Joseph.',
+  ['nazFun','Another copy, open at the famine',webText('There was a famine')],['nzGr43','The serving of the food · Section 35, col. 544','page=290'])
 const guide:GuidePart[]=[
   {movement:debt,title:'A speech that cannot fail',
     reading:passage(1,2,'395–396',5,
@@ -86,11 +86,11 @@ const guide:GuidePart[]=[
     reading:passage(17,18,'401',4,
       'Gregory attaches a vicious stereotype to Armenians. Watch what the story would lose if he had allowed his rivals the mixed motives he can detect in himself. Then wait to hear what the winner thinks of Athens.',
       'Begin at the spark of friendship. Follow the shift of allegiance in the argument and look for the second change after the victory.'),
-    pause:'How much time does Gregory say you have to spend with someone to know their character? Bring that sentence back to the first lines of §17.'},
+    pause:'How much time does Gregory say you have to spend with someone to know their character? Bring that sentence back to the first lines of section 17.'},
   {movement:friends,title:'One soul and the two roads',
     reading:passage(19,21,'401–402',6,
       'Listen for the little shock of the speaker telling us directly how hard it is to get to the next sentence. There is always something else about living with Basil that he would like to remember first.',
-      'From the friends sharing meals to the creature which can dance in fire. The Greek beside §§19 and 20 lets you follow the journey from a hole in the rocks to a room with golden pillars.',
+      'From the friends sharing meals to the creature which can dance in fire. The Greek beside sections 19 and 20 lets you follow the journey from a hole in the rocks to a room with golden pillars.',
       ['nzGr43','The octopus and the house · col. 521','page=279']),
     pause:'Try to picture a contest in which each wants the other to come first. What would become of the pleasure each takes in his own powers? Hold on to one distinction Gregory makes here. He knows two ways to want to do as well as somebody else.'},
   {movement:friends,title:'The illustrious pair',
@@ -147,7 +147,7 @@ const guide:GuidePart[]=[
     pause:'Who may receive the emperor’s gifts at the altar? Who may keep a man from falling? Listen for the difference between the time it takes to answer those two questions.'},
   {movement:danger,title:'The waiting carriage',
     reading:passage(54,55,'412–413',4,
-      'Two accounts of illness. Gregory attributes a child’s death to the religious choices of the father. It is a terrible thing to say to a grieving parent. The last sentence of §54 tells us what kind of claim we are reading.',
+      'Two accounts of illness. Gregory attributes a child’s death to the religious choices of the father. It is a terrible thing to say to a grieving parent. The last sentence of section 54 tells us what kind of claim we are reading.',
       'From the order to send Basil away to the story of the sick prefect and the introduction of another official.'),
     pause:'How much of the story about the child could anyone present have seen? How much depends on knowing what would have happened had a frightened father acted differently? Set that confidence beside the speed with which Basil comes when called.',
     skip:['praise-of-basil-21','If the accounts of illness are painful to read, go on to the woman who seeks protection at the altar.']},
@@ -230,7 +230,7 @@ export default {
     'naz-appendage':{person:'gregory-nazianzus',title:'A friend becomes an appendage',
       reading:passage(58,59,'414',5,
         'A province has been divided, and two bishops are in dispute about the boundaries of their authority. Gregory is one of the new bishops appointed in the effort to settle it.',
-        'Follow the money and the mules in §58. Stop at the end of the defence Gregory makes for Basil in §59.'),
+        'Follow the money and the mules in section 58. Stop at the end of the defence Gregory makes for Basil in section 59.'),
       note:'Once the task of each was to yield first place to the other. [Listen to the young men again.](#/read/gregory-nazianzus) Has the obligation survived into the moment when it is one man’s vocation that the other has to give away?'},
     'basil-cells':{person:'basil',title:'How far from other people?',
       reading:passage(61,62,'415–416',4,
@@ -240,7 +240,7 @@ export default {
     'basil-city':{person:'basil',title:'What can be stored outside the city',
       reading:passage(63,63,'416',4,
         'Gregory invites the congregation to visit a place outside Caesarea. The word “leprosy” comes at the end. Listen first to what can happen to the voice of a sick person.',
-        'Read just §63. Stay with the comparison between the works of the rich and the act of greeting someone.',
+        'Read just section 63. Stay with the comparison between the works of the rich and the act of greeting someone.',
         ['basLetter','How Basil describes the provision for patients and travellers']),
       note:'For Gregory, Christ is dishonoured when one member of the body is cut off from the rest. To whom would it matter most that Basil should be seen making a gesture of kinship?'},
     'naz-farewell':{person:'gregory-nazianzus',title:'Who will speak for me?',

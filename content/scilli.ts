@@ -13,10 +13,10 @@ export default {
   sources:{
     scilOriginal:s('Passio sanctorum Scillitanorum',who,'J. Armitage Robinson, ed., The Passion of S. Perpetua, Cambridge University Press, 1891, appendix, pp. 112, 114 and 116. Latin facing Greek. The discussion begins on p. 106. Scan at Internet Archive.','https://archive.org/download/MN5140ucmf_2/MN5140ucmf_2.pdf','Free','Latin and Greek'),
     scilOther:s('The Passion of the Scillitan Martyrs',who,'Translated by J. Armitage Robinson, Ante-Nicene Fathers IX, ed. Allan Menzies, 1896. Revised by Kevin Knight for New Advent.','https://www.newadvent.org/fathers/1013.htm'),
-    scilRecent:s(work,'Livius.org','Latin following Hunink except for §17 where the site follows Jan Bremmer. The commentary link goes to a separate English version.','https://www.livius.org/sources/content/acts-of-the-scillitan-martyrs','Free','Latin'),
+    scilRecent:s(work,'Livius.org','Latin following Hunink except for section 17 where the site follows Jan Bremmer. The commentary link goes to a separate English version.','https://www.livius.org/sources/content/acts-of-the-scillitan-martyrs','Free','Latin'),
     scilParallel:s(work+' · Translation','Livius.org','English version with brief notes after each speech. The last sentence differs from the ending in Robinson.','https://www.livius.org/sources/content/acts-of-the-scillitan-martyrs/translation'),
     scilComment:s(context,by,'Brepols, Turnhout, 2021. Giornale Italiano di Filologia, Bibliotheca 24. ISBN 9782503590950. The author’s book page gives 138 pages. Follow Sample and order.','https://www.vincenthunink.nl/scilli.htm','Preview'),
-    scilBox:s(context+' · §12',by,'The author’s four-page sample dated 2020. The book was published in 2021. Latin and Greek, translations and commentary in English.','https://www.vincenthunink.nl/documents/ScilliComm_sample.pdf','Preview'),
+    scilBox:s(context+' · Section 12',by,'The author’s four-page sample dated 2020. The book was published in 2021. Latin and Greek, translations and commentary in English.','https://www.vincenthunink.nl/documents/ScilliComm_sample.pdf','Preview'),
     scilJuly:s('17 Luglio · SS. Martiri Scillitani','Pontifical Academy Cultorum Martyrum','List of commemorations. Under 17 Luglio the first entry names Speratus as Sperato. The account of the trial has a different sequence from the short Latin Acts.','https://www.vatican.va/roman_curia/pontifical_academies/cult-martyrum/martiri/009.html','Free','Italian'),
     scilSite:s('Hadrumetum, Sousse','Theatrum','House of the Masks, room 6. The description identifies the case at the poet’s feet and the rolls inside it. Bibliography follows the entry.','https://www.theatrum.de/910.html','Free','German'),
     scilAfrica:s('Scillitani, martiri','Enciclopedia Italiana','Treccani, 1936. Early reference work, including the difficulty of locating Scilli and the date of the trial.','https://www.treccani.it/enciclopedia/martiri-scillitani_%28Enciclopedia-Italiana%29/','Free','Italian'),
@@ -35,12 +35,12 @@ export default {
         ['scilOriginal','The short account in this appendix, newly translated here. Read the Latin on the left, pp. 112, 114 and 116. The other pages give a Greek version. More Latin forms follow after these.','page=125'],
         ['scilOther','Robinson also translated the account. This revised English has the same ending as our copy. Try it with someone else. Divide the speaking parts.'],
         ['scilParallel','For the individual replies, try the notes interleaved with this translation. The last line tells of the manner of death where the older edition speaks of a crown.'],
-        ['scilRecent','Check the differences against this recent Latin text. The introduction identifies its choice at §17.']
+        ['scilRecent','Check the differences against this recent Latin text. The introduction identifies its choice at section 17.']
       ]},
     'scilli-commentary':{title:context,by,genre:'Commentary',scope:'A book about one short hearing · English · 138 pages in the author’s listing',
       note:'For a reader who has found it strange how rarely one person in this conversation gives the answer the other is expecting. Hunink hears a deliberate strategy in the way the same word comes back with a new meaning. Try the pages about the box first. Is it perhaps because a Christian writer could have made much more of that moment that he thinks there may be a real exchange behind it?',
       editions:[
-        ['scilBox','Start at §12, the whole four-page sample. The commentary offers a way into the two ancient languages. The date printed here precedes publication.'],
+        ['scilBox','Start at section 12, the whole four-page sample. The commentary offers a way into the two ancient languages. The date printed here precedes publication.'],
         ['scilComment','Use the ISBN from this page to request the full book. The author describes his argument under Reactions. The publisher’s ordering page could not be checked.']
       ]}
   },
@@ -49,7 +49,7 @@ export default {
       note:'We do not know which letters the Christians at Carthage had in their box. Try these lines as a companion to their first reply. Which of the things Paul asks for might another person have to help me do?'}
   },
   people:[
-    {id:'speratus',name:'Speratus of Scilli',aliases:['Sperato','Spérat','Speratus of Carthage','Scillitan martyrs','Speratus and companions','Scillitani'],dates:'died 180',century:2,place:'Scilli and Carthage, Roman Africa',region:'North Africa',setting:'Early',
+    {id:'speratus',name:'Speratus of Scilli',aliases:['Sperato','Spérat','Speratus of Carthage','Scillitan martyrs','Speratus and companions','Scillitani'],dates:'Died 180',century:2,place:'Scilli and Carthage, Roman Africa',region:'North Africa',setting:'Early',
       states:['Martyr'],themes:['Freedom','Gratitude','Justice','Love of enemies','Spiritual reading'],art:'scilli',extended:true,
       recognition:[['Catholic','scilJuly','Latin Church · 17 July · under SS. Martiri Scillitani']],
       discovery:'He will talk to the governor about paying customs duty. What the governor wants to know is whether he will take an oath.',
@@ -71,7 +71,7 @@ export default {
         ['scilOriginal','Robinson’s Latin on pp. 112, 114 and 116. For the consuls see pp. 110–111.','page=123'],
         ['scilComment','For the hearing as a work of writing and the date of the trial.'],
         ['scilAfrica','The location of Scilli and the list of the twelve.'],
-        ['scilRecent','Compare the opening names and the alternative ending at §17.'],
+        ['scilRecent','Compare the opening names and the alternative ending at section 17.'],
         ['scilKing','The sovereign no one has seen, in 1 Timothy 6:13–16.','62006013'+webText('before God, who gives life')],
         ['scilHonour','Compare Donata with 1 Peter 2:16–17.','68002016'+webText('Be free, yet without using freedom')],
         ['scilBox','See especially the third and fourth pages on the purpose, language and contents of the box and the word iustus.','page=3'],

@@ -68,7 +68,7 @@ export default {
       reading:{source:m,span:'His Firmness · pp. 26–27',anchor:'page=26',minutes:4,cue:'Read both accounts. Stop at the foot of the stairs. This is a devotional narrative, with the swift changes of heart one might hope for, and bears little resemblance to minutes of proceedings.'}}
   },
   people:[{
-    id,name,dates:'1829 – 1914',setting:'Oriental Orthodox',community:church,century:20,region:'Egypt',place:'Minya, Wadi al-Natrun and Fayoum · Egypt',
+    id,name,dates:'1829–1914',setting:'Oriental Orthodox',community:church,century:20,region:'Egypt',place:'Minya, Wadi al-Natrun and Fayoum · Egypt',
     aliases:['Anba Abraam','Amba Abraam','Aphraam','Būlus Ghubriyal al-Muḥarraqī','Abraam I','Abraham of the Fayyum','Boulos','الأنبا أبرآم'],
     states:['Monastic','Bishop'],themes:['Almsgiving','Hospitality','Psalms','Simplicity','Intercession','Healing','Discernment'],art:'abraamCross',
     recognition:[['Oriental Orthodox',p,'Coptic Orthodox Church · 3 Baouna. On 9 June 2024 Pope Tawadros II kept the eve in Fayoum and marked sixty years since the Church’s formal recognition of the saint.']],

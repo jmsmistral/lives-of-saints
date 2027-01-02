@@ -50,6 +50,8 @@ export type Person = {
   id: string
   name: string
   aliases: string[]
+  // Use 1515–1582, c. 251–356, Died 1900 or 6th century as the evidence permits.
+  // Preserve alternative years and identify traditional or uncertain dates.
   dates: string
   place: string
   setting: Setting
@@ -134,6 +136,7 @@ export type Month = {
   art?: string
   edition: string
   plan: [start: number, end: number, aim: string, span: string][]
+  pairing: string
   companion: [passage: string, reason: string]
   revisit: [passage: string, reason: string]
   forward: string

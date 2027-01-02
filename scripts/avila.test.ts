@@ -53,7 +53,7 @@ test('interlocutors and the dates of the letters are distinct from the author an
   assert.match(credits.seville,/1922/)
   assert.match(beforeText(reading('teresa-melons')),/Jerónima/)
   assert.match(beforeText(reading('teresa-rent')),/lost a daughter/)
-  assert.match(beforeText(reading('teresa-glance')),/end of §3/)
+  assert.match(beforeText(reading('teresa-glance')),/end of section 3/)
   assert.ok(sourceLinks(reading('teresa-account')).includes('Ellas van seguras'))
   assert.equal(books['hour-of-recreation'].genre,'Testimony')
   assert.equal(extras['teresa-doorway'].person,'teresa')

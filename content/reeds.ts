@@ -32,7 +32,7 @@ export default {
     'antony-emperor':a(30,33,'85',3,'To go to the capital or stay','After the letter, keep the last two sayings close together. The opening words of the second may come as a jolt.','How many senses of the word fear would it take to make those two replies agree? Must they agree?'),
     'antony-supper':a(34,38,'85–88',3,'The distance between two meals','Begin in Nitria, with a conversation between people who think the neighbours too numerous. End with the water one of them might drink when quite alone.','What dictates how far the men can go in search of solitude? How much space for friendship would that allow?'),
     'moses-river':{person:'moses',title:'Four men on his back',reading:{
-      source:'laus',work:'lausiac-history',span:'The Lausiac History · XIX, §§1–11',anchor:'C19',minutes:8,
+      source:'laus',work:'lausiac-history',span:'The Lausiac History · XIX, sections 1–11',anchor:'C19',minutes:8,
       cue:'Begin with the chapter headed Moses the Robber. Read through the last sentence about his disciples. Stop before Paul, the next monk. The account includes violence and years of lost sleep. These are no instructions for prayer.',
       references:[['mosHar','Harland’s adaptation of Clarke and two accounts of the insults Moses endured'],['well','Compare the place to which the brothers carry him',':~:text=Saint%20Moses%20drove%20himself%20to%20additional%20labors']]
     },note:'Four rams, then four men. Palladius tells the second story so quickly that we may miss the time these men spend on the back of a man who could kill them. He has given up the right to hurt them. Where does he take them to ask for help? And where do we next find him unable to walk there himself?'},

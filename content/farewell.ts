@@ -23,7 +23,7 @@ const sources={
 }
 function passage(a:number,b:number,pages:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
   return {source:'nvOr42',work,local:['farewell',a-1,b-1],anchor:'page='+(74+parseInt(pages)),
-    span:'Oration 42 · '+(a===b?'§'+a:'§§'+a+'–'+b)+(pages.includes('–')?' · pp. ':' · p. ')+pages,minutes,lead,cue,references}
+    span:'Oration 42 · '+(a===b?'Section '+a:'Sections '+a+'–'+b)+(pages.includes('–')?' · pp. ':' · p. ')+pages,minutes,lead,cue,references}
 }
 const account='Who is listening?'
 const confession='What the people know'
@@ -60,8 +60,8 @@ const guide:GuidePart[]=[
     pause:'Gregory knows that a personal attack can buy time when an argument is failing. Return to [his account of the emperors](#/read/last-farewell-2). How far does he keep his own rule?'},
   {movement:confession,title:'An inscription anyone can read',
     reading:passage(14,15,'390',5,
-      'Some of the people who know most are quiet. Then the whole congregation becomes a public statement of faith. Take care at the start of §15. The Greek says that one of them would sooner be parted from this life than part one of the three from the Godhead. The printed English makes it sound as if someone else’s life were at stake.',
-      'Read the three kinds of water. At the end of §15, go back to “without beginning” and try the paragraph again with the names Father, Son and Spirit in mind.',
+      'Some of the people who know most are quiet. Then the whole congregation becomes a public statement of faith. Take care at the start of section 15. The Greek says that one of them would sooner be parted from this life than part one of the three from the Godhead. The printed English makes it sound as if someone else’s life were at stake.',
+      'Read the three kinds of water. At the end of section 15, go back to “without beginning” and try the paragraph again with the names Father, Son and Spirit in mind.',
       ['nvGreek','Greek and Latin at the turn of the sentence · cols. 475–476','page=256']),
     pause:'If you could read the faith of a church by looking at its people, which word of the creed would be clearest to a stranger?'},
   {movement:confession,title:'A place for another word',
@@ -84,7 +84,7 @@ const guide:GuidePart[]=[
     reading:passage(23,24,'393–394',5,
       'The change of government has given the injured party power. Gregory can imagine an exacting question from people who have lost homes, property and friends. What has he done with it? Listen for the point at which he answers in his own voice.',
       'Begin with the list of charges. Continue past the horses and the splendid carriage to the people who taught the crowd what to want.',
-      ['nvGreek','§23 · The question about fear · col. 485','page=261'],['nvGreek','§24 · Who trained whom? · col. 488','page=262']),
+      ['nvGreek','Section 23 · The question about fear · col. 485','page=261'],['nvGreek','Section 24 · Who trained whom? · col. 488','page=262']),
     pause:'If you had been driven from your house, what would you need to know before going back? How much of that need has Gregory answered?'},
   {movement:parting,title:'A letter of discharge',
     reading:passage(25,25,'394',2,
@@ -96,7 +96,7 @@ const guide:GuidePart[]=[
     reading:passage(26,27,'394–395',5,
       'Anastasia is the church where Gregory’s community worshipped. His goodbyes take in the furniture, the people taking notes, the pressure of the crowd against the railing. Read slowly enough to hear the turn from the eyes of the poor to the people who looked after him.',
       'Take the farewell all the way to the last blessing. If you have another minute, return to the two wishes Gregory addresses to the Trinity.',
-      ['nvGreek','§26 · The eyes of the poor · col. 489','page=263'],['nvGreek','§§26–27 · Pens, city, angels and Trinity · col. 492','page=264']),
+      ['nvGreek','Section 26 · The eyes of the poor · col. 489','page=263'],['nvGreek','Sections 26–27 · Pens, city, angels and Trinity · col. 492','page=264']),
     pause:'One of his last requests is for news. What would have to be going on in Constantinople for somebody to sit down and write the letter he hopes for?'}
 ]
 
@@ -105,13 +105,13 @@ export default {
   sources,
   books:{[work]:{title,by:speaker,genre:'Own words',art:'naz',scope:'Oration 42 · all 27 sections',
     note:'A bishop would like leave to go home. He can swear he has taken no money for himself. He can explain how the Son is the Beginning. What is he going to say to the people who thought the change of emperor would allow them to punish the men who drove them out? For one evening, start with [the two storms](#/read/last-farewell-8), listen to [the charges](#/read/last-farewell-10), then wait with him at [the railing](#/read/last-farewell-12).',
-    borrow:'Read the whole speech here, with the Greek beside six sections. Browne and Swallow can be difficult. See the notes at §§15 and 20 before relying on the English there. If you have French, look for Jean Bernardi’s edition. Read his argument about the occasion and compare the two bishops in this volume, Gregory speaking about himself and Gregory speaking about [his friend Basil](#/books/praise-of-basil).',
+    borrow:'Read the whole speech here, with the Greek beside six sections. Browne and Swallow can be difficult. See the notes at sections 15 and 20 before relying on the English there. If you have French, look for Jean Bernardi’s edition. Read his argument about the occasion and compare the two bishops in this volume, Gregory speaking about himself and Gregory speaking about [his friend Basil](#/books/praise-of-basil).',
     editions:[
       ['nvOr42','Open p. 385 for the editorial introduction and the first question.','page=459'],
       ['nvGreek','Greek with a Latin translation. The speech begins at the top of col. 457.','page=247'],
       ['nzBernardi','A critical text and French translation in Sources Chrétiennes 384.'],
       ['nzGain','On a farewell that may never have been delivered. See the second paragraph of the review.'],
-      ['nvOther','A continuous English copy. The difficulty at the start of §15 persists here.',webText('One concise proclamation')],
+      ['nvOther','A continuous English copy. The difficulty at the start of section 15 persists here.',webText('One concise proclamation')],
       ['nvTranscript','The English transcription used here, with corrections against the printed volume.']
     ]}},
   guides:{[work]:guide}

@@ -1,13 +1,13 @@
 import type { GuidePart, Reading } from './model.ts'
 
-// Text A only. After §21 it resumes in the lower part of the Greek on p. 64.
+// Text A only. After section 21 it resumes in the lower part of the Greek on p. 64.
 const leaves=[20,20,22,22,24,24,26,28,30,32,32,34,36,36,40,40,42,44,46,48,54,64,66,70,72,76,76]
 const index=(n:number)=>n-(n>21?7:1)
 function from(i:number,j:number,end:number,minutes:number,lead:string,cue:string):Reading{
   const p=leaves[index(i)]
   const pages=p===end?'p. '+p:end-p===2?'pp. '+p+' and '+end:'even pages '+p+'–'+end
   return {source:'syAn',work:'stylite',local:['mandra',index(i),index(j)],anchor:'page='+(p+622),
-    span:(i===j?'§'+i:'§§'+i+'–'+j)+' · '+pages,minutes,lead,cue}
+    span:(i===j?'Section '+i:'Sections '+i+'–'+j)+' · '+pages,minutes,lead,cue}
 }
 const first='What the boy heard'
 const crowd='The enclosure'
@@ -60,7 +60,7 @@ export const guide:GuidePart[]=[
     reading:from(16,18,46,5,
       'Stories of a snake inside a woman and of a grievous wound, both told in graphic detail. The treatment of the wound here is dangerous. Seek proper care. Leave these episodes out if you wish.',
       'From the woman’s thirst to the blessing at the king’s departure. Watch for the one person who disobeys.'),
-    pause:'Everybody else is employed in undoing a fall. What does the king think he has received, even before he opens his hand? In the note on §18 listen for the voice of Christ in another conversation with a stranger.',
+    pause:'Everybody else is employed in undoing a fall. What does the king think he has received, even before he opens his hand? In the note on section 18 listen for the voice of Christ in another conversation with a stranger.',
     skip:['stylite-9','Go on to the creature at the gate.']},
   {movement:crowd,title:'Three days in the way',
     reading:from(19,19,46,2,
@@ -77,10 +77,10 @@ export const guide:GuidePart[]=[
     reading:from(21,21,54,2,
       'Water for people and animals. As more people come to this place of refuge the most ordinary need may be the hardest to supply.',
       'Read from the fear of dying of thirst to the seven openings.'),
-    pause:'He prays. They dig. What do the onlookers think has happened to the man who is praying? Keep that mistake in mind when a familiar silence occurs again. The next paragraph of this copy is §28.'},
+    pause:'He prays. They dig. What do the onlookers think has happened to the man who is praying? Keep that mistake in mind when a familiar silence occurs again. The next paragraph of this copy is section 28.'},
   {movement:watch,title:'Another hour',
     reading:from(28,28,66,4,
-      'The account of Symeon’s death. Listen for a change in the person telling the story. The printed numbers jump because §§22–27 are in other copies.',
+      'The account of Symeon’s death. Listen for a change in the person telling the story. The printed numbers jump because sections 22–27 are in other copies.',
       'Begin below the last lines marked B on printed p. 64. Read the paragraph marked A through the request with which Antony takes leave of his teacher.'),
     pause:'There was a blessing the people had been waiting for. Now the narrator takes a hand and puts it to his own eyes. What sort of confidence in a dead friend would make it possible to do that? [Try the Syriac Life](#/read/symeon-shoulder) for the last blessing and whose hands it requires.'},
   {movement:watch,title:'One hair for a blessing',

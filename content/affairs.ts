@@ -54,7 +54,7 @@ const guide:GuidePart[]=[
     reading:passage(10,11,'135–164','980–982',4,
       'The patient work of caring for two old people seems to have disappeared in a matter of lines. Gregory is out in the marketplace. What connects the two? His complaint against the people he holds in slavery deserves particular scrutiny.',
       'Follow him from the bedside to the courts. Stop after the distinction he draws between two ways of coming too close to a fire.',
-      ['ntDw','De Wet on lines 143–147 and the household in the will · PDF pp. 4–5','page=4'],['ntMan','What the will allows a beneficiary to choose · §7, col. 392','page=202']),
+      ['ntDw','De Wet on lines 143–147 and the household in the will · PDF pp. 4–5','page=4'],['ntMan','What the will allows a beneficiary to choose · Section 7, col. 392','page=202']),
     pause:'If he walked away tonight, who would have to take charge of the household tomorrow? Think of one burden he might be free to put down and another he could actually lift from someone else.'},
   {movement:care,title:'After the roof fell',
     reading:passage(12,13,'165–193','982–984',4,

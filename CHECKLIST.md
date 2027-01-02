@@ -2,6 +2,68 @@
 
 The full brief is in [Catholic-and-Orthodox-Saints-Codex-Prompt.md](Catholic-and-Orthodox-Saints-Codex-Prompt.md). Read that first. This checklist tracks work across sessions. Counts must come from the published data. Keep unpublished research out of the catalogue. Local only, no deployment or user accounts.
 
+## Life dates and reading details · 2 January 2027
+
+- [x] Remove repeated local access labels. Show sittings and duration on the year overview, with access information in the edition details.
+- [x] Check all 136 life dates and standardise 38 labels. Preserve alternative years and indicate when dates are approximate, traditional or uncertain.
+- [x] Verify the production build and all 198 tests. Check all 136 dates in the Lives index and the twelve monthly entries in desktop Chromium, including dark mode and enlarged type.
+
+## Books and themes in the year overview · 2 January 2027
+
+- [x] Lead each month with the title of the work, then the saint’s name and dates, then the original question. Distinguish the two parts of Teresa’s Life and link both Mitrofan and Marina Xu in the Beijing collection.
+- [x] Write four meditations from Scripture and the lives in each group, each ending with a question for the reader. Check each link to the opening verse.
+- [x] Build and run all 196 tests. Follow all 12 monthly titles, 13 Life links and 24 short readings in desktop Chromium. Review the page at 1440, 1152 and 1024 pixels, including dark mode and enlarged text.
+
+## The year of reading · 2 January 2027
+
+- [x] Introduce the four themes and explain how each month’s companion and return address its question. Include each pairing in the year overview, the month and the printed guide.
+- [x] Remove arrows from the year and month titles. Show both passage links, individual times and combined time beside the full reading order.
+- [x] Checked all twelve months and 24 short passage links in desktop Chromium. Verified the overview through 165% type, including dark and quiet modes, and one month per printed page on A4 and US Letter. The build and all 196 tests passed.
+
+## Plain-language references · 2 January 2027
+
+- [x] Write out chapters, sections and paragraphs according to the edition. The catalogue comparison covered all 2,818 readings, including 947 whose passage references used the symbols. All numbers, Roman numerals and source links were preserved.
+- [x] Expand 2,136 headings from 28 reading copies at display time. Separate chapters from subdivisions and identify page references. Spell out “sections” in the edition’s English translation of the Beijing instructions. Keep the original reading anchors, personal notes and bookmarks.
+- [x] The build and all 195 tests passed. Checked every expanded heading in a desktop layout, all fourteen First Evenings entries and seven comparisons, dark mode and quiet reading through 165% type. Verified search, printed Antony and Teresa readings and matching links in a 16-entry CSV and PDF export.
+
+## First Evenings references · 2 January 2027
+
+- [x] Remove arrows from the fourteen name links. Introduce each passage title with “Passage reading” and distinguish the author or institution, work and section in both the reading order and Read together.
+- [x] Verify both links in every entry and the seven comparisons in desktop Chromium. Check name alignment, longer references and reading status through 165% type, including dark mode and quiet reading. The build and all 194 tests passed.
+
+## Separate lives and readings · 2 January 2027
+
+- [x] Establish the portrait and reading layouts with Antony and Moses. Check printed references, the paired reading and the return to Antony.
+- [x] Write individual portraits and two introductions for all 136 people, including the fourteen First Evenings. Preserve the 63 local primary readings and supply attributed editorial retellings alongside links for the 73 remaining selections.
+- [x] Keep commemorations, books, sources, practices and Further reading on the portrait. Place the full study, suggestion and numbered references after the text on the reading page.
+- [x] Update navigation, search, shared links, saved places and the reader’s guide. Verify paths and shelf behaviour without changing personal data.
+- [x] Verify every portrait and reading in the production build. Check desktop screenshots, keyboard navigation, enlarged type, dark mode and print.
+
+Verification · The production build and all 193 tests passed. Desktop Chromium checked the 136 portraits and their 136 readings at four widths from 1,024 to 1,440 pixels and type sizes up to 165%, including quiet reading and dark mode. The pages contained 204 calendar links, 607 book entries and 585 study notes. The 863 Further reading entries stayed aligned across all 133 lists. Each of the fourteen First Evenings was opened from both the name and the title. Only the reading started tracking. Keyboard navigation, separate notes, completion, old reflection addresses, stored paragraphs and print styling were checked in an isolated profile. Automated accessibility checks found no violations on ten representative pages.
+
+## Further reading on each life · 31 December 2026
+
+- [x] Align titles, references, reading times, access details and reading status across each list. Keep the existing order and every passage visible.
+- [x] Identify the sources of numbered readings. Keep the sayings of each elder distinct and show the letter and paragraph references for Antony’s Seven Letters.
+- [x] Check long titles and language labels, enlarged type, quiet reading, dark mode and status changes.
+
+Verification · All 191 tests and the production build passed. Desktop Chromium checked all 136 lives, including the 863 passages in 133 Further reading lists, at four widths from 1,024 to 1,440 pixels and type sizes up to 165%. An isolated profile verified keyboard navigation and the Started and Completed labels. Automated accessibility checks found no violations on eight life pages or the Sayings book page.
+
+## My Shelf sections and The first evenings · 31 December 2026
+
+- [x] Give Reading Tracker, Saved Titles and Notes & Bookmarks separate views. Keep search, editing, reordering, printing and exports available.
+- [x] Place Reset all data beside Import backup. Keep the confirmation and move Privacy & backups into an information dialog.
+- [x] Use The first evenings as the title on the path and its printed reading order. Give both featured paths the same illustrated opening and gold ornament, with Seven pairs of lives and Twelve months of reading above their titles.
+- [x] Remove the Begin with Antony button from The first evenings. Keep Print order in the header and Antony’s links in the first pair.
+- [x] Verify desktop layouts, navigation, privacy, backups, reading status, tests and build.
+
+Verification · All 190 tests and the production build passed. Desktop Chromium checks covered light and dark themes, keyboard focus, search across sections, editing, printing, tracker exports and both path openings. An isolated browser profile with sample data verified reset and backup restoration across two tabs. A separate fixture exercised all 3,305 trackable entries, including whole books with guided sittings. Automated accessibility checks found no violations in the three shelf views, privacy and reset dialogs or the two featured paths.
+
+## Featured titles on Paths · 31 December 2026
+
+- [x] Give each featured path one linked heading without an arrow. Keep both descriptions and reading times.
+- [x] Check both destinations and keyboard navigation. The headings aligned at seven desktop widths from 1,024 to 1,600 pixels. All 187 tests and the production build passed.
+
 ## Finding passages and books by saint · 30 December 2026
 
 - [x] Show every Further reading passage on each life without a disclosure control. Keep the editorial order, access information and reading status.

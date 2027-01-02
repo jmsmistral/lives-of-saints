@@ -9,7 +9,7 @@ const page=(print:number)=>'page='+(print+24)
 const begins=[155,156,157,157,158,158,158,159,159,160,160]
 const letter='summa-vitae', cases='marburg-commission'
 function passage(a:number,b:number,minutes:number,cue:string):Reading{
-  return {source:'etHuys',work:letter,span:'Summa vitae · '+(a===b?'§'+a:'§§'+a+'–'+b),minutes,cue,anchor:page(begins[a-1]),local:['summa',a-1,b-1]}
+  return {source:'etHuys',work:letter,span:'Summa vitae · '+(a===b?'Section '+a:'Sections '+a+'–'+b),minutes,cue,anchor:page(begins[a-1]),local:['summa',a-1,b-1]}
 }
 const first='How a letter begins', second='The women in the house', third='At the bed'
 const guide:GuidePart[]=[

@@ -1,15 +1,17 @@
-import {books, evenings, extras, guides, lives, paths, personFor, reading, routes, sources, stops, year, type Itinerary, type Visit} from '../content/library.ts'
+import {bookLives, books, evenings, extras, guides, lives, nameFor, paths, personFor, reading, routes, sourceHref, sources, stops, year, type Itinerary, type Visit} from '../content/library.ts'
+import {companionForBook} from '../content/companions.ts'
 import {seasons} from '../content/months.ts'
-import {act, arrowTitle, divider, esc, lifeDates, link, locator, note, passageAccess, picture, reflection, status, roman, titlePage, tools} from './shared.ts'
-import {guideLength} from './catalogue.ts'
+import {act, arrowTitle, divider, esc, ext, lifeDates, link, locator, note, passageAccess, picture, reflection, status, roman, titlePage, tools} from './shared.ts'
+import {guideAccess, guideLength} from './catalogue.ts'
 import {icon} from './icons.ts'
 
 type Step=Itinerary['steps'][number]
 export const readTime=(ids:string[])=>ids.reduce((total,id)=>total+reading(id).minutes,0)
 const minutes=(route:Itinerary)=>readTime(route.steps.map(x=>x.read))
+const metadata=(...parts:string[])=>parts.filter(Boolean).join(' · ')
 const access=(route:Itinerary)=>{
   const list=route.steps.map(step=>reading(step.read))
-  if(list.every(r=>r.local&&!r.second))return 'Free here'
+  if(list.every(r=>r.local&&!r.second))return ''
   const labels=new Set(list.flatMap(r=>[r.local?'Free':passageAccess(r),...(r.second?[passageAccess(r.second)]:[])]))
   if([...labels].every(label=>label==='Free'||label==='Free excerpt'))return 'Free'
   return [...labels].join(' & ')
@@ -19,7 +21,7 @@ function pathName(visit:Visit){
 }
 function waymark(visit:Visit){
   const {i,route,step}=visit
-  if(step.kind==='return')return 'Final reading'
+  if(step.kind==='return')return route.month?'Return':'Final reading'
   if(step.kind==='companion')return 'Companion'
   return (i+1)+' of '+(route.steps.length-(route.month?2:0))
 }
@@ -27,21 +29,21 @@ function detailsFor(id:string){
   const route=routes[id], p=paths[id]
   const long=p.longer[0], g=guides[long]
   const source=sources[books[long].editions[0][0]]
-  const sustained=g?g.length+' sittings · '+(g.every(part=>part.reading.local)?'Free here':sources[g[0].reading.source].access):source.access
-  return `<div class="path-choices"><span>${minutes(route)} min · ${access(route)}</span><span>${icon('book')} ${sustained}</span></div>`
+  const sustained=g?metadata(g.length+' sittings',guideAccess(long)):source.access
+  return `<div class="path-choices"><span>${metadata(minutes(route)+' min',access(route))}</span><span>${icon('book')} ${sustained}</span></div>`
 }
 export function pathsPage(){
   const lead='First evenings, a year of reading or a single question.'
   return `<div class="wrap itineraries">
     ${titlePage('The reading order','Paths',lead)}
     <div class="thresholds">
-      <section>${picture('wilderness',true)}<div><div class="kicker">${link('paths/first-evenings','The first evenings')}</div>
-        <h2>${link('paths/first-evenings',arrowTitle('Learning to notice'))}</h2>
+      <section>${picture('wilderness',true)}<div>
+        <h2>${link('paths/first-evenings',esc(nameFor('paths/first-evenings')))}</h2>
         <p>Fourteen encounters in seven pairs. Begin with the people Antony goes out to see and return to the people who come looking for him.</p>
         <div class="path-choices"><span>${Math.min(...evenings.map(k=>reading(k).minutes))}–${Math.max(...evenings.map(k=>reading(k).minutes))} min each · Free</span></div>
       </div></section>
-      <section>${picture('yearIcon',true)}<div><div class="kicker">A year of reading</div>
-        <h2>${link('paths/year',arrowTitle('A year in the company of saints'))}</h2>
+      <section>${picture('yearIcon',true)}<div>
+        <h2>${link('paths/year',esc(nameFor('paths/year')))}</h2>
         <p>Twelve questions and a place at the table for a second voice each month. Take a whole book slowly, or come for a single page.</p>
         <div class="path-choices"><span>Monthly reading order · Free</span></div>
       </div></section>
@@ -63,7 +65,8 @@ function scene(step:Step) {
 }
 function rubric(step:Step){
   const person=personFor(step.read)
-  return {label:person?.name??books[stops[step.read].book].title,dates:person?lifeDates(person):''}
+  const label=person?link('lives/'+person.id,esc(person.name)):esc(books[stops[step.read].book].title)
+  return {label,dates:person?lifeDates(person):''}
 }
 function compareLink(route:Itinerary, step:Step) {
   const pair=paths[route.id]?.together
@@ -72,14 +75,15 @@ function compareLink(route:Itinerary, step:Step) {
 }
 export function readingRow(route:Itinerary, step:Step) {
   const i=route.steps.indexOf(step), r=reading(step.read), {label,dates}=rubric(step)
-  const access=r.local?'Free here':passageAccess(r)
+  const access=r.local?'':passageAccess(r)
+  const title=route.month?esc(scene(step)):arrowTitle(scene(step))
   return `<article class="path-reading" id="step-${i+1}" tabindex="-1">
     <div class="path-number">${step.kind==='return'?icon('back'):step.kind==='companion'?icon('book'):roman(i+1)}</div>
-    <div><div class="kicker">${step.kind==='return'?'Return to ':''}${esc(label)}
+    <div><div class="kicker">${step.kind==='return'?'Return to ':step.kind==='companion'?'Companion · ':''}${label}
     ${status('read/'+step.read)}</div>${dates}
-    <h3>${link(step.key,arrowTitle(scene(step)))}</h3>
+    <h3>${link(step.key,title)}</h3>
     <p>${esc(step.why)}</p>
-    <div class="meta">${r.minutes} min · ${access} · ${locator(r.span)}</div>${compareLink(route,step)}
+    <div class="meta">${metadata(r.minutes+' min',access,locator(r.span))}</div>${compareLink(route,step)}
     </div></article>`
 }
 function difficulty(id:string){
@@ -99,16 +103,19 @@ function longerBook(id:string){
     ${link('books/'+long,guides[long]?'Open the reading guide':'Choose an edition','under')}
     </aside>`
 }
+export function pathHeading(id:string,label:string){
+  return `<div class="kicker">${link('paths','Paths')} <i></i> ${esc(label)}</div>
+    <h1>${esc(nameFor('paths/'+id))}</h1>`
+}
 export function pathPage(id:string){
   const p=paths[id], key='paths/'+id, route=routes[id]
   const i=Object.keys(paths).indexOf(id)
   return `<div class="wrap path">
     <header class="path-head"><div>
-      <div class="kicker">${link('paths','Paths')} <i></i> Question ${roman(i+1)}</div>
-      <h1>${esc(p.title)}</h1>
+      ${pathHeading(id,'Question '+roman(i+1))}
       <p class="question">${esc(p.question)}</p>
       <div class="prose">${reflection([p.intro])}</div>
-      <div class="meta">${route.steps.length-1} readings and a return · ${minutes(route)} min · ${access(route)}</div>
+      <div class="meta">${metadata((route.steps.length-1)+' readings and a return',minutes(route)+' min',access(route))}</div>
       <div class="actions">
         ${link(route.steps[0].key,'Begin reading '+icon('arrow'),'button')}
         ${act('jump','Reading order','under','order')}
@@ -181,33 +188,44 @@ function mainTime(route:Itinerary){
   const duration=mins<90?mins+' min':Math.floor(mins/60)+' hr'+(mins%60?' '+mins%60+' min':'')
   return count+' sittings · '+duration
 }
-function mainAccess(route:Itinerary){
-  return route.steps.slice(0,-2).every(s=>reading(s.read).local)?'Free here':'Free online'
+function shortEntry(step:Step){
+  const {label,dates}=rubric(step)
+  return `<div class="short-entry">
+    <div class="kicker">${step.kind==='companion'?'Companion':'Return'} · ${reading(step.read).minutes} min</div>
+    ${label}${dates}
+    ${link(step.key,esc(scene(step)),'under')}
+  </div>`
 }
 function calendarEntry(n:number){
-  const m=year[n-1], id='month-'+n, book=books[m.main], route=routes[id], light=route.steps.at(-2)!
-  const {label,dates}=rubric(light)
+  const m=year[n-1], id='month-'+n, book=books[m.main], route=routes[id]
+  const part=year[n]?.main===m.main?'I':year[n-2]?.main===m.main?'II':''
+  // The guide and the return can feature different people in a collective Life.
+  const guide=companionForBook[m.main], returning=personFor(m.revisit[0])
+  const saints=bookLives[m.main].filter(p=>!guide||p.id===guide||p===returning)
   return `<article id="month-${n}" class="calendar-entry">
     <div class="path-number">${roman(n)}</div>
     <div>
-      <h3>${link('paths/'+id,arrowTitle(m.question))}</h3>
-      <p><cite>${esc(book.title)}${year[n]?.main===m.main?' · I':year[n-2]?.main===m.main?' · II':''}</cite></p>
-      <div class="path-choices"><span>${mainTime(route)}</span><span>${mainAccess(route)}</span></div>
+      <h3>${link('paths/'+id,esc(book.title)+(part?' <span class="book-part">· Part '+part+'</span>':''))}</h3>
+      <div class="month-saints">${saints.map(p=>`<div>${link('lives/'+p.id,esc(p.name))}${lifeDates(p)}</div>`).join('')}</div>
+      <p class="month-question">${esc(m.question)}</p>
+      <div class="path-choices"><span>${mainTime(route)}</span></div>
+      <div class="pairing">
+        <div class="kicker">Two short readings · ${shortTime(route)}</div>
+        <p>${esc(m.pairing)}</p>
+      </div>
     </div>
     <div class="long-choice">
-      <div class="kicker">Short reading · ${shortTime(route)}</div>
-      ${link(light.key,arrowTitle(label))}${dates}
+      ${route.steps.slice(-2).map(shortEntry).join('')}
     </div>
   </article>`
 }
 export function yearPage(){
   return `<div class="wrap path">
     <header class="path-head">
-      <div><div class="kicker">${link('paths','Paths')} <i></i> Twelve months</div>
-        <h1>A year in the company of saints</h1>
+      <div>${pathHeading('year','Twelve months of reading')}
         <div class="prose">
-          <p>Begin in any month. Read as far as one of the four breaks, or go on for as long as you like. At the end, meet a second witness and take that person back with you to one passage.</p>
-          <p>For a short evening, take just the two closing readings. All the texts are free.</p>
+          <p>Four themes shape the year, each for three months. Begin anywhere. Choose a book title to open the month’s reading order, or a saint’s name to read their Life.</p>
+          <p>Each month ends with two short readings. The <i>companion</i> explores the same question in another life. The <i>return</i> brings you back to one scene in the main story. For a short evening, read just this pair. All the texts are free.</p>
         </div>
         <div class="actions">${link('paths/month-1','The first month '+icon('arrow'),'button')}
           ${act('print','Print the year','under')}</div>
@@ -215,7 +233,12 @@ export function yearPage(){
     </header>
     ${divider}
     <div class="questions calendar">
-      ${seasons.map((name,i)=>`<section><h2>${esc(name)}</h2>
+      ${seasons.map(({title,intro,question,scripture:[source,where,anchor]},i)=>`<section><h2>${esc(title)}</h2>
+        <div class="theme-intro">
+          <p>${esc(intro)}</p>
+          <p class="theme-question">${esc(question)}</p>
+          ${ext(sourceHref(source,anchor),esc(where),'under')}
+        </div>
         ${[1,2,3].map(n=>calendarEntry(i*3+n)).join('')}</section>`).join('')}
     </div>
     <div class="closing">${tools('paths/year')} ${link('paths',icon('back')+' Other paths','under')}</div>
@@ -247,28 +270,29 @@ export function monthPage(id:string){
       <div class="kicker">${link('paths/year','The year')} <i></i> Month ${roman(n)}</div>
       <h1>${esc(m.question)}</h1>
       <div class="prose">${reflection([m.opening])}</div>
-      <div class="meta"><cite>${esc(book.title)}</cite><br>${mainTime(route)} · ${mainAccess(route)}</div>
+      <div class="meta"><cite>${esc(book.title)}</cite><br>${mainTime(route)}</div>
       <div class="actions">
         ${link(start.key,begin+' '+icon('arrow'),'button')}
-        ${link(light.key,'Short reading · '+shortTime(route),'under')}
+        ${link(light.key,'Two short readings · '+shortTime(route),'under')}
         ${act('jump','Reading order','under','order')}
       </div>
     </div>${picture(m.art??book.art!)}</header>
     ${divider}
     <div class="path-body">
       <section id="order" tabindex="-1">
-        <div class="kicker">${esc(seasons[Math.floor((n-1)/3)])}</div>
-        <h2>${link('books/'+m.main,arrowTitle(book.title))}</h2>
+        <div class="kicker">${esc(seasons[Math.floor((n-1)/3)].title)}</div>
+        <h2>${link('books/'+m.main,esc(book.title))}</h2>
         <p class="byline">${esc(book.by)}</p><p class="meta">${esc(m.edition)}</p>
         <div class="path-choices">
           ${m.plan.map((_,i)=>act('jump','Part '+roman(i+1),'under','part-'+(i+1))).join('')}
-          ${act('jump','Short reading','under','short')}
+          ${act('jump','Two short readings','under','short')}
         </div>
         ${m.plan.map((_,i)=>monthPart(route,i)).join('')}
       </section>
       <section id="short" tabindex="-1">
-        <h2>The short reading</h2>
-        <p class="meta">${shortTime(route)} · ${access({...route,steps:route.steps.slice(-2)})}</p>
+        <h2>Two short readings</h2>
+        <p class="meta">${shortTime(route)}</p>
+        <p class="pairing">${esc(m.pairing)}</p>
         ${readingRow(route,light)}
         ${readingRow(route,route.steps.at(-1)!)}
         <div class="path-tools">${tools('paths/'+id)}${act('print','Print this month','under')}</div>

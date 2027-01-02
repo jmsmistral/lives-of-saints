@@ -1,9 +1,37 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,parseBackup,mergeBackups} from '../src/state.ts'
-import {comparison, nameFor, pairs, paths, personFor, routes, stops, visitFor, year} from '../content/library.ts'
-import {passage, together} from '../src/life.ts'
-import {pathPage, yearPage, monthPage} from '../src/journeys.ts'
+import {books, comparison, lives, nameFor, pairs, paths, personFor, reading, routes, sourceHref, stops, visitFor, year} from '../content/library.ts'
+import {seasons} from '../content/months.ts'
+import {esc, lifeDates} from '../src/shared.ts'
+import {firstEvenings, passage, together} from '../src/life.ts'
+import {printOrder} from '../src/print.ts'
+import {pathsPage, pathPage, yearPage, monthPage} from '../src/journeys.ts'
+import {guideLength} from '../src/catalogue.ts'
+
+test('The featured paths each have one linked title without an arrow',()=>{
+  const featured=pathsPage().split('<div class="thresholds">')[1].split('<section class="questions">')[0]
+  assert.doesNotMatch(featured,/class="kicker"|i-arrow/)
+  assert.deepEqual([...featured.matchAll(/<h2><a [^>]*href="#\/paths\/([^"]+)">([^<]+)<\/a><\/h2>/g)].map(m=>m.slice(1)),[
+    ['first-evenings','The first evenings'],
+    ['year','A year in the company of saints']
+  ])
+})
+
+test('Both featured paths use the same heading and link back to Paths',()=>{
+  for(const [id,page,label] of [
+    ['first-evenings',firstEvenings(),'Seven pairs of lives'],
+    ['year',yearPage(),'Twelve months of reading']
+  ]){
+    const header=page.split('</header>')[0]
+    assert.match(header,/<header class="path-head">/)
+    assert.ok(header.includes('href="#/paths">Paths</a> <i></i> '+label))
+    assert.ok(header.includes('<h1>'+nameFor('paths/'+id)+'</h1>'))
+    assert.match(header,/data-action="print"/)
+    if(id==='first-evenings')assert.doesNotMatch(header,/href="#\/lives\/antony"/)
+  }
+  assert.match(printOrder('paths/first-evenings'),/<h1>The first evenings<\/h1>/)
+})
 
 test('a return shares the original note but has an independent reading position',()=>{
   const r=initial(), entry='paths/desert/poemen-knees', again='paths/desert/again'
@@ -81,10 +109,66 @@ test('each comparison shows the dates of both lives and keeps the passages and n
   }
 })
 
+test('Reading times stand alone without a repeated local access label or a stray separator',()=>{
+  const pages=[pathsPage(),yearPage(),...Object.keys(paths).map(pathPage),...year.map((_,i)=>monthPage('month-'+(i+1)))]
+  for(const page of pages){
+    assert.doesNotMatch(page,/Free here| ·\s*·| ·\s*<\/(?:div|p|span)>/)
+  }
+  assert.match(guideLength('life-of-antony'),/^22 sittings · About /)
+  assert.match(guideLength('chacko'),/sittings · Free · About /)
+  assert.doesNotMatch(printOrder('paths/year'),/Free here/)
+})
+test('The year introduces each theme and leads with the book, its saints and the monthly question',()=>{
+  const page=yearPage()
+  assert.ok(page.includes('Choose a book title'))
+  const groups=page.split('<div class="questions calendar">')[1].split('<section>').slice(1)
+  assert.equal(groups.length,4)
+  for(const [i,group] of groups.entries()){
+    const {title,intro,question,scripture:[source,,anchor]}=seasons[i]
+    const opening=group.split('<article')[0]
+    assert.ok(opening.includes('<h2>'+esc(title)+'</h2>')&&opening.includes(esc(intro)))
+    assert.ok(opening.includes(esc(question))&&opening.includes('href="'+sourceHref(source,anchor)+'"'))
+    const entries=group.split('<article id="month-').slice(1)
+    assert.equal(entries.length,3)
+    for(const [j,entry] of entries.entries()){
+      const n=3*i+j+1, id='month-'+n, m=year[n-1]
+      const row=entry.split('</article>')[0]
+      const main=row.split('<div class="long-choice">')[0]
+      assert.match(main,/<div class="path-choices"><span>\d+ sittings · (?:\d+ hr ?)?(?:\d+ min)?<\/span><\/div>/)
+      const part=n===4?' · Part I':n===5?' · Part II':''
+      const heading=main.match(/<h3><a [^>]*href="([^"]+)">(.+?)<\/a><\/h3>/)!
+      assert.equal(heading[1],'#/paths/'+id)
+      assert.equal(heading[2].replace(/<[^>]+>/g,''),esc(books[m.main].title)+part)
+      const saints=n===11?['mitrofan','marina-xu']:[personFor(m.revisit[0])!.id]
+      assert.deepEqual([...main.matchAll(/href="#\/lives\/([^"]+)"/g)].map(m=>m[1]),saints)
+      const prompt=main.indexOf(esc(m.question))
+      for(const saint of saints){
+        const p=lives[saint], where=main.indexOf('href="#/lives/'+saint+'">'+esc(p.name)+'</a>'+lifeDates(p))
+        assert.ok(main.indexOf('</h3>')<where&&where<prompt,id+' must place '+p.name+' before the question')
+      }
+      assert.ok(row.includes(esc(m.pairing)))
+      assert.doesNotMatch(row,/<svg/)
+      const [companion,back]=routes[id].steps.slice(-2)
+      const minutes=reading(companion.read).minutes+reading(back.read).minutes
+      assert.ok(row.includes('Two short readings · '+minutes+' min'))
+      const links=row.split('<div class="short-entry">').slice(1)
+      assert.equal(links.length,2)
+      for(const [index,step] of [companion,back].entries()){
+        const role=index===0?'Companion':'Return'
+        assert.ok(links[index].includes(role+' · '+reading(step.read).minutes+' min'))
+        assert.ok(links[index].includes('href="#/'+step.key+'"'))
+        assert.ok(links[index].includes('href="#/lives/'+personFor(step.read)!.id+'"'))
+      }
+    }
+  }
+})
+
 test('a month can be read whole, in part, or as just the short pair',()=>{
   const overview=yearPage()
   for(let month=1;month<=year.length;month++){
     const id='month-'+month, plan=monthPage(id), {steps}=routes[id]
+    assert.ok(plan.includes(esc(year[month-1].pairing)))
+    assert.doesNotMatch(plan,/<h[23]>[^\n]*i-arrow/)
     assert.ok(overview.includes('href="#/paths/'+id+'"'))
     const light='href="#/'+steps.at(-2)!.key+'"'
     assert.ok(overview.includes(light)&&plan.includes(light))

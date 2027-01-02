@@ -33,7 +33,7 @@ const ark:Citation=['ymHigh','Inside the sanctuary · Hebrews 9.3–7','66009003
 const procession:Citation=['nvSoz7','The grave · Sozomen VII.10',webText('deposited near the tomb of Babylas')]
 function part(a:number,b:number,where:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
   return {source:'ymDeath',work,anchor:'page='+(parseInt(where)+20),local:['meletius',a-1,b-1],minutes,lead,cue,references,
-    span:(a===b?'§'+a:'§§'+a+'–'+b)+' · '+(where.includes('–')?'pp. ':'p. ')+where}
+    span:(a===b?'Section '+a:'Sections '+a+'–'+b)+' · '+(where.includes('–')?'pp. ':'p. ')+where}
 }
 const guide:GuidePart[]=[
   {movement:room,title:'The day we needed counsel',
@@ -75,7 +75,7 @@ const guide:GuidePart[]=[
   {movement:silence,title:'The right hand has forgotten us',
     reading:part(17,18,'516',2,
       'With no one to guide them through the flood, the mourners find themselves among the captives in Babylon. The tongue and the hand belong to the psalm. Whose do they become?',
-      'Read the willows, then the change Gregory asks permission to make. Go back to the hand in the act of blessing in §8.',
+      'Read the willows, then the change Gregory asks permission to make. Go back to the hand in the act of blessing in section 8.',
       ['nrLyre','Harps and a vow · Psalm 137.2–6','23137002'],['ymOration','The change of subject · col. 861','page=437']),
     pause:'He could have promised that he would never forget his friend. Why risk saying something that almost sounds like a reproach?'},
   {movement:silence,title:'What he thinks the dead man is doing',

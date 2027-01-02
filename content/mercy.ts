@@ -13,7 +13,7 @@ export const mercy: Record<string,Term>={
       'The personal question of how to keep a fast belongs with your priest, with due care for health, treatment, disability and the people you feed. Even within the Catholic communion the Latin rules in the United States cannot tell you what an Eastern Catholic Church asks of its people. Leave the severe regimes of the desert on the page.'
     ],
     readings:['moses-smoke','poemen-table','syncletica-illness','lyon-alcibiades'],
-    sources:[['prLent','At Monday Vespers, the first week of Lent. Notice the other sense of liturgical fasting further down the page.'],['synFast','Final paragraphs on illness, particular circumstances and love.'],['prHospitality','p. 4, on the different ways a monk may honour a guest.','page=4'],['prCathFast','Read the distinction between Churches at the outset.'],['synHealth','§2288, on the care of health.']],
+    sources:[['prLent','At Monday Vespers, the first week of Lent. Notice the other sense of liturgical fasting further down the page.'],['synFast','Final paragraphs on illness, particular circumstances and love.'],['prHospitality','p. 4, on the different ways a monk may honour a guest.','page=4'],['prCathFast','Read the distinction between Churches at the outset.'],['synHealth','Paragraph 2288, on the care of health.']],
     related:['hospitality','mercy','asceticism'],themes:['Fasting']
   },
   mercy:{
@@ -27,7 +27,7 @@ export const mercy: Record<string,Term>={
       'A parish collection can spare a family the burden of telling its story to every donor. It is fair to ask who will account for the money. Where the answer is unsatisfactory, might I help do some of that work?'
     ],
     readings:['edessa','thomais-psalm','alexandra-stocking'],
-    sources:[['laus','Palladius’ letter to Lausus and Clarke’s note 6 on the post at court.','LETTER'],['prAlms','Matthew 6 at the head of the chapter and 2 Corinthians 9 towards the end.'],['prPoor','§§2446–2447, on what belongs to the poor.'],['rbD','Chapter 31. A monk with charge of the stores has to account for people as well as things.','chapter-31']],
+    sources:[['laus','Palladius’ letter to Lausus and Clarke’s note 6 on the post at court.','LETTER'],['prAlms','Matthew 6 at the head of the chapter and 2 Corinthians 9 towards the end.'],['prPoor','Paragraphs 2446–2447, on what belongs to the poor.'],['rbD','Chapter 31. A monk with charge of the stores has to account for people as well as things.','chapter-31']],
     related:['fasting','simplicity','labour'],themes:['Almsgiving','Mercy','Hunger','Charity']
   },
   hospitality:{
@@ -69,7 +69,7 @@ export const mercy: Record<string,Term>={
       'There are people at work and at home who need me to manage money well. Keeping something serviceable in repair, or making it easy for a person to claim the help to which they are entitled, might free me for the same Lord.'
     ],
     readings:['rila-gold','alexandra-stocking','francis-table'],
-    sources:[['rilaAnthology','Euthymius, pp. 612–613, fruit, gold and letters.','page=612'],['rilaLeszka','The dates and interests of the different writers, especially p. 420.'],['prSimple','§§2544–2547, on the poverty of heart required also of those who have goods.']],
+    sources:[['rilaAnthology','Euthymius, pp. 612–613, fruit, gold and letters.','page=612'],['rilaLeszka','The dates and interests of the different writers, especially p. 420.'],['prSimple','Paragraphs 2544–2547, on the poverty of heart required also of those who have goods.']],
     related:['mercy','hospitality','discernment'],themes:['Simplicity','Detachment','Possessions']
   },
   intercession:{
@@ -83,7 +83,7 @@ export const mercy: Record<string,Term>={
       'A name can be enough. If you want a name read aloud in church, ask about permission and the practice of the parish. A confidence about someone’s illness can travel a long way under cover of a request for prayer.'
     ],
     readings:['io-nikita','monica','ollur-booklet','narek-enemies','felicity-branches'],
-    sources:[['prIntercede','The opening on Christ’s priesthood and the last two paragraphs on time.'],['prPrayers','§§2634–2636. Notice what the Spirit does.'],['gregoryFrancis','How the Armenian prayer is heard at a centenary. Compare what Francis says of remembering.',webText('May this sorrowful anniversary become')]],
+    sources:[['prIntercede','The opening on Christ’s priesthood and the last two paragraphs on time.'],['prPrayers','Paragraphs 2634–2636. Notice what the Spirit does.'],['gregoryFrancis','How the Armenian prayer is heard at a centenary. Compare what Francis says of remembering.',webText('May this sorrowful anniversary become')]],
     related:['remembrance','hours','troparion'],themes:['Intercession','Love of enemies']
   },
   gratitude:{
@@ -97,7 +97,7 @@ export const mercy: Record<string,Term>={
       'At a meal, try following the bread back as far as a particular pair of hands. Could the thanks given to God reach that person too?'
     ],
     readings:['speratus','elizabeth-bones','canticle'],
-    sources:[['scilComment','On the literary shape of the Carthage hearing.'],['prThanks','From the Psalms through the discussion of Romans 8:28.'],['prThankC','§§2637–2638. What can be offered?'],['prAnaphora','Read from the invitation to lift up our hearts to the first words of the hymn of the angels.']],
+    sources:[['scilComment','On the literary shape of the Carthage hearing.'],['prThanks','From the Psalms through the discussion of Romans 8:28.'],['prThankC','Paragraphs 2637–2638. What can be offered?'],['prAnaphora','Read from the invitation to lift up our hearts to the first words of the hymn of the angels.']],
     related:['hours','eucharist','mercy'],themes:['Gratitude']
   },
   dying:{
@@ -111,7 +111,7 @@ export const mercy: Record<string,Term>={
       'This is a place to take advice from the people providing professional care. No one owes us a last conversation, an edifying death or a refusal of relief. We might take a turn answering the telephone, if the family would like that, and let the person sitting by the bed stay there.'
     ],
     readings:['camillus-bed','camillus-charge','io-nikita','mac-hands'],
-    sources:[['ioAnoint','On the gathering of the faithful, the hope of healing and the separate prayers at death.'],['prDying','§§1528–1532. When is the sacrament given?'],['catechism','Questions 315–320. The distinction between anointing and Viaticum.',webText('Who can receive the sacrament of the anointing of the sick')]],
+    sources:[['ioAnoint','On the gathering of the faithful, the hope of healing and the separate prayers at death.'],['prDying','Paragraphs 1528–1532. When is the sacrament given?'],['catechism','Questions 315–320. The distinction between anointing and Viaticum.',webText('Who can receive the sacrament of the anointing of the sick')]],
     related:['remembrance','intercession','eucharist'],themes:['Care for the dying','Care of the sick']
   },
   remembrance:{

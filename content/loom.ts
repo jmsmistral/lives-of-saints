@@ -3,7 +3,7 @@ import type {GuidePart, Reading} from './model.ts'
 
 const book='syncletica', source='synlifeOriginal'
 const text=(from:number,to:number,start:number,minutes:number,cue:string):Reading=>({
-  source,minutes,cue,span:(from===to?'§'+from:'§§'+from+'–'+to),local:['synlife',from-1,to-1],anchor:'page='+start
+  source,minutes,cue,span:(from===to?'Section '+from:'Sections '+from+'–'+to),local:['synlife',from-1,to-1],anchor:'page='+start
 })
 
 function part(movement:string, rows:[number,number,number,number,string,string,string][]):GuidePart[] {
@@ -13,20 +13,20 @@ const life:GuidePart[]=[
   ...part('What could be seen',[
     [1,8,753,8,'A wedding for two brides','Read the first three sections as an account of how much the writer could find out. From Macedonia follow the family to Alexandria. At the wedding linger over what the guests have to wear.','Which of these details could the writer have heard from people of her own age? Where did the others come from?'],
     [9,16,755,7,'An empty building site','From the windows go down into the house. Notice precisely when she is allowed a new name. Let the last two sections trouble the confidence with which her conduct has been described.','If the money had to go, why did the anger have to go with it?'],
-    [17,20,757,6,'The second thing to save','Read the language of war with care. On the very edge of shipwreck there is something to be saved besides the sailor. Pause over the place of almsgiving in §18.','Can a person who has nothing still give things away? Where would the impulse have to go?'],
+    [17,20,757,6,'The second thing to save','Read the language of war with care. On the very edge of shipwreck there is something to be saved besides the sailor. Pause over the place of almsgiving in section 18.','Can a person who has nothing still give things away? Where would the impulse have to go?'],
     [21,21,758,4,'A talent of gold','Listen first for a voice low enough to be missed. Count the initiatives the women take. Read to the moment when Syncletica is ready to say something of her own.','Who is teaching whom to read Scripture? What has love made the women put in second place?']
   ]),
   ...part('What the women ask',[
     [22,25,759,5,'The count that never ends','Begin with the two commands she thinks everybody knows. Then ask whom she is speaking to when she ranks the states of life. Stop at the market.','What does it do to this ranking if a person who reaches a hundred must begin again?'],
     [26,29,760,6,'The windows shut again','Listen for a word about consent. Follow the grain of wheat and the trap hidden beneath it. The last section contains a disturbing image. It can be passed over.','Which does she fear more, danger from outside or the face that comes back into an empty room? How far can a thought take us against our will?'],
-    [30,35,762,6,'The cost of owning nothing','Begin at the drinking party. Hear the echo of §14 in the words she gives Christ about learning to read. Follow her inventory of losses through to the last thing the enemy might be able to touch.','Why did Christ ask the rich man a question to which he already knew the answer?']
+    [30,35,762,6,'The cost of owning nothing','Begin at the drinking party. Hear the echo of section 14 in the words she gives Christ about learning to read. Follow her inventory of losses through to the last thing the enemy might be able to touch.','Why did Christ ask the rich man a question to which he already knew the answer?']
   ]),
   ...part('The care of different souls',[
     [36,40,763,6,'What praise can cost','Follow the money as far as the shipwreck. Then take the other treasure out into the light. Read through to the two sorts of grief.','Can you see how a person who began by admiring the good would end up claiming faults they did not have? Would you trust their judgement?'],
     [41,47,765,7,'A boat on quiet water','Hear whom the speaker means to address. When she divides the sailors into two companies on the last page, let the wind change before you decide about either one.','What hope does the woman listening to this have of hearing a cry for help from the other boat?'],
     [48,51,767,6,'The forgetful athlete','The words about someone standing come twice. Look for the part of a life which pride needs you to forget and the two things that then become very hard to say.','In the campaign against pride, who is meant to read the lives of the saints? And who has been asked to keep the lesson in proportion?'],
     [52,55,768,6,'The two gardeners','Read these as replies to two different people. Try exchanging the answers. Take your measure of the damage from the closing image of new growth cut back.','Why might the memory of an offence help one person and push another to despair?'],
-    [56,61,770,6,'The nails in the ship','Listen for an ordinary thing that holds the whole vessel together. At §60 the women come into view again. Read on from the smoke to the noise of the cymbal.','What can love do that no amount of self-denial can do for it?']
+    [56,61,770,6,'The nails in the ship','Listen for an ordinary thing that holds the whole vessel together. At section 60 the women come into view again. Read on from the smoke to the noise of the cymbal.','What can love do that no amount of self-denial can do for it?']
   ]),
   ...part('Life with a neighbour',[
     [62,67,771,6,'What is left after the anger','Read about a wound that is almost too small to see, and a conversation that goes on even in prayer. Watch what passes from the ear to the eye.','Who would benefit if a story going round stopped with you? When would it be wrong to stay quiet?'],
@@ -53,7 +53,7 @@ for(const part of life.slice(-3,-1)){
 
 export default {
   sources:{
-    synHealth:s('Respect for health','Catechism of the Catholic Church','§2288 on reasonable care for health and responsibility for the conditions in which people live.','https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html'),
+    synHealth:s('Respect for health','Catechism of the Catholic Church','Paragraph 2288 on reasonable care for health and responsibility for the conditions in which people live.','https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html'),
     synFast:s('Fasting and Fast-Free Seasons of the Church','Orthodox Church in America','Liturgics, outlines of the fasts. On allowance for illness, see the passage after the Saturday and Sunday instructions in Great Lent.','https://www.oca.org/liturgics/outlines/fasting-fast-free-seasons-of-the-church'),
     goldCoin:s('First Conference of Abbot Moses','John Cassian','I.20. Tr. C. S. Gibson, Nicene and Post-Nicene Fathers, second series, vol. 11, 1894. New Advent revision.','https://www.newadvent.org/fathers/350801.htm'),
     [source]:s('Life and Conduct of the Holy and Blessed Teacher Syncletica','An unknown Greek writer · Pseudo-Athanasius','J.-P. Migne, ed., Patrologia Graeca 28, Paris, 1857, cols. 1487–1558. Greek text with Latin opposite. Google Books copy at the Internet Archive, PDF pp. 753–788, about 78 MB. For the new English translation read here.','https://archive.org/download/patrologiae_cursus_completus_gr_vol_028/patrologiae_cursus_completus_gr_vol_028.pdf','Free','Greek and Latin')

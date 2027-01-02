@@ -83,7 +83,7 @@ export default {
   },
 
   people:[{
-    id,name,setting:'Oriental Orthodox',community:church,dates:'13th century – c. 1313',century:13,place:'Shewa, Lake Hayq and Tigray · Ethiopia',region:'Ethiopia',art:artist,
+    id,name,setting:'Oriental Orthodox',community:church,dates:'13th century–c. 1313',century:13,place:'Shewa, Lake Hayq and Tigray · Ethiopia',region:'Ethiopia',art:artist,
     aliases:['Abune Tekle Haimanot','Täklä Haymanot','Takla Hâymânôt','Takla Haymanot','Tekla Haymanot','ተክለ ሃይማኖት','Feshha Seyon'],
     states:['Priest','Monastic','Teacher','Missionary','Founder'],themes:['Creation','Manual labour','Discernment','Fasting','Fear','Intercession','Death','Hospitality'],
     recognition:[['Oriental Orthodox',syn,'Ethiopian Orthodox Tewahedo Church · 24 Nehasse for his death. Open at file p. 716. Mahibere Kidusan also gives 24 Tahesas for his birth and a monthly remembrance on the 24th.','page=716']],

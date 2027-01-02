@@ -138,7 +138,7 @@ export default {
       books:[b,m,t,v],deeper:[m,'In English, listen to the two superiors in Akulich. If you can borrow Afonina in Russian, take that question of fitness into her chapter on the priest and then on to the life of his son.','beijing-judgement'],
       next:[j,'A teacher at the girls’ school is warned that gathering Christians in one place puts everyone at risk. That warning deserves to be heard beside the story of the open house.']
     },
-    {id:j,name:'Marina Xu of Beijing',aliases:['Marina Hsü','Marina Siu','Xu Marina','Marina Hsu','Марина Сюй'],dates:'died 1900',place:'Shizijie, Beijing, China',region:'China',century:19,setting:'Eastern Orthodox',states:['Teacher','Widow','Laywoman','Martyr'],themes:['Family','Hospitality','Fear','Children','Prayer','Persecution','Discernment'],art:'beijingStreet',extended:true,
+    {id:j,name:'Marina Xu of Beijing',aliases:['Marina Hsü','Marina Siu','Xu Marina','Marina Hsu','Марина Сюй'],dates:'Died 1900',place:'Shizijie, Beijing, China',region:'China',century:19,setting:'Eastern Orthodox',states:['Teacher','Widow','Laywoman','Martyr'],themes:['Family','Hospitality','Fear','Children','Prayer','Persecution','Discernment'],art:'beijingStreet',extended:true,
       recognition:[['Eastern Orthodox',h,'Marina Xu is named in the list of Chinese martyrs, under Марина Сюй. Russian Orthodox Church, Council of Bishops in 2016. See also the commemoration in Beijing.']],
       discovery:'The schoolteacher whose story makes it impossible to treat escape as a failure of faith. In a few lines she also leaves us the difficulty of offering someone a place to stay.',
       title:'Just long enough for tea',

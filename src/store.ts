@@ -33,6 +33,16 @@ export function parseShelf(json:string){
     data.last=''
     data.cursors={}
   }
+  // Studies used to live at the end of a portrait. Their paragraph IDs
+  // have moved intact. A position already saved in the reading takes priority.
+  for(const [key,place] of Object.entries(data.positions)){
+    if(!key.startsWith('lives/')||!/^section-\d+(?:-p\d+)?$/.test(place.at??''))continue
+    const reading='read/'+key.slice(6)
+    if(route(reading).read&&!data.positions[reading]){
+      data.positions[reading]=place
+      delete data.positions[key]
+    }
+  }
   return data
 }
 if(typeof window!=='undefined'){

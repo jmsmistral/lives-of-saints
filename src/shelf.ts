@@ -8,36 +8,36 @@ import {readingDetails,readingProgress} from './tracker.ts'
 
 const headings:Record<string,string>={read:'Passage',books:'Book',together:'Pair',lives:'Life',paths:'Path',practices:'Practice'}
 const titleFor=(key:string)=>nameFor(key)||key
-function row(key:string,i:number,filtered:boolean){
+function row(key:string,section:'saved'|'notes',index?:number){
   const [type,id]=key.split('/'),it=reader.items[key]??{},name=nameFor(key)
+  const inNotes=section==='notes'
   const book=name&&type==='books'?books[id]:undefined
   const person=name&&type==='lives'?lives[id]:undefined
   const r=type==='read'?reading(id):person?.reading
   const pub=book?selectedReference(id,it.edition)[0]:r?.source
   const s=pub?sources[pub]:undefined
-  const earlier=smallAction('up','Move up · '+titleFor(key),'up',key)
-  const later=smallAction('down','Move down · '+titleFor(key),'down',key)
+  const earlier=index!==undefined&&index>0?smallAction('up','Move up · '+titleFor(key),'up',key):''
+  const later=index!==undefined&&index<reader.order.length-1?smallAction('down','Move down · '+titleFor(key),'down',key):''
   const local=!!r?.local
   const publication=s?`<div class="meta">${esc(s.by)} · ${esc(s.title)}${r?' · '+esc(r.span):''} · ${local?'Read here':s.access==='Uncertain'?'Access uncertain':s.access}</div>`:''
   return `<article class="shelf-row">
-    <div class="private reorder">${i>0&&!filtered?earlier:''}${i>=0&&i<reader.order.length-1&&!filtered?later:''}</div>
+    <div class="private reorder">${earlier}${later}</div>
     <div><div class="kicker">${headings[type]}${!name?' · Outside this edition':''}</div>
     <h3>${name?link(key,arrowTitle(name)):esc(key)}</h3>
-    ${person?lifeDates(person):''}${publication}
-    ${book&&s?`<details id="on-shelf-${id}" class="shelf-imprint"><summary>Edition details</summary><p class="meta">${esc(s.edition)}</p>${link(key+'/editions','See the references '+icon('arrow'),'under')}</details>`:''}
-    ${it.marker?`<p class="private shelf-place">${icon('save')}<span><span class="sr">Bookmark · </span>${esc(it.marker)}</span></p>`:''}
-    ${it.note?`<p class="personal private">${esc(it.note)}</p>`:''}
-    <div class="private actions">${note(key)}${book?act('marker','Paper bookmark','tool',key):''}${name||i>=0?save(key):''}</div></div></article>`
+    ${person?lifeDates(person):''}${inNotes?'':publication}
+    ${!inNotes&&book&&s?`<details id="on-shelf-${id}" class="shelf-imprint"><summary>Edition details</summary><p class="meta">${esc(s.edition)}</p>${link(key+'/editions','See the references '+icon('arrow'),'under')}</details>`:''}
+    ${inNotes&&it.marker?`<p class="private shelf-place">${icon('save')}<span><span class="sr">Bookmark · </span>${esc(it.marker)}</span></p>`:''}
+    ${inNotes&&it.note?`<p class="personal private">${esc(it.note)}</p>`:''}
+    <div class="private actions">${note(key)}${book?act('marker','Paper bookmark','tool',key):''}${name||!inNotes?save(key):''}</div></div></article>`
 }
 function allEntries(){
-  const saved=new Set(reader.order)
   const keys=Object.keys(reader.items)
-  const others=keys.filter(k=>!saved.has(k)&&(reader.items[k].note||reader.items[k].marker))
+  const notes=keys.filter(k=>reader.items[k].note||reader.items[k].marker)
   const tracked=keys.filter(k=>reader.items[k].read!==undefined).sort((a,b)=>{
     const left=reader.items[a],right=reader.items[b]
     return Number(left.read)-Number(right.read)||(right.updated??0)-(left.updated??0)
   })
-  return {saved,others,tracked}
+  return {saved:reader.order,notes,tracked}
 }
 
 function trackerEntry(key:string){
@@ -67,41 +67,48 @@ export const progressHelp={
   body:`<p>Each passage counts once, even if you read it on several paths. A book with a reading order counts by sitting. Marking the whole book complete covers all its sittings. Other books count once each.</p>
     <p>Only completed readings count. The total changes as the library grows.</p>`
 }
-function progressLine(){
+export const privacyHelp={
+  title:'Privacy & backups',
+  body:`<p>Your shelf is stored in this browser. Anyone with access to this browser profile can read your notes and see your progress. Clearing site data can erase your shelf.</p>
+    <p><i>Export shelf</i> saves a complete backup, including notes, bookmarks, reading positions and settings. Keep the plain-text file private. Use <i>Import backup</i> to review it and choose whether to merge it with your shelf or replace it.</p>
+    <p>The <i>CSV</i> and <i>PDF</i> exports in Reading Tracker include all started and completed readings, even during a search. Both leave out notes, bookmarks and reading positions. The PDF includes links back to this reader.</p>`
+}
+function infoButton(action:string,title:string){
+  return act(action,icon('info'),'shelf-info','',`aria-haspopup="dialog" aria-label="${esc(title)}" title="${esc(title)}"`)
+}
+function tracker(keys:string[],filtered:boolean){
   const {completed,total,label}=readingProgress(reader.items)
   return `<div class="reading-progress">
     <div><label for="library-progress">Overall reading progress</label><span>${esc(label)}</span></div>
     <progress id="library-progress" value="${completed}" max="${total}">${esc(label)}</progress>
-    <div class="progress-count">${completed.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} readings completed
-      ${act('progress-info',icon('info'),'progress-info','','aria-haspopup="dialog" aria-label="'+progressHelp.title+'"')}
-    </div>
-  </div>`
-}
-function tracker(keys:string[],filtered:boolean){
-  const rows=(done:boolean)=>{
-    const group=keys.filter(k=>reader.items[k].read===done)
-    if(!group.length)return ''
-    const limit=filtered?group.length:4
-    const list=(items:string[])=>`<ul>${items.map(trackedRow).join('')}</ul>`
-    const state=done?'completed':'started'
-    return list(group.slice(0,limit))+(group.length<=limit?'':`<details id="more-${state}"><summary>More ${state} readings</summary>${list(group.slice(limit))}</details>`)
-  }
-  return `<section class="private tracker" aria-labelledby="tracker-title">
-    <div class="tracker-heading">
-      <h2 id="tracker-title" tabindex="-1">Reading Tracker</h2>
+    <div class="progress-details">
+      <div class="progress-count">${completed.toLocaleString('en-GB')} of ${total.toLocaleString('en-GB')} readings completed
+        ${infoButton('progress-info',progressHelp.title)}
+      </div>
       <div class="tracker-export" role="group" aria-label="Export tracker">
         <span>${icon('download')} Export</span>
         ${act('export-tracker','CSV','under','','aria-label="CSV export of Reading Tracker"')}
         ${act('export-pdf','PDF','under','','aria-label="PDF export of Reading Tracker"')}
       </div>
     </div>
-    ${progressLine()}
-    <p class="meta">Opening a passage marks it Started. Mark it as completed here or at the end of the reading.</p>
-    ${keys.length?rows(false)+rows(true):filtered?'<p class="meta">No matching readings in the tracker.</p>':link('paths/first-evenings','Begin with the first evenings '+icon('arrow'),'under')}
-  </section>`
+  </div>
+  <p class="meta">Opening a passage marks it Started. Mark it as completed here or at the end of the reading.</p>
+  ${keys.length?'<ul>'+keys.map(trackedRow).join('')+'</ul>':filtered?'<p class="meta">No matching readings in the tracker.</p>':link('paths/first-evenings','Begin with the first evenings '+icon('arrow'),'under')}`
 }
-export function shelfContents(query=''){
-  const {saved,others,tracked}=allEntries()
+function savedTitles(keys:string[],filtered:boolean){
+  if(!reader.order.length)return '<p class="meta">Choose Save beside a life, book or passage to keep it here.</p>'
+  return `<div class="saved-intro">
+    <p class="meta">${filtered?'Clear the search to reorder titles. Printing uses your full list.':'Arrange your titles in reading order. Notes, bookmarks and progress stay out of print.'}</p>
+    ${act('print',icon('print')+' Print list','under')}
+  </div>
+  ${keys.length?keys.map((k,i)=>row(k,'saved',filtered?undefined:i)).join(''):'<p class="meta">No matching saved titles.</p>'}`
+}
+function notesAndBookmarks(keys:string[],filtered:boolean){
+  if(!keys.length)return filtered?'<p class="meta">No matching notes or bookmarks.</p>':
+    '<p class="meta">Choose Note beside a reading or Paper bookmark on a book. You can keep either here without saving the title.</p>'
+  return keys.map(k=>row(k,'notes')).join('')
+}
+export function shelfContents(query='',view='',entries=allEntries()){
   const text=normal(query)
   const include=(key:string)=>{
     if(!text)return true
@@ -109,36 +116,35 @@ export function shelfContents(query=''){
     const all=normal([titleFor(key),entry?.note,entry?.marker,statusText(key)].join(' '))
     return text.split(' ').every(w=>all.includes(w))
   }
-  const chosen=[...saved].filter(include)
-  const loose=others.filter(include)
-  const readings=tracked.filter(include)
-  const list=chosen.map((k,i)=>row(k,i,!!text)).join('')
-  return `${tracker(readings,!!text)}
-    ${text&&!chosen.length&&!loose.length&&!readings.length?'<p class="empty">No matching titles, bookmarks or notes on this shelf.</p>':''}
-    ${list||!text?`<section class="shelf-more"><h2>Saved titles</h2>
-      <p class="private meta">${text?'Clear the search to reorder saved items. Printing uses your entire reading list.':list?'Put saved items in your reading order. Printing omits notes, bookmarks and reading progress.':'Choose Save beside a life, book or passage to keep it here.'}</p>
-      ${list}</section>`:''}
-    ${loose.length?`<section class="private shelf-more"><h2>Other notes &amp; bookmarks</h2>${loose.map(k=>row(k,-1,!!text)).join('')}</section>`:''}`
+  const sections=[
+    {id:'',title:'Reading Tracker',keys:entries.tracked.filter(include),render:tracker},
+    {id:'saved',title:'Saved Titles',keys:entries.saved.filter(include),render:savedTitles},
+    {id:'notes',title:'Notes & Bookmarks',keys:entries.notes.filter(include),render:notesAndBookmarks}
+  ]
+  const active=sections.find(s=>s.id===view)??sections[0]
+  return `<nav class="shelf-tabs private" aria-label="Shelf sections">
+    ${sections.map(s=>`<a href="#/shelf${s.id?'/'+s.id:''}"${s===active?' aria-current="page"':''}>${esc(s.title)} <span>${s.keys.length.toLocaleString('en-GB')}</span></a>`).join('')}
+  </nav>
+  <section class="shelf-section ${active.id||'tracker'}${active.id==='saved'?'':' private'}" aria-labelledby="shelf-section-title">
+    <h2 class="sr" id="shelf-section-title">${esc(active.title)}</h2>
+    ${active.render(active.keys,!!text)}
+  </section>`
 }
-export function shelf(query=''){
-  const {saved,others,tracked}=allEntries()
-  const searchable=new Set([...saved,...others,...tracked]).size>2||query
+export function shelf(query='',view=''){
+  const entries=allEntries()
+  const searchable=new Set([...entries.saved,...entries.notes,...entries.tracked]).size>2||query
   return `<div class="narrow shelf">
     <header class="shelf-head">
       <h1>My Shelf</h1>
-      <div class="private actions">${saved.size?act('print',icon('print')+' Print list','outline'):''}
-        ${act('export','Export shelf','under')}${act('import','Import backup','under')}</div>
+      <div class="private actions">
+        ${act('export','Export shelf','under')}
+        ${act('import','Import backup','under','','aria-haspopup="dialog"')}
+        ${act('reset','Reset all data','under','','aria-haspopup="dialog"')}
+        ${infoButton('shelf-privacy',privacyHelp.title)}
+      </div>
     </header>
     ${searchable?`<label class="private search-field">${icon('search')}<input type="search" id="shelf-search" value="${esc(query)}" autocomplete="off" spellcheck="false" aria-label="Search this shelf" placeholder="Readings, titles, notes and bookmarks…"></label>`:''}
-    <div id="shelf-contents">${shelfContents(query)}</div>
-    <div class="private shelf-data">
-      <details id="shelf-privacy"><summary>Privacy &amp; backups</summary>
-        <p>Notes and reading progress live in this browser. Anyone who uses it may read them. Clearing site data can erase them.</p>
-        <p>Choose <i>CSV</i> or <i>PDF</i> beside Reading Tracker to download all started and completed readings, even during a search. Both leave out notes, bookmarks and reading positions. The PDF includes links back to this reader.</p>
-        <p><i>Export shelf</i> creates a complete backup, including your tracker, notes, bookmarks, settings and places in books. Keep this plain-text file private. Use <i>Import backup</i> to restore or merge it.</p>
-      </details>
-      ${act('reset','Reset all data','under','','aria-haspopup="dialog"')}
-    </div>
+    <div id="shelf-contents" data-view="${esc(view)}">${shelfContents(query,view,entries)}</div>
   </div>`
 }
 

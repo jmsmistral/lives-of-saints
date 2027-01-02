@@ -12,7 +12,7 @@ export const words: Record<string,Term>={
       'Some writers stood centuries from their subject. Try putting a date to the telling as well as to the life. When one of the dates escapes you, you have the beginning of a question for the introduction to an edition.'
     ],
     readings:['antony','macrina','mary-of-egypt','antony-first'],
-    sources:[['ell','Prologue. Before §1, find the questions that came with the request for the book.'],['macOriginal','p. 57, the coming of the light.','p57'],['kouli','pp. 65–69, the attribution and possible sources of Mary’s story.','page=93']],
+    sources:[['ell','Prologue. Before section 1, find the questions that came with the request for the book.'],['macOriginal','p. 57, the coming of the light.','p57'],['kouli','pp. 65–69, the attribution and possible sources of Mary’s story.','page=93']],
     related:['hagiography','synaxarion','spiritual-reading']
   },
   hagiography:{
@@ -25,7 +25,7 @@ export const words: Record<string,Term>={
       'It takes work to hear the voices separately. The Bollandists, scholars who study these texts across languages, include in their task the long history of what happened to a saint’s memory. The visit of a pilgrim to a shrine centuries later belongs to the story too.'
     ],
     readings:['nisibis-voice','febronia','nisibis-place','simeon-oil'],
-    sources:[['prHag','On Lives, the movement of relics, miracles and the history of veneration.'],['nisibisEnglish','Brock and Harvey, the opening of the introduction to the story and note 3, then the last scene.'],['nisibisOriginal','§§38–43, pp. 33–35. From the place at prayer to the tooth.','page=221']],
+    sources:[['prHag','On Lives, the movement of relics, miracles and the history of veneration.'],['nisibisEnglish','Brock and Harvey, the opening of the introduction to the story and note 3, then the last scene.'],['nisibisOriginal','Sections 38–43, pp. 33–35. From the place at prayer to the tooth.','page=221']],
     related:['life','relics','martyrology']
   },
   synaxarion:{
@@ -51,7 +51,7 @@ export const words: Record<string,Term>={
       'There is a surprise in the English Lives of the Serbian Saints. The translators explain at the outset why they use the word martyrology for their source. Turn to the death of Simeon. His son was there. There is no execution. Compare the very different account of what happened at the tomb with the deathbed story Sava himself wrote.'
     ],
     readings:['speratus','simeon-serbia','simeon-oil'],
-    sources:[['scilJuly','Under 17 Luglio, the Scillitan martyrs. This is the Pontifical Academy’s list for July.',webText('SS. Martiri Scillitani')],['dictaRog','§§227–229, from the local lists to the general calendar.',webText('The martyrologies quickly evolved')],['prMartI','Medina Estévez, sections 2–4, on the birthday and the liturgical use of the book.'],['serbianSimeon','Introduction, pp. vii–viii, first paragraph. The translators on differences between monastery books.','page=13']],
+    sources:[['scilJuly','Under 17 Luglio, the Scillitan martyrs. This is the Pontifical Academy’s list for July.',webText('SS. Martiri Scillitani')],['dictaRog','Paragraphs 227–229, from the local lists to the general calendar.',webText('The martyrologies quickly evolved')],['prMartI','Medina Estévez, sections 2–4, on the birthday and the liturgical use of the book.'],['serbianSimeon','Introduction, pp. vii–viii, first paragraph. The translators on differences between monastery books.','page=13']],
     related:['synaxarion','martyrdom','veneration']
   },
   troparion:{
@@ -90,7 +90,7 @@ export const words: Record<string,Term>={
       'For the Orthodox teacher Thomas Hopko the very possibility of making an icon of Christ rests on the Incarnation. The Word could be seen. Look at the placing of the icons on either side of the royal doors in his account. What time is it for the person standing between the first coming of Christ and the second?'
     ],
     readings:['polotsk-icon','simeon-serbia','panel'],
-    sources:[['polotskIcons','Opening three paragraphs. The arrangement of the screen and the two comings of Christ.'],['polotskHodegetria','The type of the image and the gesture of the hand.',webText('The Mother of God holds her Divine Child')],['polotskOca','The account of the gift from Constantinople.'],['dictaRog','§§239–242, a Catholic account of the honour paid to images.',webText('The image is not venerated in itself')]],
+    sources:[['polotskIcons','Opening three paragraphs. The arrangement of the screen and the two comings of Christ.'],['polotskHodegetria','The type of the image and the gesture of the hand.',webText('The Mother of God holds her Divine Child')],['polotskOca','The account of the gift from Constantinople.'],['dictaRog','Paragraphs 239–242, a Catholic account of the honour paid to images.',webText('The image is not venerated in itself')]],
     related:['theotokos','veneration','relics'],themes:['Icons']
   },
   veneration:{
@@ -103,7 +103,7 @@ export const words: Record<string,Term>={
       'In the Catholic Catechism communion extends to the sharing of material goods. It goes on to speak of the living asking the prayers of those in heaven and praying in turn for those who have died. Read the very end of the ninth book of Augustine’s Confessions. Which way does he want the prayer to travel?'
     ],
     readings:['xenia','xenia-hymn','herman','monica'],
-    sources:[['prRelics','Opening on the list of names and the closing explanation of prayer.',webText('Canonization recognizes')],['xeniaF','See the two acts of 1978 and 1988.',webText('причислена к лику святых Архиерейским Синодом')],['prVenC','§§949–958. The sharing of goods and the intercession of those already in heaven.',webText('The intercession of the saints.')],['catechism','Questions 194–198, in particular 198 on the veneration of Mary.',webText('What kind of devotion is directed to the holy Virgin')]],
+    sources:[['prRelics','Opening on the list of names and the closing explanation of prayer.',webText('Canonization recognizes')],['xeniaF','See the two acts of 1978 and 1988.',webText('причислена к лику святых Архиерейским Синодом')],['prVenC','Paragraphs 949–958. The sharing of goods and the intercession of those already in heaven.',webText('The intercession of the saints.')],['catechism','Questions 194–198, in particular 198 on the veneration of Mary.',webText('What kind of devotion is directed to the holy Virgin')]],
     related:['intercession','relics','martyrology'],themes:['Communion of saints']
   },
   relics:{
@@ -116,7 +116,7 @@ export const words: Record<string,Term>={
       'In the story of Febronia a bishop would like the whole body. He has to be content with a tooth. What might the women who had lived with her have wanted to keep?'
     ],
     readings:['alexis-cemetery','alexis-hymn','simeon-oil','nisibis-place'],
-    sources:[['alexArch','The removal of the body of Alexis, and the later transfers.'],['dictaRog','§§236–237. The body, the altar and the possibility of fraud.',webText('The term "relics of the Saints"')],['ketStudy','Ketevan. Abstract only. Evidence of origin cannot by itself give us a name.'],['ketIndia','For the reception of a fragment in 2021.',webText('Handing over the part of relics')],['nisibisOriginal','§§38–43, pp. 33–35, for the bishop, the women and the tooth.','page=221']],
+    sources:[['alexArch','The removal of the body of Alexis, and the later transfers.'],['dictaRog','Paragraphs 236–237. The body, the altar and the possibility of fraud.',webText('The term "relics of the Saints"')],['ketStudy','Ketevan. Abstract only. Evidence of origin cannot by itself give us a name.'],['ketIndia','For the reception of a fragment in 2021.',webText('Handing over the part of relics')],['nisibisOriginal','Sections 38–43, pp. 33–35, for the bishop, the women and the tooth.','page=221']],
     related:['hagiography','icons','dying'],themes:['Relics']
   },
   eucharist:{
@@ -129,7 +129,7 @@ export const words: Record<string,Term>={
       'The bread Nicholas describes at the very end comes from the remainder of the loaf. This distinction matters to a visitor. Ask a priest of the church you are visiting about local practice. The invitation to receive blessed bread is quite distinct from admission to communion.'
     ],
     readings:['cabasilas','iakovos','last-bread'],
-    sources:[['prEuch','The discussion of symbols in the second half.'],['prEuchC','§§1374–1376, then 1381 on the senses.',webText('It is by the conversion of the bread and wine')],['prEuchC','§1367. How many sacrifices are there?',webText('The sacrifice of Christ and the sacrifice of the Eucharist')],['prAnaphora','The prayer of offering and the meaning of thanksgiving.']],
+    sources:[['prEuch','The discussion of symbols in the second half.'],['prEuchC','Paragraphs 1374–1376, then 1381 on the senses.',webText('It is by the conversion of the bread and wine')],['prEuchC','Paragraph 1367. How many sacrifices are there?',webText('The sacrifice of Christ and the sacrifice of the Eucharist')],['prAnaphora','The prayer of offering and the meaning of thanksgiving.']],
     related:['gratitude','dying','theosis'],themes:['The Eucharist','Eucharist']
   },
   theosis:{
@@ -138,7 +138,7 @@ export const words: Record<string,Term>={
     definition:'A Greek word for becoming by grace what Christ is by nature. The Son of God shares our humanity so that creatures, still creatures, may truly share his life.',
     text:[
       'The deacon Paul wants to kiss the hand of Iakovos. Paul remembers how firmly the elder took his own hand. It was Iakovos who kissed first. Years later Paul goes back to the words spoken just before Communion to say what he thinks happened. Christ alone is holy. Yet the gifts are offered to a people whom the priest has just called holy. The resolution of the difficulty is on the altar.',
-      'Try the harder sentence in Athanasius after reading his account of a portrait. A spoilt panel can be painted again if the one whose likeness it bears will come and sit for it. The Image comes to us. This is the direction of the gift in §54 too.',
+      'Try the harder sentence in Athanasius after reading his account of a portrait. A spoilt panel can be painted again if the one whose likeness it bears will come and sit for it. The Image comes to us. This is the direction of the gift in section 54 too.',
       'How could we receive God himself? In the language of Gregory Palamas, God’s essence remains beyond the grasp of any creature. The divine energies, God as he acts and makes himself known, are themselves uncreated. A disciple can receive light without becoming its source. Read the sermon for what has to happen even to the eyes of the beholder.'
     ],
     readings:['iakovos','panel','mountain','palamas'],
@@ -155,7 +155,7 @@ export const words: Record<string,Term>={
       'The Catholic Catechism traces this gift back to Baptism and forward to a life that needs both healing and our free response. Stay with the chapter until Joan of Arc is asked whether she knows she is in God’s grace. The writer of the letter speaks with great confidence about what God wants to give. What sort of certainty is Joan being asked to have about herself?'
     ],
     readings:['dijon','dijon-grace','dijon-prayer'],
-    sources:[['cccGrace','§§1996–2005. Baptism, the initiative of God, our freedom and the reply to the judges.'],['prVenC','§§949–953, on what each person’s gifts can mean for everyone else.']],
+    sources:[['cccGrace','Paragraphs 1996–2005. Baptism, the initiative of God, our freedom and the reply to the judges.'],['prVenC','Paragraphs 949–953, on what each person’s gifts can mean for everyone else.']],
     related:['theosis','baptism','dryness'],themes:['Adoption','Grace']
   },
   martyrdom:{
@@ -168,7 +168,7 @@ export const words: Record<string,Term>={
       'Look back in the same letter to the moment when some of them see in Blandina the figure of Christ crucified. The Orthodox manual below recalls an early Christian conviction that the martyr bears witness to Christ and that Christ himself bears witness in the martyr. No Christian need seek out danger. The violence described in the first chapter is severe. The second chapter can be read on its own.'
     ],
     readings:['lyon-witnesses','blandina','speratus'],
-    sources:[['prGreekMart','The first paragraph and note 1, quoting Origen on the change of usage.'],['prSynodic','p. 47, especially the passage from Alexander Schmemann at note 16.','page=63'],['prCMartyr','§§2471–2474, from testimony before Pilate to the records of the martyrs.']],
+    sources:[['prGreekMart','The first paragraph and note 1, quoting Origen on the change of usage.'],['prSynodic','p. 47, especially the passage from Alexander Schmemann at note 16.','page=63'],['prCMartyr','Paragraphs 2471–2474, from testimony before Pilate to the records of the martyrs.']],
     related:['martyrology','hagiography','intercession'],themes:['Martyrdom']
   },
   baptism:{
@@ -181,7 +181,7 @@ export const words: Record<string,Term>={
       'In the Orthodox description follow what happens to the body, from the blessing with oil to the passage through water, the white garment and the procession. Then listen to the voice given to Febronia on her feast. In the second hymn the singer has to speak of dying in the past tense, as something that happened to her in baptism.'
     ],
     readings:['uganda-month','uganda-name','nisibis-baptism'],
-    sources:[['ugLife','pp. 10–11. Walsh is more cautious about the baptism with water.','page=10'],['ugCity','The name in the Ugandan account. If the pictures move the text, find ST. KIZITO in the body of the article.',webText('He was the youngest of all the Uganda Catholic Martyrs')],['ugK','Compare the first paragraph, which places the baptism on the night of 25 May 1886.'],['prCBapt','§§1265–1267 on adoption and membership.'],['prBapt','From the blessing of the water to the white baptismal robe.']],
+    sources:[['ugLife','pp. 10–11. Walsh is more cautious about the baptism with water.','page=10'],['ugCity','The name in the Ugandan account. If the pictures move the text, find ST. KIZITO in the body of the article.',webText('He was the youngest of all the Uganda Catholic Martyrs')],['ugK','Compare the first paragraph, which places the baptism on the night of 25 May 1886.'],['prCBapt','Paragraphs 1265–1267 on adoption and membership.'],['prBapt','From the blessing of the water to the white baptismal robe.']],
     related:['grace','eucharist','martyrdom'],themes:['Baptism']
   }
 }

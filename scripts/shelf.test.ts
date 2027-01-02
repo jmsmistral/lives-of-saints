@@ -4,7 +4,7 @@ import {initial,mergeBackups,parseBackup,maxText,startReading,stopTracking,toggl
 import {books,evenings,extras,guides,paths,people,routes,stopId,terms} from '../content/library.ts'
 import {printOrder} from '../src/print.ts'
 import {reader,parseShelf} from '../src/store.ts'
-import {resetPanel,shelf,shelfContents,trackerCsv} from '../src/shelf.ts'
+import {privacyHelp,resetPanel,shelf,shelfContents,trackerCsv} from '../src/shelf.ts'
 import {firstEvenings,passage} from '../src/life.ts'
 import {bookPage} from '../src/catalogue.ts'
 import {pathPage} from '../src/journeys.ts'
@@ -118,6 +118,20 @@ test('Older shelves carry over active passages and completed books without turni
   assert.deepEqual(parseShelf(JSON.stringify(r)),r)
 })
 
+test('An older shelf can find the same study paragraph without starting a reading or moving notes',()=>{
+  const data=initial()
+  const paragraph={y:1275,at:'section-1-p2',offset:-12,letter:14}
+  data.positions={'lives/antony':paragraph,'lives/macrina':{y:1245,at:'section-0'},'read/macrina':{y:395,at:'text-3'},'lives/monica':{y:41}}
+  data.items['lives/antony']={note:'By the gate'}
+  data.order=['lives/antony']
+  const restored=parseShelf(JSON.stringify(data))
+  assert.deepEqual(restored.positions['read/antony'],paragraph)
+  assert.deepEqual(restored.positions['read/macrina'],data.positions['read/macrina'])
+  assert.deepEqual(restored.positions['lives/monica'],data.positions['lives/monica'])
+  assert.deepEqual(restored.items,data.items)
+  assert.deepEqual(restored.order,data.order)
+  assert.deepEqual(parseShelf(JSON.stringify(restored)),restored)
+})
 test('Reading status follows one passage across visits, independently of saving, notes and positions',()=>{
   const key='read/poemen-knees', first='paths/desert/poemen-knees', again='paths/desert/again'
   try{
@@ -213,6 +227,58 @@ test('The tracker export follows the complete reading order and keeps notes and 
     assert.match(lines[4],/"Whole book","","Completed","",/)
     assert.match(lines[5],/"read\/outside-edition","Passage","","Completed","",""$/)
     assert.doesNotMatch(csv,/Margin note|Library bookmark|Private note|123456|text-88|#\/books\/life-of-antony/)
+    assert.deepEqual(reader,before)
+  }finally{Object.assign(reader,initial())}
+})
+
+test('Each shelf section has its own entries, including notes on both saved and unsaved titles',()=>{
+  try{
+    const book='books/life-of-antony',reading='read/antony',other='read/therese'
+    reader.order=[book,reading]
+    reader.items={
+      [book]:{note:'A margin note',marker:'Page 98'},
+      [reading]:{read:true},
+      [other]:{note:'A separate <note>',read:false}
+    }
+    const tracker=shelf(),saved=shelf('','saved'),notes=shelf('','notes')
+    for(const [html,path] of [[tracker,'shelf'],[saved,'shelf/saved'],[notes,'shelf/notes']]){
+      assert.equal(html.match(/aria-current="page"/g)?.length,1)
+      assert.ok(html.includes('href="#/'+path+'" aria-current="page"'))
+      assert.equal(html.match(/<section class="shelf-section/g)?.length,1)
+      assert.match(html,/data-action="import"[^>]*>Import backup<\/button>\s*<button [^>]*data-action="reset"/)
+      assert.match(html,/data-action="shelf-privacy"[^>]*aria-haspopup="dialog"[^>]*aria-label="Privacy &amp; backups"/)
+      assert.doesNotMatch(html,/shelf-data|<summary>Privacy|Your shelf is stored/)
+    }
+    assert.match(privacyHelp.body,/Clearing site data/)
+    assert.equal(tracker.match(/data-action="mark"/g)?.length,2)
+    assert.doesNotMatch(tracker,/A margin note|Page 98|data-action="print"/)
+    assert.equal(saved.match(/class="shelf-row"/g)?.length,2)
+    assert.match(saved,/data-action="print"/)
+    assert.match(saved,/data-action="down"/)
+    assert.doesNotMatch(saved,/A margin note|Page 98|read\/therese|data-action="mark"/)
+    assert.equal(notes.match(/class="shelf-row"/g)?.length,2)
+    assert.equal(notes.match(/A margin note/g)?.length,1)
+    assert.match(notes,/Page 98/)
+    assert.match(notes,/A separate &lt;note&gt;/)
+    assert.doesNotMatch(notes,/data-action="(?:print|down|up|mark)"/)
+    assert.equal(printOrder('shelf/notes',reader.order),printOrder('shelf/saved',reader.order))
+  }finally{Object.assign(reader,initial())}
+})
+
+test('Shelf search counts matches across sections while keeping the saved order and full tracker',()=>{
+  try{
+    reader.order=['books/confessions','read/antony']
+    reader.items={'books/confessions':{marker:'Page 22'},'read/antony':{read:true},'read/moses':{read:false,note:'Page 22'}}
+    const before=structuredClone(reader)
+    const saved=shelfContents('page 22','saved')
+    assert.match(saved,/Reading Tracker <span>1<\/span>/)
+    assert.match(saved,/Saved Titles <span>1<\/span>/)
+    assert.match(saved,/Notes &amp; Bookmarks <span>2<\/span>/)
+    assert.match(saved,/href="#\/books\/confessions"/)
+    assert.doesNotMatch(saved,/data-action="(?:down|up)"|href="#\/read\//)
+    assert.match(shelfContents('page 22'),/href="#\/read\/moses"/)
+    assert.match(shelfContents('zzzzz','notes'),/No matching notes or bookmarks/)
+    assert.equal(trackerCsv('http://127.0.0.1:4189/').trimEnd().split('\r\n').length,3)
     assert.deepEqual(reader,before)
   }finally{Object.assign(reader,initial())}
 })

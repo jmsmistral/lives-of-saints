@@ -52,7 +52,7 @@ test('the short readings and full guide use the same locators, spelling and file
     const [chapter,start='1']=rows[from][0].split(' · §')
     const [endChapter,end]=rows[to][0].split(' · §')
     assert.equal(chapter,endChapter)
-    const prefix=end?chapter+' · '+(start===end?'§'+start:'§§'+start+'–'+end):chapter
+    const prefix=end?chapter+' · '+(start===end?'Paragraph '+start:'Paragraphs '+start+'–'+end):chapter
     assert.ok(r.span.startsWith(prefix+' · p'),r.span)
     assert.equal(r.anchor,'page='+(6+Number(r.span.split(' ').at(-1)!.split('–')[0])))
     const html=readingHtml(r,rows)

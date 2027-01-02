@@ -56,7 +56,7 @@ export const imprints:Record<string,string>={
   ioRus:'Translated here from the Russian · February, 10th, item 11, at Azbyka',
   chvLet:'Augustine Keemattam CMI, tr. · Kochi and Bangalore, 2020',
   jlEdition:'Short Life · translated here from the Russian in Kostomarov, 1860, pp. 63–67',
-  jlEbs:'Tr. S. Hinlicky Wilson · A Communion in Faith and Love, ch. 11, 2017',
+  jlEbs:'Tr. S. Hinlicky Wilson · A Communion in Faith and Love, chapter 11, 2017',
   jlUcl:'University of London · PhD, 1998 · UCL Discovery',
   julLong:'Isaac E. Lambertsen, tr., 1991 · The Lives of the Russian Saints, supplement II, 1916',
   thomGreek:'Translated here from Greek · H. Delehaye, ed., Acta Sanctorum Novembris IV, 1925',

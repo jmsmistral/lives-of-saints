@@ -36,12 +36,12 @@ export const harmSources:Sources={
   zxLuke9:bible('Luke 9','luke/9'),
 }
 
-export const consequences:Citation=['nvSe','The harm to a victim · For the Life of the World, §43','page=35']
-export const protection:Citation=['nvSe','Defending a neighbour · §45','page=37']
+export const consequences:Citation=['nvSe','The harm to a victim · For the Life of the World, paragraph 43','page=35']
+export const protection:Citation=['nvSe','Defending a neighbour · Paragraph 45','page=37']
 export const safe:Citation=['thomPastoral','When I Call for Help · Scripture and Church Teachings',webText('Men who abuse often use Ephesians')]
 export const free:Citation=['zcDuress','Fear and responsibility · 1735',webText('Imputability and responsibility for an action')]
-export const jew:Citation=['nvSe','The continuing life of Israel · §57','page=46']
-export const council:Citation=['steinCouncil','Nostra aetate · §4']
+export const jew:Citation=['nvSe','The continuing life of Israel · Paragraph 57','page=46']
+export const council:Citation=['steinCouncil','Nostra aetate · Paragraph 4']
 export const barry:Citation=['nvExile','Jennifer Barry on the court and the philosophers · pp. 97–98','page=120']
 export const plato:Citation=['zxPlato','Socrates to the jurors · 30c–d']
 export const seneca:Citation=['zxSeneca','Seneca’s catapults · IV','IV.']

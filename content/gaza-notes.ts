@@ -9,23 +9,23 @@ const authority:Citation=['prSafetyO','OCA · Abuse in Family and Society',webTe
 
 export const gazaNotes:Notes={
   0:['Whose dead?','One disconcerting phrase. What has gone dead in me, while I have been watching my neighbour? “Study” at the beginning suggests turning the old men’s words over and over. His listeners are already doing something like it with what the visitor said. He would change the material on which they practise.',
-    [greek(887,'col. 1685'),other('§69',1)]],
+    [greek(887,'col. 1685'),other('Section 69',1)]],
   1:['What was wrong with his prayer?','In Luke the comparison begins early. Dorotheos lets the Pharisee say a surprising amount before he finds fault. It is only when the man can point to an actual person that the beam drops into place. Luke’s own opening gives the reader another place to look for the trouble.',
-    [verse('doBeam','Luke 6.41–42','50006041'),verse('doPharisee','Luke 18.9–14','50018009'),other('§70',1)]],
+    [verse('doBeam','Luke 6.41–42','50006041'),verse('doPharisee','Luke 18.9–14','50018009'),other('Section 70',1)]],
   2:['Can a forgiven person be comfortless?','In [the story about Isaac of Thebes](#/read/gaza-isaac) the angel bars the way into a cell. Here he brings the very person whose fate is at issue. The elder is unnamed. The account goes on long after the angel has left. Take particular care over the difference between what the elder has been promised and what he can feel. His inability to feel forgiven does not undo the forgiveness.',
-    [greek(888,'col. 1688'),other('§71',2)]],
+    [greek(888,'col. 1688'),other('Section 71',2)]],
   3:['There are two buyers','At the beginning God alone knows enough to judge even one person. How far does the speaker himself keep to this when he tells us all he thinks he knows about a woman of the theatre? He never questions the first buyer’s right to own a child either.\n\nThe argument turns on what each girl could be held responsible for in later life. Neither can be blamed for being bought or for any abuse done to her. Their lives outside the choices imagined for them are lost to us.',
-    [greek(889,'col. 1689'),other('§§72–73',2)]],
+    [greek(889,'col. 1689'),other('Sections 72–73',2)]],
   4:['A small word before righteousness','He nearly says it. How much of the man’s costly resistance to a wrong have we been able to see? Read on to the explanation in terms of God’s mercy. The possibility that God has already been at work in someone’s repentance leaves the injured person free to tell the truth about the injury.',
-    [greek(889,'cols. 1689–1692'),other('§74',3)]],
+    [greek(889,'cols. 1689–1692'),other('Section 74',3)]],
   5:['Who is being given a drink?','The first sentence is difficult. For dealing with one’s own defects we follow the Latin “cut away”. The Greek as printed might suggest stumbling. The murky draught is from the Greek of Habakkuk, with a small change of wording. See what the man pouring it hopes to see. Dorotheos gives the cup to the person who listens to a story. What happens to the listener’s sight?',
-    [greek(890,'col. 1692'),['doLxxUK','Habakkuk 2.15 · Greek','V15'],['doLxx','Compare verse 15 in English',webText('the thick lees of wine')],other('§75',3)]],
+    [greek(890,'col. 1692'),['doLxxUK','Habakkuk 2.15 · Greek','V15'],['doLxx','Compare verse 15 in English',webText('the thick lees of wine')],other('Section 75',3)]],
   6:['Whose hand does he take?','“Covers” first sounds like a description of love. By the end a bishop is literally sitting on a hiding place. Compare [the other account](#/read/gaza-ammonas). There the searchers intend to drive the man out. Here Dorotheos adds the effect on the man’s heart. How much can either teller know about the woman?\n\nStopping a crowd from punishing someone is intelligible. Making a rule of secrecy out of a story like this could put someone in terrible danger. Read [the chancellor on investigations](#/read/gaza-sheep).',
-    [verse('doCover','1 Peter 4.8','68004008'),verse('geGain','1 Corinthians 13.5–7','54013005'),verse('dvJames','Compare James 5.20','67005020'),other('§76',4),authority]],
+    [verse('doCover','1 Peter 4.8','68004008'),verse('geGain','1 Corinthians 13.5–7','54013005'),verse('dvJames','Compare James 5.20','67005020'),other('Section 76',4),authority]],
   7:['Two congregations in one sentence','“Members of one another” comes from Romans. The suffering comes from the first letter to Corinth. Paul goes straight on to say what happens to everyone when one member is honoured. Read that into the monastery too. Who could be honoured there today?\n\nThe Greek says to seal the wound and to give something holy. We have made the sign of the cross explicit. For the “head” the printed Greek is difficult. We follow the Latin and the instruction to take charge a little further down.',
-    [verse('scilLove','Romans 12.5','53012005'),verse('anCor12','1 Corinthians 12.26','54012026'),greek(892,'col. 1696'),other('§77',5)]],
+    [verse('scilLove','Romans 12.5','53012005'),verse('anCor12','1 Corinthians 12.26','54012026'),greek(892,'col. 1696'),other('Section 77',5)]],
   8:['The second movement','The point of the compasses and the centre share a word, kentron. Follow a single radius and two things happen. Then Dorotheos reads the whole figure the other way about. He is quite prepared for love of one’s neighbour to be the road to God.\n\nThe diagram has limits. Drawing nearer in love need not involve physical proximity. A person can need a great deal of distance from another person in order to live.',
-    [greek(892,'col. 1696'),other('§78',5),['doTaize','Taizé · Humility and Communion']]],
+    [greek(892,'col. 1696'),other('Section 78',5),['doTaize','Taizé · Humility and Communion']]],
   9:['What can an elder give him?','It looks like a request for information, but he has the information already. Dorotheos understands the origin of a thought to matter even when its content is identical. Does he also want someone to share responsibility for his decision? Listen for the rather tender last exchange about a line in Acts. To go looking for pain in order to fulfil that line might itself be a mistake.\n\nThis is his account of one relationship. It gives a director no licence to speak for God or to call every disagreement demonic.',
     [greek(885,'col. 1681'),verse('doActs','Acts 14.21–22','52014021'),authority]],
   10:['The one thing we know','She is carrying water. Everything else comes from him. In the Greek it is his logismos, his thought, that supplies him with a complete account of her. He calls this kind of invention a lie before it has even been uttered. Try setting her beside [the two buyers](#/read/gaza-girls) in his own teaching.',
@@ -33,7 +33,7 @@ export const gazaNotes:Notes={
   11:['What the cook knew','There is no name, no office, no account of the relationship. Dorotheos need not give orders. The man knows what he likes. The dependence of the reader upon him comes out almost by accident.\n\nNotice the two lights. Lychnikon is the office at the lighting of the lamps. Lychnos is the lamp he lights himself. When [Macrina’s brother](#/read/macrina) watches her in the evening, what tells him that she too is taking part in that prayer?',
     [greek(917,'col. 1725'),['doVita','The reading desk in the OCA account',webText('When I sought worldly knowledge')],['doEduPdf','Champion on the student · pp. 15–17','page=26']]],
   12:['The helpers he almost worshipped','A word for reverence does double duty here. The second time, the “almost” lets us hear a stronger sense. He has enough humour to recognise what he must have sounded like when he thanked the brother so well and went straight back to sleep. The distress that followed was real too.\n\nIn [the story of his young assistant](#/read/dositheos-6), nobody even wakes the boy until two parts of the vigil have passed. The other monks notice. How might they have received a request to get him up?',
-    [greek(926,'col. 1744'),['dos389','Life of Dositheos · §16']]]
+    [greek(926,'col. 1744'),['dos389','Life of Dositheos · Section 16']]]
 }
 
 export const twoEldersNotes:Notes={

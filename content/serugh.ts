@@ -18,7 +18,7 @@ export default {
     [e]:s('Types and Symbols of the Church in the Writings of Jacob of Sarug','Armando Badih Elkhoury','Doctoral dissertation, Catholic University of Eichstätt-Ingolstadt, 2017. Chapter 1 includes material from several scarce and mutually dependent Lives in translation.','https://thehiddenpearl.org/wp-content/uploads/2018/06/types-and-symbols-of-the-church-in-the-writings-of-jacob-of-sarug.pdf'),
     [y]:s('A History of the Time of Affliction at Edessa and Amida and throughout all Mesopotamia',witness,'Chronicle attributed to Joshua the Stylite, William Wright, tr., 1882. English text, pp. 1–76. Roger Pearse, 2006.','https://www.tertullian.org/fathers/joshua_the_stylite_02_trans.htm'),
     serughLiverpool:s(siege,witness,'Frank R. Trombley and John W. Watt, tr. with introduction and notes. Liverpool University Press, Translated Texts for Historians 32, 2011 issue, ISBN 9780853235859. CiNii library record.','https://ci.nii.ac.jp/ncid/BB3090998X','Borrow'),
-    [g]:s(story,george,'Syriac and Latin in J. B. Abbeloos, De vita et scriptis Sancti Jacobi, Batnarum Sarugi in Mesopotamia episcopi, Leuven, 1867, ch. I, §1. University of Toronto copy, PDF.','https://archive.org/download/devitaetscriptis00abbeuoft/devitaetscriptis00abbeuoft.pdf','Free','Syriac and Latin'),
+    [g]:s(story,george,'Syriac and Latin in J. B. Abbeloos, De vita et scriptis Sancti Jacobi, Batnarum Sarugi in Mesopotamia episcopi, Leuven, 1867, chapter I, section 1. University of Toronto copy, PDF.','https://archive.org/download/devitaetscriptis00abbeuoft/devitaetscriptis00abbeuoft.pdf','Free','Syriac and Latin'),
     serughAbb:s('De vita et scriptis Sancti Jacobi','Joannes Baptista Abbeloos','Leuven, Vanlinthout, 1867. Full dissertation in the Archive viewer. See especially the warning on p. 23 about the Latin.','https://archive.org/details/devitaetscriptis00abbeuoft','Free','Latin and Syriac'),
     [h]:s(homily,name,'Dom Hugh Connolly, tr. The Downside Review 27 (1908), pp. 278–287. Abridged, followed by an extract on the Last Supper. Roger Pearse’s 2005 transcription. See p. 285 for the change of sermon.','https://www.tertullian.org/fathers/jacob_serugh_homily_extracts.htm'),
     serughSupper:s('The Last Supper · from a homily for Holy Week',name,'Dom Hugh Connolly, tr. The Downside Review 27 (1908), pp. 285–287. The second selection in Roger Pearse’s transcription.','https://www.tertullian.org/fathers/jacob_serugh_homily_extracts.htm#p285'),
@@ -26,7 +26,7 @@ export default {
     [a]:s('Jacob of Sarug’s Homily on the Partaking of the Holy Mysteries',name,'Amir Harrak, tr. and introduction. Gorgias Press, 2013 printing, ISBN 9781607240860. Texts from Christian Late Antiquity 19, Metrical Homilies 17.','https://www.gorgiaspress.com/jacob-of-sarugs-homily-on-the-partaking-of-the-holy-mysteries','Purchase','Syriac and English'),
     [b]:s('On the Partaking · front matter','Amir Harrak','Gorgias Press. Preview to the end of the contents on p. v.','https://api.pageplace.de/preview/DT0400.9781463216887_A38587537/preview-9781463216887_A38587537.pdf','Preview'),
     [p]:s('Jacob of Sarug’s '+meal,name,'Jeff W. Childers, ed. and tr. Gorgias Press, 2016, ISBN 9781463206055.','https://www.gorgiaspress.com/jacob-of-sarugs-homilies-on-praise-at-table','Purchase','Syriac and English'),
-    [q]:s('Letter 14',name,'Aaron Michael Butts, tr. in Mark DelCogliano, ed., The Cambridge Edition of Early Christian Writings, vol. 4, Christ, Chalcedon and Beyond, 2022, ch. 16, pp. 304–308. Summary and access through Cambridge Core.','https://www.cambridge.org/core/books/abs/cambridge-edition-of-early-christian-writings/jacob-of-serugh-letter-14/31F31C6AE67C7D88768C7F8A96EEE6B4','Preview'),
+    [q]:s('Letter 14',name,'Aaron Michael Butts, tr. in Mark DelCogliano, ed., The Cambridge Edition of Early Christian Writings, vol. 4, Christ, Chalcedon and Beyond, 2022, chapter 16, pp. 304–308. Summary and access through Cambridge Core.','https://www.cambridge.org/core/books/abs/cambridge-edition-of-early-christian-writings/jacob-of-serugh-letter-14/31F31C6AE67C7D88768C7F8A96EEE6B4','Preview'),
     [w]:s('Christ · Chalcedon and Beyond','Mark DelCogliano, ed.','Cambridge University Press, 2022. Volume 4, contents and contributors to The Cambridge Edition of Early Christian Writings.','https://assets.cambridge.org/97810090/56649/frontmatter/9781009056649_frontmatter.pdf','Preview'),
     serughTime:s(about,'George Anton Kiraz, ed.','Studies in Sixth-Century Syriac Christianity. Gorgias Press, 2010, ISBN 9781607240495.','https://www.gorgiaspress.com/jacob-of-serugh-and-his-times','Purchase'),
     serughOxford:s(nameStudy,'Philip Michael Forness','A Study of Jacob of Serugh. Oxford University Press, 2018, ISBN 9780198826453. Book record and contents at Google Books.','https://books.google.com/books?id=Vk5yDwAAQBAJ','Preview')
@@ -38,16 +38,16 @@ export default {
       editions:[[a,'First choice for the entire sermon. Read the translation alongside the Syriac.'],[b,'Preview of this edition. The headings for the Lord’s Prayer, the descent of the Spirit and Satan fall on pp. 26–30 in the contents.'],[h,'Free, in two parts of very different length. Only the first is from this poem. The rows of points in print are almost invisible in the web text.','p279'],['serughScan','Find the rows of points on pp. 279–280 in the old journal.']]},
     'batnan':{title:story,by:george,genre:'Life',scope:'Surviving portion of a Syriac poem for a feast',
       note:'Read against the grain of the title. What would we lose if we learnt tomorrow that this writer never knew his teacher? What might we still learn about a Church that sang about the child?',
-      editions:[[g,'The rubric on pp. 24–25, then the child on pp. 34–37. For each double page the left side is Syriac, the right Latin.','page=50'],[e,'For the English reader. Compare four accounts of the child at church in ch. 1.','page=25'],['serughAbb','The scholarly book framing the poem, with more records of the Life.']]},
+      editions:[[g,'The rubric on pp. 24–25, then the child on pp. 34–37. For each double page the left side is Syriac, the right Latin.','page=50'],[e,'For the English reader. Compare four accounts of the child at church in chapter 1.','page=25'],['serughAbb','The scholarly book framing the poem, with more records of the Life.']]},
     'edessa-chronicle':{title:siege,by:witness,genre:'Testimony',scope:'An account of famine and war · early sixth century',
       note:'One of the surest traces of the poet is in a book on a completely different subject. Look first at the chronicler’s misgivings about the commission in I–V. By LIV, even the number of measures of wheat is worth setting down.',
       editions:[['serughLiverpool','For study, look for the Liverpool translation in a library.'],[y,'Older English, searchable. Start at I with the letter from Sergius.','C1']]},
     'serugh-table':{title:meal,by:name,genre:'Own words',scope:'Sharing a meal · Syriac and English',
       note:'What difference does it make where the congregation eats? Set beside the sermon about stepping out into the market, these poems take up the work of giving praise at a common meal.',
       editions:[[p,'Childers for the Syriac text and translation. See the publisher’s description before ordering.']]},
-    'serugh-christ':{title:'Christ · Chalcedon and Beyond',by:'Mark DelCogliano, ed.',genre:'Own words',scope:'Cambridge anthology · chs. 14–16 for Jacob of Serugh',
+    'serugh-christ':{title:'Christ · Chalcedon and Beyond',by:'Mark DelCogliano, ed.',genre:'Own words',scope:'Cambridge anthology · chapters 14–16 for Jacob of Serugh',
       note:'The three chapters give an unusual opportunity to move between the languages of symbol and dispute, between verse and a letter. Check the cautions in Brock’s dictionary entry on attribution before leaning too hard on the poem on the Council.',
-      editions:[[q,'Letter 14, tr. Aaron Michael Butts. Free summary. The letter itself needs access.'],[w,'Find chs. 14–16 at pp. 266–308 in a library copy. Translations by Jeanne-Nicole Mellon Saint-Laurent, Sebastian Brock and Aaron Michael Butts respectively.','page=5']]},
+      editions:[[q,'Letter 14, tr. Aaron Michael Butts. Free summary. The letter itself needs access.'],[w,'Find chapters 14–16 at pp. 266–308 in a library copy. Translations by Jeanne-Nicole Mellon Saint-Laurent, Sebastian Brock and Aaron Michael Butts respectively.','page=5']]},
     'serugh-time':{title:about,by:'George Anton Kiraz, ed.',genre:'Commentary',scope:'Studies of the poet in his world',
       note:'For several scholarly voices on the sixth century and a way into the research pursued in the Oxford study. If your question is how to approach a sermon whose occasion we do not know, begin with Forness.',
       editions:[['serughTime','The Gorgias collection, in print or electronic form.']]},
@@ -65,7 +65,7 @@ export default {
       second:{source:f,span:'Jubilee encyclical · the paragraph about 503',anchor:at('Many historians described his era'),cue:'Read the paragraph on the war with Persia. What has become of the chronicler’s cities in the Patriarch’s appeal to a people?'}}}
   },
   people:[{
-    id,name,dates:'c. 451 – 520 or 521',place:'Ḥawra and Batnan · northern Mesopotamia',century:6,region:'Middle East',setting:'Oriental Orthodox',community:church,
+    id,name,dates:'c. 451–520 or 521',place:'Ḥawra and Batnan · northern Mesopotamia',century:6,region:'Middle East',setting:'Oriental Orthodox',community:church,
     aliases:['Jacob of Sarug','Mar Jacob of Serûgh','Jacob of Batnae','Mor Jacob of Serugh','Yaʿqub of Serugh','Jacques de Saroug','Jacob of Serug','ܝܥܩܘܒ ܕܣܪܘܓ','يعقوب السروجي'],art:cup,
     states:['Poet','Priest','Bishop','Teacher'],themes:['Attention','Work','Eucharist','Scripture','Intercession','The Lord’s Prayer','Displacement','Baptism','Spiritual warfare'],
     recognition:[['Oriental Orthodox',f,church+' · 29 November. Patriarch Ignatius Aphrem II gives 519 for his consecration as bishop of Batnan and 521 for his death.'],['Catholic',c,'Syriac Catholic Church of Antioch · 29 November. The Patriarchate records the addition of the feast to its calendar by decree in 2016. Its Life gives December 518 and November 520.']],
@@ -113,7 +113,7 @@ export default {
       [g,'pp. 23–25 and 34–37. Assemani’s Latin, its limits and the missing lines. See in particular the note on v. 106.','page=62'],
       [e,'pp. 7–15. George’s identity and the accounts of Jacob’s gift.','page=19'],
       [c,'Life, second paragraph. See the words about the water, the angel and the boy’s return to his mother.'],
-      [e,'Chapter 1, §1.5, pp. 43–50. Set the survey of the Christological debate beside Brock’s judgement on the letters.','page=55'],
+      [e,'Chapter 1, section 1.5, pp. 43–50. Set the survey of the Christological debate beside Brock’s judgement on the letters.','page=55'],
       ['serughSupper','pp. 285–287. For the old editorial vocabulary turn back to p. 278. The second passage comes from Bedjan II, the first from III.']
     ]
   }]

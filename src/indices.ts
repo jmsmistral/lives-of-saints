@@ -1,4 +1,5 @@
 import {bookLives,books,extras,guides,lives,paths,people,personFor,reading,sources,stops} from '../content/library.ts'
+import {portraits} from '../content/portraits.ts'
 import {additionalStates,questions,subjectsByWord} from '../content/finding.ts'
 import type {Person} from '../content/model.ts'
 import {normal,query,rank,type Query} from './find.ts'
@@ -151,11 +152,11 @@ for(const {title,question,steps} of Object.values(paths)){
   }
 }
 const lifeIndex=people.map(p=>{
-  const fields=filters(p)
+  const fields=filters(p), {opening,legacy}=portraits[p.id]
   return {p,fields,names:[p.name,...p.aliases].map(normal),
     traits:normal([p.place,p.region,p.community,p.setting,...p.states,...p.themes,...subjects.get(p.id)??[],...fields.Tradition,...fields['State of life'],...fields.Practice].join(' ')),
     questions:[...questionsByPerson.get(p.id)??[]],
-    brief:normal([p.title,p.question,p.scene,p.discovery].join(' ')),
+    brief:normal([p.title,p.question,p.scene,p.discovery,opening,legacy].join(' ')),
     essay:normal([...p.sections.flat(),p.response].join(' '))}
 })
 export const facets=Object.keys(lifeIndex[0].fields).map(name=>{
@@ -278,7 +279,7 @@ function passageIndex(){
     const p=personFor(id), stop=stops[id],r=reading(id)
     const title=(lives[id]??extras[id]??stop.part).title
     const by=p?.name??books[stop.book].title
-    return {id,title,by,caption:normal(title),detail:normal([title,by,r.span,stop?.part.movement,p?.aliases.join(' ')].join(' '))}
+    return {id,title,by,caption:normal(title),detail:normal([title,by,r.span,stop?.part.movement,p?.aliases.join(' '),portraits[id]?.before,portraits[id]?.retelling,portraits[id]?.bridge].join(' '))}
   })
 }
 let passages:ReturnType<typeof passageIndex>|undefined

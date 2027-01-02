@@ -17,8 +17,8 @@ const boundaries:[number,number,number,string,string,string][]=[
 ]
 const maryGuide:GuidePart[]=boundaries.map(([start,page,minutes,movement,title,pause],i)=>{
   const end=(boundaries[i+1]?.[0]??42)-1
-  return {movement,title,pause,reading:{source:'kouli',minutes,span:'§§'+start+'–'+end+' · from p. '+page,anchor:'page='+(page+28),
-    cue:'Kouli translation in Holy Women of Byzantium. Find printed p. '+page+' (PDF '+(page+28)+'). Start at '+start+'. '+(end===41?'Read to the final Amen on p. 93.':'Stop just before §'+(end+1)+'.')+(start===17?' Explicit sexual content. Continue with the crowd outside the church in the next sitting if you prefer.':start===27?' A frank description of sexual desire and extreme bodily penance. Leave the bodily practices in the story.':'')}}
+  return {movement,title,pause,reading:{source:'kouli',minutes,span:'Sections '+start+'–'+end+' · from p. '+page,anchor:'page='+(page+28),
+    cue:'Kouli translation in Holy Women of Byzantium. Find printed p. '+page+' (PDF '+(page+28)+'). Start at '+start+'. '+(end===41?'Read to the final Amen on p. 93.':'Stop just before section '+(end+1)+'.')+(start===17?' Explicit sexual content. Continue with the crowd outside the church in the next sitting if you prefer.':start===27?' A frank description of sexual desire and extreme bodily penance. Leave the bodily practices in the story.':'')}}
 })
 
 export default {
@@ -26,7 +26,7 @@ export default {
     talbot:s('Holy Women of Byzantium · Ten Saints’ Lives in English Translation','Edited by Alice-Mary Talbot','Dumbarton Oaks, 1996. Byzantine Saints’ Lives in Translation 1. Paperback ISBN 9780884022480. The publisher links the digitised book under Internet Archive.','https://www.doaks.org/resources/publications/books/holy-women-of-byzantium'),
     talbotFile:s('Holy Women of Byzantium · Ten Saints’ Lives in English Translation','Edited by Alice-Mary Talbot','Dumbarton Oaks, 1996. Complete PDF via the publisher’s Internet Archive link. For an Arabic page number add 28 in the PDF.','https://archive.org/download/talbot-holy-women-of-byzantium/Talbot_Holy%20Women%20of%20Byzantium.pdf'),
     talbotReview:s('Holy Women of Byzantium · review','Kathryn M. Ringrose','The Medieval Review 97.09.05. For a discussion of the collection’s treatment of gender. For the bindings follow the publisher’s ISBNs.','https://scholarworks.iu.edu/journals/index.php/tmr/article/view/14532'),
-    kouli:s('Life of St. Mary of Egypt','Attributed to Sophronios of Jerusalem','Tr. Maria Kouli in Holy Women of Byzantium, ed. Alice-Mary Talbot, Dumbarton Oaks, 1996. Introduction pp. 65–69, Life pp. 70–93, §§1–41. Free PDF of the volume.','https://archive.org/download/talbot-holy-women-of-byzantium/Talbot_Holy%20Women%20of%20Byzantium.pdf'),
+    kouli:s('Life of St. Mary of Egypt','Attributed to Sophronios of Jerusalem','Tr. Maria Kouli in Holy Women of Byzantium, ed. Alice-Mary Talbot, Dumbarton Oaks, 1996. Introduction pp. 65–69, Life pp. 70–93, sections 1–41. Free PDF of the volume.','https://archive.org/download/talbot-holy-women-of-byzantium/Talbot_Holy%20Women%20of%20Byzantium.pdf'),
     maryO:s('Venerable Mary of Egypt',oca,'Lives of the Saints, 1 April. Extended devotional narrative, attributed here to Sophronius.','https://www.oca.org/saints/lives/2026/04/01/100963-venerable-mary-of-egypt'),
     theodO:s('Venerable Theodora of Alexandria',oca,'Lives of the Saints, 11 September.','https://www.oca.org/saints/lives/2026/09/11/102570-venerable-theodora-of-alexandria'),
     theodHymn:s('Theodora of Alexandria · Troparia and Kontakion',oca,'Hymns for 11 September.','https://www.oca.org/saints/troparia/2026/09/11/102570-venerable-theodora-of-alexandria'),
@@ -52,24 +52,24 @@ export default {
     theodora:{file:'theodAr.jpg',size:[939,625],title:'Theodora of Alexandria',maker:'Byzantine, attributed to Menas',date:'late tenth century',collection:'Menologion of Basil II, Vatican Library, Vat. gr. 1613, p. 29 · via Wikimedia Commons',licence:'Public domain',url:'https://commons.wikimedia.org/wiki/File:Theodora_of_Alexandria_%28Menologion_of_Basil_II%29.jpg',checked:'2026-12-26',alt:'Theodora stands alone with her palms turned upwards in front of a blue wall and red hangings.'}
   },
   people:[
-    {id:'mary-of-egypt',name:'Mary of Egypt',aliases:['Maria Aegyptiaca','Maria of Egypt','Mary the Egyptian','Μαρία η Αιγυπτία'],dates:'late antiquity · exact dates unknown',century:6,region:'Levant',place:'Alexandria, Jerusalem and the Jordan',setting:'Early',states:['Hermit','Penitent'],themes:['Desire','Freedom','Repentance','Intercession','Theotokos','Eucharist','Death','Discernment'],art:'maryKyiv',extended:true,
+    {id:'mary-of-egypt',name:'Mary of Egypt',aliases:['Maria Aegyptiaca','Maria of Egypt','Mary the Egyptian','Μαρία η Αιγυπτία'],dates:'Late antiquity · exact dates unknown',century:6,region:'Levant',place:'Alexandria, Jerusalem and the Jordan',setting:'Early',states:['Hermit','Penitent'],themes:['Desire','Freedom','Repentance','Intercession','Theotokos','Eucharist','Death','Discernment'],art:'maryKyiv',extended:true,
       recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 1 April. Its approximate date of 530 is traditional.'],['Eastern Orthodox','maryO','OCA · 1 April']],
       title:'When a song came back',scene:'In a dry riverbed a monk asks an old woman how she managed to eat in the wilderness. He has another question. What was it like to have changed her life so completely? This one she is afraid to answer.',
       question:'Could a decision made in an instant be quite real and still take seventeen years to reach the imagination?',
-      reading:{source:'kouli',span:'§§27–29 · pp. 85–86',anchor:'page=113',minutes:6,cue:'Open PDF page 113 and find 27, the question about years. Read through the account of the light and the help she received. Stop before the next question at 30. The account includes sexual desire and severe bodily penance. Attend to whom she remembers. Leave her bodily practices in the story.'},
+      reading:{source:'kouli',span:'Sections 27–29 · pp. 85–86',anchor:'page=113',minutes:6,cue:'Open PDF page 113 and find 27, the question about years. Read through the account of the light and the help she received. Stop before the next question at 30. The account includes sexual desire and severe bodily penance. Attend to whom she remembers. Leave her bodily practices in the story.'},
       sections:[
-        ['Before the river','In the Life, Mary leaves home at twelve, goes to Alexandria and later finds passage with pilgrims to Jerusalem. She describes her appetite for sex with an openness that she thinks will make her listener turn away. The title in this edition can make it sound as though we know her trade. In §18 she goes out of her way to say how often she refused payment. She names begging and spinning coarse flax as ways of staying alive.',
+        ['Before the river','In the Life, Mary leaves home at twelve, goes to Alexandria and later finds passage with pilgrims to Jerusalem. She describes her appetite for sex with an openness that she thinks will make her listener turn away. The title in this edition can make it sound as though we know her trade. In section 18 she goes out of her way to say how often she refused payment. She names begging and spinning coarse flax as ways of staying alive.',
         'At the feast of the Cross, other people pass freely through a doorway which repeatedly defeats her. Her understanding of the obstruction changes. Seeing an image of the Mother of God she asks to be allowed in, and makes a promise. She enters, venerates the Cross and sets out for the Jordan. She will carry the memory of that image much further than she can carry bread.'],
         ['Two kinds of memory','Bread brings back the fish of Egypt. A song no longer needs a singer to be present. The capacity that makes her vulnerable to a vanished world is also available for prayer. Mary stands again in imagination before the woman to whom she made her promise. She understands herself to have a real helper there.',
         'The author gives the struggle in the desert the same number of years as the life in Alexandria. It is a literary shape worth noticing before we treat the numbers as a chronology. Her claim is more unsettling than a tidy timetable of improvement. Old desires can return with force where grace is already at work. She recalls a light and a deep quiet. The bodily blows and long privations belong to this severe narrative. They are unsafe models of how to meet an unwanted thought.'],
         ['A person with a name','In time the woman who has seemed to need almost nothing asks the priest for what he alone in this story can bring, the body and blood of Christ. The monk is so taken with the sight of her crossing the water that she has to remind him what he is carrying. For all her solitude, her hunger for Communion gives someone else an indispensable place in her life.',
-        'He goes home and realises he has never asked her name. Read until he can finally put it into a prayer. Then go back to §3 and listen to the question of the man who wondered whether anyone could still teach him.'],
+        'He goes home and realises he has never asked her name. Read until he can finally put it into a prayer. Then go back to section 3 and listen to the question of the man who wondered whether anyone could still teach him.'],
         ['Who remembered?','The author claims a chain of oral telling, ending in a community which held a service for her. The OCA follows the traditional attribution to Sophronios. Kouli shows why that attribution remains disputed, traces shorter related stories and judges even the existence of this individual impossible to establish securely. Our sixth-century grouping follows the calendar tradition. The much fuller Life probably belongs to the seventh. It is an extraordinarily precise witness to how Christians imagined repentance.']
       ],
       response:'Sit with the question Mary hesitates to answer. If someone has made a difficult change, how much of their history do you really need them to tell you?',
-      evidence:[['kouli','Introduction pp. 65–69. The authorship, the earlier stories and the problem of dates.','page=93'],['kouli','Her account, §§17–26. Read the details of her work before the journey.','page=108'],['kouli','The memory of songs, §§27–29 and note 55.','page=113'],['kouli','The river, Communion, the name and the account of transmission, §§33–41.','page=116'],['maryO','The Church’s narrative. For the same exchange find the question about a complete change.',webText('from such a complete change')]],
+      evidence:[['kouli','Introduction pp. 65–69. The authorship, the earlier stories and the problem of dates.','page=93'],['kouli','Her account, sections 17–26. Read the details of her work before the journey.','page=108'],['kouli','The memory of songs, sections 27–29 and note 55.','page=113'],['kouli','The river, Communion, the name and the account of transmission, sections 33–41.','page=116'],['maryO','The Church’s narrative. For the same exchange find the question about a complete change.',webText('from such a complete change')]],
       books:['mary-of-egypt','holy-women'],deeper:['mary-of-egypt','Read all forty-one sections. Keep two bookmarks, one for what Mary asks of Zosimas and another for what he had imagined he was going to find.'],next:['moses','An elder has to tell Moses what to do when even heroic effort leaves his desires in disarray.']},
-    {id:'theodora',name:'Theodora of Alexandria',aliases:['Theodore of Alexandria','Theodora the penitent','Theodora and the foster child','Theodora of Egypt','Θεοδώρα ἡ ἐν Ἀλεξανδρείᾳ'],dates:'fifth century in the tradition',century:5,region:'Egypt',place:'Alexandria and the monasteries to the west of the city',setting:'Early',states:['Married','Monastic','Carer','Penitent','Foster parent'],themes:['Repentance','Injustice','Parenthood','Mercy','Care at home','Prayer'],art:'theodora',extended:true,
+    {id:'theodora',name:'Theodora of Alexandria',aliases:['Theodore of Alexandria','Theodora the penitent','Theodora and the foster child','Theodora of Egypt','Θεοδώρα ἡ ἐν Ἀλεξανδρείᾳ'],dates:'5th century (traditional)',century:5,region:'Egypt',place:'Alexandria and the monasteries to the west of the city',setting:'Early',states:['Married','Monastic','Carer','Penitent','Foster parent'],themes:['Repentance','Injustice','Parenthood','Mercy','Care at home','Prayer'],art:'theodora',extended:true,
       discovery:'The Life of a penitent contains a small history of foster care. We can follow the story from scraps of papyrus to a printed English book, with quite different accounts of the final parting.',
       recognition:[['Catholic','mci','Byzantine Ruthenian calendar · 11 September'],['Eastern Orthodox','theodO','OCA · 11 September']],
       title:'Milk from the shepherds',scene:'The monks have been told that a brother is the father of a child. They hand over the infant and put the supposed father outside. The child has to be fed. Some shepherds living nearby can help.',
@@ -108,16 +108,16 @@ export default {
       evidence:[
         ['theodO','The denial, the shepherds and the final prayer.',webText('Once, the saint was sent to Alexandria')],
         ['prSafetyO','Orthodox Church in America on abuse in the family and society.'],
-        ['taGh','The questions at the door and the day’s work · §§3–4, pp. 416–418.','page=434'],
+        ['taGh','The questions at the door and the day’s work · Sections 3–4, pp. 416–418.','page=434'],
         ['taInterpretation','Julie Van Pelt on what goes unheard on the road · pp. 97–98.','page=115'],
-        ['taGh','The camels and the baby · §§10–12, pp. 427–429.','page=445'],
+        ['taGh','The camels and the baby · Sections 10–12, pp. 427–429.','page=445'],
         ['theodHymn','Two troparia, short hymns for the feast. Look for Tone 8.'],
         ['taImage','Genesis 1.26–27 · the image of God.','01001026'],
-        ['taGh','The porter · §8, p. 425. Compare the end of §11.','page=443'],
-        ['taGh','The farewell, the vision and the child at the door · §§18–20, pp. 435–437.','page=453'],
+        ['taGh','The porter · Section 8, p. 425. Compare the end of section 11.','page=443'],
+        ['taGh','The farewell, the vision and the child at the door · Sections 18–20, pp. 435–437.','page=453'],
         ['avStJohn','John 14.15–21 · the promise of the Spirit.','51014015'],
-        ['ta115A','Later Life · §17, col. 685. Compare the ending in §21.','page=376'],
-        ['taGh','The son’s name · §21, p. 438.','page=456'],
+        ['ta115A','Later Life · Section 17, col. 685. Compare the ending in section 21.','page=376'],
+        ['taGh','The son’s name · Section 21, p. 438.','page=456'],
         ['gold4','The last paragraph of the chapter, starting at the end of the seven years.','Theodora'],
         ['taPapy','The Louvre · AF 13525. See also AF 13526.'],
         ['taActs','Acta Sanctorum, September III · nos. 5–13, in Latin.',webText('DE S. THEODORA ALEXANDRINA')],
@@ -127,7 +127,7 @@ export default {
         ['taMs','Compare item 11 in part II · Pal. gr. 1, leaves 87r–101r.','PPN_Inhalt_11_Fasz_2-181876802X'],
         ['taAlb','On the portrait · attribution to Menas, by note 20.'],
         ['talbotReview','Kathryn Ringrose places the stories in the context of Byzantine expectations of women.'],
-        ['taGh','The rich man and the neighbours · §1, p. 414.','page=432']
+        ['taGh','The rich man and the neighbours · Section 1, p. 414.','page=432']
       ],
       books:['alexandrian','disguise','golden-legend','holy-women'],deeper:['alexandrian','Begin with the meeting on the road. Then take the Life from the start. Keep a place for the things that happen to the husband while the storyteller is attending to his wife.','theodora-road'],next:['felicity','Another woman must take over the care of a child in Carthage. The narrator has almost nothing to say about her.']}
   ]

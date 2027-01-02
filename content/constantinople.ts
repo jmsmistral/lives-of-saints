@@ -142,7 +142,7 @@ export default {
         ['chrV','Antioch, Anthusa and Libanius. Benedict places John’s birth about 349.'],
         ['chrO','The OCA places it about 347. See also the ordinations, the death, and the return of the relics in 438.'],
         ['nvExile','Barry on the contested succession and the choice of John · pp. 77–78','page=100'],
-        ['zbPages','Sermon on Matthew · §§2–4, pp. 311–313','page=339'],
+        ['zbPages','Sermon on Matthew · Sections 2–4, pp. 311–313','page=339'],
         ['nzLift','The rescue · Matthew 14.28–33','48014028'],
         ['nzCup','The bread · Matthew 26.26','48026026'],
         ['matt25','The refusal · Matthew 25.42–45','48025042'],
@@ -163,7 +163,7 @@ export default {
         ['zdSocChr','Eating alone · VI.4',webText('His reasons for not eating with others')],
         ['olyPal','XII · the cost of hospitality, pp. 98–99','p98'],
         ['olyPal','XIII · a fresh objection, pp. 111–112','C13'],
-        ['zyVol','Homily I on Eutropius · §§3–5, pp. 250–252','page=262'],
+        ['zyVol','Homily I on Eutropius · Sections 3–5, pp. 250–252','page=262'],
         ['zyFarag','A living ornament · p. 91','page=114'],
         ['avBethany','The woman and the host · Luke 7.36–39','50007036'],
         ['zyEnt','The effect on the hearers · PDF p. 19','page=19'],
@@ -183,13 +183,13 @@ export default {
         ['olyPal','XI · his feet, p. 96','p96']
       ],
       books:['matthew-50','golden-mouth','dialogue','eutropius','olympia','on-harm','wealth','meletius-antioch','antioch-discourses','antioch-jews'],deeper:['golden-mouth','Take a biographer to the disputed election and the charges against John. Keep the deacon’s question about dinner in mind.'],next:['olympias','Meet the woman who provided the barley bread. When she is accused of burning down the church she has quite precise ideas about how a hearing ought to be conducted.']},
-    {id:'olympias',name:'Olympias the Deaconess',aliases:['Olympia','Olympiada','Olympiade','Olympias of Constantinople','Ὀλυμπιάς'],dates:'4th century – c. 410',century:5,region:'Asia Minor',place:'Constantinople, Cyzicus and Nicomedia',setting:'Early',states:['Widow','Deaconess','Founder','Exile'],themes:['Almsgiving','Freedom','Discernment','Wealth','Friendship','Illness','Exile','Hospitality'],art:'olympias',extended:true,
+    {id:'olympias',name:'Olympias the Deaconess',aliases:['Olympia','Olympiada','Olympiade','Olympias of Constantinople','Ὀλυμπιάς'],dates:'4th century–c. 410',century:5,region:'Asia Minor',place:'Constantinople, Cyzicus and Nicomedia',setting:'Early',states:['Widow','Deaconess','Founder','Exile'],themes:['Almsgiving','Freedom','Discernment','Wealth','Friendship','Illness','Exile','Hospitality'],art:'olympias',extended:true,
       recognition:[['Catholic','olyN','Roman Martyrology · Nominis lists a local feast on 25 July'],['Eastern Orthodox','olyO','OCA · 25 July']],
       discovery:'One bishop asked for her advice on running a church. In the company of another, a dying man, she had a last service to perform with her hands.',
       title:'Who is to judge the case?',
       scene:'After the fire in Constantinople the prefect asks Olympias why she burnt the church. He knows her record as a benefactor, he says. That gives her an opening.',
       question:'What can a woman who has given up her claim on a fortune still insist is owing to her?',
-      reading:{source:'olyHist',span:'chapter 24 · Olympias before the prefect',minutes:3,anchor:webText('Great fortitude was evinced'),cue:'Find the paragraph beginning with her fortitude. Read through her departure for Cyzicus. Stop before the account of the torture of Tigrius. Notice when the question changes.'},
+      reading:{source:'olyHist',span:'Chapter 24 · Olympias before the prefect',minutes:3,anchor:webText('Great fortitude was evinced'),cue:'Find the paragraph beginning with her fortitude. Read through her departure for Cyzicus. Stop before the account of the torture of Tigrius. Notice when the question changes.'},
       sections:[
         ['A proposal from the emperor','Palladius calls Olympias an orphan and says that her marriage lasted less than twenty months. The Orthodox Church in America’s Life puts her loss at the stage of betrothal. On the crucial next decision they agree. A second match was out of the question for her.',
           'In Palladius’s dialogue the emperor Theodosius has a candidate in mind. When she resists, her property is put in trust and even access to church is obstructed. Her reply as Palladius gives it has a dangerous edge of comedy. What a kindness to take this worry from her. Would he now give the money away to the poor? She might otherwise grow vain about the business of distributing it.'],
@@ -223,13 +223,13 @@ export default {
           'She has a hope for herself after death. If then she is free to speak before God, she means to use the freedom to plead for them. Remember the voice in the prefect’s court. What if there were a place where Olympias could plead a case for someone else with all the force she once needed for her own?']
       ],
       response:'Set the prefect’s second question beside the first. Where have you seen someone asked to prove loyalty in place of receiving a hearing?',
-      evidence:[['olyHist','VIII.9 and 22–24, gifts, fire and hearing'],['olyPal','XVI–XVII, the monks, marriage and charities','C17'],['olyLetter','Second letter in this selection, §§3–4, and fourth, §5'],['olyO','Betrothal, appointment, last years and commemoration'],['olyN','Widowhood and death about 410'],['zaSong','The address and the request, p. 3.','page=57'],['zaSong','What others had taken down, p. 13.','page=67'],['zaIntro','Norris discusses the date and audience on pp. xx–xxii.','page=20'],
+      evidence:[['olyHist','VIII.9 and 22–24, gifts, fire and hearing'],['olyPal','XVI–XVII, the monks, marriage and charities','C17'],['olyLetter','Second letter in this selection, sections 3–4, and fourth, section 5'],['olyO','Betrothal, appointment, last years and commemoration'],['olyN','Widowhood and death about 410'],['zaSong','The address and the request, p. 3.','page=57'],['zaSong','What others had taken down, p. 13.','page=67'],['zaIntro','Norris discusses the date and audience on pp. xx–xxii.','page=20'],
         ['olyPal','Nectarius and Optimus · XVII, p. 152','p152'],['olyPal','The women at the farewell · X, pp. 86–87','p86'],['olyPal','What he says about Arsacius · XI, pp. 90–91','p90'],['olyHist','VIII.24 · the two summonses',webText('Great fortitude was evinced')],
         ['zcPatrons','Mayer · Pentadia and Olympias, pp. 222–223','page=24'],gr(26,'Letter 9.4–5 · what is left to do'),['zcWidow','Luke 21.1–4','50021001'],scan(297,'Letter 12 · the servants and the room'),pg(599,'The comparison with a harbour'),['zcPatrons','Mayer · quoting her words and the parcel of medicine, p. 221 and note 51','page=23'],scan(293,'Letter 17 · medicine in the second column'),scan(296,'Letter 17 · conditions for writing again'),['zcOrder1','June 404 · the first letter on the road'],
-        ['zfLife','Life §§5–6 · houses, workshops and the first women, pp. 413–414','page=419'],['zfLife','Life §§7–8 · four ministries, bread and a single wall, p. 415','page=421'],['zfLife','Household and eyewitness · §15, p. 421','page=427'],
-        ['zfLife','Marina · §10, pp. 416–417','page=422'],['zfLife','The succession · §12, p. 418, note 2 continues on p. 419','page=424'],['zfPrinted','The claim in the longer text · col. 1249, at the foot','page=663'],
-        ['zfRiehle','The case for Sergia · abstract'],['zfReturn','The first fire and a rule of life · §§1–2, pp. 44–45','page=52'],['zfReturn','The crossing and the dream · §§4–6, pp. 46–47','page=54'],['syPs34','The line about the bones · Psalm 34.21','23034021'],
-        ['zfReturn','Asking forgiveness and asking to speak · §§15–16, p. 51','page=59'],['zfSergia','The work, with a link to its author'],['zfLife','Freedom to speak · §16, p. 422','page=428'],['ncPaul','Baptism into his death · Romans 6.3–5','53006003']],
+        ['zfLife','Life sections 5–6 · houses, workshops and the first women, pp. 413–414','page=419'],['zfLife','Life sections 7–8 · four ministries, bread and a single wall, p. 415','page=421'],['zfLife','Household and eyewitness · Section 15, p. 421','page=427'],
+        ['zfLife','Marina · Section 10, pp. 416–417','page=422'],['zfLife','The succession · Section 12, p. 418, note 2 continues on p. 419','page=424'],['zfPrinted','The claim in the longer text · col. 1249, at the foot','page=663'],
+        ['zfRiehle','The case for Sergia · abstract'],['zfReturn','The first fire and a rule of life · Sections 1–2, pp. 44–45','page=52'],['zfReturn','The crossing and the dream · Sections 4–6, pp. 46–47','page=54'],['syPs34','The line about the bones · Psalm 34.21','23034021'],
+        ['zfReturn','Asking forgiveness and asking to speak · Sections 15–16, p. 51','page=59'],['zfSergia','The work, with a link to its author'],['zfLife','Freedom to speak · Section 16, p. 422','page=428'],['ncPaul','Baptism into his death · Romans 6.3–5','53006003']],
       books:['olympias-life','sergia','olympia','dialogue','nyssa-song','on-harm','miller'],deeper:['olympias-life','Begin with the distance between two houses. Read the Life right through for the particular women who will have to make a home together when Olympias can no longer come back.','olympias-wall'],next:['juliana','Another woman has to decide what she can give away when other people in her household have a claim on her.']}
   ]
 } satisfies Batch

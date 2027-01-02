@@ -179,7 +179,7 @@ export function booksPage(state:BookState=emptyBooks(),interest=0){
       <div><h1>Books</h1><div class="books-for">Related to ${personLink(saint.id)}</div></div>
       ${link('books',icon('back')+' All books','under')}
     </header>`:`<header class="catalogue-heading">
-      <div><h1>Books</h1>${link('shelf','Print a shortlist from My Shelf '+icon('arrow'),'under')}</div>
+      <div><h1>Books</h1>${link('shelf/saved','Print a shortlist from My Shelf '+icon('arrow'),'under')}</div>
       <p>Read a Life, hear the saint’s own voice or stay with a whole book.</p>
     </header>
     <details class="borrow"><summary>If I can borrow only one book</summary>
@@ -250,14 +250,17 @@ export function searchPanel(q:string) {
   return (topicsFirst?topics+results:results+topics)||'<p>Nothing found. Try a shorter search.</p>'
 }
 
+export function guideAccess(id:string) {
+  const external=guides[id].filter(part=>!part.reading.local)
+  return [...new Set(external.map(part=>sources[part.reading.source].access))].join(' / ')
+}
 export function guideLength(id:string) {
   const parts=guides[id]
   if(!parts)return ''
   const minutes=parts.reduce((total,part)=>total+part.reading.minutes,0)
   const hours=minutes<240?Math.round(minutes/30)/2:Math.round(minutes/60)
   const total=minutes<90?minutes+' minutes':hours.toString().replace('.5','½')+' hours'
-  const access=[...new Set(parts.map(({reading:r})=>r.local?'Free here':sources[r.source].access))].join(' / ')
-  return parts.length+' sittings · '+access+' · About '+total
+  return [parts.length+' sittings',guideAccess(id),'About '+total].filter(Boolean).join(' · ')
 }
 function bookHeading(title:string,subtitleLang?:string) {
   const [main,...subtitle]=title.split(' · ')

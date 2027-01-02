@@ -47,7 +47,7 @@ export default {
   extras:{
     'symeon-page':september,
     edessa:{person:'ephrem',title:'Someone the donors can trust',note:'Palladius gets almost to the last word of this short chapter before he mentions anything the poet wrote.',
-      reading:{source:'laus',span:'The Lausiac History · XL, §§1–4',minutes:3,anchor:'C40',cue:'Read the whole chapter headed Ephraim. Stop before Holy Women. Where does shelter for the sick come from?'}}
+      reading:{source:'laus',span:'The Lausiac History · XL, sections 1–4',minutes:3,anchor:'C40',cue:'Read the whole chapter headed Ephraim. Stop before Holy Women. Where does shelter for the sick come from?'}}
   },
   people:[
     {id:'ephrem',name:'Ephrem the Syrian',aliases:['Ephraim','Ephraem Syrus','Ephrem of Nisibis','Ephrem of Edessa','Mar Aprem','Ephrem Syrus'],dates:'c. 306–373',century:4,region:'Middle East',place:'Nisibis and Edessa, Mesopotamia',setting:'Early',states:['Deacon','Poet','Teacher','Displaced'],themes:['Creation','Hunger','Prayer','Gratitude','Incarnation','Worship','Mercy','Hospitality','Displacement'],art:'ephrem',extended:true,

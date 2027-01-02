@@ -20,11 +20,11 @@ const sources={
   yrPriest:chapter('Leviticus 16','leviticus/16'),
   yrAltar:chapter('Exodus 30','exodus/30'),
   yrMarriage:chapter('Matthew 22','matthew/22'),
-  yrPerfection:s('Universal Perfection','Morwenna Ludlow','In Universal Salvation, Oxford University Press, 2000, ch. 3, pp. 77–112. DOI 10.1093/0198270224.003.0004. From the chapter abstract. Oxford may ask for verification or library access.','https://doi.org/10.1093/0198270224.003.0004','Uncertain','English',day),
+  yrPerfection:s('Universal Perfection','Morwenna Ludlow','In Universal Salvation, Oxford University Press, 2000, chapter 3, pp. 77–112. DOI 10.1093/0198270224.003.0004. From the chapter abstract. Oxford may ask for verification or library access.','https://doi.org/10.1093/0198270224.003.0004','Uncertain','English',day),
   yrBaghos:s('Reconsidering Apokatastasis in St Gregory of Nyssa’s On the Soul and Resurrection and The Catechetical Oration','Mario Baghos','Phronema 27.2, 2012, begins on p. 125. EBSCO record and abstract.','https://openurl.ebsco.com/contentitem/gcd%3A82482324','Preview','English',day),
   yrEternity:s('Heaven and Hell','Thomas Hopko','The Orthodox Faith, IV, Spirituality. The Kingdom of Heaven. Orthodox Church in America.','https://www.oca.org/orthodoxy/the-orthodox-faith/spirituality/the-kingdom-of-heaven/heaven-and-hell','Free','English',day),
-  yrHell:s('Hell','Catholic Church','Catechism of the Catholic Church, §§1033–1037. Vatican English text.','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_12/iv_hell.html','Free','English',day),
-  yrRaise:s('I believe in the resurrection of the body','Catholic Church','Catechism of the Catholic Church, article 11, §§988–991. Vatican English text.','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_11.index.html','Free','English',day),
+  yrHell:s('Hell','Catholic Church','Catechism of the Catholic Church, paragraphs 1033–1037. Vatican English text.','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_12/iv_hell.html','Free','English',day),
+  yrRaise:s('I believe in the resurrection of the body','Catholic Church','Catechism of the Catholic Church, article 11, paragraphs 988–991. Vatican English text.','https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_11.index.html','Free','English',day),
   yrEver:s('Eternal Life','Thomas Hopko','The Orthodox Faith, I, Doctrine and Scripture. The Symbol of Faith. Orthodox Church in America.','https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/the-symbol-of-faith/eternal-life','Free','English',day),
   yrFurnace:chapter('Malachi 3','malachi/3'),
   yrContents:s('Contents of Volume V','Philip Schaff and Henry Wace, eds.','Nicene and Post-Nicene Fathers, second series. 1917 reprint. See parts III, V and VI, and note 1 at the foot. PDF, about 72 MB.','https://archive.org/download/selectlibraryofn05scha/selectlibraryofn05scha.pdf','Free','English',day),
@@ -58,7 +58,7 @@ const sources={
 const art={
   waterBird:{file:'hero-whistle.jpg',size:[956,916] as [number,number],
     title:'A Bird made to whistle by flowing Water',maker:'Unnamed illustrator for Bennet Woodcroft’s edition of Hero of Alexandria',date:'1851',
-    collection:'The Pneumatics, fig. 14, pp. 29–30 · Project Gutenberg, from a HathiTrust copy. A comparison for the pipe in §37',
+    collection:'The Pneumatics, fig. 14, pp. 29–30 · Project Gutenberg, from a HathiTrust copy. A comparison for the pipe in section 37',
     alt:'Water pours from the jaws of a lion into a funnel in a sealed box. A pipe rises on the right through a flowering branch with a bird on it. The end of the pipe dips into a little cup.',
     licence:'Public domain',url:'https://www.gutenberg.org/cache/epub/77400/pg77400-images.html#Sec_14',licenceUrl:'https://www.gutenberg.org/ebooks/77400',checked:day}
 }
@@ -87,16 +87,16 @@ const science:Citation=['yrAuto','Ludlow’s suggestion of an automaton · see t
 const greek=(where:string,col:number):Citation=>['yrG',where+' · col. '+col,'page='+(6+Math.ceil(col/2))]
 function part(a:number,b:number,where:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
   return {work,source:'yrDialogue',anchor:'page='+(parseInt(where)+20),local:['resurrection',a-1,b-1],minutes,lead,cue,references,
-    span:'§§'+a+'–'+b+' · '+(where.includes('–')?'pp. ':'p. ')+where}
+    span:'Sections '+a+'–'+b+' · '+(where.includes('–')?'pp. ':'p. ')+where}
 }
 const confession:Citation=['anPhil','The tongue and the knee · Philippians 2.5–11','58002005']
 const eternity:Citation=['yrEternity','Hopko on response to God’s love']
-const finality:Citation=['yrHell','Catechism, §§1033–1037 · refusal, freedom and intercession']
+const finality:Citation=['yrHell','Catechism, paragraphs 1033–1037 · refusal, freedom and intercession']
 const ludlow:Citation=['yrPerfection','Ludlow’s case for universal salvation · abstract']
 const baghos:Citation=['yrBaghos','Baghos on hope, virtue and freedom · abstract']
 const all:Citation=['anCor15','The last enemy · 1 Corinthians 15.20–28','54015020']
 const faith:Citation=['geGain','Which remains? · 1 Corinthians 13.8–13','54013008']
-const returns:Citation=['yrRaise','The raising of the dead · Catechism, §§988–991']
+const returns:Citation=['yrRaise','The raising of the dead · Catechism, paragraphs 988–991']
 const east:Citation=['yrEver','What is meant by eternal life? · The Orthodox Faith, vol. I']
 const wheat:Citation=['yrMan','The parts of the plant · XXIX.3',webText('the whole form of the plant is potentially included')]
 const wings:Citation=['yrTeam','How the soul loses its wings · Phaedrus',webText('the imperfect soul, losing her wings')]
@@ -115,7 +115,7 @@ const guide:GuidePart[]=[
   {movement:bedside,title:'Someone to weep with',
     reading:part(1,7,'430–431',6,
       'Basil has died. Gregory goes to see the one person with whom he is sure he can speak of their brother. Before either says a word, he sees something which makes a second bereavement almost certain.',
-      'From the first sentence to the Teacher’s signal with her hand and her question. There are distressing images of injury to a dead body in §5. You can pass from the list of armour to the lamp in §6.',
+      'From the first sentence to the Teacher’s signal with her hand and her question. There are distressing images of injury to a dead body in section 5. You can pass from the list of armour to the lamp in section 6.',
       paul,voice,['yrGrief','Boersma on the driver and the reins'],greek('The journey to his sister',12)),
     pause:'Gregory has asked for very little. A pair of eyes as wet as his own. Where in this first page could Macrina have given him what he came for? Is there a moment when she does?',
     skip:[work+'-6','For six visits to the bedside, go next to the doctor’s fingers on a wrist. In between, Gregory will ask to be given reasons to hope.']},
@@ -192,7 +192,7 @@ const guide:GuidePart[]=[
   {movement:field,title:'More than one soul?',
     reading:part(51,53,'438–439',5,
       'A man thinks, desires and gets angry. If there is more to him than the mind that knows the distance of the moon, what has become of the Teacher’s fine definition?',
-      'Return to the definition in §26, then read from the list of things it leaves out to the decision to dispense with a chariot. Listen for the change in what will count as evidence.',
+      'Return to the definition in section 26, then read from the list of things it leaves out to the decision to dispense with a chariot. Listen for the change in what will count as evidence.',
       ['yrTeam','A difficult pair to drive · Phaedrus',webText('a pair of winged horses and a charioteer')],imago),
     pause:'By now we have seen a first-rate driver. She gave the reins a little play when her brother arrived. How completely can the Teacher set aside the story of the horses?'},
   {movement:field,title:'What the definition leaves out',
@@ -222,7 +222,7 @@ const guide:GuidePart[]=[
   {movement:field,title:'Two kinds of seed at one root',
     reading:part(68,70,'442–443',4,
       'Reason has given a persuasive account of a feeling which could be turned to good. Gregory wants to know where in the Gospel they can find it. The Teacher remembers some farm workers who would like to get on with the weeding.',
-      'Read Matthew’s story first. Then start at Gregory’s declaration of agreement. In the long sentence in §70 find the bad seed and carry it past the brackets to the farmer’s decision.',
+      'Read Matthew’s story first. Then start at Gregory’s declaration of agreement. In the long sentence in section 70 find the bad seed and carry it past the brackets to the farmer’s decision.',
       weeds,['scMatt13','Jesus explains who sows and what the field is · Matthew 13.37–43','48013037']),
     pause:'In Matthew, the field is the world. Here you could go to work on the entire field without leaving your room. What difference does that change of scale make to the danger of weeding?'},
   {movement:field,title:'If we could be rid of anger',
@@ -309,7 +309,7 @@ const guide:GuidePart[]=[
   {movement:love,title:'What clings to the rope',
     reading:part(118,121,'450–451',5,
       'If human beings bear God’s likeness, what draws them home should be sweet. The Teacher has to reckon with lives in which the very same pull could be agony. Her first image involves the recovery of bodies after an earthquake.',
-      'You may pass from §118 to §120, where a goldsmith is at work. Read through the rope encrusted with clay. In each comparison distinguish what the person pulling intends from the pain of being pulled.',
+      'You may pass from section 118 to section 120, where a goldsmith is at work. Read through the rope encrusted with clay. In each comparison distinguish what the person pulling intends from the pain of being pulled.',
       ['yrFurnace','The refiner · Malachi 3.2–3','47003002'],eternity),
     pause:'There is a moral danger in these images. A human being convinced of another’s need of purification could claim a terrible permission. Who in this argument can tell the gold from the alloy?',
     skip:[work+'-34','To pass over the discussion of torment, go on to what the Teacher means by liberty.']},
@@ -415,7 +415,7 @@ const guide:GuidePart[]=[
 
   {movement:which,title:'If I met myself',
     reading:part(180,184,'462',5,
-      'Grant the whole case, says Gregory. I am still afraid. His account of age, disease and disability uses words of revulsion. It also speaks of the abandonment and killing of infants. You can go straight from the first paragraph to §184.',
+      'Grant the whole case, says Gregory. I am still afraid. His account of age, disease and disability uses words of revulsion. It also speaks of the abandonment and killing of infants. You can go straight from the first paragraph to section 184.',
       'Begin at his protest and end at the question of recognising himself. Keep the two unwelcome alternatives in view. Read Kyle Stevenson’s account of what other people assume when they look at him.',
       marks,risen,access),
     pause:'Gregory brings a succession of people before his audience and assumes he knows what the audience will see. What could change in this argument if one of those people were given the next speech?',
@@ -509,7 +509,7 @@ export default {
         ['yrBehr','Behr’s 2023 edition and translation. The sample includes the preface on the title.','page=8'],
         ['yrContents','Look for H. A. Wilson under part III. The note at the foot explains who did the other translations.','page=17'],
         ['yrManW29','XXVIII on the two accounts of the soul. Follow the printed numbering. The web address is one ahead.'],
-        ['yrManW30','XXIX on a single beginning, with the example of the grain at §3. Again the address is one ahead.']
+        ['yrManW30','XXIX on a single beginning, with the example of the grain at section 3. Again the address is one ahead.']
       ]}
   },
   guides:{[work]:guide},
@@ -541,7 +541,7 @@ export default {
     'human-wheat':{person:'gregory-nyssa',title:'An impression in wax',
       reading:{work:'human-image',source:'yrImage',span:'XXIX.1–11 · pp. 420–422',local:['human-image',8,18],minutes:13,anchor:'page=440',
         lead:'Has a soul ever lived without a body? Gregory has just said no. It would be easy to tell a story about a body waiting for its occupant to arrive. In the first sentence he will refuse that story too.',
-        cue:'Through XXIX, from the clay figure to the kernels put into the ground. Follow the grain in §3 and the seal in §7. There is some very old physiology here. In each case ask what two things must have begun together.',
+        cue:'Through XXIX, from the clay figure to the kernels put into the ground. Follow the grain in section 3 and the seal in section 7. There is some very old physiology here. In each case ask what two things must have begun together.',
         references:[['yrManW30','XXIX · the complete chapter'],wheat,imago]},
       note:'We often tell the history of our minds and leave out the story of how our hands learned to move. Try telling a little of the second story. How far could you get without the first? Return to [a question about one man’s warmth](#/read/soul-and-resurrection-23).'}
   }

@@ -72,7 +72,7 @@ export default {
   },
   people:[{
     id:person,name:'Theophil of Sviatohirsk',aliases:['Fedya','Feodor Sharonin','Fyodor Sharonin','Fedor Sharonin','Theophilus of Svyatogorsk','Theophilos of the Holy Mountains','Theophil the Fool for Christ','Feofil Svyatogorsky','Федя','Феодор Шаронин','Феофил Святогорский','Феофіл Святогірський','Феофіл Шаронін'],
-    dates:'Died in 1868 according to the monastery',century:19,region:'Eastern Europe',place:'Sviatohirsk on the Donets, Ukraine',setting:'Eastern Orthodox',states:['Monk','Fool for Christ','Blacksmith’s assistant'],art:'fedGine',extended:true,
+    dates:'Died 1868 (according to the monastery)',century:19,region:'Eastern Europe',place:'Sviatohirsk on the Donets, Ukraine',setting:'Eastern Orthodox',states:['Monk','Fool for Christ','Blacksmith’s assistant'],art:'fedGine',extended:true,
     themes:['Holy folly','Manual labour','Obedience','Friendship','Silence','Discernment','Illness','The cross','Intercession'],
     recognition:[
       ['Eastern Orthodox','fedMinutes','Ukrainian Orthodox Church · local glorification authorised 8 May 2008, no. 38, decision 26, sixteenth name',synod],
@@ -129,8 +129,8 @@ export default {
       ['ioTobias','Two portraits at notes 16 and 17. The preface is dated 22 April 1915.','_ednref16'],
       ['ioMemoIntro','Merenkova on the manuscript and the man who wrote it.'],
       ['doroO','Dositheos in Palestine and his teacher. The reference to 19 February in Kovalevsky’s footnote.'],
-      ['dos389','The anonymous Life of Dositheos §§14 and 17. The repeated question and the beginning of the joke.'],
-      ['dos390','The explanation about shouting · end of §17.'],
+      ['dos389','The anonymous Life of Dositheos sections 14 and 17. The repeated question and the beginning of the joke.'],
+      ['dos390','The explanation about shouting · end of section 17.'],
       ['fedLight','Metropolitan Arseny on the smith’s blessing and the hot iron, 24 September 2008. A much later telling.',feast],
       ['ioPs118','Psalm 118.17 · the end of the verse.','23118017'],
       ['ioJohnLong','V · Fedya’s answer on Great Friday. The next paragraph gives the interval between the two deaths.',friday],

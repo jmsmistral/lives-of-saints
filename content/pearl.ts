@@ -20,7 +20,7 @@ export default {
       note:'An entire theology of knowing can fit in the palm of a hand. Start with the little exchange between the eye and the pearl. Which side of a pearl is its face? Stay with that question when Ephrem begins to speak of the Son. In Hymn 3 of the shorter selection, the poet makes whitening an image of conversion. We can take seriously the Ethiopian disciple’s joy and refuse that association of colour and worth.',
       borrow:'For a sustained reading choose Wickes, working from Edmund Beck’s critical edition of the Syriac. Read the hymns as words to be sung among people who disagree, one hymn a day. For a short visit read the two extracts in Benedict XVI, then the whole of the first Pearl hymn in Morris.',
       editions:[
-        ['syPearl','Seven hymns under one heading. The first, numbered 1 here, belongs near the end of the longer collection. Read §1, the first five paragraphs.',palm],
+        ['syPearl','Seven hymns under one heading. The first, numbered 1 here, belongs near the end of the longer collection. Read section 1, the first five paragraphs.',palm],
         ['ephV','Two short extracts within Benedict XVI’s teaching on Ephrem. De Fide 10.8–10 and On the Pearl 1.2–3.',ember],
         ['syOregon','For the numbering compare 81, starting at the palm of the hand. This teaching text has five hymns.'],
         ['syFaith','Wickes in electronic form. Choose this for the entire collection in English and an introduction.'],
@@ -34,8 +34,8 @@ export default {
         cue:'In the general audience begin at Benedict’s introduction to Ephrem’s two images of the Eucharist. Read both extracts. Stop at the indivisibility of the truth.'},
       note:'Begin with what a human mouth can do. Then open the hand. What is the difference between receiving Christ and claiming to have comprehended him? In [a boy’s vision](#/read/telneshe-2) something like a pearl is placed in his mouth. In [the visit of Bas](#/read/telneshe-9) a translator finds a coal.'},
     'ephrem-palm':{person,title:'How many faces?',
-      reading:{work,source:'syPearl',minutes:2,anchor:palm,span:'The Pearl · Hymn 1, §1',
-        cue:'Begin with the day the poet takes up the pearl. Stop after the last things seen in it, before the comparison with the ark in §2.'},
+      reading:{work,source:'syPearl',minutes:2,anchor:palm,span:'The Pearl · Hymn 1, section 1',
+        cue:'Begin with the day the poet takes up the pearl. Stop after the last things seen in it, before the comparison with the ark in section 2.'},
       note:'What has actually changed when he turns it in his hand? The poem can keep finding new things to see in a pearl and still say the first thing it said about the Son.'}
   }
 } satisfies Batch

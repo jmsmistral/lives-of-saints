@@ -33,7 +33,7 @@ const paths: Record<string,Path> = {
     intro:'A woman writes about the silence of God and sends the letter to someone who can reply. A biographer can turn the page and tell us how a long ordeal ended. Someone writing a letter from inside it cannot do that.',
     steps:[
       ['alphonsa-march','In Kerala, Alphonsa tries to account for a silence. Follow her enquiry into what she might have done wrong. When the search turns up nothing, is she any freer?'],
-      ['teresa','A woman who teaches prayer spends some of the time allotted to it watching the hourglass. Read §7 very slowly. Who can be counted upon to keep this friendship alive?'],
+      ['teresa','A woman who teaches prayer spends some of the time allotted to it watching the hourglass. Read section 7 very slowly. Who can be counted upon to keep this friendship alive?'],
       ['therese-night','Now take a question quite different from how to stay in the room. What if death takes you nowhere? Listen for the change from telling a story to praying for the company at the table.'],
       ['silent-answer','Take just the opening of Sophrony’s portrait of Silouan. Months of prayer, a cry of despair, a look which lasts a lifetime. What might we forget about the months if we knew the end in advance?'],
       ['silouan-hope','Years later Silouan reported a word about hell. The abbot of the Essex monastery begins at the other end of that saying. Read him for the relation between memory and hope. Leave this account of severe self-accusation aside if it would trouble you.']
@@ -83,7 +83,7 @@ const paths: Record<string,Path> = {
     art:'augustine',
     intro:'A man lies in bed wanting to get up and wanting to go on lying there. It will not do to call one of these the real man and be done with the other. Augustine knows what it is like to have made the very chains he wants broken.',
     steps:[
-      ['augustine','Begin in the middle of a conversation with God. In §11 Augustine gets as far as wondering whether the person who wants the old pleasures is really himself. What does he have to admit in the very next sentence?'],
+      ['augustine','Begin in the middle of a conversation with God. In paragraph 11 Augustine gets as far as wondering whether the person who wants the old pleasures is really himself. What does he have to admit in the very next sentence?'],
       ['dos-again','Watch a carer get up off the floor. Notice that God’s help is spoken of in the future. How much of that future does the story of the next outburst allow us to see?'],
       ['garden','Return to Augustine, this time under the fig tree at the end of Book VIII. Look at the word Augustine finds for what comes into his heart when he stops reading. What can he tell Monica now?'],
       ['mary-of-egypt','Mary has already crossed the Jordan. At the old monk’s insistence she goes back in memory to what came with her. What does it cost to remember a song? The account includes severe bodily penance.'],
@@ -110,11 +110,11 @@ const paths: Record<string,Path> = {
     intro:'Just before Communion the people hear themselves called holy. The choir answers that one alone is holy. A Greek bishop found a way into this exchange by telling a story about his own hand.',
     steps:[
       ['iakovos','Paul looks back over twenty years of friendship with Iakovos. Listen for the words of the Liturgy. Read them again in the service book. What do the people stand to receive from the one person the choir calls holy?'],
-      ['panel','Take Paul’s astonishing claim about becoming God back to Alexandria. In §14 of Athanasius, who is the Image and who is made in his likeness? Let the picture help with §54.3. Notice which way the inheritance passes.'],
+      ['panel','Take Paul’s astonishing claim about becoming God back to Alexandria. In section 14 of Athanasius, who is the Image and who is made in his likeness? Let the picture help with section 54.3. Notice which way the inheritance passes.'],
       ['mountain','You might expect the light on two faces to mean much the same thing. In a sermon on the Transfiguration, Gregory Palamas distinguishes the case of Moses from that of Christ. Now see what happens to the eyes of the disciples.'],
       ['palamas','Follow Gregory through an ordinary week of prayer before reading the Orthodox account of the dispute. On his understanding of theosis, or deification, the creature can never grasp the Creator’s essence. Why does it matter so much to him that the divine energies, God at work, are themselves uncreated?'],
       ['dijon','Come indoors on a Sunday in Dijon. Elizabeth is reading Paul the Apostle. She thinks her sister is particularly well placed to understand adoption. What can Guite learn from the weight of a child in her arms?'],
-      ['dijon-grace','Read two Catholic accounts of the gift Elizabeth is writing about. In §1997 follow the work of Father, Son and Spirit in Baptism. Does the warning about experience in §2005 trouble you after the sermon on the mountain? Look closely at what Joan is being asked to certify about herself.'],
+      ['dijon-grace','Read two Catholic accounts of the gift Elizabeth is writing about. In paragraph 1997 follow the work of Father, Son and Spirit in Baptism. Does the warning about experience in paragraph 2005 trouble you after the sermon on the mountain? Look closely at what Joan is being asked to certify about herself.'],
       ['dijon-prayer','Go back to the previous November. Elizabeth asks the Father to see his Son when he looks at her. How far does she dare to take the analogy with the Incarnation? Read as far as her last address to the Three.']
     ],
     together:{

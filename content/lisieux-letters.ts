@@ -116,7 +116,7 @@ export default {
       source:'lsApril',span:'6 April · third entry',minutes:2,
       anchor:webText('how we should never pass judgments'),
       cue:'Read item 3 only. The bell rings twice. Stop at the sentence about merit, before 7 April. The French has branches for the Christmas crib where the English has trees.',
-      references:[['lsWords','Paroles retrouvées, 6 April, 1. This is the same anecdote.'],['lsWhose','Langlois, §§5–8 on the history of the surviving copy.',webText('The yellow notebook was written')],['lsWhoseFr','Langlois, original French · §8',webText('Le carnet jaune a été rédigé')]]},
+      references:[['lsWords','Paroles retrouvées, 6 April, 1. This is the same anecdote.'],['lsWhose','Langlois, paragraphs 5–8 on the history of the surviving copy.',webText('The yellow notebook was written')],['lsWhoseFr','Langlois, original French · Paragraph 8',webText('Le carnet jaune a été rédigé')]]},
       note:'Who is the slowest person here? Three women know the answer. How many know why? It takes very little time for one sister to make a judgement. It took considerably longer for the account of her mistake to reach us.'}
   }
 } satisfies Batch

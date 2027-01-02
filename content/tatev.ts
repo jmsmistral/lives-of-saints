@@ -64,7 +64,7 @@ export default {
   extras:{
     'tatev-witnesses':{person:id,title:'When pupils wanted to leave',note:'Accounts of religious coercion including violence. Tovma, a pupil of Gregory writing long afterwards, gives one account. Hear also a Catholic Armenian, and Gregory himself. The three tellings differ.',
       reading:{source:read,span:'The assembly at Aprakunik · between [g39] and [30]',minutes:8,anchor:at('He summoned all clerics and laymen'),cue:'In the paragraph after [g39] read what follows the summons to the square. Stop before [30]. Who is speaking for the accused?',
-        second:{source:'tatevViolence',span:'Appendices I and II of the article',cue:'On the Oxford record, open the accepted manuscript. Read the English column in Appendix I. In II follow the account of the capture and flight of the students. Consult §6 for the historian’s judgement.'}}},
+        second:{source:'tatevViolence',span:'Appendices I and II of the article',cue:'On the Oxford record, open the accepted manuscript. Read the English column in Appendix I. In II follow the account of the capture and flight of the students. Consult section 6 for the historian’s judgement.'}}},
     'tatev-school':{person:id,title:'The last name on the list',note:'The witness gives Gregory two comparisons. At first, an orator. Now the saint associated with the conversion of Armenia. Read the list as far as the name of the author himself.',
       reading:{source:first,span:'pp. 50 and 51 · two excerpts',minutes:2,local:['tovma',2,3],cue:'Who is being taught here? Listen to the way Tovma refers to the teacher they have lost. For the rest of the school, read the longer English version.',
         second:{source:read,span:'From the arrival of the orphaned students to [41]',anchor:sons,cue:'Read through the final paragraph, in particular the subjects of the last classes at Metsop. The first pages of this History contain graphic accounts of violence.'}}},
@@ -88,7 +88,7 @@ export default {
         second:{source:job42,span:'Job 42:7–11',anchor:'22042007'+at('Job’s Restoration'),cue:'Who is corrected, who prays for whom, and who brings something to the house? Read right through to the meal.'}}}
   },
   people:[{
-    id,name,setting:'Oriental Orthodox',community:church,dates:'c. 1345 – 1409',century:15,place:'Tatev and Metsop · Syunik and the country north of Lake Van',region:'Armenia',
+    id,name,setting:'Oriental Orthodox',community:church,dates:'c. 1345–1409',century:15,place:'Tatev and Metsop · Syunik and the country north of Lake Van',region:'Armenia',
     aliases:['Grigor Tat‘ewac‘i','Gregory of Datev','Krikor Datevatzi','Grigor Tatevatsi','Xut‘lušah','Գրիգոր Տաթևացի','Գրիգոր Տաթեւացի','Teacher of the Armenians','Second Illuminator','Vardapet','Tovma of Metsop'],
     art:'tatevClass',states:['Monastic','Priest','Teacher','Writer'],themes:['Dreams','Discernment','Spiritual reading','Almsgiving','Freedom','Creation','Intercession','Visions','Providence'],
     recognition:[['Oriental Orthodox',feast,church+' · with John of Vorotan and fellow teachers on the third Saturday of Great Lent. See La Porta, p. xxx, for the movable observance.']],
@@ -139,7 +139,7 @@ export default {
       [datev,'Final two paragraphs on Gregory and first two on his teacher. The birth year differs by two years from La Porta’s 1344.',at('St. Gregory of Datev')],
       [v,'pp. xxv–xxvi, xxviii–xxix, especially notes 26 and 35. La Porta on union with Rome, the fate of converts, and the use of Latin sources.',page(26)],
       [read,'After [g39], up to [30]. The summons, imprisonment and punishments. Tovma’s next paragraph makes claims about divine vengeance.',at('He summoned all clerics and laymen')],
-      ['tatevViolence','§3 on three witnesses, the discussion of boiling as a recurring story, and §6. Appendices I–III print Gregory’s note, the Catholic Armenian account by Mkhitarich of Aparan and Tovma’s account with English translations.'],
+      ['tatevViolence','Section 3 on three witnesses, the discussion of boiling as a recurring story, and section 6. Appendices I–III print Gregory’s note, the Catholic Armenian account by Mkhitarich of Aparan and Tovma’s account with English translations.'],
       ['tatevCatalogue','p. 340, left. Jacob of Kolb and the rulers. The preceding Armenian starts on p. 339. See p. 329, no. 138, for the seventeenth or early eighteenth century hands.',page(356)],
       [v,'Ghazarian, pp. xiv–xvi on the sermonary as training for preachers, with the notices of other authors. The reference to famine just before Tovma’s description of the schools is graphic.',page(15)],
       [v,'VI · pp. 64–65 for the kinds of dreams and the uses of a prophecy, pp. 66–68 for the different kinds of famine.',page(97)],

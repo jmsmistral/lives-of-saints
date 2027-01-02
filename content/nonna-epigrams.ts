@@ -26,8 +26,8 @@ const sources={
   ne333:facsimile(333,'The address to the table, 44, comes first. Look for Sarah at the foot.','https://digi.ub.uni-heidelberg.de/iiif/2/cpgraec23%3A333.jpg/full/1200,/0/default.jpg'),
   ne334:facsimile(334,'From 52 to the sleep of Nonna, 60.','https://digi.ub.uni-heidelberg.de/iiif/2/cpgraec23%3A334.jpg/full/1200,/0/default.jpg'),
   ne335:facsimile(335,'From fear and joy, 61, to the first verses after the poems for Nonna.','https://digi.ub.uni-heidelberg.de/iiif/2/cpgraec23%3A335.jpg/full/1200,/0/default.jpg'),
-  neLegend:s('Empedocles','K. Scarlett Kingsley and Richard Parry','Stanford Encyclopedia of Philosophy, Spring 2026 edition. In §1, on his life and writings, see the different accounts of his end.','https://plato.stanford.edu/archives/spr2026/entries/empedocles/','Free','English',day),
-  neWine:s('Exposition on Psalm 8','Augustine of Hippo','§§1–3. Anonymous translator, Nicene and Post-Nicene Fathers, first series, VIII, 1888. Revised for New Advent.','https://www.newadvent.org/fathers/1801008.htm','Free','English',day),
+  neLegend:s('Empedocles','K. Scarlett Kingsley and Richard Parry','Stanford Encyclopedia of Philosophy, Spring 2026 edition. In section 1, on his life and writings, see the different accounts of his end.','https://plato.stanford.edu/archives/spr2026/entries/empedocles/','Free','English',day),
+  neWine:s('Exposition on Psalm 8','Augustine of Hippo','Sections 1–3. Anonymous translator, Nicene and Post-Nicene Fathers, first series, VIII, 1888. Revised for New Advent.','https://www.newadvent.org/fathers/1801008.htm','Free','English',day),
   nePress:s('Ψαλμὸς 8 · Psalm 8','Septuagint','The Septuagint online. Look for the heading, ὑπὲρ τῶν ληνῶν.','https://www.septuagint.bible/-/psalmos-8','Free','Greek',day),
   neMe:s('Epigram 8.69',speaker,'Anthologia Graeca. Compare the texts under GRC, FRA and ENG. The English is Paton’s.','https://anthologiagraeca.org/passages/urn%3Acts%3AgreekLit%3Atlg7000.tlg001.ag%3A8.69/','Free','Greek, French and English',day),
   neDaughter:chapter('Judges 11','judges/11')

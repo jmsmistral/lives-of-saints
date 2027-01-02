@@ -222,7 +222,7 @@ export default {
         second:{source:text,span:'Dedication, p. 357',anchor:page(383),cue:'Begin halfway down the page where the author undertakes the work. Go as far as his Amen, before the modern note on the facing page.'}}}
   },
   people:[{
-    id,name,dates:'c. 950 – c. 1003',century:11,setting:'Oriental Orthodox',community:monastery,region:'Armenia',place:'Narek · south of Lake Van, historic Vaspurakan, now in Turkey',
+    id,name,dates:'c. 950–c. 1003',century:11,setting:'Oriental Orthodox',community:monastery,region:'Armenia',place:'Narek · south of Lake Van, historic Vaspurakan, now in Turkey',
     art:hands,states:['Monastic','Priest','Teacher','Writer'],themes:['Watchfulness','Compunction','Repentance','Intercession','Poetry','Scripture','Grace','Visions','Resurrection'],
     aliases:['Grigor Narekatsi','Grigor Naregatsi','Grigor Narekats‘i','Gregory of Nareg','Գրիգոր Նարեկացի'],
     recognition:[['Oriental Orthodox',saint,monastery+' · among the Holy Translators at the joint feast that includes Nerses the Gracious.'],['Catholic',roman,'General Roman Calendar · optional memorial, 27 February. Doctor of the Church.']],
@@ -274,7 +274,7 @@ export default {
       [travel,'The actions of the priest in verse 31 and the final question in 36.','50010025'+at('There was a scholar of the law')],
       [enc,'The centenary, Armenian church leaders at the proclamation and the two prayers from the Narek. See also the paragraph on the obligation to remember.',here],
       [dioc,'The monastery and pilgrimage. Compare Hakobian’s photographs on p. 22, and Nersessian, p. 90. Accounts differ on the timing of its destruction.',ack],
-      ['steinCouncil','For a Catholic response to the claims about Jews in 72 C and 14 C. Read §4 to the end.'],
+      ['steinCouncil','For a Catholic response to the claims about Jews in 72 C and 14 C. Read paragraph 4 to the end.'],
       [text,'88 · B–C, pp. 304–305 and note 5. The directions for the future of his book, and the more distant future of his body.',page(330)],
       [text,'Postscript, p. 357. Distinguish what the brothers ask from the words of the translator on the next page.',page(383)],
       [text,'Introduction to the English edition, especially the description of MS 1568, the regard of his contemporaries and prayers 27 and 56.',page(11)]

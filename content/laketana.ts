@@ -34,7 +34,7 @@ export default {
     [b]:sequence(m,'Praying from head to foot',[
       ['Whose eyes?','pp. 1–3 · stanzas 1–12',5,'Read the short introduction and the first twelve stanzas. Turn to notes 1–9 on p. 8 as you go. There are already hands by the end of p. 3.','Does the poet want to see what she saw or to weep for a different reason? Notice the name Peter. It brings a second person into the poem.','page=1'],
       ['The wish to hear her voice','pp. 4–5 · stanzas 13–22',5,'Read from the elbows to the legs with notes 10–21 on pp. 8–9. In stanza 14 Marcian stands for the imperial power associated with the Council of Chalcedon.','In 19 the speaker puts a little speech into her mouth and asks her to say it aloud. What is he most afraid of losing?','page=4'],
-      ['Counting to ten','pp. 6–7 · stanzas 23–30',4,'Read from the knees through the praise of God. Finish the notes on p. 9. Stanza 29 attributes the Crucifixion to Jews collectively. Reject that accusation. For an explicit Catholic repudiation see Nostra aetate §4 in the study.','The poet counts her toes and remembers her clothing. When does the body begin to seem close enough to touch? Look once more at the first words, spoken before she appears.','page=6']
+      ['Counting to ten','pp. 6–7 · stanzas 23–30',4,'Read from the knees through the praise of God. Finish the notes on p. 9. Stanza 29 attributes the Crucifixion to Jews collectively. Reject that accusation. For an explicit Catholic repudiation see Nostra aetate paragraph 4 in the study.','The poet counts her toes and remembers her clothing. When does the body begin to seem close enough to touch? Look once more at the first words, spoken before she appears.','page=6']
     ])
   },
   extras:{
@@ -42,7 +42,7 @@ export default {
       reading:{source:a,span:'Prologue · p. 2, lines 16–33',anchor:'page=16',minutes:2,local:['walatta',0,1],cue:'Begin with the blessing over the bee’s work and stop where he has said what he can offer. The next animal is a donkey.'}},
     'walatta-meeting':{person:id,title:'What happened when they met?',note:'In a dispute about how to describe the friendship of two nuns, hear an Ethiopian scholar and one of the translators on the word for the coming of love. Do they appear to disagree as much at the end as they did at the beginning?',
       reading:{source:'walattaYirga',span:'pp. 158–159 · the verb for pouring',anchor:'page=32',minutes:6,cue:'Read the end of p. 158 and the first paragraph on p. 159. Stop before the next heading. Notice the passage in Joel.',
-        second:{source:'walattaKleiner',span:'pp. 45–46 · end of §3.3',anchor:'page=16',cue:'Start at the last two paragraphs on p. 45. Read through the reference to the joy of the meeting. Stop before §3.4.'}}},
+        second:{source:'walattaKleiner',span:'pp. 45–46 · end of section 3.3',anchor:'page=16',cue:'Start at the last two paragraphs on p. 45. Read through the reference to the joy of the meeting. Stop before section 3.4.'}}},
     'walatta-creed':{person:id,title:'At the altar',note:'Two present-day explanations of the Incarnation. Notice what the Ethiopian account says we can know from receiving Communion, and how the Catholic account names the one who suffers on the cross.',
       reading:{source:teach,span:'Part III · points 1–8',minutes:5,anchor:at(z),cue:'At point 6 read the meaning of Tewahedo. Go back to point 1 on absorption. Read on as far as the appeal to the Creed at 8d.',
         second:{source:'catechism',span:'Questions 88–89',anchor:at(chal),cue:'Begin at the Council of Chalcedon. Stop before the question about a human soul. Listen especially to the last sentence of answer 89.'}}},
@@ -51,7 +51,7 @@ export default {
         second:{source:m,span:'Stanza 21 and note 20',anchor:'page=5',cue:'Listen for the two names again. Turn to p. 9 for note 20.'}}}
   },
   people:[{
-    id,name,setting:'Oriental Orthodox',community:church,dates:'c. 1592 – 1642',century:17,region:'Ethiopia',place:'Lake Tana and the western borderlands · Ethiopia',
+    id,name,setting:'Oriental Orthodox',community:church,dates:'c. 1592–1642',century:17,region:'Ethiopia',place:'Lake Tana and the western borderlands · Ethiopia',
     aliases:['Wälättä P̣eṭros','Woletta Petros','Walatta-Petros','Welete Petros','Daughter of Peter','ወለተ ጴጥሮስ','ወለተ፡ጴጥሮስ','Wälättä Ṗeṭros'],
     art:'walattaMS',states:['Married','Parent','Monastic','Teacher'],themes:['Intercession','Friendship','Freedom','Grief','Scripture','Spiritual reading','Discernment'],
     recognition:[['Oriental Orthodox',f,'Ethiopian Orthodox Tewahedo Church · 17 Hedar in the Ethiopian calendar. Last notice before Hedar 18. Compare the account from Mahibere Kidusan.','page=150']],
@@ -96,14 +96,14 @@ export default {
       [dac,'Middle paragraphs. Waldəbba, questioning by the Jesuits, banishment, and where her companions followed her.',at('However, she soon fled')],
       [intro,'pp. 45–47. Her husband’s interventions, the reply to the local leaders and a second Life in miniature, of Ehetä Kristos.','page=45'],
       ['walattaYirga','pp. 158–159. The reading of their first encounter alongside Joel 2:28. See also pp. 140–148 on monastic life.','page=32'],
-      ['walattaKleiner','pp. 45–46, particularly the final paragraphs of §3.3.','page=16'],
+      ['walattaKleiner','pp. 45–46, particularly the final paragraphs of section 3.3.','page=16'],
       [e,'Last paragraph for her age, her annual commemoration and the closing prayer for intercession.',at('መታሰቢያዋም')],
       [a,'The bee on p. 2 and the audience on p. 3.','page=16'],
       ['walattaView','Volume with the 1912 title page. On p. 1, note the erasure in the manuscript.'],
       [intro,'pp. 18–20, including note 6 on the other witnesses to the author’s name. On pp. 25–26 Belcher makes the case for an early date for the poems, partly from the thefts.','page=18'],
       [f,'The bracketed line immediately above the doxology, at the end of 17 Hedar. Abba Sinoda is Shenoute.','page=150'],
       [m,'Notes 20 and 22 on her companions in the calendar and a double sense of the words about feet.','page=9'],
-      ['steinCouncil','For the end of the poem. Compare stanza 29 with §4 on the Passion and the rejection of collective guilt.']
+      ['steinCouncil','For the end of the poem. Compare stanza 29 with paragraph 4 on the Passion and the rejection of collective guilt.']
     ]
   }]
 } satisfies Batch

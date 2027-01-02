@@ -14,10 +14,10 @@ const nt='New American Bible, Revised Edition. US Conference of Catholic Bishops
 const extracts:Record<string,string>={moktsevai:'nnMok',nune:'nnChor',nouni:'nnDj'}
 const sources={
   nnMok:inWardrop('The Conversion of Georgia','Anonymous, Georgian','Passage relating to Nino in the MS. entitled ‘The Conversion of Georgia’ (Moktzevai Kart’hlisai), pp. 61–64.'),
-  nnChor:inWardrop(title,by,'Passage relating to Nino in the Armenian History of Moses of Chorene (ch. LXXXVI), pp. 65–66.'),
+  nnChor:inWardrop(title,by,'Passage relating to Nino in the Armenian History of Moses of Chorene (chapter LXXXVI), pp. 65–66.'),
   nnDj:inWardrop(d,'Armenian adaptation of the Georgian chronicles','Tr. F. C. Conybeare. Prefatory note and passages from chapters VIII–XI, pp. 67–88.'),
   nnGalFour:s('Galatians 4','Paul',nt,'https://bible.usccb.org/bible/galatians/4','Free','English','2026-12-27'),
-  nnDH:s('Dignitatis humanae','Second Vatican Council','Declaration on Religious Freedom, 7 December 1965. See especially §10, on the nature of faith.','https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html','Free','English','2026-12-27'),
+  nnDH:s('Dignitatis humanae','Second Vatican Council','Declaration on Religious Freedom, 7 December 1965. See especially paragraph 10, on the nature of faith.','https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651207_dignitatis-humanae_en.html','Free','English','2026-12-27'),
   nnRapp:s('The Conversion of K’art’li · The Shatberdi Variant, Kek.Inst. S-1141','S. H. Rapp and P. C. Crego','Le Muséon 119.1–2 (2006), pp. 169–226. DOI 10.2143/MUS.119.1.2011772. Peeters, abstract and first-page preview.','https://poj.peeters-leuven.be/content.php?id=2011772&url=article','Preview','English','2026-12-27'),
   nnArak:s(title+' · II.86',by,'Parallel text of the chapter in the concordance of the '+team+'. English adapted from the translation of Robert W. Thomson. Use 86:7 to check the object of the king’s promise.','https://arak29.org/khorenatsi_new/book/tKhor2_86.htm?wid=1982','Free','Armenian and English','2026-12-27'),
   nnAboutAr:s('About the concordance',team,'The team’s account of the English text and credits for work on the concordance, 2022.','https://arak29.org/khorenatsi_new/book/about.htm','Free','English','2026-12-27'),

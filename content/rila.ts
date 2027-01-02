@@ -16,7 +16,7 @@ export default {
   sources:{
     [r]:s(life,group,'Bulgarian Orthodox Church. English narrative, translator uncredited. Closely parallels Euthymius, with additions. Several misprints.','https://rilskimanastir.org/en/st-john-of-rila/zhitie-na-sv-ioan-rilski/'),
     [n]:s('Златна христоматия на България · Golden Chrestomathy of Bulgaria I','Bulgarian anthology, various authors','Anthology 2025. In both Lives the translator is credited as Кл. Иванова, pp. 413 and 615. National Library PDF, about 13 MB.','https://www.nationallibrary.bg/www/wp-content/uploads/2025/10/ZLATNA-HRISTOMATIJA-2025-Kn-1-Antholog.pdf','Free','Bulgarian'),
-    [l]:s('The Portrayal of Peter in Mediaeval Sources','Mirosław J. Leszka','Part three, chapter I, §2.3, especially pp. 421–424. University of Łódź Press. DOI 10.18778/8142-115-7.19. Includes an English passage from the Folk Life.','https://www.press.uni.lodz.pl/index.php/wul/pl/catalog/download/1057/5323/3008?inline=1'),
+    [l]:s('The Portrayal of Peter in Mediaeval Sources','Mirosław J. Leszka','Part three, chapter I, section 2.3, especially pp. 421–424. University of Łódź Press. DOI 10.18778/8142-115-7.19. Includes an English passage from the Folk Life.','https://www.press.uni.lodz.pl/index.php/wul/pl/catalog/download/1057/5323/3008?inline=1'),
     rilaO:s('Repose of Venerable John, Abbot of Rila',oca,'Lives of the Saints · 18 August','https://www.oca.org/saints/lives/2026/08/18/102336-repose-of-venerable-john-abbot-of-rila'),
     rilaBg:s('България чества празника на своя небесен покровител','Bulgarian Patriarchate','Feast announcement for 19 October, issued 18 October 2016.','https://bg-patriarshia.bg/news/bulgaria-chestva-praznika-na-svoya-nebesen-pokrovitel','Free','Bulgarian'),
     rilaFall:s('Св. патриарх Евтимий Търновски','Bulgarian Patriarchate','Life of Patriarch Euthymius. On the siege and the fall of the city, find 1393.','https://bg-patriarshia.bg/sv-patriarh-evtimii','Free','Bulgarian'),
@@ -38,8 +38,8 @@ export default {
       note:'Use Ivanova for the text by the patriarch. The free English story shares his extraordinary account of the meeting on the mountain, with the correspondence. Its ending takes us well beyond his time. Allow for rough English and an error of date at the very end.',
       editions:[[r,'Read all of the monastery’s version from the opening appeal to the final Amen. It does not name an author or translator.'],[n,'Пространно житие на Свети Иван Рилски, Bulgarian by Kl. Ivanova, pp. 608–615 with notes to p. 617. For the letters go to pp. 612–613.',p(608)]]},
     [w]:{title:roman,by,genre:'Commentary',scope:'Spiritual instructions in the voice of the founder · date and authorship disputed',
-      note:'For the place of solitary prayer within the common life, choose Iliev, §§10–17. Read his historical introduction, particularly the note about the chain of copies, before turning to Nikolova. A signature in a copy cannot tell us whose hand wrote an original.',
-      editions:[[i,'Read from the note before §1 to the signature after the date. Then turn to note 1 on the introduction.'],['rilaDuj','For Bulgarian, read through the date and the next line.'],['rilaDumb','If borrowing, ask for volume I, no. 6. The link describes the set.'],['rilaNikolova','Read the last page for the case against authenticity.',p(23)]]},
+      note:'For the place of solitary prayer within the common life, choose Iliev, sections 10–17. Read his historical introduction, particularly the note about the chain of copies, before turning to Nikolova. A signature in a copy cannot tell us whose hand wrote an original.',
+      editions:[[i,'Read from the note before section 1 to the signature after the date. Then turn to note 1 on the introduction.'],['rilaDuj','For Bulgarian, read through the date and the next line.'],['rilaDumb','If borrowing, ask for volume I, no. 6. The link describes the set.'],['rilaNikolova','Read the last page for the case against authenticity.',p(23)]]},
     [m]:{title:'Преподобни Йоан Рилски',by:novelist,genre:'Life',scope:'A modern Bulgarian narrative by an abbot of Rila',
       note:'The Patriarchate describes this as a literary Life with a particular interest in the obligations of a monk. For a library request use the author and title in the announcement. I have seen the announcement only.',
       editions:[['rilaZherev','Published by decision of the Holy Synod. The notice identifies a short biography of the author at the end.']]}
@@ -62,10 +62,10 @@ export default {
   extras:{
     'rila-peas':{person:k,title:'An empty pod',note:'A gift that can be eaten only in the place where it grows. What exactly have these men received?',reading:{source:r,span:'The arrival and departure of the shepherds',minutes:3,anchor:webText(peas),cue:'Read from the shepherds grazing their flocks through the spread of the news to the villages. Stop at the end of the second paragraph.'}},
     'rila-gold':{person:k,title:'What a king needs gold for',note:'Read the advice to make himself accessible. Would it be good advice for the man sending the letter?',reading:{source:r,span:'The reply to Peter',minutes:3,anchor:webText(king),cue:'Read the paragraph from the acceptance of the food through the king’s habit of rereading the letter. Stop before the account of seven years.'}},
-    'rila-hands':{person:k,title:'Keeping the hermits fed',note:'These instructions come down under John’s name. Their date is disputed. Read for the sort of life they imagine, keeping track of who must work to make it possible.',reading:{source:i,span:'Testament · §§15–17',minutes:4,anchor:webText(work),cue:'In the English translation begin at §15 and go through the quotation about angels at the end of §17. Then return to the passage on prayer. Who eats as a result of this work?'}}
+    'rila-hands':{person:k,title:'Keeping the hermits fed',note:'These instructions come down under John’s name. Their date is disputed. Read for the sort of life they imagine, keeping track of who must work to make it possible.',reading:{source:i,span:'Testament · Sections 15–17',minutes:4,anchor:webText(work),cue:'In the English translation begin at section 15 and go through the quotation about angels at the end of section 17. Then return to the passage on prayer. Who eats as a result of this work?'}}
   },
   people:[{
-    id:k,name:'John of Rila',aliases:['Ivan Rilski','Ioan Rilski','Ivan of Rila','Йоан Рилски','Иван Рилски'],setting:'Eastern Orthodox',dates:'c. 876 – c. 946',century:10,place:'Rila Mountains, Bulgaria',region:'Balkans',states:['Monk','Hermit','Abbot','Founder'],themes:['Solitude','Hospitality','Work','Jesus Prayer','Power','Poverty','Discernment','Food'],art:'rilaJohn',extended:true,
+    id:k,name:'John of Rila',aliases:['Ivan Rilski','Ioan Rilski','Ivan of Rila','Йоан Рилски','Иван Рилски'],setting:'Eastern Orthodox',dates:'c. 876–c. 946',century:10,place:'Rila Mountains, Bulgaria',region:'Balkans',states:['Monk','Hermit','Abbot','Founder'],themes:['Solitude','Hospitality','Work','Jesus Prayer','Power','Poverty','Discernment','Food'],art:'rilaJohn',extended:true,
     recognition:[['Eastern Orthodox','rilaBg','The Bulgarian Orthodox Church honours its patron on 19 October.'],['Eastern Orthodox','rilaO','The OCA keeps his repose on 18 August.']],
     discovery:'A little Bulgarian book of wonders makes a tsar and a hermit visible to one another without allowing them to meet. Its many tellers disagree about what passed between them.',
     title:'Two men bow',scene:'A king has set out to see a hermit. A wall of rock stops him. Two of his men can go on with a message. The king himself will have to find another way to see John.',
@@ -89,7 +89,7 @@ export default {
     ],
     response:'Think of someone whose time you value. Is there a way of receiving what they can freely give you, even if all you can see of them is the smoke?',
     evidence:[
-      [l,'§2.3, pp. 422–424. For the fear of the men read the judgement of the historian on p. 424. He calls attention to the severity of the ruler.',p(18)],
+      [l,'Section 2.3, pp. 422–424. For the fear of the men read the judgement of the historian on p. 424. He calls attention to the severity of the ruler.',p(18)],
       [n,'The Folk Life, pp. 410–411. The bread here is called a prosphora, a loaf of offering. For the textual background see pp. 412–413.',p(410)],
       [r,'The nine hunters and the half loaf. The narrator makes the comparison with the five thousand.',webText(hunters)],
       [l,'pp. 419–421. Leszka tentatively dates the Folk Life to the eleventh century. Other scholars place it in the twelfth. For the latter view see the Bulgarian anthology, p. 412.',p(15)],
@@ -99,7 +99,7 @@ export default {
       [n,'Euthymius, pp. 612–613. The fruit, the letter and the reply. For the date see Leszka, p. 420.',p(612)],
       [r,'From Peter’s departure to the use he makes of the written reply. The king is to be accessible. Compare the attention to injustice and to the poor.',webText(king)],
       ['rilaFall','A correction to the ending of the English Life. Tarnovo fell on 17 July 1393. For the transfer to Rila in 1469 see Institutional History C in the English Testament edition.',webText('На 17 юли 1393 г. пада Търново')],
-      [i,'The prefatory note, §§7–8 on the king and §§15–17 on work and prayer. For the manuscript claim see note 1 on the introduction.'],
+      [i,'The prefatory note, sections 7–8 on the king and sections 15–17 on work and prayer. For the manuscript claim see note 1 on the introduction.'],
       ['rilaDuj','For the Bulgarian formulation find Ръчната работа. The date and signature come after the instructions.'],
       ['rilaO','The unqualified attribution appears in the paragraph beginning five years before his end.',webText('Five years before his end he wrote')],
       ['rilaNikolova','pp. 144–166, especially the English summary on p. 166. Her argument concerns the details and chronology of the copyist’s note as well as the main text.',p(23)]

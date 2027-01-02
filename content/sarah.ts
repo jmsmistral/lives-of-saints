@@ -41,7 +41,7 @@ export default {
       reading:passage(3,4,'Sarah 4–5 · col. 420','Follow the two men from Pelusium through to the prayer about going from door to door.',2)}
   },
   people:[{
-    id,name,setting:'Oriental Orthodox',community:'Coptic Orthodox Church',dates:'usually placed in the 5th century',century:5,region:'Egypt',place:'Egypt',
+    id,name,setting:'Oriental Orthodox',community:'Coptic Orthodox Church',dates:'5th century (usual dating)',century:5,region:'Egypt',place:'Egypt',
     aliases:['Sarah of Scetis','Amma Sarah','Amma Sarra','Sara the Nun','Sarah the nun','Mother Sara','Σάρρα','سارة الراهبة'],
     art:'sarahBasket',states:['Monastic','Hermit','Teacher'],themes:['Almsgiving','Purity of heart','Discernment','Humility','Spiritual warfare','Remembrance of death','Hospitality'],
     recognition:[['Oriental Orthodox',c,'Coptic Orthodox Church · 15 Baramhat, the departure of Sarah the nun. See also the Lenten readings for 2021.']],

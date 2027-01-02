@@ -13,7 +13,7 @@ export const conversion:Record<string,Term>={
       'Leave the vigils in the story. Look for a task somebody would like to share. Take a turn, with their agreement. A demanding personal discipline needs guidance from someone who knows your health and responsibilities.'
     ],
     readings:['moses','syncletica-illness','peter-praise'],
-    sources:[['laus','XIX.8–11 on the night journeys, the injury and the answer of Isidore.'],['prAskT','The paragraph on the seed of the Holy Spirit and the turn to Galatians 6.',webText('But the growth is not automatic')],['prAscesis','Parts I and II, especially the account of baptism and the body.'],['prCascetic','§§2013–2015.'],['prGaudete','§§10–14 on the danger of copying an example indiscriminately.',webText('There are some testimonies that may prove helpful')]],
+    sources:[['laus','XIX.8–11 on the night journeys, the injury and the answer of Isidore.'],['prAskT','The paragraph on the seed of the Holy Spirit and the turn to Galatians 6.',webText('But the growth is not automatic')],['prAscesis','Parts I and II, especially the account of baptism and the body.'],['prCascetic','Paragraphs 2013–2015.'],['prGaudete','Paragraphs 10–14 on the danger of copying an example indiscriminately.',webText('There are some testimonies that may prove helpful')]],
     related:['fasting','labour','obedience'],themes:['Asceticism']
   },
   conscience:{
@@ -27,7 +27,7 @@ export const conversion:Record<string,Term>={
       'If the question has to be asked over and over before it feels safe to stop, set aside the exercise. Ask a regular confessor for guidance. The International OCD Foundation describes how repeated reassurance can become part of scrupulosity and how professional support and pastoral care can work together.'
     ],
     readings:['sales','anger','moses-basket','antony-wind','therese-apron'],
-    sources:[['devoutSFS','Part III, chapters 8 and 9. See the two examples of the judge.',webText('One of the excellent practices')],['prExam','The opening two paragraphs on preparation.'],['prConscience','§§1783–1785 on formation, Scripture and counsel.'],['prScruples','Repeated checking, the involvement of faith leaders and access to care.']],
+    sources:[['devoutSFS','Part III, chapters 8 and 9. See the two examples of the judge.',webText('One of the excellent practices')],['prExam','The opening two paragraphs on preparation.'],['prConscience','Paragraphs 1783–1785 on formation, Scripture and counsel.'],['prScruples','Repeated checking, the involvement of faith leaders and access to care.']],
     related:['repentance','confession','thoughts'],themes:['Conscience']
   },
   repentance:{
@@ -40,7 +40,7 @@ export const conversion:Record<string,Term>={
       'The Orthodox priest Steven Kostoff uses metanoia to distinguish the Christian change of direction from the familiar New Year’s resolution. The Catholic Compendium begins its account of interior penance with the heart being drawn by grace. Our own part can be as concrete as returning something we took. Where an approach from us would be unwelcome or unsafe, take counsel about a form of reparation that respects the other person’s freedom.'
     ],
     readings:['francis','moses-basket','dos-again'],
-    sources:[['frTest','Opening paragraph on p. 1. Keep the order of the verbs.'],['prOrthRepent','The move from resolutions to metanoia and the lifelong character of repentance.'],['catechism','Questions 300–301, interior penance and its expressions.',webText('What is interior penance')],['dictaActs','§1459 on making good the harm done.']],
+    sources:[['frTest','Opening paragraph on p. 1. Keep the order of the verbs.'],['prOrthRepent','The move from resolutions to metanoia and the lifelong character of repentance.'],['catechism','Questions 300–301, interior penance and its expressions.',webText('What is interior penance')],['dictaActs','Paragraph 1459 on making good the harm done.']],
     related:['conscience','compunction','confession'],themes:['Repentance']
   },
   compunction:{
@@ -67,7 +67,7 @@ export const conversion:Record<string,Term>={
       'Distinguish the sacrament from talking over one’s thoughts with an elder. In a monastery the same priest might do both. Ask a priest of your Church about preparation, frequency and Communion. No one needs to make a record of a confession here. A private note on a shared device can be read by someone else.'
     ],
     readings:['ioannikios','porphyrios','anger'],
-    sources:[['ioConfess','The three elements of penance and the place of Communion.'],['catechism','Questions 302–303 and 307–310, on the penitent, the priest and the effects of the sacrament.',webText('What are the acts of the penitent')],['dictaActs','§§1451, 1455 and 1459–1460.'],['prFreedom','Section 2 distinguishes direction outside the sacrament.']],
+    sources:[['ioConfess','The three elements of penance and the place of Communion.'],['catechism','Questions 302–303 and 307–310, on the penitent, the priest and the effects of the sacrament.',webText('What are the acts of the penitent')],['dictaActs','Paragraphs 1451, 1455 and 1459–1460.'],['prFreedom','Section 2 distinguishes direction outside the sacrament.']],
     related:['elder','conscience','repentance'],themes:['Confession']
   },
   discernment:{

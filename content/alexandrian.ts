@@ -47,7 +47,7 @@ const school='III · A place in the house'
 const pages=[414,415,416,418,419,421,423,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439]
 function life(a:number,b:number,minutes:number,cue:string,lead:string):Reading{
   const page=pages[a-1],end=pages[b]-1
-  const span=(a===b?'§'+a:'§§'+a+'–'+b)+' · '+(page===end?'p. '+page:'pp. '+page+'–'+end)
+  const span=(a===b?'Section '+a:'Sections '+a+'–'+b)+' · '+(page===end?'p. '+page:'pp. '+page+'–'+end)
   return {source:'taGh',work:guide,span,minutes,cue,lead,local:[guide,a-1,b-1],anchor:'page='+(page+18)}
 }
 const outside='alexandrian-10'
@@ -141,19 +141,19 @@ export default {
   guides:{[guide]:lifeGuide},
   extras:{
     'theodora-road':further('A husband asks to see his wife','Each of them speaks. Only one recognises the other. The story takes no longer to read than it might have taken them to pass each other.',
-      life(5,5,2,'Read the whole of §5 from the errand for oil to the angel’s explanation.','Theodora is living at a monastery in the clothing of a man. Her husband is still looking for her. The first words of the angel seem to have dropped out of the account.')),
+      life(5,5,2,'Read the whole of section 5 from the errand for oil to the angel’s explanation.','Theodora is living at a monastery in the clothing of a man. Her husband is still looking for her. The first words of the angel seem to have dropped out of the account.')),
     'theodora-wool':further('Something to keep the baby warm','She needs two things from the shepherds. Stay for the arrival of the stranger who knows what her husband once called her.',
-      life(12,12,2,'Read §12 from the handing over of the child to the disappearance of the figure that speaks.','Theodora and a baby have been put outside. The shepherds have sheep. The person who comes to her now is part of the author’s account of spiritual warfare.')),
+      life(12,12,2,'Read section 12 from the handing over of the child to the disappearance of the figure that speaks.','Theodora and a baby have been put outside. The shepherds have sheep. The person who comes to her now is part of the author’s account of spiritual warfare.')),
     'theodora-farewell':further('The child and the listeners','See how much the community is being trusted to do. Compare [the question about noble birth](#/read/theodora-birth) in the later telling.',
       life(18,18,3,'Read the whole farewell, through the change from speech to tears.','A dying woman gives a child a very severe rule of life. Leave the fasting and loss of sleep on the page. Children need food and rest, comfort and freedom to speak.')),
     'theodora-notice':further('The words above the portrait','Read through to the last line. Of the people who figure in the longer Life, who could be left out when there was so little room?',{
       source:'taVatP',minutes:2,span:'p. 29',local:['menologion',0,0],cue:'From the red heading to the top edge of the miniature. The large gold and red letter to the left begins the paragraph.',
       lead:'A brief commemoration for 11 September. It includes the discovery made when washing Theodora’s body. Look for the difference between the sin first named and the repentance that follows.'}),
-    'theodora-city':later('A city becomes a mother','A new opening. Before we hear of Theodora’s husband we meet a whole city that claims her as its child.',0,'Rewritten Life · beginning of §1 · col. 665',1,364,
-      'Read the first two sentences of §1. Compare the initial Z on leaf 87r.','The Greek and Latin are printed side by side. In the Vatican manuscript her name is in red above the story.'),
-    'theodora-birth':later('The question of good birth','A father speaks to his own son. Read this after [the words about being an orphan](#/read/theodora-farewell) in the earlier telling.',1,'Rewritten Life · §17 · col. 685',4,376,
+    'theodora-city':later('A city becomes a mother','A new opening. Before we hear of Theodora’s husband we meet a whole city that claims her as its child.',0,'Rewritten Life · beginning of section 1 · col. 665',1,364,
+      'Read the first two sentences of section 1. Compare the initial Z on leaf 87r.','The Greek and Latin are printed side by side. In the Vatican manuscript her name is in red above the story.'),
+    'theodora-birth':later('The question of good birth','A father speaks to his own son. Read this after [the words about being an orphan](#/read/theodora-farewell) in the earlier telling.',1,'Rewritten Life · Section 17 · col. 685',4,376,
       'From the gathering at the door to the death of Theodora.','The writer compares Theodora to a father while using the feminine form of the word for taking up the child. Set aside the prohibitions about sleep, accusation and obedience. No child owes silence about a wrong.'),
-    'theodora-grave':later('Why share a grave?','It takes the whole monastery to bury this couple. What persuades the brothers to put them together?',2,'Rewritten Life · §21 · col. 689',2,378,
+    'theodora-grave':later('Why share a grave?','It takes the whole monastery to bury this couple. What persuades the brothers to put them together?',2,'Rewritten Life · Section 21 · col. 689',2,378,
       'Read the last section in full, from the change in the sound of grief to the prayer that plays on her name.','Her husband has just seen Theodora again after a very long search. Here the writer allows her name to answer a question about reward.'),
     'theodora-disguise':further('A word a husband can miss','Julie Van Pelt compares a greeting on the road with a woman bending down to pick up a stone.',{
       source:'taInterpretation',work:'disguise',span:'Saints in Disguise · pp. 97–98',minutes:4,anchor:'page=115',cue:'On p. 97 find the paragraph with the words “ambiguous speech”. Read over the page through the observation about the angel’s warning. Notes 186 and 189 give the Greek.',

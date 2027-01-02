@@ -62,7 +62,7 @@ export default {
       'What does Bassus bring near the man first? It takes more than food to acknowledge the body of a Christian here. Compare the will of Bassus for his own community with [the judgment of Meletius](#/read/symeon-smith).'),
     'symeon-smith':section('Send for a smith',10,10,3,
       'An account of confinement and pain. Read for the exchange between Symeon and his visitor. Leave the chain and the tests of endurance to the story.',
-      'Read §10, the move to the summit, the conversation with Meletius and the detail he remembers about the leather.',
+      'Read section 10, the move to the summit, the conversation with Meletius and the detail he remembers about the leather.',
       'What has the mind already managed to do before Meletius arrives? It is Symeon who gives the instructions to the smith. [Look down the roads](#/read/symeon-rivers) as people begin to arrive.'),
     'symeon-rivers':section('The roads fill up',11,12,6,
       'The writer’s defence of a strange practice brings in the prophets of Israel. His language about the women in Hosea can wound. The comparison is his to defend.',
@@ -86,11 +86,11 @@ export default {
       'One man wants to know if this is a human being. Look what he has to see and what he has to be told. Now [listen to the people](#/read/symeon-ninth) who already know.'),
     'symeon-ninth':section('After the ninth hour',23,24,3,
       'The ninth hour falls about mid-afternoon. Listen for the way Theodoret places a craftsman and a beggar alongside one another.',
-      'Read §§23–24 through the return to conversation with God. These are §§25–26 in Price’s translation.',
+      'Read sections 23–24 through the return to conversation with God. These are sections 25–26 in Price’s translation.',
       'Read the last line about sunset aloud. Does the word conversation sound different now that you have heard what the afternoon was for? The very next sentences will [trouble the ear](#/read/symeon-honey).'),
     'symeon-honey':section('A finger dipped in honey',25,26,3,
-      'Theodoret’s approval of aggression towards other communities, especially Jews, has to be faced. See the note here. You can begin at the last paragraph, §26.',
-      'End with the writer’s petition on p. 18, above the notes. In Price the last two sections are §§27 and 28.',
+      'Theodoret’s approval of aggression towards other communities, especially Jews, has to be faced. See the note here. You can begin at the last paragraph, section 26.',
+      'End with the writer’s petition on p. 18, above the notes. In Price the last two sections are sections 27 and 28.',
       'Who needs prayer in this last sentence? What kind of knowledge of the future does that little word “if” allow the writer? [Read his first worry again](#/read/symeon-snow).')
   }
 } satisfies Batch
@@ -99,7 +99,7 @@ const scanAt=(pages:string):Citation=>[scan,'Lietzmann · p'+(pages.includes('�
 export const teledaNotes:Record<number,[string,string,Citation[]]>={
   1:['Two Gospels at the door','Try the blessings in Matthew and the blessings and woes in Luke. The boy needs a human being standing nearby to tell him what he might do with them. What has that person added to what was read?',
     [['doBeam','Luke 6.21 and 25','50006021'],['philMatthew','Matthew 5.4 and 8','48005004']]],
-  2:['The first petition','The one addressed already wills for everyone what the boy asks for himself. Hear the old prayer in the letter to Timothy. Keep it by you when someone else asks for a blessing in §14.',
+  2:['The first petition','The one addressed already wills for everyone what the boy asks for himself. Hear the old prayer in the letter to Timothy. Keep it by you when someone else asks for a blessing in section 14.',
     [['vatTimothy','1 Timothy 2.1–4','62002004']]],
   4:['Who ought to leave?','Listen to the superior alternate between reproof and appeal. The historian wants us to value the athlete’s strength. The house has to reckon with the effect of one person’s self-injury on the others. It is right to intervene for someone who is in danger.',
     [scanAt('3–4'),['syEstTh','Kitchen · Theodoret and the severity of the practices he reports']]],
@@ -111,7 +111,7 @@ export const teledaNotes:Record<number,[string,string,Citation[]]>={
     [scanAt('7–8'),['nn3Pdf','Theodoret on Iberia · Church History I.23','page=78']]],
   11:['The language of the prophets','A sign is supposed to awaken the hearer. The biblical image of a woman used to figure a people’s unfaithfulness needs care. It gives us no knowledge of her own account of the marriage. For the numbers in Ezekiel use the Greek Bible. Theodoret’s hundred and fifty days and quarters of hair make much better sense beside the Septuagint than beside the usual modern English text.',
     [['syIs20','Isaiah 20.2–4','29020002'],['syH1','Hosea 1.2','36001002'],['syH3','Hosea 3.1','36003001'],['syNETS','Iezekiel 4.4–6 and 5.1–2 · p. 950','page=5'],['syE4','Ezekiel 4.4–6','33004004'],['syE5','Ezekiel 5.2','33005002']]],
-  13:['How far will a blessing stretch?','In §13 Theodoret appeals to the very scale of the gathering to make his case. Here he has to admit what the crowd felt like. How near had people to get to the bishop to receive what the man on the lampstand had promised?',
+  13:['How far will a blessing stretch?','In section 13 Theodoret appeals to the very scale of the gathering to make his case. Here he has to admit what the crowd felt like. How near had people to get to the bishop to receive what the man on the lampstand had promised?',
     [scanAt('10–11'),['philMatthew','Matthew 5.15','48005015']]],
   14:['How much does Acts say?','In Luke the man takes his bed home. In Acts we hear what people hoped Peter’s shadow might do. Compare the bishop’s assurance here. Where does he think the power to do greater works comes from?',
     [['syL5','Luke 5.24–25','50005024'],['bgObey','Acts 5.15–16','52005015'],['avStJohn','John 14.12','51014012']]],

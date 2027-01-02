@@ -126,7 +126,7 @@ export default {
   },
   people:[{
     id,name:'Ioannikios of Sviatohirsk',aliases:['Ioanniki of Svyatogorsk','Ioanikkios','Trofim Averkiev','Trophimos','Іоанникій Святогірський','Иоанникий Святогорский','Timon','Ioannikiy'],
-    dates:'1823, according to the Life · died 1882',century:19,place:'Holy Mountains on the Donets, Ukraine',region:'Eastern Europe',setting:'Eastern Orthodox',states:['Monk','Priest'],art:'ioRiver',extended:true,
+    dates:'1823–1882 · birth year from the Life',century:19,place:'Holy Mountains on the Donets, Ukraine',region:'Eastern Europe',setting:'Eastern Orthodox',states:['Monk','Priest'],art:'ioRiver',extended:true,
     themes:['Discernment','Visions','Jesus Prayer','Hospitality','Care for the dying','Confession','Intercession','Spiritual reading','Illness','Eucharist'],
     recognition:[['Eastern Orthodox','ioFathers','Ukrainian Orthodox Church · glorified at Sviatohirsk in 2008 · no. 11 among the fathers'],['Eastern Orthodox','ioEng','Orthodox Church in America · 10 February']],
     discovery:'A man who ran away to a monastery on the strength of a dream. He had some very sharp advice for the women who came to him with stories of visions.',

@@ -27,7 +27,7 @@ const joint='The way in'
 const portion='My portion'
 function lines(a:number,b:number,columns:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
   return {source:'ynSermon',work,anchor:'page='+(Math.ceil(parseInt(columns)/2)+16),local:[work,a-1,b-1],minutes,lead,cue,references,
-    span:'Homily IV · '+(a===b?'§'+a:'§§'+a+'–'+b)+(columns.includes('–')?' · cols. ':' · col. ')+columns}
+    span:'Homily IV · '+(a===b?'Section '+a:'Sections '+a+'–'+b)+(columns.includes('–')?' · cols. ':' · col. ')+columns}
 }
 const guide:GuidePart[]=[
   {movement:limits,title:'The king’s pools',
@@ -98,7 +98,7 @@ const guide:GuidePart[]=[
     pause:'One drop of water could erase the contract. Here a whole surface closes over the letters. The pleasure of owning someone might disappear without a trace. What of the marks it left on the other person?'}
 ]
 
-const study:Citation=['ynMirrors','Two readings of the argument, and where to find the passages in Hall and Moriarty · §2 and notes 18–40','sec2']
+const study:Citation=['ynMirrors','Two readings of the argument, and where to find the passages in Hall and Moriarty · Section 2 and notes 18–40','sec2']
 const contract:Citation=['ynSermon','Image, auction, document · col. 665','page=349']
 export const saleNotes:Record<number,[string,string,Citation[]]>={
   0:['Who is confessing?','The book speaks in the voice of a king in Jerusalem. He reports what he tried. That these first-person verbs amount to a confession is the preacher’s reading of them. [Gregory of Nazianzus addressing his bereaved parents](#/read/brother-caesarius-9) has another use for the list.',
@@ -110,7 +110,7 @@ export const saleNotes:Record<number,[string,string,Citation[]]>={
   3:['Sale of an island','If the owner goes with the estate, what must go with the owner of the earth? The absurdity of the auction grows out of a very high estimate of what God gave in Genesis. Then comes a saying of Jesus which puts the auctioneer out of work.',
     [['syRock','What can you give in exchange? Matthew 16.26','48016026'],contract]],
   4:['What the contract can do','Gregory does not say that a slave who can destroy the paper has secured freedom. He turns to the buyer and asks him to produce his title. His objection would stand even if the document were safe and the purchaser kind. How a household would be changed, what a freed person would live on and who would guarantee their freedom are questions he leaves open.\n\nRead the names and the gaps in [the will of Gregory of Nazianzus](#/read/gregory-will-3). Look also at [the membership of Macrina’s household](#/read/life-of-macrina-2). Her brother is the preacher here. Sharing a table can change a life. It cannot by itself tell us someone’s legal status.',
-    [contract,study,['ntDw','The two Gregories read together · PDF pp. 3–5','page=3'],['ntMan','The girls in the will · §7, col. 392','page=202']]],
+    [contract,study,['ntDw','The two Gregories read together · PDF pp. 3–5','page=3'],['ntMan','The girls in the will · Section 7, col. 392','page=202']]],
   5:['A kingdom and a hell','Gehenna is a name for hell. Any listener who thinks of the judgement of God as the place where the two will finally be put in their separate classes is in for a shock. Both must answer there. It is the very name “master” which is under judgement already. Compare the other Gregory’s account of [how the names arose](#/read/gregory-affairs-3).',
     [['ynSermon','The last questions · col. 668','page=350'],study]],
   6:['Greater sins?','Gregory has called owning people an affront to God. Why does he speak as though he were now approaching something worse? Give the word “root” its force. As the king names his acquisitions the preacher tries to reach back to the desire that made him want them. There will be a second contract.',

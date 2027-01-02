@@ -38,7 +38,7 @@ const b=webText('Letter of Simeon Stylites to the emperor Leo')
 const broad:Citation=['syWrt12154','The first heading · item 149',a]
 const short:Citation=['syWrt12155','The other heading · item 153',b]
 const doubts:Citation=['syPCanon','The disputed texts · Подложные','part_20']
-const agreed:Citation=[chal,'The two churches speak together · §§3–4 and 8–9']
+const agreed:Citation=[chal,'The two churches speak together · Paragraphs 3–4 and 8–9']
 const page=(n:number):Citation=>['syTorPdf','Torrey · p. '+n,'page='+(n-251)]
 const lt=(n:number):Citation=>['syHilLet','Lietzmann · p. '+n,'page='+(n+622)]
 const springA:Citation=['syOtt87','Ott.gr.373 · 87v and 88r']
@@ -65,7 +65,7 @@ export default {
         ['syHilLet','Lietzmann’s conclusion at the turn of pp. 251–252.','page=873'],
         ['syEst','Robert Doran on the letter to Basil and the opposing tradition.'],
         ['syPCanon','For a modern argument about the whole group, see the section on spurious writings.','part_20'],
-        [chal,'A remarkable page to read after the second letter. See what can be said together about Christ in §§3–4 and what remains impossible in §8.']
+        [chal,'A remarkable page to read after the second letter. See what can be said together about Christ in paragraphs 3–4 and what remains impossible in paragraph 8.']
       ]},
     [spring]:{title:'The Lives of the Monks of Palestine',by:cyril,genre:'Life',art:'simeon',scope:'The Life of Euthymius, chapter 30 · three tellings of a reply',
       note:'An empress has a choice to make. She sends all the way to the pillar in Syria. In Cyril’s Life the man who can help her is living in the desert much nearer home. Stay to see what she decides to build there.',
@@ -77,7 +77,7 @@ export default {
         ['syCotAbout','The witnesses to Cyril. Compare the opening after the prologue with the one in Cotelier.'],
         ['syCotPdf','A later retelling, with Latin. Read the left column on p. 271.','page=311'],
         ['syEuthMeta','The Greek opening that identifies this later Life.'],
-        ['syKat','Searchable Greek. Find the spring near the end of the highlighted §83.',kath],
+        ['syKat','Searchable Greek. Find the spring near the end of the highlighted section 83.',kath],
         ['syNiceph','A third telling, in a church history. Begin near the end of the page.','page=25'],
         ['syTorPdf','Torrey retells the church historian’s account and gives his reasons for hesitation on the next page.','page=8']
       ]}
@@ -103,7 +103,7 @@ export default {
       'The writer of [the second letter](#/read/symeon-stone) promised evidence from his accusers. Here it is, apparently made to order. Yet the question this little document leaves us is real. Can astonishing gifts settle what a person says about Christ?',
       ['syWrt12154','Item 153 · leaf 201a',webText('A letter written by Alexander')],short,page(273)),
     'symeon-spring':{person,title:'The same water',
-      reading:{work:spring,source:'syOtt87',span:'§30 · the reply to Eudocia and her tower, with two later versions',local:['eudocia',0,3],minutes:4,
+      reading:{work:spring,source:'syOtt87',span:'Section 30 · the reply to Eudocia and her tower, with two later versions',local:['eudocia',0,3],minutes:4,
         lead:'Empress Eudocia is caught up in the division over Chalcedon. She has asked Symeon for counsel. In the Life of Euthymius the storyteller has a reason to make the answer point to his own hero. What survives here is a report of a reply.',
         cue:'Begin at the foot of 87v with Symeon’s reply. Read on to the building of the tower. Two later tellings follow here so that you can hear what happens to the spring.',
         references:[springB,longer,other,['syPCanon','Theodosius of Jerusalem and the reported answer · item 3','part_19']]},
@@ -136,9 +136,9 @@ export const eudociaNotes:Notes={
   0:['A woman in Simon’s place','Theodosius here is the churchman in Jerusalem who opposed Chalcedon. The harsh description belongs to the teller’s side of the dispute. Listen for someone else in the address to Eudocia. In Luke, Jesus speaks of wheat to Simon Peter, and prays that his faith may not fail. Who is charged with strengthening whom in the Gospel? Here a man named Simon gives a woman the words of reassurance.\n\nIn both these manuscripts of Cyril you can find τοῦ αὐτοῦ ὕδατος, “of the same water”. A person who has recognised the taste of the water might still miss the spring. In John’s Gospel what happens to the person who drinks?',
     [['syPCanon','The two sides and the report · item 3','part_19'],['syLk22','Luke 22.31–32','50022031'],springA,springB,['parumalaJohn','John 4.14','51004014'],['syWell','Psalm 36.10','23036010']]],
   1:['Building near the spring','A laura is a community of monks living for much of the time in separate cells. Notice what “near” asks of Eudocia. A journey, the means to build, a change of address. Now the tower belongs to the person asking for help. [In the story of the mother at the wall](#/read/stylite-6) what possibilities were open to the visitor?',
-    [springA,['syCyril','Price · Life of Euthymius 30'],['syCotPdf','The tower in the later Life · §84','page=311']]],
+    [springA,['syCyril','Price · Life of Euthymius 30'],['syCotPdf','The tower in the later Life · Section 84','page=311']]],
   2:['A different verb','In the first telling she has failed to recognise the spring. Here she passes it by. The later rewriting is associated with Symeon Metaphrastes, a different Symeon. You can identify it by the first line printed on p. 200 of this book. Compare it with the two catalogue entries. An old reference to the Life of Euthymius can lead you to either text.',
-    [longer,['syKat','Greek · end of §83',kath],['syCotPdf','First words of the Life · p. 200','page=226'],['syEuthMeta','Beginning of the rewriting'],['syCotAbout','Beginning of Cyril’s Life']]],
+    [longer,['syKat','Greek · end of section 83',kath],['syCotPdf','First words of the Life · p. 200','page=226'],['syEuthMeta','Beginning of the rewriting'],['syCotAbout','Beginning of Cyril’s Life']]],
   3:['My child','Nicephorus calls her “child”. In this account the water has lost the adjective “same”. Torrey’s English follows the church historian here, though he adds “close at hand”. A story about a decision to ask another person for counsel is now the setting for three slightly different ways of giving it. We cannot recover the words sent from the pillar simply by choosing the most beautiful.',
     [other,page(259),page(260)]]
 }

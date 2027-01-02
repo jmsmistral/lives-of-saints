@@ -1,4 +1,4 @@
-import {art, books, extras, lives, nameFor, origin, pairs, reading, sources, sourceHref} from '../content/library.ts'
+import {art, books, extras, lives, nameFor, origin, pairs, passageBooks, reading, sources, sourceHref} from '../content/library.ts'
 import type {Person, Reading, Citation} from '../content/model.ts'
 import {credits, licences, originals, textualNotes} from '../content/local.ts'
 import {flourish, icon} from './icons.ts'
@@ -8,7 +8,6 @@ export const esc=(s:unknown)=>String(s??'').replaceAll('&','&amp;').replaceAll('
 // Keep the arrow with the last word, even across a short mobile line.
 const withArrow=(label:string,dir:'arrow'|'external')=>label.replace(/[^ ]+$/,last=>`<span class="with-arrow">${last} ${icon(dir)}</span>`)
 export const arrowTitle=(text:string)=>withArrow(esc(text).replaceAll(' ·','&nbsp;·'),'arrow')
-// Keep the number with a short label, even when a title wraps.
 // Keep the full locator on a bookmark or a path step. On a page that
 // already names the work, only the part after that title is needed.
 export function afterTitle(span:string,title:string){
@@ -19,15 +18,17 @@ export function afterTitle(span:string,title:string){
     return (tail.includes('–')?'Verses ':'Verse ')+tail.slice(1)
   return span
 }
-export const locator=(s:string,title='')=>esc(afterTitle(s,title))
-  .replace(/(?:pp?\.\s*|§§?\s*)?\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
-  .replace(/\b(Letters?|Orations?|cols?\.|pp?\.) (?=\d|<span class="range">\d)/g,'$1&nbsp;')
+// Keep a unit with its number when a long title wraps.
+const referenceText=(s:string)=>esc(s)
+  .replace(/\b(letters?|orations?|chapters?|sections?|paragraphs?|cols?\.|pp?\.) (?=\d|[IVXLCDM]+\b)/gi,'$1&nbsp;')
   .replaceAll(' ·','&nbsp;·')
+export const locator=(s:string,title='')=>referenceText(afterTitle(s,title))
+  .replace(/\d{1,4}[a-z]?–\d{1,4}[a-z]?/g,'<span class="range">$&</span>')
 export const paras=(pp:string[])=>pp.map(p=>`<p>${esc(p)}</p>`).join('')
 // Editorial links to a reading, a book, a path step or a detail in an illustration.
 export const reflection=(pp:string[])=>pp.map(p=>'<p>'+editorialLine(p)+'</p>').join('')
 export function editorialLine(line:string){
-  return esc(line).replace(/\[([^\]]+)\]\(#\/((?:read|lives|books|practices|paths\/[a-z0-9-]+)\/[a-z0-9-]+|lives\/[a-z0-9-]+\/after)\)/g,(_,title,key)=>link(key,title,'passage-link'))
+  return esc(line).replace(/\[([^\]]+)\]\(#\/((?:read|lives|books|practices|paths\/[a-z0-9-]+)\/[a-z0-9-]+|read\/[a-z0-9-]+\/after)\)/g,(_,title,key)=>link(key,title,'passage-link'))
     .replace(/\[([^\]]+)\]\(#\/art\/([a-zA-Z0-9-]+)\)/g,(_,title,key)=>act('art',title,'passage-link',key,'aria-haspopup="dialog"'))
 }
 export const divider=`<div class="divider" aria-hidden="true">${flourish}</div>`
@@ -129,30 +130,51 @@ export function licenceLink(key:string){
   return licences[key]?ext(licences[key],originals[key]?.[0]==='grc'?'Greek text licence':'Licence','under'):''
 }
 
-export function sourceLinks(r:Reading) {
-  const key=r.local?.[0]
-  const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])} ${licenceLink(key)}</p></div>`:''
+function witnessesFor(r:Reading){
   const witnesses=new Map<string,Citation>()
   for(const ref of r.references??[])witnesses.set(JSON.stringify(ref),ref)
   if(r.local){
     const [file,from,to]=r.local
     for(let n=from;n<=to;n++)for(const citation of textualNotes[file]?.[n]?.[2]??[])witnesses.set(JSON.stringify(citation),citation)
   }
-  const further=witnesses.size?'<h3 class="kicker">For comparison</h3>'+citationList(witnesses.values()):''
+  return [...witnesses.values()]
+}
+export function sourceLinks(r:Reading) {
+  const key=r.local?.[0]
+  const local=key?`<div class="reference"><h3>Reading copy</h3><p>${esc(credits[key])} ${licenceLink(key)}</p></div>`:''
+  const witnesses=witnessesFor(r)
+  const further=witnesses.length?'<h3 class="kicker">For comparison</h3>'+citationList(witnesses):''
   return refEntry([r.source,afterTitle(r.span,sources[r.source].title)+'. '+r.cue],r.anchor)+(r.second?refEntry([r.second.source,r.second.span+'. '+r.second.cue],r.second.anchor):'')+local+further
 }
 export function recognition(p:Person){
   const groups=new Map<string,string[]>()
   for(const [church,source,detail,anchor] of p.recognition){
     if(!groups.has(church))groups.set(church,[])
-    groups.get(church)!.push(ext(sourceHref(source,anchor),esc(detail).replaceAll(' ·','&nbsp;·').replace(/(pp?\.|§§?) (\d)/g,'$1&nbsp;$2')))
+    groups.get(church)!.push(ext(sourceHref(source,anchor),referenceText(detail)))
   }
   return Array.from(groups,([church,links])=>`<div class="entry-meta"><span>${esc(church)}</span>${links.join('')}</div>`).join('')
 }
-export function evidence(p:Person){
+export function evidence(p:Person,withBooks=true){
   const refs=[...p.evidence]
-  for(const [,src,detail,anchor] of p.recognition) if(!refs.some(([ref,,at])=>ref===src&&(!anchor||anchor===at)))refs.push([src,detail,anchor])
-  return `<h3 class="kicker">Evidence for this life</h3>${citationList(refs)}<h3 class="kicker">Related books</h3>${p.books.map(k=>bookLine(k)).join('')}${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}`
+  const add=(id:string,label:string,anchor?:string)=>{
+    if(!refs.some(([key,,at])=>key===id&&(!anchor||anchor===at)))refs.push([id,label,anchor])
+  }
+  for(const [,src,detail,anchor] of p.recognition)add(src,detail,anchor)
+  for(const r of [p.reading,...Object.values(extras).filter(e=>e.person===p.id).map(e=>e.reading)]){
+    add(r.source,r.span,r.anchor)
+    if(r.second)add(r.second.source,r.second.span,r.second.anchor)
+    for(const entry of witnessesFor(r))add(...entry)
+  }
+  // A list of editions complements the evidence for the portrait. A
+  // recommended book may have several editions shared with other lives.
+  const cited=new Set(refs.map(([id])=>id))
+  const editions=new Set(p.books.flatMap(id=>books[id].editions.map(([source])=>source)))
+  const further=[...editions].filter(id=>!cited.has(id))
+  const related=withBooks?'<h3 class="kicker">Related books</h3>'+p.books.map(k=>bookLine(k)).join(''):''
+  return `${withBooks?'<h3 class="kicker">Evidence for this life</h3>':''}${citationList(refs)}
+    ${p.art?`<h3 class="kicker">Illustration</h3>${artCredit(p.art)}`:''}
+    ${related}
+    ${further.length?`<h3 class="kicker">Other editions and book references</h3>${further.map(id=>refEntry([id,''])).join('')}`:''}`
 }
 export function bookLine(id:string,reason?:string) {
   const b=books[id]
@@ -169,19 +191,33 @@ export function readLine(id:string,reason:string,label?:string){
   const r=reading(id)
   return `<div class="line-item"><div class="meta">${r.minutes} min · ${passageAccess(r)} · ${locator(r.span)}</div><h3>${link('read/'+id,arrowTitle(label||nameFor('read/'+id)||id))}</h3>${reason?`<p>${editorialLine(reason)}</p>`:''}</div>`
 }
+// Each elder has a separate sequence. Omit the printed column numbers
+// after the middle dot when showing a saying or letter reference.
+function passageCitation(id:string){
+  const r=reading(id), book=books[passageBooks[id]]
+  const [ref]=r.span.split(' · ')
+  const title=book&&(r.local||ref===book.title)?book.title:sources[r.source].title
+  const saying=r.source==='sayingsOriginal'&&ref.match(/^(.+) (\d+(?:–\d+)?)$/)
+  if(saying)return {title:title+' · '+saying[1],number:saying[2]}
+  return {title,number:r.source==='anMigne'?ref:''}
+}
 export function passageList(ids:string[],heading:string|Person,limit=4) {
   if(!ids.length)return ''
   const onLife=typeof heading==='string'
   const label=onLife?heading:heading.name
   const formatTitle=onLife?esc:arrowTitle
   const local=ids.every(id=>reading(id).local)
-  const rows=ids.map(id=>{
-    const r=reading(id)
-    const num=r.source==='sayingsOriginal'?r.span.match(/\d+(?:–\d+)?/)?.[0]:undefined
-    const where=num?`<span class="saying-n">${num}</span>`:''
-    const title=formatTitle((extras[id]??lives[id]).title)
-    return `<div class="passage-row">${link('read/'+id,where+'<span>'+title+'</span>')}
-      <div class="duration">${local?r.minutes+' min':readingMeta(r)}${status('read/'+id)}</div>
+  const citations=ids.map(passageCitation)
+  const numbered=onLife&&citations.some(c=>c.number)
+  const rows=ids.map((id,i)=>{
+    const r=reading(id), citation=citations[i]
+    const group=numbered&&citation.title!==citations[i-1]?.title
+      ?`<h3 class="passage-source">${esc(citation.title)}</h3>`:''
+    const num=(onLife||r.source==='sayingsOriginal')?citation.number:''
+    const where=num?`<span class="passage-number">${esc(num)}</span>`:''
+    const title='<span>'+formatTitle((extras[id]??lives[id]).title)+'</span>'
+    return `${group}<div class="passage-row">${link('read/'+id,onLife?title+where:where+title)}
+      <div class="duration"><span>${r.minutes} min</span>${local?'':`<span class="passage-access">${readingAccess(r)}</span>`}${status('read/'+id)}</div>
     </div>`
   })
   const extra=rows.length-limit
@@ -202,7 +238,11 @@ export function pairLink(id:string){
   const pair=pairFor(id)
   return pair ? link('together/'+pair.id,icon('book')+' Read together','outline'):''
 }
-export function readingMeta(r:Reading) {
+function readingAccess(r:Reading) {
   const s=sources[r.source]
-  return `<span><span>${r.minutes} min</span><span>${r.local?(s.language==='English'?'Free in this edition':'Free English translation'):passageAccess(r)}</span>${r.local||s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}</span>`
+  const access=r.local?(s.language==='English'?'Free in this edition':'Free English translation'):passageAccess(r)
+  return `<span>${access}</span>${r.local||s.language==='English'?'':'<span>'+esc(s.language)+'</span>'}`
+}
+export function readingMeta(r:Reading) {
+  return `<span><span>${r.minutes} min</span>${readingAccess(r)}</span>`
 }

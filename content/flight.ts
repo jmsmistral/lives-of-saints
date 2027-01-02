@@ -15,7 +15,7 @@ const sources={
 }
 function reading(title:string,a:number,b:number,span:string,pages:string,minutes:number,lead:string,cue:string,note:string,...references:Citation[]):Special{
   return {person:'gregory-nazianzus',title,note,
-    reading:{work,source:'nvFlight',local:['naz-flight',a,b],span:'Oration 2, §§'+span+' · p'+(pages.includes('–')?'p':'')+'. '+pages,anchor:'page='+(74+parseInt(pages)),minutes,lead,cue,references}}
+    reading:{work,source:'nvFlight',local:['naz-flight',a,b],span:'Oration 2, sections '+span+' · p'+(pages.includes('–')?'p':'')+'. '+pages,anchor:'page='+(74+parseInt(pages)),minutes,lead,cue,references}}
 }
 export default {
   sources,
@@ -33,9 +33,9 @@ export default {
   extras:{
     'flight-priest':reading('The sound of a sudden noise',0,2,'6–8','206–207',6,
       'His father, the local bishop, has ordained him a priest. Gregory has run away to his friend Basil and now he must explain himself. His defence opens with the admission that he has been beaten. Here he describes the life he thought he had already promised to God.',
-      'Take the long first sentence of §7 at a walk. Wait for light to be added to light. In §8 the tone changes.',
+      'Take the long first sentence of section 7 at a walk. Wait for light to be added to light. In section 8 the tone changes.',
       'Can the love of a solitary life survive discovering that it puts you in a good position to despise other people? Read [what Gregory thinks he would have to know about each of them](#/read/flight-cure) if he stayed.',
-      ['nvFlight','The opening claim · §1, pp. 204–205','page=278'],['npSC','For the year and the occasion.']),
+      ['nvFlight','The opening claim · Section 1, pp. 204–205','page=278'],['npSC','For the year and the occasion.']),
     'flight-cure':reading('When it would be kinder to lose',3,8,'29–34','211–212',7,
       'Here is one reason to hesitate before taking pastoral charge of anyone. Gregory thinks of giving advice as a kind of medicine. The image gives the adviser considerable power. Watch for suggestions of public shaming and feigned anger. These are dangerous ways to treat a person, especially someone in your care.',
       'Begin with the different kinds of people. At the tightrope, ask how many lives depend on the balance of one man. Stop when Gregory names the true Shepherd.',
@@ -54,7 +54,7 @@ export default {
     'flight-fears':reading('Two fears with a man between them',17,21,'110–114','226–227',6,
       'The young priest has told the story of Jonah to the people he left. Even if it were possible to excuse that prophet, could anyone excuse Gregory? He thinks he hears the words God might have for someone who abandoned a flock. This is how he weighs a decision of his own. No one else can use it to demand compliance.',
       'Read through the two pairs of people who had very different answers ready for God. Who if anyone was right to hesitate?',
-      'In §113 Gregory can think of no help for a man who refuses. In the very next section he remembers two people who were afraid, and the help they were given. [What happens to his own fear?](#/read/flight-return)',
+      'In section 113 Gregory can think of no help for a man who refuses. In the very next section he remembers two people who were afraid, and the help they were given. [What happens to his own fear?](#/read/flight-return)',
       ['nzOil','Among the baggage · 1 Samuel 10.22','09010022'],['npSlow','Moses and his difficulty with words · Exodus 4.10–16','02004010'],['taIsa','The readiness of Isaiah · Isaiah 6.8','29006008'],['npYoung','The youth of Jeremiah · Jeremiah 1.6–9','30001006']),
     'flight-return':reading('You have me',22,24,'115–117','227',5,
       'Hear the end of Gregory’s defence. There is still an “if” in it. Notice how the people addressed come one after another into view. First the pastors, then the people as a whole, then one man.',
@@ -72,7 +72,7 @@ export const flightNotes:Record<number,[string,string,Citation[]]>={
   4:['Who knows?','The witnesses are the people whose sufferings were in question, ὧν καὶ τὰ πάθη. Before judging which kind of help to give, imagine asking one of them to describe the last help they received.',
     [['npGreek','The witnesses in the last lines of col. 437','page=225']]],
   5:['In secret','The word translated “sympathy” is συμπάθεια, a sharing of feeling. It can matter, all one’s life, that a person who was right about one’s fault chose to speak of it in private. This is a different question from asking someone who has suffered harm to keep quiet about it.',
-    [['npGreek','Near the end of §31 · col. 440','page=226'],['scM18','The first approach · Matthew 18.15','48018015']]],
+    [['npGreek','Near the end of section 31 · col. 440','page=226'],['scM18','The first approach · Matthew 18.15','48018015']]],
   6:['A choice of performances','The adviser who thinks he can safely simulate despair may be very much mistaken. The person who receives it has no access to the private reservoir of hope. There is a better question here for someone who habitually corrects others. When did you last see something quite clearly and decide to let it pass?',
     [['nvFlight','The sequence in full, from the different patients to the tightrope · pp. 211–212','page=285']]],
   10:['The word he nearly gave up','For “stay” he has βακτηρία, the stick you lean on to walk. For “philosophy” he means the disciplined life of someone who loves wisdom. With one small revision to his sentence he has made the willingness to be mistaken for a man with no interest in philosophy the first exercise of a philosopher. His mother taught him the faith. He may learn to practise it by [giving her an arm](#/read/gregory-poems-6).\n\nThen Jacob in a disguise, with a meal for his father. You can go to very great lengths indeed to secure a father’s blessing. See [what Gregory finally asks for](#/read/flight-return).',

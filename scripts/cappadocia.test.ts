@@ -17,7 +17,7 @@ test('Both friends lead into the same complete oration. The dispute in the short
   const excerpt=lives['gregory-nazianzus'].reading
   assert.deepEqual(excerpt.local,['praise',14,20])
   const html=readingHtml(excerpt,data)
-  assert.match(html,/§16[\s\S]*?<details id="intervening"[\s\S]*?Armenians[\s\S]*?§17[\s\S]*?§18[\s\S]*?<\/details>\s*<section id="text-18"><h3 class="">§19/)
+  assert.match(html,/Section 16[\s\S]*?<details id="intervening"[\s\S]*?Armenians[\s\S]*?Section 17[\s\S]*?Section 18[\s\S]*?<\/details>\s*<section id="text-18"><h3 class="">Section 19/)
   assert.equal(data.length,82)
   const sections:number[]=[]
   for(const [i,part] of guides[work].entries()){
@@ -293,7 +293,7 @@ test('Nonna’s basket and the two sleepers have different narrators and distinc
   assert.match(data[42][2]!,/χειραγωγίαν/)
   assert.match(data[42][2]!,/ἀνθρώπους ἄνθρωποι προπέμποντες\.$/)
   const html=passage(work+'-12')
-  assert.match(html,/href="#\/lives\/nonna\/after"/)
+  assert.match(html,/href="#\/read\/nonna\/after"/)
   assert.doesNotMatch(html,/\]\(#\//)
 })
 
@@ -479,7 +479,7 @@ test('The two Gregories in Basil’s letters, the two directions for the message
       assert.ok(head.startsWith(n+' ')&&gr&&en&&!/[a-zA-Z]/.test(gr))
       assert.ok(textualNotes[key][i])
     }
-    assert.match(passage(slug),/href="#\/lives\/basil\/after"[^>]*>Read about Basil of Caesarea/)
+    assert.match(passage(slug),/href="#\/lives\/basil"[^>]*>Read about Basil of Caesarea/)
   }
   assert.match(data[0][1],/I showed it to many of my friends/)
   assert.match(data[0][2]!,/συμπλάσας/)
@@ -487,5 +487,5 @@ test('The two Gregories in Basil’s letters, the two directions for the message
   assert.match(data[8][2]!,/εἰπεῖν ἡμῖν/)
   assert.match(textualNotes[key][8][1],/nobis/)
   assert.match(data[11][1],/responsibility lies with the consecrators/)
-  assert.match(passage('basil'),/href="#\/lives\/basil\/after"[^>]*>Post-passage reflection/)
+  assert.match(passage('basil'),/data-action="jump" data-key="after"[^>]*>Post-passage reflection/)
 })

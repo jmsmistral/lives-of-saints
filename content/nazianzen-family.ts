@@ -35,25 +35,25 @@ const words='Three people to address'
 
 function part(a:number,b:number,pages:string,minutes:number,lead:string,cue:string,...references:Citation[]):Reading{
   return {source:'nfDeath',work,local:['naz-father',a-1,b-1],anchor:'page='+(74+parseInt(pages,10)),
-    span:'Oration 18 · '+(a===b?'§'+a:'§§'+a+'–'+b)+(pages.includes('–')?' · pp. ':' · p. ')+pages,minutes,lead,cue,references}
+    span:'Oration 18 · '+(a===b?'Section '+a:'Sections '+a+'–'+b)+(pages.includes('–')?' · pp. ':' · p. ')+pages,minutes,lead,cue,references}
 }
 export const basket=part(30,30,'264',3,
   'At his father’s funeral Gregory has just told a story of the old man’s recovery from illness at Easter. Here he turns to his mother, still alive to hear him. Count the people who had a part in feeding her.',
-  'Read §30 alone, beginning with the change of patient. Stop at the promise of a story about both parents. Listen for a little joke about being the favourite.',
-  ['nonText','An alternative online text · §30',webText('The same miracle occurred in the case of my mother')],['nfGreek','The women and their signal · col. 1024','page=518'])
+  'Read section 30 alone, beginning with the change of patient. Stop at the promise of a story about both parents. Listen for a little joke about being the favourite.',
+  ['nonText','An alternative online text · Section 30',webText('The same miracle occurred in the case of my mother')],['nfGreek','The women and their signal · col. 1024','page=518'])
 
 const guide:GuidePart[]=[
   {movement:witness,title:'A job for Basil',
     reading:part(1,4,'255–256',8,
       'Nazianzus, 374. Gregory the Elder, the bishop, has died. His son Gregory is speaking. The extraordinary string of titles with which he opens his mouth belongs to neither man. Someone has arrived who might know what to do next.',
-      'Read §§1–4. Allow the speaker time to explain to his friend Basil what a funeral speech ought to contain. Stop when he offers to draw the outline.',
+      'Read sections 1–4. Allow the speaker time to explain to his friend Basil what a funeral speech ought to contain. Stop when he offers to draw the outline.',
       ['nfDeath','The occasion · the introduction begins on p. 254','page=328'],['nzGrass','The place where the flock used to be · Psalm 23.1–4','23023001'],['polotskJohn','What the shepherd knows · John 10.11–15','51010011']),
     pause:'He asks Basil to persuade the congregation of something he says he is sure of already. What would it mean for a dead teacher to do his pupils more good now than when he could still speak to them?'},
   {movement:witness,title:'Already one of us',
     reading:part(5,6,'256',4,
       'His father worshipped the Most High before he was a Christian. Gregory makes his account of that community out of a double caricature, of Greek religion and of Judaism. Notice where he has to look for evidence that his father already belonged to the Church.',
       'Begin with what he means to leave out of the speech. Stop before the search for a wife. Look for an opportunity to make money.',
-      ['nnRom','Paul’s warning to a grafted branch · Romans 11.17–22','53011017'],['nvSe','Jewish life and Christian speech · For the Life of the World §57','page=46'],['steinCouncil','Vatican II on the relation of the Church to the Jewish people · §4']),
+      ['nnRom','Paul’s warning to a grafted branch · Romans 11.17–22','53011017'],['nvSe','Jewish life and Christian speech · For the Life of the World paragraph 57','page=46'],['steinCouncil','Vatican II on the relation of the Church to the Jewish people · Paragraph 4']),
     pause:'A man’s behaviour can anticipate his faith. Gregory also thinks there are people whose behaviour outruns their baptism in the other direction. To which group would he look for a safe keeper of the public purse?'},
   {movement:school,title:'The teacher he married',
     reading:part(7,9,'256–257',6,
@@ -108,14 +108,14 @@ const guide:GuidePart[]=[
       'It is Easter and the bishop is too ill to swallow water. The people in church can see a woman Gregory calls Miriam. The editors identify her as Nonna. When the noise dies down in church, listen for a voice somewhere else.',
       'Begin at the surprising announcement of a wonder. Follow the service across two rooms, then wait a week for the two congregations to come together.',
       ['nfMiriam','Who leads the women? · Exodus 15.20–21','02015020'],['syEx17','Hands held up · Exodus 17.11–12','02017011'],['nfShadow','The sign for the king · 2 Kings 20.8–11','12020008']),
-    pause:'In §10 he said she would never bring her tears to a feast. Here she asks a whole people to spend theirs. What can a person ask in common prayer that she would shrink from claiming for herself?'},
+    pause:'In section 10 he said she would never bring her tears to a feast. Here she asks a whole people to spend theirs. What can a person ask in common prayer that she would shrink from claiming for herself?'},
   {movement:bedside,title:'In the night and in the morning',
     reading:basket,
-    pause:'The two visits are very different for the visitor. Which of the people in the room had most reason to think they knew the truth? [Stay a little longer with the women.](#/lives/nonna/after)'},
+    pause:'The two visits are very different for the visitor. Which of the people in the room had most reason to think they knew the truth? [Stay a little longer with the women.](#/read/nonna/after)'},
   {movement:bedside,title:'The time on shore',
     reading:part(31,31,'264',4,
       'For the story about both parents together he has to go back to a voyage he made when he was young. Far from home he is in danger of drowning before he can be baptised. He and a fellow passenger see very different things in their sleep.',
-      'Read §31 from the hurried departure to the promise. Mark what he was able to compare only after he got home.',
+      'Read section 31 from the hurried departure to the promise. Mark what he was able to compare only after he got home.',
       ['nzLift','Another person stepping out onto water · Matthew 14.25–31','48014025'],['nvLife','The voyage in his long poem · from col. 1038','page=525']),
     pause:'The other passenger could hardly have chosen an easier job for Gregory’s mother. She takes the ship in hand. Does it matter that it was the prayers of both parents that Gregory believed had helped him? Compare [what he remembers in verse](#/read/gregory-poems-4).'},
   {movement:votes,title:'Evidence on the floor',
@@ -164,7 +164,7 @@ export default {
     editions:[
       ['nfDeath','The free 1894 volume. Begin at the foot of p. 254 with the editors on the year and the family.','page=328'],
       ['nfDeath','The two sickrooms and the crossing to Greece · pp. 263–264','page=337'],
-      ['nonText','A revised copy in one scroll, with §30 marked.',webText('The same miracle occurred in the case of my mother')],
+      ['nonText','A revised copy in one scroll, with section 30 marked.',webText('The same miracle occurred in the case of my mother')],
       ['nfW','Read the translators’ notes at the foot, especially on the priest in his sickroom.'],
       ['nfGreek','Greek and Latin · from col. 985','page=499'],
       ['nfSearch','Search the Greek here, then check the printing. The final column is numbered 1044 in the scan.','PG35-1024'],

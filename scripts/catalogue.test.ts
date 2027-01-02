@@ -78,6 +78,17 @@ test('A reading can be found by title, including alternatives and whole-work sit
     assert.ok(found.some(hit=>hit.id===id&&hit.score>=8),title)
   }
 })
+test('Passage references distinguish chapters, sections and paragraphs in search',()=>{
+  for(const [id,span] of Object.entries({
+    antony:'Sections 3–4',
+    teresa:'Chapter VIII · Sections 6–10',
+    therese:'Paragraph 37 and note 63',
+    martin:'Chapter 3'
+  })){
+    assert.equal(reading(id).span,span)
+    assert.ok(findPassages(lives[id].name+' '+span).some(hit=>hit.id===id),id)
+  }
+})
 test('Works and recommended editions are distinct entries',()=>{
   assert.equal(findBooks(emptyBooks())[0]?.id,'life-of-antony')
   assert.equal(findBooks(emptyBooks('guides')).length,Object.keys(guides).length)

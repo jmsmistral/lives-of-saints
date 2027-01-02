@@ -55,7 +55,7 @@ function section(work:string,from:number,to:number,minutes:number,cue:string,lea
   const a=work===cog?from-1:selected.indexOf(from),b=work===cog?to-1:selected.indexOf(to)
   const loc=work===cog?pages:firstPages
   const x=loc[a].slice(0,3),y=loc[b].slice(-3)
-  const span=(from===to?'§'+from:'§§'+from+'–'+to)+' · '+(x===y?'p. '+x:'pp. '+x+'–'+y)
+  const span=(from===to?'Section '+from:'Sections '+from+'–'+to)+' · '+(x===y?'p. '+x:'pp. '+x+'–'+y)
   return {source:work===cog?'bgCogLife':'bgFirstLife',work,local:[work===cog?cog:'vita-prima',a,b],minutes,span,anchor:'page='+(Number(x)+48),cue,lead}
 }
 const one='I · An order from the brothers'
@@ -154,7 +154,7 @@ const order:GuidePart[]=[
       'A repair is needed. It is easy to understand why the workmen think of making a new door. The opening lines should help you see why even a well-made replacement might be a terrible loss.'),
     pause:'What does the master ask of Brigid, and what is the first thing he tries in the morning?'},
   {movement:six,title:'A city without walls',
-    reading:read(39,40,4,'Read to the last sentence of §40. On the printed page stop before the Life in verse.',
+    reading:read(39,40,4,'Read to the last sentence of section 40. On the printed page stop before the Life in verse.',
       'Recall the description of Brigid herself when the woman in fear of enslavement came to her. The author has given himself time to show us two walls and an entrance on either side of a church. Now what has become of the walls?'),
     pause:'Some of the visitors only came to see the crowd. What does Cogitosus think can be asked even of someone who has done nothing more than read?'}
 ]
@@ -190,11 +190,11 @@ export default {
   },
   extras:{
     'brigid-veil':{person,title:'Wood still green',note:'Take a moment over the things the bishop puts on her head. The change the writer says you can still see for yourself has happened to something she touched with her hand.',
-      reading:section(cog,5,5,2,'Read §5 only. Begin at the foot of p. 135 and stop with the continuing report of healings.')},
+      reading:section(cog,5,5,2,'Read section 5 only. Begin at the foot of p. 135 and stop with the continuing report of healings.')},
     'brigid-weight':{person,title:'What the scales will show',note:'Brigid has to make a return in butter on the same terms as the other workers. Try this before you turn to the account in which [she has gone to work for her mother](#/read/brigid).',
       reading:section(cog,3,4,4,'Begin with the account of her family. Stop when the workers have handed in the butter.')},
     'brigid-fox':{person,title:'One of the Lord’s own foxes',note:'Try to identify the moment when the king’s condition is fulfilled and then keep going. Compare the much shorter [account of the shepherd](#/read/brigit-17).',
-      reading:section(cog,23,23,5,'Read §23 to the end, before the ducks.','The king threatens death and enslavement. Notice the difference between what he wants from an animal and what he expects from a man.')},
+      reading:section(cog,23,23,5,'Read section 23 to the end, before the ducks.','The king threatens death and enslavement. Notice the difference between what he wants from an animal and what he expects from a man.')},
     'brigid-alms':{person,title:'What the bishop wore',note:'Who is wearing the bishop’s vestments when Brigid receives the second set? See how much the story owes to the words of Jesus about clothing someone.',
       reading:section(cog,31,31,2,'Begin at Job. Stop at the reference to the Head and his members, before the request for honey.')},
     'brigid-interior':{person,title:'Entering on the left',note:'In two paragraphs Cogitosus takes us from the tombs on either side of the altar to a question that could be put to a joiner. Take the way in that the abbess takes.',

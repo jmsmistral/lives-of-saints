@@ -9,7 +9,7 @@ const krit=(ns:number[],prefix:string,title:string,by:string,info:string,volume:
   ns.map(n=>[prefix+n,ref(title+' · p. '+n,by,'Труды Отдела древнерусской литературы '+info+'. One page at FEB.',
     'https://feb-web.ru/feb/todrl/'+volume+'/'+n+'.pdf')]))
 const passage=(first:number,last:number,minutes:number,pages:string,cue:string,lead?:string):Reading=>({
-  source:'jlEdition',minutes,span:(first===last?'§'+first:'§§'+first+'–'+last)+' · '+(pages.includes('–')?'pp. ':'p. ')+pages,
+  source:'jlEdition',minutes,span:(first===last?'Section '+first:'Sections '+first+'–'+last)+' · '+(pages.includes('–')?'pp. ':'p. ')+pages,
   anchor:'page='+(12+Number(pages.split('–')[0])),cue,lead,local:['lazarevo',first-1,last-1]
 })
 
@@ -25,7 +25,7 @@ export default {
     jlShort:ref('Краткая редакция «Повести об Ульянии Осорьиной» и «Обретение мощей преподобной Ульянии» · p. 287','T. R. Rudi','Труды Отдела древнерусской литературы XLV (1992), pp. 286–304. One page at FEB. Six witnesses to the short narrative.','https://feb-web.ru/feb/todrl/t45/287.pdf'),
     ...krit([272,273,276,277,278,279,280,281,282,283,284],'jlSkr','Повесть об Улиянии Осорьиной (Комментарии и тексты)','M. O. Skripil','VI (1948), pp. 256–323','t06'),
     ...krit([135,136,137,138,139,140,141,143],'jlMotif','О композиции и топике «Жития Юлиании Лазаревской»','T. R. Rudi','L (1997), pp. 133–143','t50'),
-    jlEbs:ref('Juliana Lazarevskaya · A Lay Saint at the Dawn of Modern Times','Elisabeth Behr-Sigel','Tr. Sarah Hinlicky Wilson, in A Communion in Faith and Love, ed. Wilson and Aikaterini Pekridou, WCC Publications, 2017, ch. 11, pp. 158–162. Publisher’s PDF, pp. 172–176.','https://www.oikoumene.org/sites/default/files/File/Elisabeth-Behr-Sigel-Communion-of-Faith-Love.pdf','English'),
+    jlEbs:ref('Juliana Lazarevskaya · A Lay Saint at the Dawn of Modern Times','Elisabeth Behr-Sigel','Tr. Sarah Hinlicky Wilson, in A Communion in Faith and Love, ed. Wilson and Aikaterini Pekridou, WCC Publications, 2017, chapter 11, pp. 158–162. Publisher’s PDF, pp. 172–176.','https://www.oikoumene.org/sites/default/files/File/Elisabeth-Behr-Sigel-Communion-of-Faith-Love.pdf','English'),
     jlFrench:ref('Sainte Juliana Lazarevskaia','Élisabeth Behr-Sigel','Pages orthodoxes La Transfiguration. From Prière et sainteté dans l’Église russe, Bellefontaine, 1982. Compare the paragraph beginning with the final illness.','https://www.pagesorthodoxes.net/sainte-juliana-lazarevskaia','French'),
     jlUcl:ref('Secularizing Tendencies in Medieval Russian Hagiography of the Sixteenth and Seventeenth Centuries','Rosalind Y. McKenzie','PhD thesis, School of Slavonic and East European Studies, University of London, 1998. UCL Discovery. Chapter 3 begins on p. 137. The PDF follows the printed pagination.','https://discovery.ucl.ac.uk/id/eprint/1366897/1/369085.pdf','English'),
     jlFeast:ref('Righteous Juliana of Lazarevo, Murom · Troparion',oca,'2 January, tone 4. The hymn which asks for her prayers.','https://www.oca.org/saints/troparia/2026/01/02/100010-righteous-juliana-of-lazarevo-murom','English'),

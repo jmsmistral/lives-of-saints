@@ -25,7 +25,7 @@ export default {
     chantalLife:s(stopp,'Elisabeth Stopp','DeSales Resource Center, second edition, 290 pp. Foreword by Marie Patricia Burns. Catalogue no. 220. Enquire about stock.','https://www.desalesresource.org/productsdetails_ISBN-220.html','Purchase'),
     chantalLetters:s(letters,jane,'Tr. Sisters of the Visitation, Harrow. Preface by Cardinal Bourne. London, R. & T. Washbourne, 1918. Project Gutenberg 50592.','https://www.gutenberg.org/cache/epub/50592/pg50592-images.html'),
     chantalBio:s('St Jane de Chantal','Oblates of St Francis de Sales','Account of her family, foundation and canonisation, with bibliography.','https://www.oblates.org/st-jane-de-chantal'),
-    chantalIEP:s('Jeanne-Françoise Frémyot, Baronne de Chantal','John J. Conley','Internet Encyclopedia of Philosophy. See especially sections 1 and 2. The chronology of her children in §1 conflicts with the letters.','https://iep.utm.edu/jeanne-francoice-fremyot-de-chantal/')
+    chantalIEP:s('Jeanne-Françoise Frémyot, Baronne de Chantal','John J. Conley','Internet Encyclopedia of Philosophy. See especially sections 1 and 2. The chronology of her children in section 1 conflicts with the letters.','https://iep.utm.edu/jeanne-francoice-fremyot-de-chantal/')
   },
   art:{
     sales:{...met,file:'salesArt.jpg',size:[1095,1600],title:'Saint François de Sales, évêque de Genève',maker:'Jean Morin',date:'17th century',collection:'The Metropolitan Museum of Art · etching, first state · 41.56.16 · via Wikimedia Commons',url:'https://commons.wikimedia.org/wiki/File:Saint_Francois_de_Sales%2C_eveque_de_Geneve_MET_DP819836.jpg',alt:'Fine etched lines describe a man in a bishop’s dress within an octagonal frame. A shadow falls on half his face.'},

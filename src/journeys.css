@@ -1,8 +1,8 @@
 .itineraries,.path{max-width:1070px}
 .itineraries .page-title{margin:3.2rem auto}
-.thresholds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(395px,100%),1fr));gap:3.2rem}
-.thresholds section{display:flex;gap:1.8em;align-items:flex-start;max-width:680px;margin:auto;height:100%}
-.thresholds .mini{width:100px}
+.thresholds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(395px,100%),1fr));gap:clamp(2rem,3.5vw,3.2rem)}
+.thresholds section{display:flex;gap:1.4em;align-items:flex-start;max-width:680px;margin:auto;height:100%}
+.thresholds .mini{width:clamp(74px,7vw,100px)}
 .thresholds h2,.questions h3,.path-reading h3,.difficulty h3,.longer h2{margin:.24em 0;font-size:clamp(1.8rem,2.4vw,2.06rem)}
 .thresholds p,.questions p,.path-reading p,.difficulty p,.path-end>p:not(.question),.longer p{font-size:var(--small);line-height:var(--leading);color:var(--soft);margin:.5em auto}
 .path-choices{display:flex;flex-wrap:wrap;align-items:center;gap:.45em 1.5em;margin-top:.75em;font:450 .97rem/1.4 var(--sans);color:var(--muted)}
@@ -17,7 +17,7 @@
 .questions .long-choice{font-size:var(--small);line-height:1.23;border-left:1px solid var(--line);padding:.4em 0 .4em 1.25em;text-wrap:balance}
 .long-choice .kicker{margin:0 0 .7em;font-size:.72rem}
 .path-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:3.2rem;margin:4.5rem 0 3rem}
-.path-head h1{font-size:clamp(3.1rem,4.7vw,4.55rem);margin:.35em 0;text-wrap:pretty}
+.path-head h1{font-size:clamp(3.1rem,4.7vw,4.55rem);margin:.35em 0}
 .path-head .question{color:var(--red);margin:.65em 0;font-size:calc(clamp(1.48rem,2.02vw,1.76rem)*var(--factor));text-wrap:balance}
 .path-head .meta{margin-top:1.8rem}
 .path-head .actions{margin-top:1rem;gap:.6rem 1.6rem}
@@ -58,7 +58,6 @@
 .quiet .route-nav,.quiet .route-cue{display:none}
 @media(max-width:1000px){
   .path-head{gap:2.8rem;grid-template-columns:1.25fr 1fr}
-  .thresholds{gap:2em}
   .path-head .actions{gap:.6rem 1.12rem}
   .path-body{gap:5%}
   .path-reading{gap:1.1rem}
@@ -85,7 +84,6 @@
   .long-choice .kicker{display:inline;margin-right:.83em}
   .thresholds .mini{width:25%}
   .thresholds section{gap:1.2em}
-  .thresholds .kicker{font-size:.77rem}
 }
 @media(max-width:540px){
   .itineraries .page-title{margin:2rem auto}
@@ -120,12 +118,27 @@
 }
 
 .calendar section{margin:4.15rem 0}
-.calendar h2{text-align:center;font-size:clamp(2.2rem,3.5vw,3rem);margin:0 auto .3em;color:var(--wine)}
+.calendar h2{text-align:center;font-size:clamp(calc(2.2rem * var(--factor)),3.5vw,3rem);margin:0 auto .3em;color:var(--wine)}
+.calendar h3{font-size:clamp(calc(1.8rem * var(--factor)),2.4vw,2.06rem)}
+.calendar .theme-intro{max-width:42rem;text-align:center;margin:0 auto 1.1rem}
+.calendar .theme-intro p{font-size:calc(1.25rem * var(--factor));text-wrap:balance}
+.calendar .theme-intro .theme-question{font-size:var(--body);font-style:italic;color:var(--ink);line-height:1.35;margin:.85em auto .4em}
+.calendar .theme-intro .under{font-size:calc(.96rem * var(--factor))}
 .calendar .path-number{margin-top:.4em!important}
+.calendar .book-part{white-space:nowrap}
+.calendar .month-saints{display:flex;flex-wrap:wrap;gap:.45rem 1.8rem;font-size:var(--small);line-height:1.25}
+.calendar .month-saints .life-dates{margin-top:.1em}
+.calendar .month-question{font-size:var(--body);font-style:italic;line-height:1.35;text-wrap:pretty}
 .calendar .long-choice{align-self:center}
-.calendar .long-choice .with-arrow svg{vertical-align:-.1em}
+.calendar .short-entry+.short-entry{margin-top:1.25rem}
+.calendar .short-entry .kicker{margin-bottom:.37rem}
+.calendar .short-entry .life-dates{margin:.12rem 0 .24rem}
+.calendar .short-entry .under{display:block;width:fit-content;font-size:calc(1rem * var(--factor));text-wrap:pretty}
 .calendar article p{margin:.36em 0}
 .calendar article .path-choices{margin-top:.45em}
+.calendar .pairing{margin-top:1.5rem;max-width:29em}
+.calendar .pairing p,.month #short .pairing{font-size:var(--small);line-height:var(--leading);color:var(--soft);text-wrap:pretty;margin:.4em 0 0}
+.calendar .pairing .kicker{font-size:.72rem}
 .month #order>h2{margin:.36em 0 .27em}
 .month .byline{font-size:var(--small);margin:.45em 0}
 .month #order>.meta{max-width:32rem;text-wrap:pretty}
